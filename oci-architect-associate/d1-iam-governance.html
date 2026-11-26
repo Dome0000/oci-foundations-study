@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · IAM &amp; Governance | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Associate (1Z0-1072-26) Domain 1: Identity Domains, Compartment Hierarchy (6 levels), Tagging & TBAC, Quotas vs Limits vs Budgets, IAM Policy Evaluation Logic, Dynamic Groups, Instance/Resource Principals, Federation, Vault, Cloud Guard, Security Zones, Managed Bastion">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN, Routing &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations 1Z0-1085-26</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 Identity Domains, Compartments, Tags &amp; Quotas</a></li>
+      <li><a href="#obj-1-2">1.2 Policy Evaluation, TBAC &amp; Cross-Compartment</a></li>
+      <li><a href="#diagram-iam">แผนภาพ: Compartment &amp; Policy Flow</a></li>
+      <li><a href="#obj-1-3">1.3 Dynamic Groups, Federation &amp; Security Stack</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> IAM &amp; Governance</nav>
+<article class="article">
+
+  <h1>Domain 1: Identity &amp; Access Management (IAM) &amp; Governance <span class="badge badge-d1">D1 · 15%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 70–85 นาที · Objectives 1.1 – 1.3 · เน้นการออกแบบโครงสร้างสิทธิ์ระดับองค์กร, Policy Evaluation, TBAC, Federation และ Guardrails</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญต่อ Architect)</h2>
+  <p>ในระดับ Architect Associate ข้อสอบจะไม่ถามเพียง "Compartment คืออะไร" แต่จะจำลองโครงสร้างองค์กรที่มีหลายแผนก หลาย Environment (Dev/Stage/Prod) และถามว่า <strong>จะออกแบบ Compartment Tree, Tag-Based Access Control (TBAC), Cross-Compartment Policy, และ Zero-Credential Architecture อย่างไรให้ปลอดภัยและดูแลง่ายที่สุด</strong> หากออกแบบ IAM และ Governance ผิดพลาดตั้งแต่วันแรก การย้ายหรือแยกสิทธิ์ภายหลังจะกระทบทั้ง Networking, Cost Tracking และ Compliance</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Architect Analogy)</span><br>
+  <strong>Tenancy</strong> คืออาณาจักรขององค์กร · <strong>Compartment Hierarchy (สูงสุด 6 ชั้น)</strong> คืออาคารและชั้นย่อยที่สิทธิ์สืบทอดจากชั้นบนลงล่าง · <strong>IAM Policy</strong> ทำงานแบบ <em>Default Deny (ปฏิเสธทั้งหมดไว้ก่อน)</em> และไม่มีคำสั่ง <code>Deny</code> โดยตรง ต้องเขียน <code>Allow</code> แบบเจาะจง · <strong>Security Zones</strong> คือระบบล็อกประตูอัตโนมัติที่ <em>ห้าม</em> สร้างห้องที่ผิดมาตรฐานตั้งแต่ต้น · <strong>Cloud Guard</strong> คือกล้องวงจรปิด + รปภ. ที่คอยตรวจจับและสั่งแก้ไขเหตุผิดปกติย้อนหลัง · <strong>Vault</strong> คือตู้นิรภัยระดับฮาร์ดแวร์ (HSM) ที่เก็บแม่กุญแจและรหัสผ่าน</div>
+
+  <h2 id="obj-1-1">1.1 Identity Domains, Compartments, Tagging &amp; Cost/Resource Controls</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (Identity Domains, Compartments, Tagging, Quotas &amp; Budgets) จบแล้ว
+  </label>
+
+  <h3>Identity Domains (โดเมนตัวตน) — ประเภท, MFA/SSO และ Lifecycle</h3>
+  <p><strong>Identity Domain</strong> คือขอบเขตการจัดการตัวตนเชิงตรรกะ (Logical Container สำหรับ Users, Groups, Dynamic Groups, Applications และ Sign-on Policies) ภายใน Tenancy หนึ่งเดียว ทุก Tenancy ใหม่มาพร้อม <em>Default Identity Domain</em> (ประเภท Free) และสามารถสร้างเพิ่มเพื่อแยกสภาพแวดล้อม เช่น Workforce vs External Customers หรือ Dev vs Prod</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ประเภท Identity Domain</th><th>คุณสมบัติหลัก</th><th>เหมาะกับงาน Architect แบบใด</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Free</strong></td><td>รองรับ Users สูงสุดตามโควตาพื้นฐาน (~2,000), MFA, SAML/OIDC Federation พื้นฐาน (จำกัดจำนวน IdP/Apps), ไม่รวม Lifecycle Provisioning ขั้นสูง</td><td>เริ่มต้นใช้งาน OCI, ทีมขนาดเล็ก, Environment ทดสอบที่ไม่ต้องเชื่อมหลาย IdP</td></tr>
+      <tr><td><strong>Oracle Apps</strong></td><td>ปลดล็อกฟีเจอร์สำหรับใช้งานร่วมกับ Oracle SaaS/Apps (เช่น Fusion, NetSuite) โดยไม่คิดค่าใช้จ่ายเพิ่มสำหรับ Oracle Apps users</td><td>องค์กรที่รวม SSO ระหว่าง OCI กับ Oracle SaaS</td></tr>
+      <tr><td><strong>Oracle Apps Premium</strong></td><td>เพิ่มฟีเจอร์ SSO/Provisioning/Adaptive MFA สำหรับ Oracle Apps + แอปภายนอกจำกัดจำนวน</td><td>องค์กรที่ใช้ Oracle SaaS เป็นหลักและเชื่อมแอปเสริม</td></tr>
+      <tr><td><strong>Premium</strong></td><td>ไม่จำกัดจำนวน Federation IdPs &amp; Enterprise Apps, รองรับ <strong>SCIM 2.0 Provisioning</strong>, <strong>Adaptive MFA</strong> (ประเมินความเสี่ยงตาม IP/Device), Passwordless, Custom Branding</td><td>องค์กรขนาดใหญ่ที่ต้องทำ Automated Lifecycle (Sync พนักงานเข้า-ออกจาก HR/Okta/Entra ID)</td></tr>
+      <tr><td><strong>External User</strong></td><td>คิดราคาตาม Monthly Active Users (MAU) สำหรับผู้ใช้ภายนอก (B2C/Partner) พร้อม Social Login &amp; Self-registration</td><td>Portal สำหรับลูกค้าภายนอกหรือคู่ค้าจำนวนมาก</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Sign-On Policies &amp; MFA (การยืนยันตัวตนหลายปัจจัย)</strong>: กำหนดกฎตาม Network Perimeter (เช่น บังคับ MFA เมื่อเข้าจากนอกออฟฟิศ) รองรับ TOTP Authenticator App, FIDO2/WebAuthn Security Key, Mobile Push, SMS/Email และ Bypass Code (ใช้ชั่วคราว)</li>
+    <li><strong>Identity Lifecycle</strong>: เมื่อใช้ <strong>SCIM 2.0</strong> ร่วมกับ IdP องค์กร การสร้าง/ระงับ/ลบบัญชีพนักงานที่ต้นทางจะ Sync มาที่ OCI Identity Domain อัตโนมัติ ลดความเสี่ยง Orphan Accounts (บัญชีค้าง)</li>
+    <li><em>หมายเหตุเมื่ออ้างอิง Group ข้าม Domain:</em> หากผู้ใช้ไม่ได้อยู่ใน Default Domain การเขียน Policy ต้องระบุชื่อ Domain นำหน้า เช่น <code>group 'FinanceDomain'/'Auditors'</code></li>
+  </ul>
+
+  <h3>Compartment Hierarchy (ลำดับชั้นของ Compartment)</h3>
+  <ul>
+    <li><strong>ความลึกสูงสุด 6 ระดับ (Up to 6 levels deep)</strong>: นับต่อจาก Root Compartment (Tenancy) เช่น <code>Root → Enterprise → BU-Retail → Prod → Network → Edge</code> (ต้องวางแผนให้ลึกพอแยก Governance แต่ไม่ซับซ้อนเกินไป)</li>
+    <li><strong>Policy Inheritance (การสืบทอดสิทธิ์)</strong>: Policy ที่กำหนดบน Parent Compartment มีผลครอบคลุมทุก Child Compartments ด้านล่างโดยอัตโนมัติ (เช่น Policy บน <code>Prod</code> ครอบคลุม <code>Prod:App</code> และ <code>Prod:DB</code>)</li>
+    <li><strong>Moving Compartments (การย้าย Compartment)</strong>: ย้าย Compartment ไปอยู่ใต้ Parent ใหม่ หรือย้ายทรัพยากรส่วนใหญ่ข้าม Compartment ได้ทันที:
+      <ul>
+        <li>ทรัพยากรยังคง <strong>OCID เดิม</strong> และทำงานต่อได้ (แต่ข้อมูลใน <em>Audit/Metrics</em> หรือ <em>Quotas</em> ที่ผูกกับ Compartment เดิมจะเปลี่ยนตามตำแหน่งใหม่)</li>
+        <li><strong>จุดที่ต้องระวัง:</strong> Policy ที่เขียนด้วย <em>ชื่อเส้นทางเดิม</em> (เช่น <code>compartment ParentA:Child1</code>) จะไม่ตรงกับ <code>ParentB:Child1</code> หลังย้าย ถ้าต้องย้ายบ่อยควรระวังเรื่อง Path reference หรือใช้ Compartment OCID</li>
+        <li>ทรัพยากรบางชนิด (เช่น VCN + Subnets + Instances) สามารถอยู่คนละ Compartment กันได้!</li>
+      </ul>
+    </li>
+    <li><strong>Cross-Compartment Resources (ทรัพยากรข้าม Compartment)</strong>: แนวปฏิบัติที่ดีของ OCI Architect คือแยก Compartment ตามหน้าที่ เช่น <code>Network</code> (เก็บ VCN/Subnets/DRG), <code>Security</code> (เก็บ Vault/Keys/Bastion), <code>Compute-App</code> (เก็บ VM), <code>Data</code> (เก็บ DB/Buckets) แล้วเปิดสิทธิ์แบบ Cross-Compartment เฉพาะที่จำเป็น</li>
+  </ul>
+
+  <h3>Tagging Strategy (กลยุทธ์การติดป้ายกำกับ)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ประเภท / กลไก</th><th>โครงสร้าง &amp; การควบคุม</th><th>การใช้งานระดับ Architect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Free-form Tags</strong></td><td>Key-Value อิสระ (เช่น <code>env=prod</code>), ไม่ต้องสร้าง Schema, พิมพ์ผิดได้ (<code>Prod</code> vs <code>prod</code>)</td><td>ใช้ติดชั่วคราวใน Dev/Sandbox <strong>ห้ามใช้กับ Policy หรือ Cost Allocation ที่ต้องการความแม่นยำ</strong></td></tr>
+      <tr><td><strong>Defined Tags</strong></td><td>ต้องสร้าง <strong>Tag Namespace</strong> (เช่น <code>Governance</code>) และ <strong>Tag Key</strong> (เช่น <code>Environment</code>) ก่อน; กำหนดค่าแบบ Static/List of Values ได้</td><td><strong>บังคับใช้กับ Tag-Based Access Control (TBAC)</strong>, Dynamic Group matching rules, Cloud Guard และ Cost Analysis</td></tr>
+      <tr><td><strong>Tag Defaults</strong></td><td>ตั้งค่าบน Compartment เพื่อให้ทรัพยากรทุกตัวที่ถูกสร้างใน Compartment นั้น (และ Child) <em>ติด Defined Tag อัตโนมัติ</em> (รองรับตัวแปรเช่น <code>${iam.principal.name}</code>)</td><td>บังคับติดชื่อผู้สร้าง (Creator) และ Cost Center โดยอัตโนมัติ แม้ผู้ใช้ลืมกรอก</td></tr>
+      <tr><td><strong>Cost-Tracking Tags</strong></td><td>Defined Tag Key ที่เปิด Flag "Cost-tracking" (จำกัดสูงสุด <strong>10 active keys ต่อ Tenancy</strong>)</td><td>ส่งออกเป็นคอลัมน์ใน Cost Analysis, Usage Reports และใช้สร้าง <strong>Budgets</strong> แยกตามแผนก/โปรเจกต์</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Compartment Quotas vs Service Limits vs Budgets</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>กลไก</th><th>ใครกำหนด &amp; ขอบเขต</th><th>ผลเมื่อถึงขีดจำกัด</th><th>ตัวอย่างการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Service Limits</strong></td><td><strong>Oracle กำหนด</strong> ระดับ Tenancy / Region / Availability Domain</td><td>API ปฏิเสธการสร้างทรัพยากรใหม่ (ขอเพิ่มได้ผ่าน Service Request)</td><td>จำกัดจำนวน OCPU ของ VM.Standard.E4.Flex ใน ap-singapore-1</td></tr>
+      <tr><td><strong>Compartment Quotas</strong></td><td><strong>Tenancy Admin กำหนด</strong> ระดับ Compartment (ใช้ Policy statements: <code>set</code>, <code>unset</code>, <code>zero</code>)</td><td><strong>Hard block</strong> — ห้ามสร้าง/ขยายทรัพยากรเกินโควตา แม้จะมี Service Limit เหลือก็ตาม (ป้องกันทีม Dev ผลาญทรัพยากรใน Region แพง)</td><td><code>zero compute-core quota in compartment Sandbox where request.region = 'us-ashburn-1'</code></td></tr>
+      <tr><td><strong>Budgets</strong></td><td><strong>Admin / FinOps กำหนด</strong> ระดับ Compartment หรือ Cost-Tracking Tag</td><td><strong>Soft alert เท่านั้น</strong> — ส่ง Notification (Email/Slack/PagerDuty/Functions) เมื่อค่าใช้จ่ายจริง (Actual) หรือคาดการณ์ (Forecast) เกิน % หรือยอดที่ตั้งไว้ <em>(ไม่ปิด VM อัตโนมัติ เว้นแต่เขียน Function มารับ Alert)</em></td><td>เตือน 80% ของ $5,000/เดือน เมื่อ Forecast เกินงบของ Tag <code>CostCenter=AI-Lab</code></td></tr>
+    </tbody>
+  </table></div>
+  <pre><code># ตัวอย่าง Compartment Quota Statements (เขียนที่ Root Compartment / Tenancy)
+set compute-core quota standard-e4-core-count to 16 in compartment Dev
+unset compute-core quota standard-e4-core-count in compartment Dev where request.region = 'ap-singapore-1'
+zero database-family quota in compartment InternSandbox</code></pre>
+
+  <h2 id="obj-1-2">1.2 IAM Policy Evaluation Logic, Conditions, TBAC &amp; Cross-Compartment</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (Policy Evaluation, Where Conditions, TBAC &amp; Cross-Compartment) จบแล้ว
+  </label>
+
+  <h3>หลักการประเมิน Policy ของ OCI (Policy Evaluation Logic)</h3>
+  <ol>
+    <li><strong>Default Deny (ปฏิเสธโดยปริยาย)</strong>: ทุก Principal (User, Group, Dynamic Group, Service) เริ่มต้นด้วยสิทธิ์เป็นศูนย์</li>
+    <li><strong>Explicit Allow Only (อนุญาตเท่านั้น — ไม่มีคำสั่ง Deny!)</strong>: OCI Policy รองรับเฉพาะ <code>Allow ...</code> (ไม่มี <code>Deny</code> statement) หากต้องการยกเว้นสิทธิ์บางอย่าง ต้องไม่ให้ <code>manage</code> ตั้งแต่แรก หรือใช้เงื่อนไข <code>where request.permission != '...'</code></li>
+    <li><strong>Union of Allows (รวมสิทธิ์จากทุก Policy ที่ตรงเงื่อนไข)</strong>: หาก User อยู่ใน Group A (ได้ <code>read</code>) และ Group B (ได้ <code>manage</code>) ผลลัพธ์คือ User ได้สิทธิ์ระดับสูงสุดจากผลรวม (<code>manage</code>)</li>
+    <li><strong>Verb Hierarchy (ลำดับขั้นของสิทธิ์)</strong>: <code>inspect</code> (ดู metadata/list) ⊂ <code>read</code> (+ดูค่าจริง/config) ⊂ <code>use</code> (+ใช้งาน/attach/start/stop แต่สร้าง-ลบไม่ได้) ⊂ <code>manage</code> (+create/update/delete ทั้งหมด) — <em>*ข้อยกเว้นบาง Resource ที่การ "use" อาจมีผลคล้ายสร้าง/อัปเดตต้องเช็ก Policy Reference เช่น <code>use buckets</code> อ่าน/เขียน object ได้ แต่สร้าง/ลบ bucket ไม่ได้</em></li>
+    <li><strong>Policy Attachment Location</strong>: Policy สามารถสร้างไว้ที่ Root (Tenancy) หรือ Parent Compartment ที่ครอบคลุมทั้ง Subject/Location ได้ โดยจะสืบทอดลงสู่ Sub-compartments ทั้งหมด</li>
+  </ol>
+
+  <h3>ตัวแปรใน <code>where</code> Conditions และ Tag-Based Access Control (TBAC)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Condition Variable</th><th>ความหมายและตัวอย่างการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><code>request.permission</code></td><td>ชื่อสิทธิ์ API ระดับละเอียด เช่น <code>where request.permission != 'INSTANCE_TERMINATE'</code> หรือ <code>request.permission = 'OBJECT_READ'</code></td></tr>
+      <tr><td><code>target.resource.id</code></td><td>จำกัดเฉพาะ OCID ของทรัพยากรตัวเดียว เช่น <code>where target.resource.id = 'ocid1.bucket.oc1...'</code></td></tr>
+      <tr><td><code>request.principal.group.tag.&lt;ns&gt;.&lt;key&gt;</code></td><td>ตรวจสอบ Defined Tag ที่ติดอยู่บน <strong>Group ของผู้เรียก</strong> ใช้ทำ TBAC คู่กับ Tag ของเป้าหมาย</td></tr>
+      <tr><td><code>target.resource.tag.&lt;ns&gt;.&lt;key&gt;</code></td><td>ตรวจสอบ Defined Tag บน <strong>ทรัพยากรปลายทาง</strong> (หรือ <code>target.resource.compartment.tag.&lt;ns&gt;.&lt;key&gt;</code> บน Compartment ปลายทาง)</td></tr>
+      <tr><td><code>request.networkSource.name</code></td><td>จำกัดให้ทำคำสั่งได้เฉพาะเมื่อมาจาก IP/VCN ที่ระบุใน Network Source เท่านั้น</td></tr>
+      <tr><td><code>request.region</code></td><td>จำกัด region เช่น <code>where request.region = 'ap-singapore-1'</code> (หรือ <code>request.ad</code>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout callout-tip"><span class="callout-title">พลังของ TBAC (Tag-Based Access Control)</span><br>
+  แทนที่จะต้องเขียน Policy 50 บรรทัดให้ 50 โปรเจกต์ คุณสามารถติด Defined Tag <code>Org.Project='Alpha'</code> บนทั้ง Group และ Resources แล้วเขียน Policy เพียง 1 บรรทัด: <code>where target.resource.tag.Org.Project = request.principal.group.tag.Org.Project</code> — ช่วยลด Policy Sprawl ได้อย่างมาก</div>
+
+  <h3>ตัวอย่าง IAM Policies ระดับ Architect (14 รูปแบบที่ใช้จริง)</h3>
+  <pre><code># 1. แยกหน้าที่ Network vs Compute Admin แบบ Cross-Compartment (Least Privilege)
+Allow group NetAdmins to manage virtual-network-family in compartment Network
+Allow group AppAdmins to manage instance-family in compartment ComputeApp
+Allow group AppAdmins to use subnets in compartment Network
+Allow group AppAdmins to use vnics in compartment Network
+Allow group AppAdmins to attach network-security-groups in compartment Network
+
+# 2. ให้ AppAdmins ใช้ Load Balancer กับ SSL Certificate ที่อยู่ใน Security Compartment
+Allow group AppAdmins to manage load-balancers in compartment ComputeApp
+Allow group AppAdmins to read leaf-certificate-family in compartment Security
+
+# 3. ให้ Service Principal ของ Block Volume และ Object Storage ใช้ Customer-Managed Keys (CMK) ใน Vault
+Allow service blockstorage, objectstorage-ap-singapore-1 to use keys in compartment Security where target.key.id = 'ocid1.key.oc1.ap-singapore-1...'
+
+# 4. ให้ Compute Instances อ่าน Secrets จาก Vault โดยไม่ฝัง Credential (Instance Principal)
+Allow dynamic-group ProdAppVMs to read secret-family in compartment Security where target.vault.id = 'ocid1.vault.oc1...'
+
+# 5. Tag-Based Access Control (TBAC): ใช้ Tag ของ Compartment เทียบกับ Tag ของ Group
+Allow group ProjectAdmins to manage all-resources in compartment Projects where target.resource.compartment.tag.Org.Project = request.principal.group.tag.Org.Project
+
+# 6. TBAC ระดับ Resource: ให้สิทธิ์จัดการเฉพาะ VM ที่มี Tag Tier = 'Web'
+Allow group WebOps to manage instance-family in compartment Prod where target.resource.tag.Ops.Tier = 'Web'
+
+# 7. ให้ Developers จัดการ Instance ได้ทุกอย่าง ยกเว้นคำสั่ง Terminate (Exclude specific permission)
+Allow group SeniorDevs to manage instance-family in compartment Dev where request.permission != 'INSTANCE_DELETE'
+
+# 8. จำกัดการจัดการ IAM/Security เฉพาะเมื่อเชื่อมต่อจาก Corporate VPN / Bastion Network Source
+Allow group SecAdmins to manage policies in tenancy where request.networkSource.name = 'CorpOfficeVPN'
+
+# 9. จำกัดการสร้างทรัพยากรให้ทำได้เฉพาะ Region ap-singapore-1 (Disaster Recovery อยู่ ap-tokyo-1 แยกทีม)
+Allow group SG_Infra to manage all-resources in compartment Prod where request.region = 'ap-singapore-1'
+
+# 10. ให้สิทธิ์สร้าง/ลบ Object ใน Bucket ได้เฉพาะ Bucket ที่ระบุชื่อ (จำกัดระดับ Resource)
+Allow group ETLWorkers to manage objects in compartment DataLake where all {target.bucket.name = 'raw-ingest', request.permission != 'OBJECT_DELETE'}
+
+# 11. ให้ Cloud Guard อ่านและแก้ไขปัญหาตาม Responder Recipes
+Allow service cloudguard to read all-resources in tenancy
+Allow service cloudguard to use network-security-groups in tenancy
+
+# 12. ให้ OKE Cluster (Control Plane) จัดการ Load Balancer และ Block Volumes ใน Compartment แอป
+Allow dynamic-group OKE_Nodes to manage instance-family in compartment OKE_Workloads
+Allow service OKE to use virtual-network-family in compartment Network
+
+# 13. Cross-Tenancy Policy (ฝั่ง Source Tenancy ที่ส่งคน/resource ออกไป — เขียนที่ Root)
+Define tenancy TargetTenancy as ocid1.tenancy.oc1..aaaatarget...
+Endorse group PartnerDevs to read buckets in tenancy TargetTenancy
+
+# 14. Cross-Tenancy Policy (ฝั่ง Destination Tenancy ที่เปิดรับ — เขียนที่ Root)
+Define tenancy SourceTenancy as ocid1.tenancy.oc1..aaaasource...
+Define group PartnerDevs as ocid1.group.oc1..aaaagroup...
+Admit group PartnerDevs of tenancy SourceTenancy to read buckets in compartment SharedData</code></pre>
+
+  <h2 id="diagram-iam">แผนภาพ: Compartment Inheritance &amp; Policy Evaluation Flow</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพลำดับชั้น Compartment สูงสุด 6 ชั้น และขั้นตอนการประเมิน IAM Policy จาก Default Deny ไป Explicit Allow">
+    <svg viewBox="0 0 700 350" width="100%" style="height:auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Left: Compartment Hierarchy -->
+      <rect x="12" y="12" width="320" height="326" rx="10" fill="none" stroke="#0f6f6b" stroke-width="1.8"/>
+      <text x="172" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Compartment Hierarchy (สูงสุด 6 ชั้น)</text>
+
+      <rect x="30" y="48" width="284" height="34" rx="6" fill="#0f6f6b" opacity="0.18" stroke="#0f6f6b"/>
+      <text x="172" y="69" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Root Compartment (Tenancy) · Policy ระดับองค์กร</text>
+
+      <line x1="65" y1="82" x2="65" y2="104" stroke="#0f6f6b" stroke-width="1.5"/>
+      <rect x="46" y="104" width="268" height="32" rx="6" fill="#0f6f6b" opacity="0.12" stroke="#0f6f6b"/>
+      <text x="180" y="124" text-anchor="middle" font-size="11" fill="currentColor">L1: Enterprise_Prod (สืบทอดสิทธิ์จาก Root)</text>
+
+      <line x1="85" y1="136" x2="85" y2="156" stroke="#0f6f6b" stroke-width="1.5"/>
+      <rect x="66" y="156" width="120" height="44" rx="6" fill="#3f5f8a" opacity="0.14" stroke="#3f5f8a"/>
+      <text x="126" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">L2: Network</text>
+      <text x="126" y="191" text-anchor="middle" font-size="9.5" fill="currentColor">VCN / Subnets / DRG</text>
+
+      <rect x="196" y="156" width="118" height="44" rx="6" fill="#c74634" opacity="0.14" stroke="#c74634"/>
+      <text x="255" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">L2: Workloads</text>
+      <text x="255" y="191" text-anchor="middle" font-size="9.5" fill="currentColor">Compute / OKE</text>
+
+      <!-- Cross-compartment arrow -->
+      <path d="M 196 178 L 186 178" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="255" y1="200" x2="255" y2="220" stroke="#c74634" stroke-width="1.5"/>
+      <rect x="92" y="220" width="222" height="32" rx="6" fill="#c74634" opacity="0.09" stroke="#c74634"/>
+      <text x="203" y="240" text-anchor="middle" font-size="10.5" fill="currentColor">L3 → L4 → L5 → L6 (เช่น App_Tier)</text>
+
+      <rect x="30" y="268" width="284" height="56" rx="6" fill="#7a6a1f" opacity="0.1" stroke="#7a6a1f" stroke-dasharray="4 3"/>
+      <text x="172" y="287" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Cross-Compartment Resource Rule</text>
+      <text x="172" y="303" text-anchor="middle" font-size="9.5" fill="currentColor">สร้าง VM ใน Workloads โดยเกาะ Subnet ใน Network:</text>
+      <text x="172" y="317" text-anchor="middle" font-size="9.5" fill="currentColor">ต้องมี manage instance-family + use subnets/vnics</text>
+
+      <!-- Right: Policy Evaluation Flow -->
+      <rect x="350" y="12" width="338" height="326" rx="10" fill="none" stroke="#3f5f8a" stroke-width="1.8"/>
+      <text x="519" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">IAM Policy Evaluation Flow</text>
+
+      <rect x="374" y="50" width="290" height="36" rx="18" fill="#c74634" opacity="0.16" stroke="#c74634"/>
+      <text x="519" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">1. API Request (User / Dynamic Group / Service)</text>
+
+      <line x1="519" y1="86" x2="519" y2="104" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="374" y="104" width="290" height="44" rx="6" fill="#7a6a1f" opacity="0.12" stroke="#7a6a1f"/>
+      <text x="519" y="123" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2. Default DENY + รวบรวม Allow Policies ทั้งหมด</text>
+      <text x="519" y="139" text-anchor="middle" font-size="9.5" fill="currentColor">(ใน Root + Ancestor Compartments + Target Compartment)</text>
+
+      <line x1="519" y1="148" x2="519" y2="166" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="374" y="166" width="290" height="46" rx="6" fill="#3f5f8a" opacity="0.14" stroke="#3f5f8a"/>
+      <text x="519" y="185" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">3. ตรวจ Verb + Resource + Where Conditions</text>
+      <text x="519" y="201" text-anchor="middle" font-size="9.5" fill="currentColor">(Tag match, Network Source, Region, Permission !=)</text>
+
+      <line x1="450" y1="212" x2="430" y2="238" stroke="#0f6f6b" stroke-width="1.5"/>
+      <line x1="588" y1="212" x2="608" y2="238" stroke="#c74634" stroke-width="1.5"/>
+
+      <rect x="366" y="238" width="140" height="46" rx="6" fill="#0f6f6b" opacity="0.16" stroke="#0f6f6b"/>
+      <text x="436" y="257" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">ALLOW (Union)</text>
+      <text x="436" y="273" text-anchor="middle" font-size="9.5" fill="currentColor">ตรงอย่างน้อย 1 Allow</text>
+
+      <rect x="530" y="238" width="142" height="46" rx="6" fill="#c74634" opacity="0.16" stroke="#c74634"/>
+      <text x="601" y="257" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">DENY (Implicit)</text>
+      <text x="601" y="273" text-anchor="middle" font-size="9.5" fill="currentColor">ไม่มี Allow ใดตรงเงื่อนไข</text>
+
+      <text x="519" y="312" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">ข้อจำกัดสำคัญ: OCI Policy ไม่มี Explicit Deny · ตรวจ Security Zones &amp; Quotas ต่อ</text>
+    </svg>
+    <figcaption>Policy ใน OCI รวมสิทธิ์แบบ Union (ตรงอย่างน้อย 1 กฎ = อนุญาต) และสืบทอดลงตาม Compartment สูงสุด 6 ระดับ</figcaption>
+  </figure>
+
+  <h2 id="obj-1-3">1.3 Dynamic Groups, Federation &amp; Security Architecture</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.3"> ทำเครื่องหมายว่าอ่าน objective 1.3 (Dynamic Groups, Federation, Vault, Cloud Guard, Security Zones &amp; Bastion) จบแล้ว
+  </label>
+
+  <h3>Dynamic Groups, Instance Principals &amp; Resource Principals</h3>
+  <p>การฝัง API Key หรือ Token ลงในโค้ด/VM เป็นจุดอ่อนด้านความปลอดภัยระดับวิกฤต OCI แก้ปัญหานี้ด้วย <strong>Dynamic Groups (กลุ่มพลวัต)</strong> ที่คัดสมาชิกเป็นทรัพยากรอัตโนมัติตาม <strong>Matching Rules</strong>:</p>
+  <ul>
+    <li><strong><code>Any</code> vs <code>All</code></strong>: <code>Any { ... }</code> ตรงเงื่อนไขข้อใดข้อหนึ่งก็ได้เข้ากลุ่ม · <code>All { ... }</code> ต้องตรงทุกเงื่อนไข (มักใช้จำกัดทั้ง Compartment + Tag ร่วมกันเพื่อไม่ให้ VM แปลกปลอมใน Compartment ได้สิทธิ์)</li>
+    <li><strong>Instance Principals</strong>: สำหรับ Compute Instances — Instance ขอ Token ชั่วคราวจาก Instance Metadata Service (IMDSv2) แล้วเรียก OCI API ด้วยตัวตนของ Dynamic Group นั้น</li>
+    <li><strong>Resource Principals</strong>: สำหรับ Serverless &amp; Managed Services (เช่น OCI Functions, Resource Manager, Data Science, Autonomous Database) — ไม่ต้องมี OS หรือ VM ก็ถือ Identity ของตัวเองเรียก Vault/Object Storage ได้</li>
+  </ul>
+  <pre><code># ตัวอย่าง Matching Rules ของ Dynamic Group
+All {
+  instance.compartment.id = 'ocid1.compartment.oc1..aaaaprod...',
+  tag.Security.Role.value = 'VaultReader'
+}
+
+# สำหรับ OCI Functions (Resource Principal)
+All {
+  resource.type = 'fnfunc',
+  resource.compartment.id = 'ocid1.compartment.oc1..aaaafunc...'
+}</code></pre>
+
+  <h3>SAML 2.0 / OIDC Federation &amp; Group Mapping</h3>
+  <ul>
+    <li><strong>SAML 2.0 &amp; OpenID Connect (OIDC)</strong>: เชื่อม OCI Identity Domain เข้ากับองค์กร Identity Provider (IdP) เช่น Microsoft Entra ID (Azure AD), Okta, ADFS, Ping Identity</li>
+    <li><strong>Group Mapping</strong>: ผูก IdP Group (จาก SAML Assertion / OIDC Claims) เข้ากับ OCI Group โดยตรง — หนึ่ง IdP Group ผูกได้หลาย OCI Groups; เมื่อพนักงานย้ายแผนกที่ IdP สิทธิ์ใน OCI เปลี่ยนทันทีโดยไม่ต้องแก้ IAM Policy</li>
+    <li><strong>JIT vs SCIM 2.0</strong>: Just-in-Time (JIT) สร้าง Shadow User เมื่อล็อกอินครั้งแรก (แต่ไม่ลบบัญชีเมื่อลาออก) ต่างจาก <strong>SCIM 2.0</strong> ที่ Sync Lifecycle แบบ Real-time ทั้งสร้างและ Deprovision</li>
+  </ul>
+
+  <h3>Security Architecture: Vault, Cloud Guard, Security Zones &amp; Bastion</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>บริการ</th><th>บทบาทเชิงสถาปัตยกรรม</th><th>รายละเอียดสำคัญที่ข้อสอบวัด</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>OCI Vault</strong></td>
+        <td>จัดการ Key (KMS) และความลับ (Secrets) แบบรวมศูนย์</td>
+        <td>
+          • <strong>Virtual Private Vault</strong>: ได้ Partition บน HSM เฉพาะองค์กร (Dedicated) vs <strong>Default Vault</strong> (Shared HSM)<br>
+          • <strong>Master Encryption Key (MEK)</strong>: โหมด <strong>HSM</strong> (FIPS 140-2 Level 3, ห้าม Export ออก) vs <strong>Software</strong> (Export ได้, ราคาประหยัดกว่า สำหรับ Dev/Test)<br>
+          • <strong>Envelope Encryption</strong>: MEK เข้ารหัส Data Encryption Key (DEK); รองรับ <strong>CMK Key Rotation</strong> (สร้าง Key Version ใหม่โดยไม่กระทบข้อมูลเก่า)<br>
+          • <strong>Vault Secrets</strong>: เก็บ DB password/API key แบบเข้ารหัส รองรับ Automatic Rotation ผ่าน OCI Functions
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Cloud Guard</strong></td>
+        <td><strong>Detective &amp; Corrective</strong> (CSPM ตรวจจับและแก้ไขอัตโนมัติ)</td>
+        <td>
+          • <strong>Targets</strong>: ขอบเขตที่ตรวจ (Tenancy หรือ Compartments)<br>
+          • <strong>Detectors &amp; Recipes</strong>: กฎตรวจหา Misconfiguration (Configuration Detector), พฤติกรรมเสี่ยง (Activity Detector), Threat/Instance Security<br>
+          • <strong>Responders</strong>: การแก้ไขอัตโนมัติหรือส่ง Notification เมื่อพบ <em>Problem</em> ที่มี Risk Score สูง (เช่น เปลี่ยน Public Bucket เป็น Private, Stop Compute ที่เสี่ยง)
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Security Zones</strong></td>
+        <td><strong>Preventive Guardrails</strong> (ป้องกันล่วงหน้าตั้งแต่ตอนกด Create)</td>
+        <td>
+          • ผูกกับ Compartment (เรียกว่า Security Zone Compartment) ด้วย <strong>Security Zone Recipe</strong><br>
+          • <strong>บล็อกการกระทำที่ผิดนโยบายทันที</strong> เช่น ห้ามสร้าง Public Bucket, ห้ามใช้ Oracle-managed keys แทน CMK, ห้ามสร้าง Public Subnet (หาก Recipe ห้าม), ห้ามย้ายทรัพยากรออกไปสู่ Compartment ที่ความปลอดภัยต่ำกว่า
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Managed Bastion</strong></td>
+        <td>Zero-trust SSH access เข้า Private Subnet ชั่วคราว</td>
+        <td>
+          • ไม่มี Public IP บน VM เป้าหมาย และไม่ต้องดูแล Bastion Jump Host เอง; Session อยู่ได้สูงสุด <strong>3 ชั่วโมง</strong><br>
+          • <strong>Managed SSH</strong>: เชื่อมเข้า OS (ต้องเปิด Bastion Agent Plugin บน Compute + Oracle Linux)<br>
+          • <strong>SSH Port Forwarding</strong>: Tunnel เฉพาะ Port เข้า DB (1521/3306), RDP (3389), OKE API (6443)<br>
+          • <strong>Dynamic Port Forwarding (SOCKS5)</strong>: ใช้เป็น SOCKS5 Proxy เข้าเว็บภายในหรือหลาย Host ใน VCN ผ่าน Session เดียว
+        </td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ 1Z0-1072-26</span>
+    <ul>
+      <li>"<strong>Prevent</strong> developers from creating public buckets or unencrypted volumes" → <strong>Security Zones</strong> (ไม่ใช่ Cloud Guard!)</li>
+      <li>"<strong>Detect</strong> misconfigurations across tenancy and <strong>automatically remediate</strong>" → <strong>Cloud Guard</strong> (Targets + Detector/Responder Recipes)</li>
+      <li>"<strong>Hard limit</strong> on resources per compartment / block creation in expensive regions" → <strong>Compartment Quotas</strong> (<code>zero</code> / <code>set</code>)</li>
+      <li>"<strong>Alert</strong> when forecast spending exceeds $10,000" → <strong>Budgets</strong> + Alert Rule + Notification</li>
+      <li>"Compute instance needs to fetch DB password from Vault <strong>without storing credentials</strong>" → <strong>Dynamic Group + Instance Principal + Vault Secret</strong></li>
+      <li>"Serverless Function needs to write to Object Storage" → <strong>Dynamic Group + Resource Principal</strong></li>
+      <li>"Key must stay inside FIPS 140-2 Level 3 hardware and <strong>never be exported</strong>" → <strong>Vault HSM Protection Mode</strong></li>
+      <li>"SSH tunnel to Private Autonomous DB / Private OKE endpoint <strong>without managing jump server</strong>" → <strong>OCI Bastion (SSH Port Forwarding / SOCKS5)</strong></li>
+      <li>"Access resources in <strong>another OCI Tenancy</strong>" → <code>Define</code> + <code>Endorse</code> (ฝั่ง Source) และ <code>Define</code> + <code>Admit</code> (ฝั่ง Target)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "เขียน Deny Policy เพื่อกันสิทธิ์"</strong>: OCI IAM Policy <strong>ไม่มีคำสั่ง Deny</strong> ถ้าเขียน <code>Deny group ...</code> จะ Syntax Error ทันที ต้องใช้การไม่ให้สิทธิ์, ใช้ <code>where request.permission != '...'</code> หรือใช้ Security Zones / Quotas</li>
+      <li><strong>กับดัก "ใช้ Free-form Tag ใน Dynamic Group หรือ TBAC Policy"</strong>: ไม่ได้! ทั้ง Policy <code>where</code> condition และ Dynamic Group matching rule ใช้ได้เฉพาะ <strong>Defined Tags</strong> เท่านั้น</li>
+      <li><strong>กับดัก "Security Zones vs Cloud Guard"</strong>: Security Zones = <em>Preventive</em> (ห้ามสร้างตั้งแต่แรก) · Cloud Guard = <em>Detective/Corrective</em> (สแกนเจอหลังสร้างแล้วแจ้ง/แก้) ทั้งสองทำงานเสริมกัน</li>
+      <li><strong>กับดัก "Bastion Managed SSH กับ Private DB / Non-Linux"</strong>: Managed SSH ต้องมี <em>Bastion Agent Plugin</em> บน Compute Linux; ถ้าจะเข้า Private DB, Windows RDP หรือ OKE API Endpoint ต้องใช้ <strong>SSH Port Forwarding</strong> หรือ <strong>SOCKS5</strong></li>
+      <li><strong>กับดัก "ย้าย Compartment แล้ว Policy พัง"</strong>: ถ้า Policy อ้างชื่อเส้นทาง <code>compartment OldParent:TeamA</code> แล้วคุณย้าย <code>TeamA</code> ไปอยู่ใต้ <code>NewParent</code> สิทธิ์จาก Policy เก่าจะหลุดทันที</li>
+      <li><strong>กับดัก "Software-protected Key ปลอดภัยเท่า HSM"</strong>: Software-protected key สามารถ Export ออกมาได้ (เหมาะกับ Dev/Test หรือ BYOK ที่ต้องการ export) ส่วน HSM-protected key ห้าม Export ออกจาก HSM</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Enterprise Multi-Team Isolation + Zero-Credential Secrets</span><br>
+  องค์กรแบ่งทีมออกเป็น Network, Security และ App โดย App Team ต้องสร้าง Compute VM ใน Compartment <code>App-Prod</code> เพื่อเกาะ Subnet ใน Compartment <code>Network-Prod</code> และให้ VM อ่านรหัสผ่าน Database จาก Vault ใน Compartment <code>Security-Prod</code> โดยห้ามฝัง API Key หรือรหัสผ่านในโค้ด และห้าม App Team ลบ Subnet หรือดู Key Material ใน Vault — ออกแบบอย่างไร?<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) แยก Compartment <code>Network-Prod</code>, <code>Security-Prod</code>, <code>App-Prod</code> และผูก Security Zone กับ <code>Security-Prod</code> เพื่อบังคับ CMK.<br>
+  2) ให้ AppAdmins: <code>manage instance-family in compartment App-Prod</code> + <code>use subnets, vnics in compartment Network-Prod</code> (ใช้ <code>use</code> เพื่อให้เกาะ Subnet ได้โดยสร้าง/ลบ Subnet ไม่ได้).<br>
+  3) สร้าง Dynamic Group <code>ProdAppVMs</code> ด้วยกฎ <code>All { instance.compartment.id = '&lt;App-Prod OCID&gt;', tag.App.Role.value = 'api' }</code>.<br>
+  4) เขียน Policy <code>Allow dynamic-group ProdAppVMs to read secret-family in compartment Security-Prod</code> — VM ดึงรหัสผ่านผ่าน Instance Principal โดยไม่ต้องมี Key ใดๆ และ AppAdmins ไม่สามารถจัดการ Vault keys ได้.</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Preventive Guardrail + Cost Control Across 4 Regions</span><br>
+  ผู้บริหารต้องการป้องกันไม่ให้ทีม Dev สร้าง Object Storage Public Bucket หรือ Volume ที่ไม่ใช้ Customer-Managed Key (CMK) ใน Production Compartment รวมทั้งต้องการ <em>บล็อกเด็ดขาด</em> ไม่ให้ทีม Dev สร้าง GPU หรือ Compute ใดๆ ใน Region <code>eu-frankfurt-1</code> และแจ้งเตือนเมื่อค่าใช้จ่าย Production เกิน 85% ของงบเดือนละ $20,000<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) <strong>ห้ามสร้าง Public Bucket / บังคับ CMK ล่วงหน้า:</strong> ใช้ <strong>Security Zones</strong> (Custom Recipe) ผูกกับ Production Compartment (หากใช้ Cloud Guard อย่างเดียวจะป้องกันก่อนสร้างไม่ได้).<br>
+  2) <strong>บล็อกการสร้างใน Region ที่ไม่อนุญาต:</strong> ใช้ <strong>Compartment Quota</strong> ที่ Root: <code>zero compute-core quota in compartment Dev where request.region = 'eu-frankfurt-1'</code>.<br>
+  3) <strong>แจ้งเตือนงบ 85%:</strong> สร้าง <strong>Budget</strong> บน Production Compartment ตั้งยอด $20,000 และ Alert Rule ที่ 85% (Actual/Forecast) เชื่อม Notification Topic.</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ลำดับชั้นของ Compartment สามารถซ้อนกันได้ลึกสุดกี่ระดับ (ไม่รวม Root) และหากย้าย Compartment ไปอยู่ใต้ Parent ใหม่จะเกิดอะไรขึ้นกับ Policy?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ซ้อนได้ลึกสุด <strong>6 ระดับ</strong> (ไม่รวม Root) เมื่อย้ายไปใต้ Parent ใหม่ Compartment จะสืบทอด Policy จาก Parent ใหม่ทันที และ <strong>ระวัง</strong> Policy เดิมที่อ้างชื่อ Path เก่า (<code>OldParent:Child</code>) จะไม่ตรงอีกต่อไป</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หาก User A อยู่ทั้ง Group 1 (ได้ <code>read object-family</code>) และ Group 2 (ได้ <code>manage object-family</code>) ใน Compartment เดียวกัน แต่ Admin ต้องการห้าม User A ลบ Object จะเขียน <code>Deny</code> statement ได้หรือไม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>ไม่ได้</strong> — OCI IAM Policy ใช้ Union of Allows และ <strong>ไม่มีคำสั่ง Explicit Deny</strong> วิธีแก้คือไม่ใส่ User A ใน Group 2 หรือแก้ Policy ของ Group 2 ให้ใส่เงื่อนไข <code>where request.permission != 'OBJECT_DELETE'</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. เมื่อต้องการสร้าง Private Compute VM ใน Compartment A ให้เกาะ Subnet ใน Compartment B ต้องมี Policy อะไรบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องมี <code>manage instance-family in compartment A</code> ควบคู่กับสิทธิ์ขั้นต่ำ <code>use subnets</code> และ <code>use vnics</code> (หรือ <code>use virtual-network-family</code>) ใน Compartment B (ถ้าติด NSG ด้วยต้องมีสิทธิ์บน <code>network-security-groups</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ความแตกต่างสำคัญระหว่าง Cloud Guard กับ Security Zones คืออะไร และควรใช้ร่วมกันอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Security Zones</strong> เป็น <em>Preventive Guardrail</em> ที่บล็อก API ตั้งแต่ตอนสร้าง/แก้ไขหากผิด Recipe; ส่วน <strong>Cloud Guard</strong> เป็น <em>Detective &amp; Corrective</em> ที่สแกนตรวจจับ Problem ทั้งหมดและสั่ง Responder แก้ไขย้อนหลัง ควรเปิดใช้คู่กัน</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. นักพัฒนาต้องการเข้าถึงหน้าเว็บ Admin Dashboard ภายใน Private VCN และเข้า Database Port 1521 โดยไม่ต้องสร้าง Jump Host VM จะใช้ OCI Bastion Session แบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>Dynamic Port Forwarding (SOCKS5)</strong> สำหรับเข้าเว็บภายในหลายปลายทางผ่าน Tunnel เดียว (หรือ <strong>SSH Port Forwarding</strong> สำหรับเจาะจง Port 1521 ของ Database) โดยไม่ต้องเปิด Agent Plugin บน Managed DB</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/home.htm" target="_blank" rel="noopener">OCI IAM with Identity Domains — Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm" target="_blank" rel="noopener">How Policies Work (Evaluation, Verbs, Inheritance)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policyreference.htm" target="_blank" rel="noopener">Policy Reference &amp; Cross-Tenancy</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcompartments.htm" target="_blank" rel="noopener">Managing Compartments</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Tagging/Concepts/taggingoverview.htm" target="_blank" rel="noopener">Tagging &amp; TBAC</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcequotas.htm" target="_blank" rel="noopener">Compartment Quotas</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm" target="_blank" rel="noopener">OCI Vault (KMS &amp; Secrets)</a> · <a href="https://docs.oracle.com/en-us/iaas/cloud-guard/home.htm" target="_blank" rel="noopener">Cloud Guard</a> · <a href="https://docs.oracle.com/en-us/iaas/security-zone/home.htm" target="_blank" rel="noopener">Security Zones</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Bastion/home.htm" target="_blank" rel="noopener">OCI Bastion</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมข้อสอบ 1Z0-1072-26</a>
+    <a href="d2a-vcn-routing-security.html" style="text-align:right"><small>ถัดไป</small>D2A · VCN, Routing &amp; Security →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบ limits และ policy reference กับเอกสารทางการก่อนสอบ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

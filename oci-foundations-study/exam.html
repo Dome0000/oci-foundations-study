@@ -8,15 +8,19 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
   </button>
   <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Foundations Study<small>1Z0-1085-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link active" href="index.html" aria-current="true">Foundations</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
   <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
     <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
   </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
   <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
   </button>
@@ -42,9 +46,16 @@
     <ol>
       <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
       <li><a href="exam.html" aria-current="page">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam (JSON)</a></li>
       <li><a href="flashcards.html">Flashcards</a></li>
       <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="mock_exam/oci_1z0-1085-26_cheat_sheet.html">Cheat Sheet สรุปย่อ</a></li>
       <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">OCI Study Hub</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect Associate (1Z0-1072-26)</a></li>
     </ol>
   </nav>
 </aside>
@@ -56,13 +67,23 @@
   <h1>จำลองสอบ <span class="badge badge-d2">40 ข้อ · 60 นาที · ผ่าน 65%</span></h1>
 
   <section id="exam-setup" aria-label="เริ่มสอบจำลอง">
-    <p>สุ่ม 40 ข้อตามน้ำหนักโดเมน (ประมาณ <strong>6 ข้อ D1 · 20 ข้อ D2 · 10 ข้อ D3 · 4 ข้อ D4</strong> เรื่องละข้อจากคลังที่มี) จับเวลา 60 นาที ทำเสร็จแล้วดูคะแนนรวมและแยกโดเมน</p>
+    <p>สุ่ม 40 ข้อตามน้ำหนักโดเมน (ประมาณ <strong>6 ข้อ D1 · 20 ข้อ D2 · 10 ข้อ D3 · 4 ข้อ D4</strong> จากคลังที่มี) จับเวลา 60 นาที ระบบบันทึกอัตโนมัติระหว่างทำ สามารถกลับมาทำต่อได้</p>
     <ul>
       <li>ข้อแบบเลือกหลายข้อ ต้องเลือกให้ถูกครบทุกข้อจึงนับว่าถูก (ตามสไตล์ข้อสอบจริง)</li>
-      <li>กด <kbd class="kbd">F</kbd> หรือปุ่ม flag เพื่อกลับมาดูข้อจัดว่าไม่แน่ใจก่อนส่ง</li>
-      <li>ผลสอบทุกครั้งถูกบันทึกในเครื่องนี้ — ดูกราฟพัฒนาการได้ด้านล่าง</li>
+      <li>คีย์ลัดระหว่างสอบ: <kbd class="kbd">1–6</kbd> เลือกคำตอบ · <kbd class="kbd">←</kbd>/<kbd class="kbd">→</kbd> เปลี่ยนข้อ · <kbd class="kbd">F</kbd> ปักธง (Flag)</li>
+      <li>ผลสอบทุกครั้งถูกบันทึกในเครื่องนี้ — ดูกราฟพัฒนาการและส่งออก CSV/JSON ได้</li>
     </ul>
     <div class="banner-warn" role="note"><span>ตัวเลข 40 ข้อ / 60 นาที / 65% คือข้อมูลที่ให้มา ยังไม่ยืนยันกับ Oracle University — ตรวจกับหน้าทางการก่อนสอบจริง (<a href="SOURCES.md">SOURCES.md</a>)</span></div>
+
+    <div id="resume-box" class="callout callout-tip" hidden style="margin-bottom:.9rem">
+      <span class="callout-title">พบชุดข้อสอบที่ทำค้างไว้</span>
+      <p id="resume-info" style="margin:.25rem 0 .5rem"></p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" id="resume-exam" type="button">ทำข้อสอบต่อ</button>
+        <button class="btn btn-sm" id="discard-session" type="button">ลบชุดที่ค้างไว้</button>
+      </div>
+    </div>
+
     <button class="btn btn-primary" id="start-exam" type="button">เริ่มจำลองสอบ</button>
 
     <h2 id="history-title" hidden>พัฒนาการของคุณ</h2>
@@ -76,15 +97,22 @@
       <button class="btn btn-sm" id="flag-question" type="button" aria-pressed="false">⚑ flag ข้อนี้</button>
       <button class="btn btn-sm" id="finish-exam" type="button" style="margin-left:auto">ส่งข้อสอบ</button>
     </div>
+
+    <div class="filter-tabs" id="palette-filters" role="group" aria-label="กรองเลขข้อ">
+      <button class="filter-tab active" type="button" data-palette-filter="all" aria-pressed="true">ทั้งหมด</button>
+      <button class="filter-tab" type="button" data-palette-filter="unanswered" aria-pressed="false">ยังไม่ตอบ</button>
+      <button class="filter-tab" type="button" data-palette-filter="flagged" aria-pressed="false">ปักธง</button>
+    </div>
     <div class="q-palette" id="exam-palette" aria-label="เลือกข้อ"></div>
 
     <h2 id="exam-question-text" style="border:none;padding-top:.5rem;margin-bottom:.25rem"></h2>
     <p id="exam-question-hint" style="color:var(--muted);font-size:.85rem;margin-top:0"></p>
     <div id="exam-options"></div>
 
-    <div style="display:flex;gap:.5rem;margin-top:.75rem">
+    <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;align-items:center">
       <button class="btn" id="exam-prev" type="button">← ข้อก่อนหน้า</button>
       <button class="btn" id="exam-next" type="button">ข้อถัดไป →</button>
+      <span style="margin-left:auto;font-size:.78rem;color:var(--muted)">คีย์ลัด: <kbd class="kbd">1–6</kbd> · <kbd class="kbd">←</kbd>/<kbd class="kbd">→</kbd> · <kbd class="kbd">F</kbd></span>
     </div>
   </section>
 
@@ -97,11 +125,20 @@
     </div>
     <div id="res-domains"></div>
     <div class="callout callout-tip" id="res-advice"></div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
       <button class="btn btn-primary" id="retry-exam" type="button">สอบใหม่อีกรอบ</button>
       <a class="btn" href="quiz.html">ไปฝึกตามโดเมนที่อ่อน →</a>
+      <button class="btn btn-sm" id="export-exam-csv" type="button">Export CSV</button>
+      <button class="btn btn-sm" id="export-exam-json" type="button">Export JSON</button>
     </div>
-    <div id="res-review" style="margin-top:1rem"></div>
+    <h3 style="margin-top:1.25rem">ทบทวนคำตอบ</h3>
+    <div class="filter-tabs" id="review-filters" role="group" aria-label="กรองรายการทบทวน">
+      <button class="filter-tab active" type="button" data-review-filter="all" aria-pressed="true">ทั้งหมด</button>
+      <button class="filter-tab" type="button" data-review-filter="wrong" aria-pressed="false">ผิด</button>
+      <button class="filter-tab" type="button" data-review-filter="correct" aria-pressed="false">ถูก</button>
+      <button class="filter-tab" type="button" data-review-filter="flagged" aria-pressed="false">ปักธง</button>
+    </div>
+    <div id="res-review" style="margin-top:.5rem"></div>
   </section>
 
 </div>
@@ -125,14 +162,58 @@
 (function () {
   'use strict';
   var DATA = window.QUIZ_DATA || [];
+  var SESSION_KEY = 'oci-study-exam-session-v1';
   var WEIGHTS = { '1': 6, '2': 20, '3': 10, '4': 4 };
   var TOTAL_QUESTIONS = 40, TIME_SECONDS = 60 * 60, PASS_PCT = 65;
   var DOMAIN_NAME = { '1': 'D1 · Getting Started', '2': 'D2 · Core Services', '3': 'D3 · Security', '4': 'D4 · Governance & Cost' };
 
-  var state = { questions: [], index: 0, answers: {}, flagged: {}, timerId: null, remaining: TIME_SECONDS, finished: false };
+  var state = {
+    questions: [], index: 0, answers: {}, flagged: {}, timerId: null, remaining: TIME_SECONDS,
+    finished: false, paletteFilter: 'all', reviewFilter: 'all', lastSummary: null
+  };
 
   function $(id) { return document.getElementById(id); }
   function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function saveSession() {
+    if (state.finished || !state.questions.length) return;
+    var payload = {
+      questionIds: state.questions.map(function (q) { return q.id; }),
+      index: state.index,
+      answers: state.answers,
+      flagged: state.flagged,
+      remaining: state.remaining,
+      savedAt: new Date().toISOString()
+    };
+    try { window.localStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch (e) {}
+  }
+  function loadSession() {
+    try {
+      var raw = window.localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.questionIds) || !s.questionIds.length || !(s.remaining > 0)) return null;
+      var byId = {};
+      DATA.forEach(function (q) { byId[q.id] = q; });
+      var qs = s.questionIds.map(function (id) { return byId[id]; }).filter(Boolean);
+      if (qs.length !== s.questionIds.length) return null;
+      s.questions = qs;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearSession() {
+    try { window.localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  function refreshResumeBanner() {
+    var saved = loadSession();
+    var box = $('resume-box');
+    if (!saved) { box.hidden = true; return; }
+    var answered = Object.keys(saved.answers || {}).filter(function (k) { return saved.answers[k] && saved.answers[k].length; }).length;
+    var mins = Math.ceil(saved.remaining / 60);
+    $('resume-info').textContent = 'ตอบไปแล้ว ' + answered + '/' + saved.questions.length + ' ข้อ · เวลาที่เหลือประมาณ ' + mins + ' นาที';
+    box.hidden = false;
+  }
 
   function sampleQuestions() {
     var picked = [];
@@ -141,7 +222,6 @@
       var shuffled = shuffle(pool);
       for (var i = 0; i < Math.min(WEIGHTS[d], shuffled.length); i++) picked.push(shuffled[i]);
     });
-    /* ถ้าคลังโดเมนใดเล็กเกินไป เติมจากโดเมนอื่น */
     if (picked.length < TOTAL_QUESTIONS) {
       var used = {};
       picked.forEach(function (q) { used[q.id] = true; });
@@ -168,16 +248,18 @@
     state.remaining--;
     if (state.remaining <= 0) { state.remaining = 0; renderTimer(); finishExam(true); return; }
     renderTimer();
+    if (state.remaining % 5 === 0) saveSession();
   }
 
-  /* ---------- setup ---------- */
-  function startExam() {
-    state.questions = sampleQuestions();
-    state.index = 0;
-    state.answers = {};
-    state.flagged = {};
-    state.remaining = TIME_SECONDS;
+  /* ---------- setup & resume ---------- */
+  function beginSessionUI() {
     state.finished = false;
+    state.paletteFilter = 'all';
+    document.querySelectorAll('#palette-filters .filter-tab').forEach(function (b) {
+      var active = b.getAttribute('data-palette-filter') === 'all';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
     $('exam-setup').hidden = true;
     $('exam-result').hidden = true;
     $('exam-session').hidden = false;
@@ -186,6 +268,29 @@
     renderTimer();
     window.clearInterval(state.timerId);
     state.timerId = window.setInterval(tick, 1000);
+    saveSession();
+  }
+
+  function startExam() {
+    clearSession();
+    state.questions = sampleQuestions();
+    state.index = 0;
+    state.answers = {};
+    state.flagged = {};
+    state.remaining = TIME_SECONDS;
+    beginSessionUI();
+  }
+
+  function resumeExam() {
+    var saved = loadSession();
+    if (!saved) { refreshResumeBanner(); return; }
+    state.questions = saved.questions;
+    state.index = Math.min(saved.questions.length - 1, Math.max(0, saved.index || 0));
+    state.answers = saved.answers || {};
+    state.flagged = saved.flagged || {};
+    state.remaining = saved.remaining || TIME_SECONDS;
+    beginSessionUI();
+    window.ociToast('กู้คืนชุดข้อสอบที่ค้างไว้แล้ว');
   }
 
   function renderPalette() {
@@ -196,7 +301,7 @@
       btn.type = 'button';
       btn.textContent = String(i + 1);
       btn.setAttribute('aria-label', 'ไปข้อ ' + (i + 1));
-      btn.addEventListener('click', function () { state.index = i; renderQuestion(); });
+      btn.addEventListener('click', function () { state.index = i; saveSession(); renderQuestion(); });
       palette.appendChild(btn);
     });
     refreshPalette();
@@ -204,9 +309,15 @@
   function refreshPalette() {
     var buttons = $('exam-palette').querySelectorAll('button');
     buttons.forEach(function (btn, i) {
-      btn.classList.toggle('answered', !!(state.answers[i] && state.answers[i].length));
-      btn.classList.toggle('flagged', !!state.flagged[i]);
+      var isAns = !!(state.answers[i] && state.answers[i].length);
+      var isFlag = !!state.flagged[i];
+      btn.classList.toggle('answered', isAns);
+      btn.classList.toggle('flagged', isFlag);
       btn.classList.toggle('current', i === state.index);
+      var show = true;
+      if (state.paletteFilter === 'unanswered') show = !isAns;
+      else if (state.paletteFilter === 'flagged') show = isFlag;
+      btn.hidden = !show;
     });
   }
 
@@ -237,7 +348,8 @@
 
   function pickOption(i) {
     var q = state.questions[state.index];
-    var selected = state.answers[state.index] || [];
+    if (i < 0 || i >= q.options.length) return;
+    var selected = (state.answers[state.index] || []).slice();
     if (q.type === 'single') selected = [i];
     else {
       var at = selected.indexOf(i);
@@ -245,12 +357,107 @@
       selected.sort();
     }
     state.answers[state.index] = selected;
+    saveSession();
     renderQuestion();
   }
 
   function toggleFlag() {
     state.flagged[state.index] = !state.flagged[state.index];
+    saveSession();
     renderQuestion();
+  }
+
+  /* ---------- review rendering & export ---------- */
+  function renderReviewList() {
+    var review = $('res-review');
+    review.innerHTML = '';
+    var rows = state.questions.map(function (q, i) {
+      var ans = state.answers[i] || [];
+      var ok = ans.length > 0 && sameSet(ans, q.answer.slice());
+      return { q: q, i: i, ans: ans, ok: ok, flagged: !!state.flagged[i] };
+    }).filter(function (item) {
+      if (state.reviewFilter === 'wrong') return !item.ok;
+      if (state.reviewFilter === 'correct') return item.ok;
+      if (state.reviewFilter === 'flagged') return item.flagged;
+      return true;
+    });
+
+    if (!rows.length) {
+      var p = document.createElement('p');
+      p.style.color = 'var(--muted)';
+      p.textContent = 'ไม่มีข้อที่ตรงกับตัวกรองนี้';
+      review.appendChild(p);
+      return;
+    }
+
+    rows.forEach(function (item) {
+      var div = document.createElement('div');
+      div.className = 'callout ' + (item.ok ? 'callout-tip' : 'callout-trap');
+      div.style.margin = '.45rem 0';
+      var your = item.ans.map(function (ix) { return String.fromCharCode(65 + ix); }).join(', ') || 'ไม่ได้ตอบ';
+      var right = item.q.answer.map(function (ix) { return String.fromCharCode(65 + ix); }).join(', ');
+
+      var title = document.createElement('span');
+      title.className = 'callout-title';
+      title.textContent = 'ข้อ ' + (item.i + 1) + ' (' + item.q.objective + ') · ' + (item.ok ? 'ถูก' : 'ผิด') +
+        (item.flagged ? ' · ⚑ ปักธง' : '') + ' · ตอบ: ' + your + ' · เฉลย: ' + right;
+      div.appendChild(title);
+      div.appendChild(document.createElement('br'));
+      div.appendChild(document.createTextNode(item.q.question));
+      div.appendChild(document.createElement('br'));
+      var em = document.createElement('em');
+      em.textContent = item.q.explanation;
+      div.appendChild(em);
+      review.appendChild(div);
+    });
+  }
+
+  function downloadFile(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function csvCell(val) {
+    var s = String(val == null ? '' : val).replace(/"/g, '""');
+    return '"' + s + '"';
+  }
+
+  function exportExamCSV() {
+    if (!state.lastSummary) return;
+    var lines = ['No,ID,Domain,Objective,Flagged,YourAnswer,CorrectAnswer,IsCorrect,Question'];
+    state.questions.forEach(function (q, i) {
+      var ans = state.answers[i] || [];
+      var ok = ans.length > 0 && sameSet(ans, q.answer.slice());
+      var your = ans.map(function (ix) { return String.fromCharCode(65 + ix); }).join(';');
+      var right = q.answer.map(function (ix) { return String.fromCharCode(65 + ix); }).join(';');
+      lines.push([
+        i + 1, csvCell(q.id), csvCell(q.domain), csvCell(q.objective),
+        state.flagged[i] ? 'YES' : 'NO', csvCell(your || 'UNANSWERED'),
+        csvCell(right), ok ? 'TRUE' : 'FALSE', csvCell(q.question)
+      ].join(','));
+    });
+    downloadFile('oci-foundations-exam-result.csv', 'text/csv;charset=utf-8;', '\uFEFF' + lines.join('\r\n'));
+  }
+
+  function exportExamJSON() {
+    if (!state.lastSummary) return;
+    var payload = {
+      course: '1Z0-1085-26',
+      summary: state.lastSummary,
+      items: state.questions.map(function (q, i) {
+        var ans = state.answers[i] || [];
+        var ok = ans.length > 0 && sameSet(ans, q.answer.slice());
+        return {
+          no: i + 1, id: q.id, domain: q.domain, objective: q.objective,
+          flagged: !!state.flagged[i], selected: ans, answer: q.answer, correct: ok
+        };
+      })
+    };
+    downloadFile('oci-foundations-exam-result.json', 'application/json', JSON.stringify(payload, null, 2));
   }
 
   /* ---------- finish ---------- */
@@ -258,6 +465,9 @@
     if (state.finished) return;
     state.finished = true;
     window.clearInterval(state.timerId);
+    clearSession();
+    refreshResumeBanner();
+
     var total = state.questions.length;
     var correct = 0;
     var byDomain = {};
@@ -271,7 +481,8 @@
     var pct = total ? Math.round((100 * correct) / total) : 0;
     var pass = pct >= PASS_PCT;
 
-    window.OCIStudy.recordExam({ date: new Date().toISOString(), total: total, correct: correct, pct: pct });
+    state.lastSummary = { date: new Date().toISOString(), total: total, correct: correct, pct: pct, pass: pass, byDomain: byDomain };
+    window.OCIStudy.recordExam({ date: state.lastSummary.date, total: total, correct: correct, pct: pct });
 
     $('exam-session').hidden = true;
     $('exam-result').hidden = false;
@@ -297,24 +508,13 @@
         ? '<strong>ยินดีด้วย!</strong> รอบนี้อยู่เหนือเกณฑ์ผ่าน — ทำต่ออีก 2–3 รอบให้คะแนนนิ่งก็พร้อมสอบจริง'
         : '<strong>ยังไม่ผ่านรอบนี้</strong> — จุดอ่อนหลัก: ' + DOMAIN_NAME[weakest] + ' (' + weakestPct + '%) กลับไปทบทวนโดเมนนั้นแล้วลองใหม่ (' + correct + '/' + total + ' ข้อ)');
 
-    /* review list */
-    var review = $('res-review');
-    review.innerHTML = '<h3>ทบทวนข้อที่ตอบผิด</h3>';
-    var any = false;
-    state.questions.forEach(function (q, i) {
-      var ok = state.answers[i] && sameSet(state.answers[i], q.answer.slice());
-      if (ok) return;
-      any = true;
-      var div = document.createElement('div');
-      div.className = 'callout callout-trap';
-      div.style.margin = '.4rem 0';
-      var your = (state.answers[i] || []).map(function (ix) { return String.fromCharCode(65 + ix); }).join(', ') || 'ไม่ได้ตอบ';
-      var right = q.answer.map(function (ix) { return String.fromCharCode(65 + ix); }).join(', ');
-      div.innerHTML = '<span class="callout-title">ข้อ ' + (i + 1) + ' · คำตอบของคุณ: ' + your + ' · เฉลย: ' + right + '</span><br>' +
-        q.question + '<br><em>' + q.explanation + '</em>';
-      review.appendChild(div);
+    state.reviewFilter = 'all';
+    document.querySelectorAll('#review-filters .filter-tab').forEach(function (b) {
+      var active = b.getAttribute('data-review-filter') === 'all';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    if (!any) review.innerHTML += '<p>ไม่มีข้อผิด เยี่ยมมาก!</p>';
+    renderReviewList();
     renderHistory();
   }
 
@@ -351,8 +551,14 @@
 
   /* ---------- wire up ---------- */
   $('start-exam').addEventListener('click', startExam);
-  $('exam-prev').addEventListener('click', function () { state.index = Math.max(0, state.index - 1); renderQuestion(); });
-  $('exam-next').addEventListener('click', function () { state.index = Math.min(state.questions.length - 1, state.index + 1); renderQuestion(); });
+  $('resume-exam').addEventListener('click', resumeExam);
+  $('discard-session').addEventListener('click', function () {
+    clearSession();
+    refreshResumeBanner();
+    window.ociToast('ลบชุดข้อสอบที่ค้างไว้แล้ว');
+  });
+  $('exam-prev').addEventListener('click', function () { state.index = Math.max(0, state.index - 1); saveSession(); renderQuestion(); });
+  $('exam-next').addEventListener('click', function () { state.index = Math.min(state.questions.length - 1, state.index + 1); saveSession(); renderQuestion(); });
   $('flag-question').addEventListener('click', toggleFlag);
   $('finish-exam').addEventListener('click', function () {
     var answered = Object.keys(state.answers).filter(function (k) { return state.answers[k] && state.answers[k].length; }).length;
@@ -363,16 +569,67 @@
   $('retry-exam').addEventListener('click', function () {
     $('exam-result').hidden = true;
     $('exam-setup').hidden = false;
+    refreshResumeBanner();
     renderHistory();
   });
+  $('export-exam-csv').addEventListener('click', exportExamCSV);
+  $('export-exam-json').addEventListener('click', exportExamJSON);
+
+  $('palette-filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-palette-filter]');
+    if (!btn) return;
+    state.paletteFilter = btn.getAttribute('data-palette-filter');
+    document.querySelectorAll('#palette-filters .filter-tab').forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    refreshPalette();
+  });
+  $('review-filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-review-filter]');
+    if (!btn) return;
+    state.reviewFilter = btn.getAttribute('data-review-filter');
+    document.querySelectorAll('#review-filters .filter-tab').forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    renderReviewList();
+  });
+
   document.addEventListener('keydown', function (e) {
     if ($('exam-session').hidden) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    var searchOpen = document.getElementById('search-overlay') && document.getElementById('search-overlay').classList.contains('open');
+    var shortcutOpen = document.getElementById('shortcut-modal') && document.getElementById('shortcut-modal').classList.contains('open');
+    if (searchOpen || shortcutOpen) return;
+
     if (e.key === 'f' || e.key === 'F') {
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag !== 'input' && tag !== 'textarea') { e.preventDefault(); toggleFlag(); }
+      e.preventDefault();
+      toggleFlag();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      state.index = Math.max(0, state.index - 1);
+      saveSession();
+      renderQuestion();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      state.index = Math.min(state.questions.length - 1, state.index + 1);
+      saveSession();
+      renderQuestion();
+    } else if (e.key >= '1' && e.key <= '6') {
+      var idx = parseInt(e.key, 10) - 1;
+      var q = state.questions[state.index];
+      if (q && idx < q.options.length) {
+        e.preventDefault();
+        pickOption(idx);
+      }
     }
   });
 
+  refreshResumeBanner();
   renderHistory();
 })();
 </script>

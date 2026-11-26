@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2A · VCN, Routing &amp; Security | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Associate (1Z0-1072-26) Domain 2A: VCN IPv4/IPv6 CIDR Planning, Secondary CIDRs, Primary & Secondary VNICs, Source/Destination Check, Secondary Private IP VIP Failover, BYOIP, Gateways (IGW/NAT/SGW All Services), Longest Prefix Match, Security Lists vs NSG, Stateful vs Stateless & Asymmetric Routing">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1" aria-current="page"><span class="obj-dot"></span>D2 · VCN, Routing &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations 1Z0-1085-26</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-1">2.1 VCN CIDR, IPv6, Subnets, VNIC &amp; IPs</a></li>
+      <li><a href="#diagram-vcn-arch">แผนภาพ: Multi-Tier VCN &amp; VNIC Failover</a></li>
+      <li><a href="#obj-2-2">2.2 Gateways, Routing &amp; Security Rules</a></li>
+      <li><a href="#diagram-routing-flow">แผนภาพ: Gateway Routing Decision</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> VCN, Routing &amp; Security</nav>
+<article class="article">
+
+  <h1>Domain 2A: VCN Design, Routing &amp; Security <span class="badge badge-d2">D2 · Part A (30%)</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 75–90 นาที · Objectives 2.1 – 2.2 (ครึ่งแรกของ Domain 2 ซึ่งเป็นโดเมนที่น้ำหนักสูงสุด 30% ของข้อสอบ) · เน้นการวาง CIDR, VNIC/VIP Failover, Gateway Routing และ Stateful vs Stateless</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญต่อ Architect)</h2>
+  <p>Domain 2 (Networking) คิดเป็น <strong>30% ของข้อสอบ 1Z0-1072-26</strong> — แค่พลาดเรื่อง Subnet/CIDR Planning, Source/Destination Check หรือ Stateless Return Traffic ก็อาจเสียคะแนนข้อสอบ Scenario หลายข้อติดกันได้ ในระดับ Architect เราไม่ได้แค่สร้าง VCN ให้ VM ออกเน็ตได้ แต่ต้องวางโครงข่ายให้ขยาย Secondary CIDR ได้ เชื่อม On-Premises/OKE Pods ได้โดยไม่ชนกัน ทำ HA Virtual IP Failover ได้ในระดับเสี้ยววินาที และแยก Micro-segmentation ระหว่าง Tier ด้วย NSGs</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Architect Analogy)</span><br>
+  <strong>VCN CIDR</strong> คือรหัสไปรษณีย์ของเมืองที่คุณวางแผนไว้ล่วงหน้า — ถ้าตั้งซ้ำกับเมืองข้างๆ (On-prem/VCN อื่น) ไปรษณีย์จะส่งจดหมายข้ามเมืองไม่ได้ · <strong>VNIC</strong> คือประตูบ้านของแต่ละตึก ซึ่งปกติมี รปภ. ตรวจว่าจดหมายที่ส่งออกต้องมีชื่อผู้ส่งเป็นบ้านเลขที่ตัวเอง (<em>Source/Destination Check</em>) — แต่ถ้าบ้านหลังนั้นเป็น "ที่ทำการไปรษณีย์กลาง (Firewall/NVA)" ต้องสั่งปิดกฎนี้เพื่อให้ส่งต่อจดหมายแทนบ้านอื่นได้!</div>
+
+  <h2 id="obj-2-1">2.1 VCN CIDR Planning, IPv6, Subnets, VNICs &amp; IP Addresses</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.1"> ทำเครื่องหมายว่าอ่าน objective 2.1 (VCN CIDR, IPv6, Regional Subnets, VNICs &amp; Public/Private IPs) จบแล้ว
+  </label>
+
+  <h3>การวางแผน IPv4 CIDR (/16–/30) และ Secondary CIDRs</h3>
+  <ul>
+    <li><strong>ขนาด VCN IPv4 CIDR</strong>: กำหนดได้ตั้งแต่ <code>/16</code> (65,536 IPs) ถึง <code>/30</code> (4 IPs) แม้ RFC 1918 (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>) จะเป็นที่นิยม แต่ใน OCI ใช้ Public IP Space ที่ไม่ซ้อนได้เช่นกัน</li>
+    <li><strong>Non-Overlapping CIDR Planning (การวางผังไม่ให้ซ้อนทับ)</strong>: ต้องจอง IP Range แยกชัดเจนตั้งแต่ Day 1 สำหรับ:
+      <ol>
+        <li>VCN อื่นๆ ใน Region เดียวกันหรือข้าม Region (Local/Remote Peering)</li>
+        <li>เครือข่าย On-Premises (VPN/FastConnect)</li>
+        <li><strong>OKE VCN-Native Pod Networking</strong>: Pod ทุกตัวได้ Private IP จริงจาก Subnet ใน VCN โดยตรง (เช่น Node ละ 31–110 Pods) จึงต้องจัด Subnet ขนาดใหญ่ (เช่น <code>/21</code> หรือ <code>/20</code>) หรือเพิ่ม Secondary CIDR แยกเฉพาะ Pod Subnet</li>
+      </ol>
+    </li>
+    <li><strong>Reserved IPs ต่อ Subnet</strong>: OCI จองไว้ <strong>3 IPs</strong> ในทุก Subnet เสมอ — IP แรก (Network address), IP ที่สอง (Default gateway ของ Subnet) และ IP สุดท้าย (Broadcast address) ดังนั้น Subnet <code>/29</code> (8 IPs) จะใช้งานได้จริงเพียง 5 IPs</li>
+    <li><strong>Secondary VCN CIDRs</strong>: VCN หนึ่งเพิ่ม CIDR Block ได้ (รวม Primary + Secondary สูงสุด <strong>5 CIDR blocks</strong>) และ <em>แก้ไข/ลบ</em> CIDR Block ได้ (ลบได้เมื่อไม่มี Subnet ใช้งานอยู่ภายใน; <strong>ข้อจำกัด:</strong> ปรับขนาด Subnet เดิมที่มีอยู่ไม่ได้ หากเต็มต้องสร้าง Subnet ใหม่ใน CIDR ที่เพิ่มเข้ามา)</li>
+  </ul>
+
+  <h3>IPv6 Support (/56 VCN, /64 Subnet)</h3>
+  <ul>
+    <li>สามารถเปิดใช้งาน IPv6 บน VCN ได้ทั้งตอนสร้างหรือภายหลัง (Dual-Stack IPv4+IPv6)</li>
+    <li>VCN จะได้รับ <strong><code>/56</code> IPv6 prefix</strong> (จาก Oracle-allocated Global Unicast Address, BYOIPv6 หรือ ULA) และแต่ละ Subnet จะได้ <strong><code>/64</code> prefix</strong> (เลือกได้ 256 subnets จาก <code>/56</code>)</li>
+    <li>Route Table และ Security Rules สำหรับ IPv6 ใช้ Syntax แยก (<code>::/0</code> แทน <code>0.0.0.0/0</code>) และต้องอนุญาต IPv6 traffic ผ่าน IGW/DRG/SL/NSG แยกจาก IPv4</li>
+  </ul>
+
+  <h3>Regional Subnets vs AD-Specific Subnets</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อ</th><th>Regional Subnet (แนะนำ)</th><th>AD-Specific Subnet</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ขอบเขต</strong></td><td>ครอบคลุมทุก Availability Domain (AD) ใน Region เดียวกัน</td><td>ผูกติดกับ AD เดียวเท่านั้น</td></tr>
+      <tr><td><strong>High Availability &amp; Failover</strong></td><td>Instance ใน AD 1 ล่มสามารถสร้าง/Failover ไป AD 2 ใน <strong>Subnet เดิม, Route Table เดิม, Security List เดิม</strong> และย้าย VIP ได้ทันที</td><td>ไม่สามารถขยายข้าม AD ได้ หาก AD ล่มต้องย้ายไปคนละ Subnet/CIDR</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>VNICs, Source/Destination Check และ IP Addressing</h3>
+  <ul>
+    <li><strong>Primary &amp; Secondary VNICs</strong>: Instance ทุกตัวมี Primary VNIC 1 ใบ (ลบไม่ได้) และแนบ Secondary VNIC ได้หลายใบ (จำนวนสูงสุดขึ้นกับจำนวน OCPU/Shape เช่น 2 ถึง 24 VNICs) โดย Secondary VNIC สามารถอยู่คนละ Subnet ใน VCN เดียวกันได้ (แต่ไม่แนะนำให้อยู่ Subnet เดียวกันถ้าไม่ได้ทำ Dual-homed separation เว้นแต่แยก Route Table ของ OS เอง)</li>
+    <li><strong>Skip Source/Destination Check (ปิดการตรวจ IP ต้นทาง-ปลายทาง)</strong>: ปกติ VNIC จะ Drop Packet ที่ Source หรือ Destination IP ไม่ใช่ IP ของตัว VNIC เอง <strong>Architect ต้องปิด (Disable/Skip) Source/Destination Check</strong> เมื่อใช้งาน:
+      <ul>
+        <li><strong>Network Virtual Appliance (NVA) / Virtual Firewall</strong> (Palo Alto, Fortinet, Check Point)</li>
+        <li><strong>NAT Instance / Software Router</strong> ที่ทำ Packet Forwarding ให้เครื่องอื่นใน VCN</li>
+      </ul>
+    </li>
+    <li><strong>Secondary Private IPs &amp; VIP Failover</strong>: VNIC หนึ่งมี Primary Private IP (ลบไม่ได้) และเพิ่ม <strong>Secondary Private IPs</strong> ได้ (สูงสุด 32 IPs ต่อ VNIC) ใช้ทำ <strong>High Availability Virtual IP (VIP) Failover</strong> สำหรับ Active-Passive Cluster (เช่น Pacemaker/Corosync เรียก OCI API <code>AssignPrivateIp</code> ย้าย Secondary Private IP จาก Node 1 ไป Node 2 ทันทีโดยไม่รอ DNS propagation)</li>
+    <li><strong>Ephemeral vs Reserved Public IPs &amp; BYOIP</strong>:
+      <div class="table-wrap"><table>
+        <thead><tr><th>ชนิด Public IP</th><th>การผูกกับ Private IP</th><th>อายุการใช้งาน &amp; การใช้งาน Architect</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ephemeral Public IP</strong></td><td>ผูกได้เฉพาะ <strong>Primary Private IP</strong> ของ VNIC เท่านั้น</td><td>ชั่วคราว — เปลี่ยน/หายเมื่อ Unassign หรือ Terminate Instance (เหมาะกับ Worker/Dev ชั่วคราว)</td></tr>
+          <tr><td><strong>Reserved Public IP</strong></td><td>ผูกได้ทั้ง <strong>Primary และ Secondary Private IP</strong></td><td><strong>Regional Resource</strong> ถาวร — ย้ายข้าม Instance ได้, คงอยู่หลัง Terminate Instance (เหมาะกับ Whitelist IP, NVA, VIP Failover)</td></tr>
+          <tr><td><strong>BYOIP (Bring Your Own IP)</strong></td><td>นำเข้า CIDR ขององค์กร (IPv4 ขั้นต่ำ <code>/24</code>, IPv6 <code>/48</code>)</td><td>Oracle ประกาศ BGP แทนองค์กร — ใช้สร้าง Public Pool เพื่อทำ Reserved Public IP สำหรับงาน Compliance/Reputation</td></tr>
+        </tbody>
+      </table></div>
+    </li>
+  </ul>
+
+  <h2 id="diagram-vcn-arch">แผนภาพ: Multi-Tier VCN Architecture &amp; VNIC / VIP Failover</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพ VCN 3-Tier พร้อม NVA ปิด Source/Destination Check, Secondary Private IP VIP Failover, NSG-to-NSG และ Gateways">
+    <svg viewBox="0 0 700 370" width="100%" style="height:auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="680" height="350" rx="12" fill="none" stroke="#c74634" stroke-width="2" stroke-dasharray="7 4"/>
+      <text x="350" y="32" text-anchor="middle" font-size="13.5" font-weight="bold" fill="currentColor">VCN 10.0.0.0/16 (+ Secondary 10.1.0.0/16 สำหรับ OKE Pods) · Regional</text>
+
+      <!-- DMZ / Public Subnet -->
+      <rect x="26" y="48" width="206" height="190" rx="8" fill="#c74634" opacity="0.08" stroke="#c74634" stroke-width="1.5"/>
+      <text x="129" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Public Subnet 10.0.1.0/24</text>
+      <text x="129" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">Route: 0.0.0.0/0 → IGW</text>
+
+      <rect x="42" y="98" width="174" height="50" rx="6" fill="#c74634" opacity="0.16" stroke="#c74634"/>
+      <text x="129" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Public Load Balancer</text>
+      <text x="129" y="135" text-anchor="middle" font-size="9.5" fill="currentColor">Reserved Public IP · NSG-LB</text>
+
+      <rect x="42" y="162" width="174" height="62" rx="6" fill="#7a6a1f" opacity="0.16" stroke="#7a6a1f"/>
+      <text x="129" y="181" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Firewall / NVA VM</text>
+      <text x="129" y="197" text-anchor="middle" font-size="9.5" fill="currentColor">Primary VNIC (DMZ) + Sec VNIC</text>
+      <text x="129" y="212" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">Skip Src/Dst Check = ON</text>
+
+      <!-- App Private Subnet -->
+      <rect x="248" y="48" width="204" height="190" rx="8" fill="#3f5f8a" opacity="0.08" stroke="#3f5f8a" stroke-width="1.5"/>
+      <text x="350" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Private App 10.0.2.0/24</text>
+      <text x="350" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">0.0.0.0/0 → NAT · OSN → SGW</text>
+
+      <rect x="264" y="98" width="172" height="58" rx="6" fill="#3f5f8a" opacity="0.16" stroke="#3f5f8a"/>
+      <text x="350" y="117" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">App VM 1 (AD1) · NSG-App</text>
+      <text x="350" y="133" text-anchor="middle" font-size="9.5" fill="currentColor">Primary: 10.0.2.10</text>
+      <text x="350" y="148" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">Secondary VIP: 10.0.2.100</text>
+
+      <rect x="264" y="168" width="172" height="56" rx="6" fill="#3f5f8a" opacity="0.1" stroke="#3f5f8a" stroke-dasharray="4 3"/>
+      <text x="350" y="188" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">App VM 2 (AD2) · Standby</text>
+      <text x="350" y="204" text-anchor="middle" font-size="9.5" fill="currentColor">Failover: ย้าย VIP .100 มานี่</text>
+
+      <path d="M 350 156 L 350 168" stroke="#c74634" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+      <!-- DB Private Subnet -->
+      <rect x="468" y="48" width="206" height="190" rx="8" fill="#0f6f6b" opacity="0.08" stroke="#0f6f6b" stroke-width="1.5"/>
+      <text x="571" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Private DB 10.0.3.0/24</text>
+      <text x="571" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">All OSN Services → SGW</text>
+
+      <rect x="484" y="106" width="174" height="54" rx="6" fill="#0f6f6b" opacity="0.16" stroke="#0f6f6b"/>
+      <text x="571" y="126" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">DB System · NSG-DB</text>
+      <text x="571" y="143" text-anchor="middle" font-size="9.5" fill="currentColor">Ingress: Port 1521 จาก NSG-App</text>
+
+      <rect x="484" y="172" width="174" height="46" rx="6" fill="#6b4e8f" opacity="0.14" stroke="#6b4e8f"/>
+      <text x="571" y="191" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Object Storage Backup</text>
+      <text x="571" y="207" text-anchor="middle" font-size="9" fill="currentColor">ผ่าน Oracle Backbone (SGW)</text>
+
+      <!-- Flow arrows between tiers -->
+      <line x1="216" y1="123" x2="264" y2="123" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="436" y1="130" x2="484" y2="130" stroke="currentColor" stroke-width="1.5"/>
+
+      <!-- Gateways bar -->
+      <rect x="30" y="262" width="145" height="44" rx="6" fill="#c74634" opacity="0.14" stroke="#c74634"/>
+      <text x="102" y="281" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Internet Gateway</text>
+      <text x="102" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">2-way Public Traffic</text>
+
+      <rect x="195" y="262" width="145" height="44" rx="6" fill="#7a6a1f" opacity="0.14" stroke="#7a6a1f"/>
+      <text x="267" y="281" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">NAT Gateway</text>
+      <text x="267" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">Outbound Only (Patches)</text>
+
+      <rect x="360" y="262" width="150" height="44" rx="6" fill="#0f6f6b" opacity="0.14" stroke="#0f6f6b"/>
+      <text x="435" y="281" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Service Gateway</text>
+      <text x="435" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">All Services in Region</text>
+
+      <rect x="530" y="262" width="140" height="44" rx="6" fill="#3f5f8a" opacity="0.14" stroke="#3f5f8a"/>
+      <text x="600" y="281" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">LPG / DRG</text>
+      <text x="600" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">Peering &amp; On-Prem</text>
+
+      <line x1="102" y1="238" x2="102" y2="262" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+      <line x1="300" y1="238" x2="267" y2="262" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+      <line x1="390" y1="238" x2="435" y2="262" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+      <line x1="571" y1="238" x2="465" y2="262" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+
+      <text x="350" y="336" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">Regional Subnet ทำให้ Failover ข้าม AD ด้วย Secondary Private IP (VIP) โดยไม่ต้องเปลี่ยน IP หรือ Route Table</text>
+    </svg>
+    <figcaption>สถาปัตยกรรม 3-Tier VCN พร้อม VIP Failover ข้าม AD, NSG-to-NSG Micro-segmentation และ NVA ที่ปิด Source/Destination Check</figcaption>
+  </figure>
+
+  <h2 id="obj-2-2">2.2 Gateways, Route Tables &amp; Security (Security Lists vs NSGs)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.2"> ทำเครื่องหมายว่าอ่าน objective 2.2 (Gateways, Route Tables, Security Lists vs NSGs &amp; Stateful/Stateless) จบแล้ว
+  </label>
+
+  <h3>Gateways &amp; Service Gateway CIDR Options</h3>
+  <ul>
+    <li><strong>Internet Gateway (IGW)</strong>: สองทาง (Inbound + Outbound) — ทำงานเมื่อ Subnet Route Table ชี้ <code>0.0.0.0/0 → IGW</code> และ VNIC มี Public IP (หรือวาง behind Public LB)</li>
+    <li><strong>NAT Gateway</strong>: <em>Outbound-only</em> สำหรับ Private Subnet ที่ต้องโหลด Patch / เรียก External API โดยห้ามอินเทอร์เน็ตเริ่มเชื่อมต่อเข้ามา มีปุ่ม <em>Block Traffic</em> เพื่อตัดทราฟฟิกชั่วคราวได้ทันที</li>
+    <li><strong>Service Gateway (SGW)</strong>: ส่งทราฟฟิกจาก Private Subnet ไป <strong>Oracle Services Network (OSN)</strong> ผ่าน Backbone ของ Oracle โดยไม่ผ่านอินเทอร์เน็ต มี 2 ตัวเลือก:
+      <ul>
+        <li><strong>OCI &lt;Region&gt; Object Storage</strong>: เข้าถึงได้เฉพาะ Object Storage ใน Region นั้น</li>
+        <li><strong>All &lt;Region&gt; Services in Oracle Services Network</strong>: เข้าถึง Autonomous DB, YUM Repo, OS Management, Streaming, Vault, Container Registry ฯลฯ — <em>แนะนำให้ใช้ตัวเลือกนี้</em> และสามารถใช้ร่วมกับ IAM Policy / Object Storage Bucket Policy (<code>where request.networkSource</code> / VCN OCID) เพื่อจำกัดสิทธิ์ได้!</li>
+      </ul>
+    </li>
+    <li><strong>Local Peering Gateway (LPG)</strong>: เชื่อม 2 VCN ใน Region เดียวกัน (Non-transitive, CIDR ห้ามซ้อน)</li>
+  </ul>
+
+  <h3>Route Tables &amp; Longest Prefix Match</h3>
+  <ul>
+    <li><strong>1 Subnet = 1 Route Table</strong> (หากไม่ระบุ จะใช้ Default Route Table ของ VCN)</li>
+    <li><strong>Implicit Local VCN Route</strong>: ทราฟฟิกภายใน VCN CIDR เดียวกันคุยกันได้เองโดยไม่ต้องเขียน Route (ยกเว้นเมื่อทำ <strong>VCN Ingress/Transit Routing</strong> โดยติด Route Table บน Gateway เช่น IGW/SGW/DRG/LPG เพื่อบังคับให้ทราฟฟิกผ่าน Firewall NVA ก่อนเข้า Subnet!)</li>
+    <li><strong>Longest Prefix Match (เส้นทางที่เจาะจงที่สุดชนะ)</strong>: หาก Route Table มีทั้ง <code>0.0.0.0/0 → NAT</code>, <code>10.50.0.0/16 → DRG</code> และ <code>10.50.1.0/24 → LPG</code> ทราฟฟิกที่ไป <code>10.50.1.25</code> จะถูกส่งไป <strong>LPG</strong> (<code>/24</code> ยาวกว่า <code>/16</code> และ <code>/0</code>)</li>
+  </ul>
+
+  <h3>Security Lists vs Network Security Groups (NSGs)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติเปรียบเทียบ</th><th>Security List (SL)</th><th>Network Security Group (NSG)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ขอบเขตบังคับใช้</strong></td><td>ระดับ <strong>Subnet</strong> (ทุก VNIC ใน Subnet ใช้กฎเดียวกันหมด)</td><td>ระดับ <strong>VNIC</strong> (เลือกเจาะจงเป็นราย Resource ได้ เช่น DB VNIC หรือ LB VNIC แม้จะอยู่ใน Subnet เดียวกัน)</td></tr>
+      <tr><td><strong>NSG Referencing (จุดเด่นมาก)</strong></td><td>อ้างอิงได้เฉพาะ CIDR (<code>10.0.1.0/24</code>) หรือ Service CIDR</td><td>สามารถระบุ <strong>NSG อื่นเป็น Source/Destination</strong> ได้โดยตรง (เช่น <code>Allow TCP 1521 from NSG-App</code>) ไม่ต้องแก้ CIDR เมื่อเพิ่ม Subnet ใหม่!</td></tr>
+      <tr><td><strong>ขีดจำกัดต่อ Resource</strong></td><td>สูงสุด <strong>5 Security Lists ต่อ Subnet</strong> (รวมทุกกฎแล้วเป็น Union)</td><td>VNIC หนึ่งสังกัดได้สูงสุด <strong>5 NSGs</strong> (รวมทุกกฎจาก SL + NSGs แบบ Union)</td></tr>
+      <tr><td><strong>การใช้ร่วมกัน (Best Practice)</strong></td><td>วาง Baseline กว้างๆ (เช่น ICMP หรือ Admin baseline) หรือใช้ Default Empty Security List แล้วไปคุมที่ NSG แทน</td><td><strong>Oracle แนะนำ</strong> ใช้ NSG สำหรับ Micro-segmentation ระหว่าง Tier (LB → Web → App → DB)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Stateful vs Stateless Rules &amp; Asymmetric Routing</h3>
+  <ul>
+    <li><strong>Stateful (ค่าเริ่มต้น)</strong>: OCI เก็บ Connection State (Conntrack) เมื่อ Ingress อนุญาต TCP 443 ขากลับ (Egress) จะอนุญาตอัตโนมัติแม้ไม่มี Egress Rule</li>
+    <li><strong>Stateless</strong>: ไม่เก็บ State — ต้องเปิด <em>ทั้ง Ingress และ Egress</em> ด้วยตัวเอง เช่น Web Server รับ Port 443 ต้องเปิด Egress ไปหา Client Port <strong><code>1024–65535</code> (Ephemeral Ports)</strong> มิฉะนั้น Response Packet จะถูก Drop!</li>
+    <li><strong>ทำไม Architect จึงต้องใช้ Stateless ในบางกรณี?</strong>
+      <ol>
+        <li><strong>High-Volume / Short-lived Connections</strong>: ลดภาระ Conntrack Table ของ VNIC (เช่น DNS Server, High-Throughput NLB)</li>
+        <li><strong>Asymmetric Routing / Direct Server Return (DSR) / Multi-NVA</strong>: หากทราฟฟิกขาเข้าผ่าน Firewall ตัวที่ 1 แต่ขากลับออกทาง Firewall ตัวที่ 2 (หรือคนละ VNIC) กฎแบบ Stateful จะ Drop ขากลับเพราะไม่เห็น SYN แรกบน VNIC นั้น จึงต้องใช้ Stateless หรือเปิด Symmetric Hashing!</li>
+      </ol>
+    </li>
+  </ul>
+
+  <h2 id="diagram-routing-flow">แผนภาพ: Gateway &amp; Route Evaluation Decision Flowchart</h2>
+  <figure class="diagram" role="img" aria-label="ผังการตัดสินใจเส้นทางทราฟฟิก: Implicit Local VCN vs Longest Prefix Match vs Gateway Selection และ SL/NSG Union">
+    <svg viewBox="0 0 700 320" width="100%" style="height:auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="20" y="16" width="190" height="48" rx="24" fill="#c74634" opacity="0.16" stroke="#c74634" stroke-width="1.6"/>
+      <text x="115" y="37" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Packet ออกจาก VNIC</text>
+      <text x="115" y="53" text-anchor="middle" font-size="9.5" fill="currentColor">ตรวจ Egress SL + NSG (Union)</text>
+
+      <line x1="210" y1="40" x2="255" y2="40" stroke="currentColor" stroke-width="1.5"/>
+
+      <rect x="255" y="14" width="210" height="52" rx="8" fill="#3f5f8a" opacity="0.14" stroke="#3f5f8a" stroke-width="1.5"/>
+      <text x="360" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">ปลายทางอยู่ใน VCN CIDR?</text>
+      <text x="360" y="53" text-anchor="middle" font-size="9.5" fill="currentColor">(Implicit Local Route)</text>
+
+      <!-- Yes local -->
+      <line x1="465" y1="40" x2="515" y2="40" stroke="#0f6f6b" stroke-width="1.5"/>
+      <text x="490" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f6f6b">ใช่</text>
+      <rect x="515" y="14" width="165" height="52" rx="8" fill="#0f6f6b" opacity="0.15" stroke="#0f6f6b"/>
+      <text x="597" y="36" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">ส่งตรงใน VCN</text>
+      <text x="597" y="52" text-anchor="middle" font-size="9" fill="currentColor">(เว้นแต่มี Intra-VCN Route ไป NVA)</text>
+
+      <!-- No external -->
+      <line x1="360" y1="66" x2="360" y2="96" stroke="#c74634" stroke-width="1.5"/>
+      <text x="378" y="85" font-size="9.5" font-weight="bold" fill="#c74634">ไม่ใช่</text>
+
+      <rect x="195" y="96" width="330" height="44" rx="8" fill="#7a6a1f" opacity="0.14" stroke="#7a6a1f" stroke-width="1.5"/>
+      <text x="360" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">ดู Route Table ของ Subnet → Longest Prefix Match</text>
+      <text x="360" y="131" text-anchor="middle" font-size="9.5" fill="currentColor">เช่น /24 ชนะ /16 ชนะ 0.0.0.0/0</text>
+
+      <!-- 4 branches -->
+      <line x1="250" y1="140" x2="95" y2="176" stroke="currentColor" opacity="0.7"/>
+      <line x1="320" y1="140" x2="265" y2="176" stroke="currentColor" opacity="0.7"/>
+      <line x1="400" y1="140" x2="435" y2="176" stroke="currentColor" opacity="0.7"/>
+      <line x1="470" y1="140" x2="605" y2="176" stroke="currentColor" opacity="0.7"/>
+
+      <rect x="20" y="176" width="150" height="68" rx="7" fill="#c74634" opacity="0.12" stroke="#c74634"/>
+      <text x="95" y="196" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">0.0.0.0/0 → IGW</text>
+      <text x="95" y="213" text-anchor="middle" font-size="9.5" fill="currentColor">ต้องมี Public IP</text>
+      <text x="95" y="229" text-anchor="middle" font-size="9.5" fill="currentColor">เข้า-ออก 2 ทาง</text>
+
+      <rect x="190" y="176" width="150" height="68" rx="7" fill="#7a6a1f" opacity="0.12" stroke="#7a6a1f"/>
+      <text x="265" y="196" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">0.0.0.0/0 → NAT GW</text>
+      <text x="265" y="213" text-anchor="middle" font-size="9.5" fill="currentColor">ไม่มี Public IP บน VM</text>
+      <text x="265" y="229" text-anchor="middle" font-size="9.5" fill="currentColor">ออกอย่างเดียว (Outbound)</text>
+
+      <rect x="360" y="176" width="150" height="68" rx="7" fill="#0f6f6b" opacity="0.12" stroke="#0f6f6b"/>
+      <text x="435" y="196" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">OSN CIDR → SGW</text>
+      <text x="435" y="213" text-anchor="middle" font-size="9.5" fill="currentColor">All Services / Object</text>
+      <text x="435" y="229" text-anchor="middle" font-size="9.5" fill="currentColor">ไม่ผ่าน Internet</text>
+
+      <rect x="530" y="176" width="150" height="68" rx="7" fill="#3f5f8a" opacity="0.12" stroke="#3f5f8a"/>
+      <text x="605" y="196" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Private → LPG/DRG</text>
+      <text x="605" y="213" text-anchor="middle" font-size="9.5" fill="currentColor">VCN อื่น / On-Prem</text>
+      <text x="605" y="229" text-anchor="middle" font-size="9.5" fill="currentColor">CIDR ห้ามซ้อน</text>
+
+      <rect x="20" y="264" width="660" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+      <text x="350" y="288" text-anchor="middle" font-size="10.5" fill="currentColor">ขาเข้าปลายทาง: ตรวจ Ingress SL + NSG · หาก Stateless ต้องเปิด Return Ephemeral Ports (1024–65535) ทั้ง 2 ฝั่ง</text>
+    </svg>
+    <figcaption>ทุก Packet ต้องผ่านการตรวจ Security Rules (Union ของ Security Lists + NSGs) และเลือกเส้นทางตาม Longest Prefix Match</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบระดับ Architect ชอบวัดประเด็นเหล่านี้</span>
+    <ul>
+      <li>"<strong>OKE VCN-native pod networking</strong> runs out of IPs" → เพิ่ม <strong>Secondary VCN CIDR</strong> แล้วสร้าง Pod Subnet ใหม่ (ปรับขนาด Subnet เดิมไม่ได้!)</li>
+      <li>"<strong>Virtual Firewall / NAT Appliance</strong> drops forwarded packets" → <strong>Disable (Skip) Source/Destination Check</strong> บน VNIC ของ Firewall/NVA</li>
+      <li>"<strong>Active-Passive HA Cluster</strong> needs instant failover without waiting for DNS TTL" → ใช้ <strong>Secondary Private IP (VIP)</strong> ย้ายข้าม VNIC ใน Regional Subnet</li>
+      <li>"Need a <strong>persistent Public IP</strong> that can be moved to another instance or Secondary Private IP" → <strong>Reserved Public IP</strong> (ไม่ใช่ Ephemeral)</li>
+      <li>"Private DB needs access to <strong>Autonomous DB / YUM / Registry</strong> without internet" → Service Gateway ที่เลือก <strong>All &lt;Region&gt; Services in Oracle Services Network</strong></li>
+      <li>"Apply rule only to <strong>specific instances across subnets</strong> and avoid updating CIDRs" → ใช้ <strong>NSG</strong> และอ้างอิง <strong>NSG-to-NSG</strong></li>
+      <li>"<strong>Asymmetric routing</strong> causes stateful firewall / VNIC to drop return traffic" → เปลี่ยนเป็น <strong>Stateless</strong> rules (พร้อม Ephemeral ports <code>1024–65535</code>)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "ขยายขนาด Subnet ที่มีอยู่"</strong>: ไม่สามารถขยาย/หด CIDR ของ Subnet หลังสร้างได้ หาก IP ไม่พอต้องสร้าง Subnet ใหม่ (ใน Secondary CIDR ของ VCN ถ้าจำเป็น)</li>
+      <li><strong>กับดัก "Ephemeral Public IP บน Secondary Private IP"</strong>: ทำไม่ได้! Secondary Private IP ผูกได้เฉพาะ <strong>Reserved Public IP</strong> เท่านั้น</li>
+      <li><strong>กับดัก "เปิด SGW เฉพาะ Object Storage แล้วอยากใช้ YUM / Container Registry"</strong>: ไม่ได้! ต้องสลับ Service Label เป็น <em>All Services in Oracle Services Network</em></li>
+      <li><strong>กับดัก "Stateless Rule เปิดแค่ Ingress Port 443 ก็พอ"</strong>: ผิด! Stateless ไม่จำ State จึงต้องเปิด Egress ไปยัง Ephemeral Ports <code>1024–65535</code> ด้วยเสมอ</li>
+      <li><strong>กับดัก "VCN Route ลบ Default Implicit Route ภายใน VCN"</strong>: ค่าเริ่มต้นคุยกันได้เอง แต่ถ้าต้องการบังคับทราฟฟิกข้าม Subnet ให้ผ่าน Firewall ต้องใช้ <em>Intra-VCN Routing</em> (กำหนด CIDR ของ Subnet ปลายทางให้ชี้ไป Private IP ของ NVA)</li>
+      <li><strong>กับดัก "ใช้ IP ตัวแรก/ตัวสุดท้ายของ Subnet"</strong>: OCI จองไว้ 3 IPs ต่อ Subnet (Network, Default Gateway, Broadcast) เสมอ</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Virtual Firewall Appliance (NVA) + Asymmetric Traffic Drop</span><br>
+  ทีม Security ติดตั้ง Third-party Firewall VM (2 VNICs: Front-end ใน DMZ Subnet และ Back-end ใน App Subnet) เพื่อตรวจสอบทราฟฟิกที่มาจาก On-Premises แต่เมื่อเปิดใช้งานพบว่า Packet ที่ส่งมายัง Private App VM ถูก Drop ที่ Firewall VM ทั้งที่เปิด Security Rules ครบแล้ว และพอร์ตขากลับของทราฟฟิกความเร็วสูงมีอาการหลุดเป็นระยะเมื่อเปลี่ยนเส้นทาง — ต้องแก้จุดไหนบ้าง?<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) <strong>เปิดให้ Firewall Forward Packet ได้:</strong> ต้องเปิด Flag <strong>Skip Source/Destination Check</strong> บน VNIC ของ Firewall VM ทั้งสองใบ (มิฉะนั้น OCI จะ Drop packet ที่ไม่ได้มี Destination IP เป็นตัว Firewall เอง).<br>
+  2) <strong>Route Table:</strong> ตั้ง VCN Ingress Route Table บน DRG/IGW ให้ชี้ Subnet ปลายทางไปที่ <strong>Private IP ของ Firewall VNIC</strong> และ Route Table ของ App Subnet ชี้ขากลับมาที่ Firewall.<br>
+  3) <strong>ป้องกัน Asymmetric Drop:</strong> ใช้ <strong>Stateless Security Rules</strong> (เปิดทั้ง Ingress/Egress + Ephemeral ports) หรือจัด Routing ให้สมมาตร</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: OKE Pod Exhaustion + Zero-Downtime VIP Failover</span><br>
+  VCN ปัจจุบันใช้ <code>10.10.0.0/22</code> และทุก Subnet เต็มหมดแล้ว แต่ทีมต้องขยาย OKE Cluster แบบ VCN-native pod networking ที่ต้องการอีก 2,000 IPs และต้องติดตั้ง Active-Passive License Server ที่หาก Node 1 ล่ม Node 2 ในอีก AD ต้องรับ IP เดิมต่อได้ภายใน 5 วินาที โดยห้ามรอ DNS TTL<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) <strong>เพิ่ม IP Space ให้ OKE Pods:</strong> เพิ่ม <strong>Secondary CIDR</strong> (เช่น <code>10.20.0.0/20</code>) เข้าใน VCN เดิม (ไม่ต้องสร้าง VCN ใหม่) แล้วสร้าง <strong>Regional Subnet</strong> ใหม่สำหรับ OKE Pods.<br>
+  2) <strong>VIP Failover ข้าม AD ภายใน 5 วินาที:</strong> วาง License Server ทั้งสอง Node ใน <strong>Regional Subnet</strong> เดียวกัน (Node 1 อยู่ AD1, Node 2 อยู่ AD2) และกำหนด <strong>Secondary Private IP</strong> เป็น VIP — เมื่อ AD1/Node 1 ล่ม ให้ Cluster Agent เรียก OCI API ย้าย Secondary Private IP ไปที่ VNIC ของ Node 2 ทันที</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Subnet ขนาด <code>/28</code> (16 IPs) ใน OCI มี IP ใช้งานได้จริงกี่ IP และ 3 IP ที่ถูกจองไว้คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้งานได้ <strong>13 IPs</strong> — OCI จองไว้ 3 IPs เสมอคือ IP แรก (Network address), IP ที่สอง (Default gateway) และ IP สุดท้าย (Broadcast address)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. เมื่อวาง Network Virtual Appliance (NVA) หรือ NAT VM ใน OCI ต้องตั้งค่าอะไรบน VNIC จึงจะ Forward Packet แทนเครื่องอื่นได้?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องเปิด <strong>Skip Source/Destination Check</strong> (Disable Source/Destination Check) บน VNIC ของ NVA นั้น</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หาก Subnet มี Route <code>0.0.0.0/0 → NAT</code>, <code>172.16.0.0/16 → DRG</code> และ <code>172.16.5.0/24 → LPG</code> ทราฟฟิกที่ส่งไป <code>172.16.5.10</code> จะออกทาง Gateway ใด เพราะเหตุใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ออกทาง <strong>LPG</strong> เพราะ Route Table ใช้หลัก <strong>Longest Prefix Match</strong> (<code>/24</code> เฉพาะเจาะจงกว่า <code>/16</code> และ <code>/0</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เหตุใด Oracle จึงแนะนำให้ใช้ NSG แทน Security List สำหรับการแยกสิทธิ์ระหว่าง Tier (เช่น LB → App → DB)?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะ NSG บังคับใช้ระดับ <strong>VNIC</strong> (เจาะจงรายเครื่องได้) และสามารถ <strong>อ้างอิง NSG อื่นเป็น Source/Destination</strong> ได้โดยตรง ลดการพึ่งพา IP/CIDR</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. ถ้าตั้งกฎ Ingress บน Subnet เป็น Stateless สำหรับรับ HTTPS (443) ต้องตั้งกฎ Egress เพิ่มเติมอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องเปิดกฎ <strong>Egress Stateless</strong> จาก Source Port 443 ไปยัง Destination Ephemeral Ports <strong><code>1024–65535</code></strong> ของ Client เพื่อให้ Return traffic วิ่งกลับได้</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/vcn.htm" target="_blank" rel="noopener">VCNs and Subnets (IPv4/IPv6, Secondary CIDRs)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingVNICs.htm" target="_blank" rel="noopener">Virtual Network Interface Cards (VNICs &amp; Source/Dest Check)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingIPaddresses.htm" target="_blank" rel="noopener">Private &amp; Public IPs, BYOIP</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm" target="_blank" rel="noopener">Gateways (IGW, NAT, Service Gateway) &amp; Route Tables</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener">Security Rules: Security Lists vs NSGs &amp; Stateful/Stateless</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d1-iam-governance.html"><small>ก่อนหน้า</small>← D1 · IAM &amp; Governance</a>
+    <a href="d2b-hybrid-connectivity-lb-dns.html" style="text-align:right"><small>ถัดไป</small>D2B · Hybrid Connectivity, LB &amp; DNS →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบ CIDR limits และค่า default กับเอกสารทางการก่อนสอบ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4: Storage Solutions | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Domain 4: Block Volumes (VPU 0-120, Auto-Tune, Multi-Attach, Volume Groups, Cross-Region Replication), Object Storage (Tiers, Auto-Tiering, Lifecycle, WORM, PAR, CMK), File Storage Service (NFSv3, Ports 111/2048-2050, Replication) และ Data Transfer">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 Block Volumes &amp; VPU</a></li>
+      <li><a href="#obj-4-2">4.2 Object Storage &amp; Compliance</a></li>
+      <li><a href="#obj-4-3">4.3 File Storage, NVMe &amp; Data Transfer</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> Storage Solutions</nav>
+<article class="article">
+
+  <h1>Domain 4: Storage Solutions <span class="badge badge-d4">D4 · 20%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~20% (~10 ข้อ) · ครอบคลุม Objectives 4.1, 4.2, 4.3 — เน้น Block Volume VPU &amp; Multi-Attach, Object Storage WORM/Lifecycle/Replication และ File Storage Security Ports</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญสำหรับ Cloud Architect</h2>
+  <p>ข้อสอบ Architect มักผสมผสานโจทย์ Storage เข้ากับ Networking, Security และ DR เช่น: ต้องแนบ Block Volume 1 ลูกให้หลาย Web Node อ่านพร้อมกันได้อย่างไร (และถ้าต้องการเขียนพร้อมกันต้องใช้ Cluster Filesystem อะไร)? ทำไม Mount File Storage แล้ว Hang ทั้งที่ Route Table ถูกแล้ว (ลืมเปิดพอร์ต RPC/NFS 111 และ 2048–2050!)? หรือจะป้องกัน Ransomware/การลบข้อมูลผิดกฎ Compliance ด้วย WORM Retention Rule และ Cross-Region Replication อย่างไร?</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม</span><br>
+  <strong>Block Volume</strong> = ดิสก์ NVMe/SSD ระดับบล็อกที่เร่งรอบความเร็ว (VPU) ได้ตามต้องการ · <strong>Object Storage</strong> = คลังข้อมูลขนาดไม่จำกัดพร้อมระบบแยกชั้นอัตโนมัติ (Auto-Tiering) และตู้เซฟล็อกตามกฎหมาย (WORM Retention) · <strong>File Storage (FSS)</strong> = เซิร์ฟเวอร์แชร์ไฟล์ NFSv3 ระดับองค์กรที่หลายเครื่อง Mount ข้าม AD ได้</div>
+
+  <h2 id="obj-4-1">4.1 Block Volumes — VPU, Performance Scaling, Multi-Attach และ Volume Groups</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน Objective 4.1 จบแล้ว
+  </label>
+
+  <h3>1) Volume Performance Units (VPU) และ Dynamic Scaling</h3>
+  <p>OCI Block Volume (ขนาด 50 GB – 32 TB ต่อลูก; สูงสุด 32 volumes/instance) แยกความจุ (GB) ออกจากประสิทธิภาพ (VPU/GB) ทำให้ปรับจูน IOPS และ Throughput ได้ทันทีแบบ <strong>Online (ไม่ต้อง Detach หรือ Migrate ข้อมูล)</strong>:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ระดับ VPU / GB</th><th>ชื่อ Tier</th><th>คำอธิบายและข้อกำหนดสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td><b>0 VPU</b></td><td>Lower Cost</td><td>เน้น Throughput สำหรับ Sequential workload (2 IOPS/GB), ราคาถูกที่สุด (เช่น Logs/Staging)</td></tr>
+      <tr><td><b>10 VPU</b></td><td>Balanced (Default)</td><td>สมดุล IOPS (60 IOPS/GB) และราคา ใช้กับงานทั่วไปและ Boot Volume มาตรฐาน</td></tr>
+      <tr><td><b>20 VPU</b></td><td>Higher Performance</td><td>75 IOPS/GB เหมาะกับ Production Database และ App I/O ปานกลาง-สูง</td></tr>
+      <tr><td><b>30–120 VPU</b></td><td>Ultra High Performance (UHP)</td><td>IOPS สูงสุด 225,000 IOPS/Volume! <strong>ต้องเชื่อมต่อแบบ Multipath-enabled iSCSI</strong> และแนะนำเปิดใช้งานบน Instance ที่มี Bandwidth สูง (≥ 25 Gbps สำหรับ 60+ VPU)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Dynamic Performance Scaling &amp; Auto-Tune</strong> — มี 2 กลไกอัตโนมัติ: (1) <strong>Performance-Based Auto-Tune</strong> ปรับ VPU ขึ้นเมื่อ Volume เกิด Throttling และลดลงเมื่อโหลดต่ำเพื่อประหยัดค่าใช้จ่าย (ตั้ง Min/Max VPU ได้) (2) <strong>Detached Volume Auto-Tune</strong> ลด Volume ที่ Detach ไว้ลงไปที่ 0 VPU อัตโนมัติ และคืนค่า VPU เดิมทันทีเมื่อ Attach ใหม่</li>
+    <li><strong>Online Volume Resize</strong> — ขยายขนาด Block/Boot Volume ได้ขณะยัง Attach อยู่ (ขยายได้อย่างเดียว หดขนาดไม่ได้) หลังจากขยายใน OCI แล้วต้องเข้าไปขยาย Partition/Filesystem ใน OS (เช่น <code>oci-growfs</code> หรือ <code>resize2fs</code>/<code>xfs_growfs</code>)</li>
+  </ul>
+
+  <h3>2) iSCSI vs Paravirtualized Attachment &amp; Multi-Attach</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Paravirtualized</th><th>iSCSI</th></tr></thead>
+    <tbody>
+      <tr><td><b>ความง่ายในการใช้งาน</b></td><td>Attach แล้วเห็นเป็นดิสก์ทันที (ไม่ต้องรันคำสั่ง <code>iscsiadm</code> ใน OS)</td><td>ต้องรันคำสั่ง Connect iSCSI target บน OS (Console มีสคริปต์ Copy-Paste ให้)</td></tr>
+      <tr><td><b>ประสิทธิภาพ &amp; UHP</b></td><td>ดีสำหรับ 0–20 VPU และใช้งานง่ายกับ Linux/Windows ทั่วไป</td><td>จำเป็นสำหรับ <strong>Ultra High Performance (30–120 VPU)</strong> ด้วย Multipath I/O และ Bare Metal (รุ่นที่ใช้ iSCSI)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Multi-Attach Volumes</strong> — สามารถ Attach Block Volume 1 ลูกเข้ากับ Compute Instances หลายตัวใน AD เดียวกันได้ 2 โหมด:
+      <ul>
+        <li><strong>Read-Only (RO) Shareable</strong> — หลายเครื่องอ่านข้อมูลอ้างอิงชุดเดียวกันได้ทันที</li>
+        <li><strong>Read/Write (RW) Shareable</strong> — <strong>ต้องติดตั้ง Cluster-Aware Filesystem</strong> (เช่น <strong>OCFS2</strong> หรือ <strong>GFS2</strong>) เพื่อจัดการ Distributed Locking ถ้าใช้ ext4/xfs ธรรมดาบน RW Multi-Attach จะเกิด <strong>Data Corruption ทันที!</strong></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3) Backups, Clones, Volume Groups และ Cross-Region Replication</h3>
+  <ul>
+    <li><strong>Backups vs Clones</strong> — <strong>Backup</strong> เก็บแบบ Point-in-time ลง Object Storage (มี Full และ Incremental, ทำ Cross-Region Copy ได้) ใช้กู้ข้าม AD หรือสร้าง Volume ใหม่ใน Region ปลายทาง · <strong>Clone</strong> สร้าง Volume ลูกที่พร้อมใช้งานใน AD เดียวกันแบบทันที (Metadata copy แล้ว Hydrate พื้นหลัง) โดยไม่ต้องรอ Restore</li>
+    <li><strong>Volume Groups</strong> — รวม Boot Volumes และ Block Volumes หลายลูกของแอปเดียวกันมาทำ <strong>Crash-Consistent Backup, Clone หรือ Cross-Region Replication พร้อมกัน</strong> ในจังหวะเวลาเดียวกัน (Atomic point-in-time)</li>
+    <li><strong>Cross-Region Async Replication</strong> — จำลอง Block Volume หรือ Volume Group ไปยัง Region อื่นแบบ Asynchronous ต่อเนื่อง (RPO ระดับ 15–60 นาทีขึ้นกับ Change rate) พร้อมเปิดใช้ Volume ปลายทางเมื่อเกิด DR</li>
+  </ul>
+
+  <h2 id="obj-4-2">4.2 Object Storage — Tiers, Auto-Tiering, Lifecycle, WORM และ PAR</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน Objective 4.2 จบแล้ว
+  </label>
+
+  <h3>1) Architecture &amp; Storage Tiers</h3>
+  <ul>
+    <li><strong>Namespace</strong> — ชื่อระบบระดับบนสุดของ Tenancy (System-generated, Unique ทั่วโลก, เปลี่ยนไม่ได้ และเหมือนกันทุก Region ใน Tenancy) · <strong>Bucket</strong> เป็น Regional Resource (Default = Private) · <strong>Object</strong> ขนาดสูงสุด ≈ <strong>10 TiB</strong> (ไฟล์ขนาดใหญ่ > 100 MiB แนะนำใช้ <strong>Multipart Upload</strong> เพื่อความเร็วและ Retry เฉพาะ Part ที่พลาดได้)</li>
+    <li><strong>Storage Tiers</strong>:
+      <ul>
+        <li><strong>Standard</strong> — Hot data เข้าถึงทันที ไม่เสียค่า Retrieval fee</li>
+        <li><strong>Infrequent Access (IA)</strong> — ข้อมูลที่เก็บ ≥ 31 วัน (มี Minimum retention billing 31 วัน) อ่านได้ทันทีแต่เสียค่า Retrieval fee per GB</li>
+        <li><strong>Archive</strong> — Cold data เก็บยาวที่สุด (Minimum retention billing 90 วัน) อ่านตรงไม่ได้ ต้องสั่ง <strong>Restore</strong> ก่อน (ใช้เวลา Restore สูงสุดหลักชั่วโมง)</li>
+        <li><strong>Auto-Tiering</strong> — ระบบวิเคราะห์ Access Pattern ของ Objects ใน Standard Bucket และย้ายไป/กลับระหว่าง Standard ↔ Infrequent Access ให้อัตโนมัติ (ประหยัดค่าเก็บโดยไม่มี Retrieval fee และไม่ย้ายไป Archive ให้เอง)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2) Data Protection, Compliance และ Secure Access</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟีเจอร์</th><th>หน้าที่และการทำงานจริง</th><th>ใช้เมื่อไหร่ในโจทย์ Architect</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lifecycle Policies</b></td><td>ตั้ง Rule ตามอายุ/Prefix เพื่อย้าย Object ไป IA / Archive หรือ Abort Multipart Upload / ลบ Object อัตโนมัติ</td><td>ลดต้นทุนระยะยาวแบบอัตโนมัติ (เช่น 30 วัน → IA, 180 วัน → Archive, 7 ปี → Delete)</td></tr>
+      <tr><td><b>Object Versioning</b></td><td>เก็บประวัติทุกเวอร์ชันเมื่อถูกทับหรือลบ (สร้าง Version ID ใหม่)</td><td>ป้องกัน Human Error / Accidental Overwrite และเป็น<strong>ข้อกำหนดบังคับก่อนเปิด Bucket Replication</strong></td></tr>
+      <tr><td><b>Cross-Region Replication</b></td><td>สำเนา Object แบบ Async ไปยัง Bucket ปลายทางใน Region เดียวกันหรือข้าม Region</td><td>ทำ Disaster Recovery ของไฟล์ Static/Backups (ต้องเปิด Versioning ทั้งต้นทาง-ปลายทาง)</td></tr>
+      <tr><td><b>Retention Rules (WORM)</b></td><td>Write-Once-Read-Many: ห้ามแก้ไข/ลบ Object จนกว่าจะครบเวลาที่ตั้ง (Time-bound) หรือถาวร (Indefinite) และเมื่อกด <strong>Lock</strong> แล้ว <strong>แม้แต่ Tenancy Admin ก็ลบ/ลดเวลาไม่ได้!</strong></td><td>Compliance กฎหมายการเงิน/การแพทย์ (SEC/HIPAA/PDPA) และป้องกัน Ransomware ลบข้อมูล Backup</td></tr>
+      <tr><td><b>Pre-Authenticated Request (PAR)</b></td><td>สร้าง URL ลายเซ็นชั่วคราวให้บุคคลภายนอก Read / Write / List Object หรือ Prefix โดยไม่ต้องมี OCI Credentials; เพิกถอนได้ทันทีด้วยการ Delete PAR</td><td>ให้ลูกค้า/Partner อัปโหลดหรือดาวน์โหลดไฟล์จาก Private Bucket แบบจำกัดเวลา</td></tr>
+      <tr><td><b>Encryption &amp; Service Gateway</b></td><td>เข้ารหัส AES-256 เสมอ (Oracle-managed หรือ Customer-Managed Keys / CMK ผ่าน OCI Vault); เข้าจาก Private Subnet ผ่าน Service Gateway</td><td>Compliance ที่บังคับควบคุม Master Key rotation เอง (BYOK/CMK) และห้ามทราฟฟิกออกอินเทอร์เน็ต</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-3">4.3 File Storage Service (FSS), Local NVMe และ Data Transfer</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.3"> ทำเครื่องหมายว่าอ่าน Objective 4.3 จบแล้ว
+  </label>
+
+  <h3>1) File Storage Service (FSS) Architecture &amp; Required Ports</h3>
+  <ul>
+    <li><strong>โครงสร้างหลัก</strong>: <strong>File System</strong> (เก็บไฟล์ POSIX + Metadata) → <strong>Export</strong> (กำหนด Export Path และ Export Options) → <strong>Mount Target</strong> (จุดเชื่อมต่อที่มี Private IP ใน Subnet ของ AD หนึ่ง โดย 1 Mount Target แชร์ได้หลาย File Systems และ Client จาก AD อื่นก็ Mount ข้าม AD มาที่ Private IP นี้ได้)</li>
+    <li><strong>Export Options</strong> — กำหนดสิทธิ์ระดับ Network เช่น อนุญาตเฉพาะ CIDR <code>10.0.2.0/24</code> แบบ Read-Write, Root Squash (แปลง UID 0 เป็น nobody เพื่อความปลอดภัย), หรือ Require Privileged Source Port</li>
+    <li><strong>Security List / NSG Ports ที่ต้องเปิด (ออกสอบบ่อยมาก!)</strong> — สำหรับ Client ↔ Mount Target ผ่าน <strong>NFSv3</strong> ต้องเปิด:
+      <ul>
+        <li><strong>Stateful Ingress บน Mount Target NSG/Subnet</strong>: <strong>TCP 111, 2048–2050</strong> และ <strong>UDP 111, 2048</strong> (พอร์ต 111 = RPC Portmapper, 2048 = NFS, 2049–2050 = Mountd/NLM Lock manager)</li>
+        <li><strong>Stateful Egress บน Client Subnet/NSG</strong> (หรือ NSG Rule จาก Client NSG ไป Mount Target NSG): อนุญาต TCP 111, 2048–2050 และ UDP 111, 2048</li>
+      </ul>
+    </li>
+    <li><strong>FSS Snapshots, Cloning &amp; Replication</strong> — รองรับ Read-only Snapshot ในโฟลเดอร์ซ่อน <code>.snapshot/</code>, สร้าง Clone File System ใหม่ได้ทันที และทำ <strong>FSS Cross-AD / Cross-Region Replication</strong> เพื่อทำ DR สำหรับ Shared Filesystem ได้</li>
+    <li><strong>Encryption in Transit</strong> — FSS รองรับการ Mount ผ่าน TLS 1.2+ (In-transit encryption) ด้วย <code>oci-fss-utils</code></li>
+  </ul>
+
+  <h3>2) Storage Decision Matrix (สรุปเลือกใช้บริการเก็บข้อมูล)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ประเภทความต้องการ</th><th>บริการที่เหมาะสม</th><th>เหตุผลทางสถาปัตยกรรม</th></tr></thead>
+    <tbody>
+      <tr><td>OS Disk / Relational Database IOPS สูงมาก (ปรับ VPU ได้)</td><td><strong>Block / Boot Volume</strong></td><td>Low-latency block I/O, Volume Groups ทำ Consistent backup, UHP ถึง 120 VPU</td></tr>
+      <tr><td>Scratch / Cache ความเร็วระดับไมโครวินาที (ทนข้อมูลหายได้)</td><td><strong>Local NVMe (DenseIO)</strong></td><td>ติดบนตัว Host โดยตรง เร็วที่สุด แต่ Ephemeral (ห้ามเก็บข้อมูลที่ไม่มี Replica)</td></tr>
+      <tr><td>Shared POSIX Filesystem (CMS, ERP, Home Dir, OKE RWX PV)</td><td><strong>File Storage Service (FSS)</strong></td><td>NFSv3 รองรับ ReadWriteMany พร้อมกันหลายร้อย-พันเครื่อง มี Snapshot &amp; Replication</td></tr>
+      <tr><td>Unstructured Data, Backup, Data Lake, Static Web, WORM Archive</td><td><strong>Object Storage</strong></td><td>ไม่จำกัดจำนวน, Auto-Tiering, Lifecycle, Versioning, WORM Retention, S3-compatible API</td></tr>
+      <tr><td>ย้ายข้อมูลระดับหลายสิบ TB – Petabyte ที่ Bandwidth ไม่พอ</td><td><strong>Data Transfer Appliance</strong></td><td>ส่งอุปกรณ์เข้ารหัสทางกายภาพให้ Oracle นำเข้า Object Storage (ข้อมูลน้อยกว่านี้ใช้ FastConnect + OCI CLI / Rclone)</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="diagram" role="img" aria-label="แผนภาพการตัดสินใจเลือก OCI Storage และ Cross-Region Replication">
+    <svg viewBox="0 0 720 330" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="310" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">OCI Storage Decision Flowchart &amp; Cross-Region Replication</text>
+
+      <!-- Top decision -->
+      <rect x="230" y="48" width="260" height="36" rx="18" fill="var(--d4-soft)" stroke="var(--d4)" stroke-width="1.5"/>
+      <text x="360" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">รูปแบบการเข้าถึงข้อมูล (Access Pattern)?</text>
+
+      <line x1="290" y1="84" x2="125" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+      <line x1="360" y1="84" x2="360" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+      <line x1="430" y1="84" x2="595" y2="118" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+
+      <!-- Col 1: Block -->
+      <rect x="25" y="118" width="200" height="104" rx="8" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="1.4"/>
+      <text x="125" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Block / Boot Volume</text>
+      <text x="125" y="156" text-anchor="middle" font-size="10.5" fill="currentColor">Raw Block · AD-Specific</text>
+      <text x="125" y="173" text-anchor="middle" font-size="10" fill="currentColor">0–120 VPU (UHP = iSCSI)</text>
+      <text x="125" y="189" text-anchor="middle" font-size="10" fill="currentColor">RW Multi-Attach → OCFS2/GFS2</text>
+      <text x="125" y="207" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--d2)">Volume Group Consistency</text>
+
+      <!-- Col 2: FSS -->
+      <rect x="260" y="118" width="200" height="104" rx="8" fill="var(--d1-soft)" stroke="var(--d1)" stroke-width="1.4"/>
+      <text x="360" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">File Storage (FSS)</text>
+      <text x="360" y="156" text-anchor="middle" font-size="10.5" fill="currentColor">Shared POSIX · NFSv3</text>
+      <text x="360" y="173" text-anchor="middle" font-size="10" fill="currentColor">Mount Target (Private IP)</text>
+      <text x="360" y="189" text-anchor="middle" font-size="10" fill="currentColor">Ports: TCP 111, 2048–2050</text>
+      <text x="360" y="207" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--d1)">UDP 111, 2048 · TLS Transit</text>
+
+      <!-- Col 3: Object -->
+      <rect x="495" y="118" width="200" height="104" rx="8" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="595" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Object Storage</text>
+      <text x="595" y="156" text-anchor="middle" font-size="10.5" fill="currentColor">REST / S3 API · Regional</text>
+      <text x="595" y="173" text-anchor="middle" font-size="10" fill="currentColor">Standard / IA / Archive / Auto</text>
+      <text x="595" y="189" text-anchor="middle" font-size="10" fill="currentColor">WORM Retention · PAR · CMK</text>
+      <text x="595" y="207" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--d3)">Private Access: Service GW</text>
+
+      <!-- Cross-Region Replication Bar -->
+      <line x1="125" y1="222" x2="125" y2="250" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="360" y1="222" x2="360" y2="250" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="595" y1="222" x2="595" y2="250" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+      <rect x="25" y="250" width="670" height="54" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="270" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Cross-Region Asynchronous Replication (DR Region ปลายทาง)</text>
+      <text x="360" y="290" text-anchor="middle" font-size="10.5" fill="currentColor">Block/Volume Group Async Replication · FSS Replication · Object Replication (ต้องเปิด Versioning ทั้ง 2 ฝั่ง)</text>
+    </svg>
+    <figcaption>ทั้ง Block Volume, File Storage และ Object Storage รองรับ Cross-Region Asynchronous Replication เพื่อกู้คืนข้อมูลระดับ Region</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถาม</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>Ultra High Performance (30–120 VPU)</strong> → ต้องใช้ <strong>iSCSI attachment</strong> แบบ Multipath ไม่ใช่ Paravirtualized</li>
+      <li><strong>Multi-Attach แบบ Read/Write บน Block Volume</strong> → ต้องติดตั้ง <strong>Cluster-aware filesystem (เช่น OCFS2 / GFS2)</strong></li>
+      <li><strong>Volume Groups</strong> → ใช้ทำ Backup / Clone / Replication หลาย Volume (เช่น Boot + Data disks) แบบ <strong>Crash-consistent</strong> พร้อมกัน</li>
+      <li><strong>Object Storage WORM Compliance</strong> → <strong>Retention Rule แบบ Locked</strong> (ห้ามแก้ไข/ลบแม้แต่ Root/Admin จนกว่าจะครบกำหนด)</li>
+      <li><strong>Auto-Tiering vs Lifecycle Policy</strong> → Auto-Tiering ย้ายอัตโนมัติเฉพาะ Standard ↔ Infrequent Access (ไม่เสียค่า Retrieval); ถ้าต้องการย้ายไป <strong>Archive</strong> หรือลบอัตโนมัติ ต้องใช้ <strong>Lifecycle Policy</strong></li>
+      <li><strong>File Storage Mount ค้าง/Timeout</strong> → ตรวจ Security List/NSG ต้องเปิด <strong>TCP 111, 2048–2050 และ UDP 111, 2048</strong></li>
+      <li><strong>Bucket Replication ไม่ทำงาน/เปิดไม่ได้</strong> → ลืมเปิด <strong>Object Versioning</strong> บน Source หรือ Destination Bucket (และต้องตั้ง IAM Policy ให้ Service Object Storage อ่าน/เขียนได้)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"Block Volume Multi-Attach RW ใช้ ext4/xfs ปกติได้เลย"</strong> — ผิดมหันต์! ext4/xfs ไม่มี Distributed Lock Manager จะทำลายข้อมูล (Corruption) ทันที ต้องใช้ OCFS2/GFS2 หรือเปลี่ยนสถาปัตยกรรมเป็น FSS (NFSv3)</li>
+      <li><strong>"Auto-Tiering จะย้ายไฟล์เก่าไป Archive Tier ให้อัตโนมัติ"</strong> — ผิด! Auto-Tiering ทำงานเฉพาะ Standard ↔ Infrequent Access เท่านั้น Archive ต้องตั้ง Lifecycle Policy</li>
+      <li><strong>"Retention Rule แบบ Unlocked กันการลบได้ถาวร 100%"</strong> — ผิด! Unlocked rule ยังถูก Admin แก้ไขหรือลบ rule ทิ้งได้ ต้องกด <strong>Lock</strong> (ไม่สามารถปลดล็อกได้) จึงจะครบคุณสมบัติ WORM Compliance</li>
+      <li><strong>"เปิดแค่ TCP 2049 บน Mount Target Subnet ก็ Mount FSS ได้แล้ว"</strong> — ผิด! NFSv3 บน OCI FSS ต้องการทั้ง RPC Portmapper (111 TCP/UDP), NFS (2048 TCP/UDP) และ NLM/Mountd (2049–2050 TCP)</li>
+      <li><strong>"Object Storage Namespace เปลี่ยนชื่อให้ตรงกับชื่อบริษัทได้"</strong> — ผิด! Namespace ถูก System-generated และ Immutable เปลี่ยนไม่ได้</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios — โจทย์สถานการณ์ระดับสถาปนิก</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Multi-Node App + Shared Files + WORM Audit Archive</span><br>
+  ระบบ ERP แบบ Clustered 4 Nodes (กระจายข้าม AD1 และ AD2) ต้องอ่าน-เขียนไฟล์เอกสาร Configuration และรูปภาพเดียวกันพร้อมกันแบบ POSIX Directory จากนั้นทุกสิ้นเดือนต้องเก็บไฟล์ Invoice ลงพื้นที่จัดเก็บราคาประหยัดที่ห้ามใครลบหรือแก้ไขเป็นเวลา 7 ปีตามกฎหมายบัญชี (รวมถึงห้าม Admin ลบด้วย) ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) Shared POSIX ข้าม AD → ใช้ <strong>OCI File Storage (FSS)</strong> สร้าง Mount Target และเปิดพอร์ต TCP 111, 2048–2050 และ UDP 111, 2048 ใน NSG ให้ Compute ทั้ง 4 Nodes Mount (2) ระบบจัดเก็บ 7 ปีห้ามลบ → Export ไฟล์เข้า <strong>Object Storage</strong> ตั้ง <strong>Lifecycle Policy</strong> ย้ายเข้า <strong>Archive Tier</strong> และสร้าง <strong>Time-bound Retention Rule (7 ปี) แล้ว Lock Rule</strong> เพื่อบังคับใช้ WORM ที่แม้แต่ Tenancy Admin ก็ไม่สามารถแก้ไขหรือลบได้</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: High-IOPS Database Migration &amp; DR Replication</span><br>
+  ฐานข้อมูลบน VM ใช้งาน Block Volume 3 ลูก (1 Boot + 2 Data volumes) ที่ต้องการ IOPS สูงมากระดับ 90 VPU และต้องการทำ Disaster Recovery ไปยัง Region สำรอง โดยไฟล์ทั้ง 3 ลูกต้องสอดคล้องกัน ณ จุดเวลาเดียวกัน (Consistent point-in-time) ต้องตั้งค่าอะไรบ้าง?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) 90 VPU อยู่ในช่วง Ultra High Performance (30–120 VPU) → ต้องแนบ Volume แบบ <strong>Multipath-enabled iSCSI</strong> บน Compute Shape ที่มี Network Bandwidth เพียงพอ (2) ต้องให้ Boot และ Data Volumes สอดคล้องกันตอนสำรองข้าม Region → รวมทั้ง 3 Volumes เข้าใน <strong>Volume Group</strong> เดียวกัน แล้วเปิดใช้งาน <strong>Cross-Region Asynchronous Replication</strong> บน Volume Group นั้น</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Block Volume ที่มีค่า Performance 50 VPU (Ultra High Performance) ต้องเชื่อมต่อกับ Compute Instance ด้วย Attachment Type แบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>iSCSI (แบบ Multipath-enabled)</strong> — Paravirtualized ไม่รองรับประสิทธิภาพระดับ Ultra High Performance (30–120 VPU)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากเปิดโหมด Detach Volume Auto-Tune บน Block Volume ที่ตั้งไว้ 20 VPU แล้วทำการ Detach ออก ระบบจะปรับ VPU เป็นเท่าไรเพื่อประหยัดค่าใช้จ่าย?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ปรับลดลงเป็น <strong>0 VPU (Lower Cost)</strong> อัตโนมัติ และจะปรับคืนเป็น 20 VPU ให้อัตโนมัติทันทีเมื่อนำกลับไป Attach ใหม่</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ต้องเปิด Port ใดบ้างใน NSG/Security List ของ Mount Target เพื่อให้ Compute Client เชื่อมต่อ File Storage (NFSv3) ได้สมบูรณ์?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>TCP 111, 2048–2050 และ UDP 111, 2048</strong> (Ingress มายัง Mount Target และ Egress ออกจาก Client)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ก่อนเปิดใช้งาน Cross-Region Replication บน Object Storage Bucket ต้องเปิดฟีเจอร์ใดบนทั้ง Source และ Destination Bucket?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Object Versioning</strong> (และต้องมี IAM Policy อนุญาตให้ Service Object Storage จัดการ Replication ใน Region ปลายทางด้วย)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หลังสั่ง Online Resize ขยายขนาด Block Volume จาก 200 GB เป็น 500 GB บน Console เสร็จแล้ว เหตุใดคำสั่ง <code>df -h</code> ใน Linux ยังเห็น 200 GB?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะต้อง <strong>Rescan/Re-read ขนาด Disk และขยาย Partition/Filesystem ในระดับ OS</strong> ด้วยตนเอง (เช่นใช้ <code>oci-growfs</code> หรือ <code>xfs_growfs</code>/<code>resize2fs</code>)</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/home.htm" target="_blank" rel="noopener">OCI Block Volume Documentation</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm" target="_blank" rel="noopener">Block Volume Performance (VPU &amp; Auto-Tune)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/volumegroups.htm" target="_blank" rel="noopener">Volume Groups &amp; Cross-Region Replication</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/resizingavolume.htm" target="_blank" rel="noopener">Resizing a Volume</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/home.htm" target="_blank" rel="noopener">Object Storage</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingretentionrules.htm" target="_blank" rel="noopener">Retention Rules (WORM)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests.htm" target="_blank" rel="noopener">Pre-Authenticated Requests</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/File/home.htm" target="_blank" rel="noopener">File Storage Service (FSS)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/File/Tasks/configuringVCNsecurityrules.htm" target="_blank" rel="noopener">Configuring VCN Security Rules for File Storage</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/DataTransfer/home.htm" target="_blank" rel="noopener">Data Transfer Service</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-compute-ha.html"><small>ก่อนหน้า</small>← D3 · Compute &amp; HA</a>
+    <a href="d5-database-observability.html" style="text-align:right"><small>ถัดไป</small>D5 · Database &amp; Ops →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

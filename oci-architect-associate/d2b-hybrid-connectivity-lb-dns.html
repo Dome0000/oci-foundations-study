@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2B · Hybrid Connectivity, LB &amp; DNS | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Associate (1Z0-1072-26) Domain 2B: DRG v2 (Route Tables, Import/Export Route Distributions, Hub-and-Spoke, Transit Routing), LPG vs RPC, Site-to-Site VPN (BGP/Static), FastConnect (Private/Public Peering, Redundancy), L7 Flexible Load Balancer vs NLB (Symmetric Hashing), OCI Private DNS (Listening/Forwarding Endpoints), Traffic Management Steering Policies, Flow Logs, VTAP & Network Path Analyzer">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN, Routing &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3" aria-current="page"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations 1Z0-1085-26</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-3">2.3 DRG v2, Transit, Peering, VPN &amp; FastConnect</a></li>
+      <li><a href="#diagram-hybrid-lb">แผนภาพ: DRG v2 Hub-and-Spoke &amp; LB</a></li>
+      <li><a href="#obj-2-4">2.4 L7 LB vs NLB, DNS &amp; Troubleshooting</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> Hybrid Connectivity, LB &amp; DNS</nav>
+<article class="article">
+
+  <h1>Domain 2B: Hybrid Connectivity, Load Balancing &amp; DNS <span class="badge badge-d2">D2 · Part B (30%)</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 80–95 นาที · Objectives 2.3 – 2.4 (ครึ่งหลังของ Domain 2 · 30%) · เน้น DRG v2 Hub-and-Spoke, FastConnect/VPN Redundancy, L7 LB vs NLB, Private DNS Endpoints และ Network Path Analyzer</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญต่อ Architect)</h2>
+  <p>องค์กรจริงไม่ได้รันทุกอย่างใน VCN เดียวบนคลาวด์ — ทราฟฟิกต้องเชื่อม On-Premises, เชื่อมหลาย VCN แบบ Hub-and-Spoke ผ่าน Central Firewall, กระจายโหลดทั้งแบบ Layer 7 และ Layer 4 แบบไม่เสีย Client IP, Resolve ชื่อ Private DNS ข้าม Hybrid Cloud และต้องไล่หาจุดที่ Packet ตายได้อย่างแม่นยำด้วย Flow Logs, VTAP และ Network Path Analyzer</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Architect Analogy)</span><br>
+  <strong>DRG v2 (Dynamic Routing Gateway)</strong> คือชุมทางรถไฟอัจฉริยะที่แต่ละชานชาลา (Attachment) มีตารางเดินรถของตัวเอง (<em>DRG Route Table</em>) และมีจุดตรวจคัดกรองว่าขบวนไหนเข้าได้ (<em>Import Route Distribution</em>) · หากต้องการตรวจสัมภาระทุกขบวนก่อนข้ามไปชานชาลาอื่น คุณสามารถบังคับให้วิ่งแวะชานชาลา <strong>Hub Firewall VCN</strong> ก่อนได้ (<em>Transit / VCN Ingress Routing</em>)!</div>
+
+  <h2 id="obj-2-3">2.3 DRG v2, Transit Routing, Peering, Site-to-Site VPN &amp; FastConnect</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.3"> ทำเครื่องหมายว่าอ่าน objective 2.3 (DRG v2, Hub-and-Spoke, Peering, VPN &amp; FastConnect) จบแล้ว
+  </label>
+
+  <h3>DRG v2 Architecture — Attachments, Route Tables &amp; Distributions</h3>
+  <ul>
+    <li><strong>DRG Attachments (จุดเชื่อมต่อกับ DRG v2)</strong>: 1 DRG เชื่อมต่อได้หลายประเภทพร้อมกัน ได้แก่ <strong>VCN</strong> (สูงสุด 300 VCNs ต่อ DRG และรองรับ <strong>Cross-Tenancy VCN Attachment</strong> ด้วย IAM Policy!), <strong>IPSec Tunnel</strong>, <strong>FastConnect Virtual Circuit</strong>, <strong>Remote Peering Connection (RPC)</strong> และ Loopback</li>
+    <li><strong>DRG Route Tables (1 Attachment = 1 Route Table)</strong>: แต่ละ Attachment ผูกกับ DRG Route Table 1 ตัว เพื่อบอกว่า Packet ที่เข้ามาจาก Attachment นั้นควรส่งต่อไป Attachment ไหน (โดยค่าเริ่มต้น VCN Attachments ใช้ตารางหนึ่ง และ Non-VCN ใช้ตารางหนึ่ง เพื่อให้แยก Segment ได้)</li>
+    <li><strong>Import &amp; Export Route Distributions</strong>:
+      <ul>
+        <li><strong>Import Route Distribution</strong>: กำหนดว่า DRG Route Table จะ <em>เรียนรู้ (Import)</em> Route จาก Attachment ไหนเข้ามาในตารางบ้าง (Match all, Match by attachment type, หรือ Match specific attachment) — หัวใจของการทำ Network Segmentation เช่น ให้ Spoke VCN A เรียนรู้เฉพาะทางไป Hub Firewall แต่ห้ามเรียนรู้ทางไป Spoke VCN B โดยตรง!</li>
+        <li><strong>Export Route Distribution</strong>: กำหนดว่า DRG จะ <em>โฆษณา (Advertise)</em> Route ไหนออกไปทาง BGP (เช่น ประกาศ VCN CIDRs ออกไปให้ On-Premises Router ผ่าน FastConnect/VPN)</li>
+      </ul>
+    </li>
+    <li><strong>Hub-and-Spoke &amp; Transit Routing ผ่าน Firewall/NVA</strong>:
+      <ol>
+        <li>Spoke VCNs ชี้ <code>0.0.0.0/0</code> หรือ <code>10.0.0.0/8</code> → DRG (และ DRG Route Table ของ Spoke ส่งเข้า Hub Firewall VCN Attachment เท่านั้น)</li>
+        <li>บน VCN Attachment ของ <strong>Hub VCN</strong> ติด <strong>VCN Ingress Route Table</strong> เพื่อชี้ทราฟฟิกขาเข้าทุกเส้นไปยัง Private IP (หรือ NLB VIP) ของ Firewall/NVA</li>
+        <li>Firewall ตรวจเสร็จแล้วส่งต่อไป DRG (หรือผ่าน Hub VCN Route Table) ไปยัง Spoke ปลายทาง / On-Premises / IGW / NAT</li>
+      </ol>
+    </li>
+  </ul>
+
+  <h3>Local Peering (LPG) vs Remote Peering (RPC)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อ</th><th>Local Peering Gateway (LPG)</th><th>Remote Peering Connection (RPC via DRG)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ระยะทาง / ขอบเขต</strong></td><td>VCN กับ VCN <strong>ภายใน Region เดียวกัน</strong></td><td>VCN กับ VCN <strong>ข้าม Region</strong> (วิ่งบน Oracle Private Backbone)</td></tr>
+      <tr><td><strong>Cross-Tenancy</strong></td><td>รองรับ (ด้วย IAM Endorse/Admit Policy)</td><td>รองรับ (เชื่อม DRG สองฝั่งข้าม Tenancy ได้)</td></tr>
+      <tr><td><strong>Transitivity</strong></td><td><strong>Non-transitive</strong> (VCN A ↔ LPG ↔ B ↔ LPG ↔ C ไม่ทำให้ A คุย C)</td><td><strong>Non-transitive ระหว่าง RPCs</strong> เว้นแต่ใช้ VCN/DRG Transit Design ที่วาง Route Table บน DRG v2 อย่างถูกต้อง (Spoke ภายใน DRG เดียวกันคุยกันได้ผ่าน DRG Route Table!)</td></tr>
+      <tr><td><strong>CIDR Overlap</strong></td><td>ห้าม CIDR ซ้อนกัน</td><td>ห้าม CIDR ซ้อนกัน</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Site-to-Site VPN (IPSec) vs FastConnect</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติ</th><th>Site-to-Site VPN (IPSec)</th><th>FastConnect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>เส้นทาง &amp; ความเร็ว</strong></td><td>วิ่งผ่าน Public Internet (Encrypted IPSec IKEv1/IKEv2), Throughput สูงสุด ~250–500+ Mbps ต่อ tunnel (ขึ้นกับ CPE/Encryption)</td><td>Dedicated Private Circuit (ไม่ผ่าน Internet): <strong>1, 10, 100, 400 Gbps</strong>, Latency ต่ำและคงที่พร้อม Network SLA</td></tr>
+      <tr><td><strong>Redundancy</strong></td><td>1 IPSec Connection สร้าง <strong>2 Redundant Tunnels</strong> ไปยัง 2 OCI Headends อัตโนมัติ (แนะนำเปิดทั้ง 2 Tunnels เพื่อรองรับ maintenance)</td><td>สร้าง Dual Circuits จาก <strong>2 FastConnect Locations / Virtual Circuits</strong> ต่างกัน + แนะนำใช้ <strong>Site-to-Site VPN เป็น Backup</strong></td></tr>
+      <tr><td><strong>Routing (BGP vs Static)</strong></td><td>รองรับทั้ง <strong>BGP</strong> (Dynamic failover, ECMP active-active) และ <strong>Static Routing</strong> (ต้องระวัง Asymmetric routing บน 2 tunnels)</td><td>ใช้ <strong>BGP</strong> เท่านั้น (Oracle ดูแล BGP Peering สำหรับ Private และ Public Peering)</td></tr>
+      <tr><td><strong>Peering Models</strong></td><td>Private VCN/DRG access</td><td>
+        • <strong>Private Peering</strong>: เชื่อมเข้า Private IP ใน VCN ผ่าน DRG<br>
+        • <strong>Public Peering</strong>: เชื่อมเข้า OCI Public IPs / OSN (เช่น Object Storage) ผ่าน BGP โดยไม่ผ่าน Public Internet (ไม่ต้องใช้ DRG/VCN)
+      </td></tr>
+      <tr><td><strong>Deployment Models</strong></td><td>ผ่าน CPE (Customer-Premises Equipment) บน On-Premises</td><td><strong>Provider</strong> (ผ่าน FastConnect Partner เช่น Equinix, Megaport, Telco) หรือ <strong>Colocation</strong> (Cross-connect ตรงที่ FastConnect POP)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout callout-tip"><span class="callout-title">Best Practice: Redundant Hybrid Connectivity (FastConnect + VPN Backup)</span><br>
+  เมื่อต้องการ Failover จาก FastConnect ไปยัง Site-to-Site VPN แบบอัตโนมัติ ให้เปิด <strong>BGP</strong> ทั้งบน FastConnect และ IPSec VPN และปรับ <strong>BGP AS-Path Prepending</strong> (ฝั่ง On-Premises ให้ VPN มี AS-Path ยาวกว่า) หรือใช้ BGP Local Preference เพื่อให้ทราฟฟิกวิ่งบน FastConnect เป็น Primary และสลับไป VPN ทันทีเมื่อสาย FastConnect ขาด</div>
+
+  <h2 id="diagram-hybrid-lb">แผนภาพ: DRG v2 Hub-and-Spoke, Hybrid Redundancy &amp; Load Balancing</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพ DRG v2 Hub-and-Spoke เชื่อม Dual FastConnect และ Backup VPN พร้อม Firewall NVA, Private DNS Endpoints และ L7 LB / NLB">
+    <svg viewBox="0 0 700 385" width="100%" style="height:auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- On-prem -->
+      <rect x="14" y="120" width="142" height="145" rx="8" fill="#7a6a1f" opacity="0.12" stroke="#7a6a1f" stroke-width="1.6"/>
+      <text x="85" y="144" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">On-Premises</text>
+      <text x="85" y="162" text-anchor="middle" font-size="9.5" fill="currentColor">192.168.0.0/16</text>
+      <rect x="28" y="176" width="114" height="36" rx="5" fill="#7a6a1f" opacity="0.18" stroke="#7a6a1f"/>
+      <text x="85" y="198" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CPE / BGP Router</text>
+      <text x="85" y="232" text-anchor="middle" font-size="9" fill="currentColor">DNS: corp.internal</text>
+      <text x="85" y="248" text-anchor="middle" font-size="9" fill="currentColor">(AS-Path Prepended on VPN)</text>
+
+      <!-- Connections -->
+      <line x1="156" y1="168" x2="226" y2="168" stroke="#0f6f6b" stroke-width="2.2"/>
+      <text x="191" y="160" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f6f6b">FastConnect</text>
+      <line x1="156" y1="216" x2="226" y2="216" stroke="#c74634" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <text x="191" y="234" text-anchor="middle" font-size="9" fill="#c74634">VPN Backup</text>
+
+      <!-- DRG v2 -->
+      <rect x="226" y="95" width="150" height="195" rx="10" fill="#3f5f8a" opacity="0.13" stroke="#3f5f8a" stroke-width="2"/>
+      <text x="301" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">DRG v2</text>
+      <rect x="240" y="130" width="122" height="44" rx="5" fill="#3f5f8a" opacity="0.16" stroke="#3f5f8a"/>
+      <text x="301" y="149" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">DRG Route Tables</text>
+      <text x="301" y="165" text-anchor="middle" font-size="8.5" fill="currentColor">(1 per Attachment)</text>
+      <rect x="240" y="184" width="122" height="44" rx="5" fill="#3f5f8a" opacity="0.16" stroke="#3f5f8a"/>
+      <text x="301" y="203" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Import / Export</text>
+      <text x="301" y="219" text-anchor="middle" font-size="8.5" fill="currentColor">Route Distributions</text>
+      <rect x="240" y="238" width="122" height="36" rx="5" fill="#6b4e8f" opacity="0.16" stroke="#6b4e8f"/>
+      <text x="301" y="255" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">RPC (Cross-Region)</text>
+      <text x="301" y="268" text-anchor="middle" font-size="8.5" fill="currentColor">Oracle Backbone</text>
+
+      <!-- Hub Firewall VCN -->
+      <rect x="415" y="18" width="270" height="118" rx="9" fill="#c74634" opacity="0.1" stroke="#c74634" stroke-width="1.6"/>
+      <text x="550" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Hub Security VCN (10.100.0.0/16)</text>
+      <rect x="430" y="48" width="115" height="44" rx="5" fill="#c74634" opacity="0.16" stroke="#c74634"/>
+      <text x="487" y="66" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">NLB (L3/L4)</text>
+      <text x="487" y="81" text-anchor="middle" font-size="8.5" fill="currentColor">Symmetric Hashing</text>
+      <rect x="556" y="48" width="115" height="44" rx="5" fill="#7a6a1f" opacity="0.18" stroke="#7a6a1f"/>
+      <text x="613" y="66" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Firewall / NVA</text>
+      <text x="613" y="81" text-anchor="middle" font-size="8.5" fill="currentColor">VCN Ingress Route</text>
+      <text x="550" y="114" text-anchor="middle" font-size="9" fill="currentColor">Private DNS: Listening &amp; Forwarding Endpoints</text>
+
+      <!-- Spoke VCN A -->
+      <rect x="415" y="150" width="270" height="106" rx="9" fill="#0f6f6b" opacity="0.1" stroke="#0f6f6b" stroke-width="1.6"/>
+      <text x="550" y="170" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Spoke VCN A · Web/App (10.1.0.0/16)</text>
+      <rect x="430" y="182" width="115" height="44" rx="5" fill="#0f6f6b" opacity="0.16" stroke="#0f6f6b"/>
+      <text x="487" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">L7 Flexible LB</text>
+      <text x="487" y="215" text-anchor="middle" font-size="8.5" fill="currentColor">Path Route / End-to-End TLS</text>
+      <rect x="556" y="182" width="115" height="44" rx="5" fill="#0f6f6b" opacity="0.16" stroke="#0f6f6b"/>
+      <text x="613" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">App / OKE Tier</text>
+      <text x="613" y="215" text-anchor="middle" font-size="8.5" fill="currentColor">Flow Logs + VTAP</text>
+      <text x="550" y="244" text-anchor="middle" font-size="9" fill="currentColor">Import Dist: เรียนรู้ Route จาก Hub VCN เท่านั้น</text>
+
+      <!-- Spoke VCN B -->
+      <rect x="415" y="270" width="270" height="72" rx="9" fill="#3f5f8a" opacity="0.1" stroke="#3f5f8a" stroke-width="1.6"/>
+      <text x="550" y="290" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Spoke VCN B · Shared DB (10.2.0.0/16)</text>
+      <text x="550" y="310" text-anchor="middle" font-size="9.5" fill="currentColor">Cross-Tenancy VCN Attachment Supported</text>
+      <text x="550" y="327" text-anchor="middle" font-size="9" fill="currentColor">Traffic A ↔ B บังคับวิ่งวนผ่าน Hub Firewall VCN</text>
+
+      <!-- DRG <-> VCN arrows -->
+      <line x1="376" y1="130" x2="415" y2="85" stroke="#c74634" stroke-width="1.8"/>
+      <line x1="376" y1="190" x2="415" y2="195" stroke="#0f6f6b" stroke-width="1.8"/>
+      <line x1="376" y1="245" x2="415" y2="295" stroke="#3f5f8a" stroke-width="1.8"/>
+
+      <text x="350" y="370" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">ตรวจสอบปลายทางล่วงหน้าแบบ Dry-Run ด้วย Network Path Analyzer (NPA) · ตรวจสอบ Traffic จริงด้วย Flow Logs / VTAP</text>
+    </svg>
+    <figcaption>สถาปัตยกรรม Hub-and-Spoke บน DRG v2 พร้อม Redundant FastConnect + BGP VPN Backup และ Central Firewall Transit Routing</figcaption>
+  </figure>
+
+  <h2 id="obj-2-4">2.4 Load Balancing (L7 vs NLB), OCI DNS &amp; Network Troubleshooting</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.4"> ทำเครื่องหมายว่าอ่าน objective 2.4 (L7 Flexible LB vs NLB, Private DNS, Traffic Management &amp; Troubleshooting) จบแล้ว
+  </label>
+
+  <h3>Flexible L7 Load Balancer vs Network Load Balancer (L3/L4)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>คุณสมบัติ</th><th>Flexible Load Balancer (L7)</th><th>Network Load Balancer (NLB, L3/L4)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Shape / Scaling</strong></td><td>กำหนด Dynamic Min/Max Bandwidth <strong>10 Mbps – 8,000 Mbps</strong> (เลือก Public หรือ Private)</td><td>ไม่ต้องระบุ Shape / Bandwidth ล่วงหน้า (Ultra-low latency, High throughput)</td></tr>
+      <tr><td><strong>Protocols</strong></td><td>HTTP, HTTPS, HTTP/2, WebSocket, gRPC, TCP</td><td><strong>TCP, UDP, ICMP</strong> (Non-HTTP workloads, VoIP, Gaming, DNS, Firewalls)</td></tr>
+      <tr><td><strong>Client Source IP Preservation</strong></td><td>เปลี่ยน Source IP เป็นของ LB และส่ง Client IP เดิมผ่าน Header <strong><code>X-Forwarded-For</code></strong> (ต้องแก้แอปให้อ่าน Header)</td><td><strong>Transparent — รักษา Client Source IP &amp; Port จริงโดยกำเนิด (Native)</strong> เหมาะกับ Compliance/Audit ที่ Backend ต้องเห็น IP จริง</td></tr>
+      <tr><td><strong>SSL / TLS Options</strong></td><td>
+        • <strong>SSL Termination</strong>: Decrypt ที่ LB → HTTP ไป Backend<br>
+        • <strong>End-to-End SSL</strong>: Decrypt ที่ LB แล้ว Re-encrypt ใหม่ไป Backend (ทำ Path routing + Security inspection ได้)<br>
+        • <strong>SSL Tunneling</strong>: TCP Passthrough ไม่ Decrypt ที่ LB (ทำ Path routing/Rule sets ไม่ได้)
+      </td><td>ไม่ทำ SSL Termination (ส่งผ่าน Packet TLS ตรงไปที่ Backend เสมอ)</td></tr>
+      <tr><td><strong>Routing &amp; Control</strong></td><td><strong>Backend Sets</strong>, <strong>Path Route Sets</strong> (<code>/api/*</code>), <strong>Rule Sets</strong> (HTTP→HTTPS redirect, Header rewrite, Access control), <strong>Session Persistence</strong> (LB/App Cookie), WAF integration</td><td>Load balancing policy: 5-Tuple, 3-Tuple, 2-Tuple (IP Hash) และ <strong>Symmetric Hashing</strong> (บังคับให้ Request และ Response วิ่งเข้า Firewall/NVA เครื่องเดียวกัน!)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>OCI DNS (Public vs Private Views/Zones) &amp; Traffic Management</h3>
+  <ul>
+    <li><strong>VCN Default DNS</strong>: ชื่อ <code>&lt;hostname&gt;.&lt;subnet&gt;.&lt;vcn&gt;.oraclevcn.com</code> Resolve อัตโนมัติภายใน VCN (ข้าม VCN ไม่ได้หากไม่สร้าง Private Resolver!)</li>
+    <li><strong>Private DNS Views &amp; Zones</strong>: สร้าง Private Zone (เช่น <code>app.corp.local</code>) ใส่ใน Custom Private View แล้วผูกกับ <strong>Private Resolver</strong> ของ VCN — หากมีหลาย VCN สามารถแชร์ View เดียวกันให้ Resolve ชื่อข้าม VCN ผ่าน DRG/LPG ได้</li>
+    <li><strong>Hybrid DNS Endpoints (ทิศทางสำคัญมาก!)</strong>:
+      <ul>
+        <li><strong>Listening Endpoint</strong>: สร้าง IP ใน VCN Private Resolver เพื่อ <em>รับ DNS Query จาก On-Premises</em> (หรือ VCN อื่น) ให้เข้ามาถามหาชื่อ Cloud Resources ใน OCI</li>
+        <li><strong>Forwarding Endpoint</strong>: ส่งต่อ DNS Query จาก OCI <em>ออกไปถาม DNS Server ที่ On-Premises</em> (เช่น Domain Controller บน <code>192.168.10.5</code> สำหรับโซน <code>corp.internal</code>)</li>
+      </ul>
+    </li>
+    <li><strong>Traffic Management Steering Policies (Global DNS Routing)</strong>:
+      <ul>
+        <li><strong>Failover</strong>: ส่งไป Primary; ถ้า Health Check ตก สลับไป Secondary อัตโนมัติ (Active-Passive DR)</li>
+        <li><strong>Load Balancer</strong>: แบ่งสัดส่วนทราฟฟิกตาม Weight (เช่น 70% Region A / 30% Region B)</li>
+        <li><strong>Geolocation</strong>: ส่งผู้ใช้ไปยัง Region ที่ใกล้ที่สุดตามทวีป/ประเทศ (Data Residency / Latency)</li>
+        <li><strong>ASN / IP Prefix Steering</strong>: ส่งทราฟฟิกตาม ISP Autonomous System Number หรือ CIDR ของผู้เรียก</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Network Troubleshooting: Flow Logs, VTAP &amp; Network Path Analyzer</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ</th><th>เก็บ/วิเคราะห์อะไร</th><th>ใช้แก้ปัญหาแบบใด</th></tr></thead>
+    <tbody>
+      <tr><td><strong>VCN Flow Logs</strong></td><td>Metadata (5-Tuple: Src/Dst IP, Port, Protocol, Bytes, <strong>ACCEPT/REJECT</strong>) <em>ไม่เก็บ Payload</em></td><td>ตรวจว่า Security List / NSG ฝั่งไหนเป็นคน Drop Packet (ระบุได้ระดับ Subnet หรือ VNIC; กรองด้วย <strong>Capture Filters</strong>)</td></tr>
+      <tr><td><strong>VTAP (Virtual Test Access Point)</strong></td><td>Mirror <strong>Full Packet (รวม Payload)</strong> จาก Source VNIC ส่งไป Target NLB</td><td>ทำ Deep Packet Inspection (IDS/Sniffer/Wireshark) แบบ Out-of-band โดยไม่หน่วงทราฟฟิก Production</td></tr>
+      <tr><td><strong>Network Path Analyzer (NPA)</strong></td><td><strong>Dry-run Simulation</strong> วิเคราะห์ Configuration Path (Route Tables, Gateways, DRG, SL, NSG)</td><td>หาสาเหตุ "ทำไม Instance A ติดต่อ DB B / On-Prem ไม่ได้" ได้ทันทีโดยไม่ต้องส่งทราฟฟิกจริงหรือเปิด Agent ใน OS!</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบระดับ Architect ชอบวัดประเด็นเหล่านี้</span>
+    <ul>
+      <li>"Connect <strong>50 VCNs</strong> in Hub-and-Spoke with central firewall inspection" → <strong>DRG v2</strong> + <strong>VCN Ingress Route Table</strong> + <strong>DRG Route Tables / Import Route Distributions</strong></li>
+      <li>"Connect to <strong>Object Storage privately from On-Premises</strong> over FastConnect without traversing VCN" → <strong>FastConnect Public Peering</strong> (ไม่ต้องผ่าน DRG!)</li>
+      <li>"Preserve <strong>client's original source IP</strong> without modifying application to read X-Forwarded-For" → <strong>Network Load Balancer (NLB)</strong></li>
+      <li>"Load balance across <strong>active-active Firewall NVAs</strong> so return flow hits the same firewall" → <strong>NLB + Symmetric Hashing</strong></li>
+      <li>"On-premises users need to resolve OCI <code>oraclevcn.com</code> private names" → Private Resolver + <strong>Listening Endpoint</strong> (ฝั่ง OCI) และ Conditional Forwarder บน On-Premises</li>
+      <li>"OCI VMs need to resolve <code>corp.internal</code> hosted on On-Premises AD DNS" → Private Resolver + <strong>Forwarding Endpoint</strong></li>
+      <li>"Check which Security Rule or missing Route blocks traffic <strong>without capturing packets</strong>" → <strong>Network Path Analyzer (NPA)</strong></li>
+      <li>"Inspect actual <strong>packet payloads</strong> for security forensics without impacting latency" → <strong>VTAP</strong> + Target NLB</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "Listening vs Forwarding Endpoint"</strong>: จำสลับกันไม่ได้! On-prem ถาม OCI → <strong>Listening</strong> Endpoint บน OCI (รับฟังคำถามจากข้างนอก); OCI ถาม On-prem → <strong>Forwarding</strong> Endpoint บน OCI (ส่งคำถามออกไปข้างนอก)</li>
+      <li><strong>กับดัก "L7 LB + SSL Tunneling แต่จะทำ Path Routing (/api)"</strong>: ทำไม่ได้! SSL Tunneling ไม่ Decrypt TLS จึงมองไม่เห็น HTTP Path หรือ Header — ถ้าต้องการ Inspect Path แต่ยังต้อง Encrypt ไปถึง Backend ต้องเลือก <strong>End-to-End SSL</strong></li>
+      <li><strong>กับดัก "VPN 2 Tunnels + Static Routing แล้วเจอ Asymmetric Routing"</strong>: ถ้า On-Premises ใช้ Static Routing ส่งออก Tunnel 1 แต่ OCI ส่งกลับ Tunnel 2 จะโดน Stateful Firewall บน CPE Drop — แนวทางแก้คือใช้ <strong>BGP</strong> (หรือตั้ง Active/Passive CPE)</li>
+      <li><strong>กับดัก "VCN Flow Logs เก็บ Packet Payload"</strong>: ผิด! Flow Logs เก็บเฉพาะ <em>Metadata</em> (Header 5-tuple + Action ACCEPT/REJECT); ถ้าต้องการ <em>Payload</em> ต้องใช้ <strong>VTAP</strong></li>
+      <li><strong>กับดัก "FastConnect Private Peering เข้าถึง Object Storage ตรงๆ โดยไม่มี Gateway"</strong>: Private Peering วิ่งเข้า DRG → VCN เท่านั้น ถ้าจะเข้า Object Storage ผ่าน Private Peering ต้องให้ทราฟฟิกเข้า VCN แล้วออก <strong>Service Gateway</strong> (หรือใช้ <strong>FastConnect Public Peering</strong> ตรงเข้า OSN)</li>
+      <li><strong>กับดัก "LPG รองรับ Transitive Routing"</strong>: ไม่! VCN A ↔ LPG ↔ B ↔ LPG ↔ C ไม่สามารถส่งข้ามกันได้; หากต้องการ Hub-and-Spoke Transit ให้ใช้ <strong>DRG v2</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Hub-and-Spoke DRG v2 + Hybrid DNS + Redundant FastConnect</span><br>
+  องค์กรมี 10 Spoke VCNs ใน Region <code>ap-singapore-1</code> และ Data Center ในกรุงเทพฯ ต้องการให้ Spoke ทุกตัวสื่อสารกับ On-Premises และข้าม Spoke ด้วยกันโดย <strong>บังคับให้ทราฟฟิกทั้งหมดผ่าน Palo Alto Firewall Cluster ใน Hub VCN</strong>, ต้องมี Link สำรองอัตโนมัติถ้า FastConnect ดับ, และให้ On-Premises สามารถ Resolve ชื่อ <code>db.prod.oraclevcn.com</code> ได้ — ออกแบบอย่างไร?<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) <strong>Connectivity &amp; Backup:</strong> ตั้ง <strong>FastConnect (Private Peering)</strong> + <strong>Site-to-Site VPN</strong> เป็น Backup เข้า <strong>DRG v2</strong> เดียวกัน ใช้ <strong>BGP</strong> และตั้ง AS-Path Prepending ให้ FastConnect ชนะเสมอ.<br>
+  2) <strong>Transit Inspection:</strong> สร้าง 2 DRG Route Tables — ตารางสำหรับ Spoke &amp; FastConnect/VPN ให้อนุญาต Import Route เฉพาะจาก <strong>Hub VCN Attachment</strong> เท่านั้น; ตารางสำหรับ Hub VCN ให้ Import Route จากทุก Spoke และ On-Premises. ติด <strong>VCN Ingress Route Table</strong> บน DRG attachment ของ Hub VCN ส่งเข้า <strong>NLB (เปิด Symmetric Hashing)</strong> หน้า Palo Alto Cluster.<br>
+  3) <strong>Hybrid DNS:</strong> สร้าง <strong>Listening Endpoint</strong> ใน Hub VCN Private Resolver, ผูก Private Views ของ Spoke VCNs เข้าด้วยกัน และตั้ง Conditional Forwarder ที่ On-Premises DNS ชี้ไป IP ของ Listening Endpoint.</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: High-Throughput Legacy TCP App + Global Multi-Region Failover</span><br>
+  แอปการเงินรันบนโปรโตคอล TCP เฉพาะทาง (ไม่ใช่ HTTP) และกฎหมายกำหนดให้ Backend Server ต้องบันทึก <strong>IP ต้นทางจริงของลูกค้า</strong> ใน Log ของ OS เอง (แก้โค้ดให้อ่าน Header ไม่ได้) และหาก Region <code>ap-singapore-1</code> ล่มทั้ง Region ให้ผู้ใช้ถูกสลับไป <code>ap-tokyo-1</code> อัตโนมัติ พร้อมตรวจสอบปัญหา Latency/Packet Drop โดยไม่กระทบประสิทธิภาพ — ใช้อะไรบ้าง?<br>
+  <strong>วิธีคิดแบบ Architect:</strong><br>
+  1) <strong>Load Balancing:</strong> ใช้ <strong>Network Load Balancer (NLB, L3/L4)</strong> ทั้ง 2 Region เพราะรองรับ TCP และ <strong>Preserve Client Source IP โดยกำเนิด</strong> (L7 LB จะเปลี่ยนเป็น IP ของ LB).<br>
+  2) <strong>Global Failover:</strong> ใช้ <strong>OCI DNS Traffic Management Steering Policy แบบ Failover</strong> คู่กับ OCI Health Checks ชี้ Primary ไป NLB Singapore และ Secondary ไป NLB Tokyo.<br>
+  3) <strong>Troubleshooting &amp; Forensics:</strong> ใช้ <strong>Network Path Analyzer</strong> ตรวจเส้นทาง Route/NSG ก่อน Go-live และใช้ <strong>VTAP</strong> Mirror packet ไปยัง Packet Analyzer NLB เพื่อตรวจ Latency โดยไม่แทรก Inline proxy.</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ในสถาปัตยกรรม Hub-and-Spoke บน DRG v2 กลไกใดที่ใช้ควบคุมไม่ให้ Spoke A ส่ง Packet ข้ามไปยัง Spoke B โดยตรง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">กำหนด <strong>DRG Route Table</strong> แยกให้ Spoke Attachments และตั้ง <strong>Import Route Distribution</strong> ให้รับ Route เฉพาะจาก Hub Firewall VCN Attachment เท่านั้น (ไม่อนุญาต Import จาก Spoke อื่น)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากต้องการให้ On-Premises เข้าถึง Object Storage แบบ Private โดยไม่ผ่านอินเทอร์เน็ตและไม่ต้องผ่าน VCN ควรใช้ FastConnect Peering แบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>FastConnect Public Peering</strong> ซึ่งโฆษณา Public IP ของ Oracle Services Network (OSN) ผ่าน BGP บนวงจรส่วนตัวโดยตรง (ไม่ต้องสร้าง DRG หรือ Service Gateway)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ต่างกันอย่างไรระหว่าง SSL Termination, End-to-End SSL และ SSL Tunneling บน L7 Load Balancer?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Termination</strong> ถอดรหัสที่ LB แล้วส่ง HTTP ไป Backend; <strong>End-to-End SSL</strong> ถอดรหัสที่ LB แล้วเข้ารหัสใหม่ไป Backend (ยังทำ Path Routing/Rule Sets ได้); <strong>SSL Tunneling</strong> ส่งผ่าน TCP ดิบไม่ถอดรหัสที่ LB (ทำ L7 Path Routing ไม่ได้)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อแอปใน OCI ต้องการ Resolve ชื่อ <code>erp.internal.corp</code> ซึ่ง DNS Server อยู่ที่ On-Premises ต้องสร้าง Endpoint ชนิดใดบน OCI VCN Private Resolver?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">สร้าง <strong>Forwarding Endpoint</strong> พร้อม Rule สำหรับโดเมน <code>internal.corp</code> ชี้ไปยัง IP ของ On-Premises DNS Server ผ่าน DRG</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. ถ้าอยากรู้ว่า Security List/NSG ข้อไหน Drop packet (โดยไม่ดู Payload) เทียบกับการวิเคราะห์เส้นทางแบบ Dry-run และ Mirror Payload ควรเลือกเครื่องมือใดตามลำดับ?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ดู Accept/Reject metadata → <strong>VCN Flow Logs</strong> · วิเคราะห์ config path แบบ Dry-run → <strong>Network Path Analyzer (NPA)</strong> · Mirror packet payload จริง → <strong>VTAP</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingDRGs.htm" target="_blank" rel="noopener">Dynamic Routing Gateways (DRG v2, Route Tables &amp; Distributions)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/settingupvirtualappliances.htm" target="_blank" rel="noopener">Transit Routing &amp; Virtual Appliances</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/VCNpeering.htm" target="_blank" rel="noopener">Local &amp; Remote VCN Peering</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/fastconnect.htm" target="_blank" rel="noopener">FastConnect</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/site-to-site-vpn.htm" target="_blank" rel="noopener">Site-to-Site VPN</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Balance/home.htm" target="_blank" rel="noopener">Flexible Load Balancer (L7)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/NetworkLoadBalancer/home.htm" target="_blank" rel="noopener">Network Load Balancer (L3/L4)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/DNS/home.htm" target="_blank" rel="noopener">OCI DNS (Private DNS &amp; Traffic Management)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/vtap.htm" target="_blank" rel="noopener">VTAP</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/NetworkPathAnalyzer/home.htm" target="_blank" rel="noopener">Network Path Analyzer</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2a-vcn-routing-security.html"><small>ก่อนหน้า</small>← D2A · VCN, Routing &amp; Security</a>
+    <a href="d3-compute-ha.html" style="text-align:right"><small>ถัดไป</small>D3 · Compute &amp; High Availability →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบ limits และ BGP/DRG specifications กับเอกสารทางการก่อนสอบ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

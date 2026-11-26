@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet — อ่านคืนก่อนสอบ 1Z0-1072-26 | OCI Architect Study</title>
+<meta name="description" content="สรุป 2 คอลัมน์พิมพ์ A4 ก่อนสอบ OCI Architect Associate (1Z0-1072-26): ตัวเลข VPU/NFS/CIDR/FD/DRG v2, Gateway & Routing, Compute/OKE, Storage, Database HA/DR RTO/RPO, IAM Policy และคำสัญญาณโจทย์">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cheat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.1rem; }
+  @media (max-width: 768px) { .cheat-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cheat-block { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-s); padding: .5rem .65rem; background: var(--surface); break-inside: avoid; font-size: .85rem; }
+  .cheat-block h3 { margin: .1rem 0 .35rem; font-size: .9rem; border-bottom: 2px solid var(--border-strong); padding-bottom: .15rem; }
+  .cheat-block ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+  .cheat-block li { margin: .16rem 0; }
+  .cheat-block pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: auto; }
+  .cheat-block table { font-size: .77rem; width: 100%; }
+  .cheat-block th, .cheat-block td { overflow-wrap: anywhere; word-break: break-word; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    .cheat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+    .cheat-block { min-width: 0; overflow: visible; font-size: 8pt; padding: .28rem .4rem; border-color: #999; }
+    .cheat-block h3 { font-size: 8.8pt; }
+    .cheat-block table { font-size: 7.4pt; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress no-print" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar no-print">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar no-print" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html" aria-current="page">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb no-print" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › Cheatsheet</nav>
+<article class="article" style="max-width:none">
+
+  <h1>Architect Cheatsheet — สรุปก่อนสอบ 1Z0-1072-26 <span class="badge badge-d2">พิมพ์ A4 ได้</span></h1>
+  <div class="no-print" style="margin-bottom:.75rem"><button class="btn btn-primary" onclick="window.print()" type="button">พิมพ์หน้านี้ (Print A4)</button> <span style="font-size:.85rem;color:var(--muted)">กด Ctrl+P แล้วเลือกกระดาษ A4 · Portrait · เปิด "Background graphics" เพื่อให้แถบสีโดเมนติดมาด้วย</span></div>
+
+  <div class="cheat-grid">
+
+    <section class="cheat-block">
+      <h3>1. ตัวเลขสำคัญต้องจำ (Key Numbers)</h3>
+      <ul>
+        <li><strong>Exam</strong>: 50 ข้อ · 90 นาที · ผ่าน <strong>68%</strong> · 5 Domains (D1 15% / D2 30% / D3 20% / D4 20% / D5 15%)</li>
+        <li><strong>Fault Domains / Compartments</strong>: <strong>3 FDs</strong> ต่อ 1 AD · Compartment ซ้อนได้ลึกสุด <strong>6 ระดับ</strong></li>
+        <li><strong>CIDR &amp; Ports</strong>: VCN IPv4 <strong>/16–/30</strong> · IPv6 VCN <strong>/56</strong> / Subnet <strong>/64</strong> · Ephemeral ports <strong>1024–65535</strong></li>
+        <li><strong>OCI Reserve IPs ต่อ Subnet</strong>: จอง <strong>3 IPs</strong> แรก/ท้าย (.0 network, .1 default GW, broadcast)</li>
+        <li><strong>OCPU</strong>: x86 = <strong>2 vCPU</strong> · Ampere A1 = <strong>1 vCPU</strong> (Arm ไม่รองรับ Windows)</li>
+        <li><strong>Block Volume VPU</strong>: <strong>0</strong> (Lower Cost) · <strong>10</strong> (Balanced) · <strong>20</strong> (Higher) · <strong>30–120</strong> (UHP — ต้องใช้ iSCSI)</li>
+        <li><strong>FSS (NFSv3) Ports</strong>: <strong>TCP 111, 2048–2050</strong> และ <strong>UDP 111, 2048</strong></li>
+        <li><strong>L7 Flexible LB</strong>: <strong>10–8000 Mbps</strong> · Object max ≈ <strong>10 TiB</strong> · Autoscaling Cooldown ≥ <strong>300s</strong></li>
+        <li><strong>DRG v2</strong>: Transit hub ต่อ VCN, IPSec, FastConnect, RPC และ Cross-Tenancy VCN</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>2. Gateway, Routing, LB &amp; DNS Matrix</h3>
+      <table>
+        <thead><tr><th>โจทย์ / เส้นทาง</th><th>องค์ประกอบที่ใช้</th></tr></thead>
+        <tbody>
+          <tr><td>Public subnet ↔ Internet</td><td><strong>IGW</strong> (0.0.0.0/0 → IGW) + Public IP</td></tr>
+          <tr><td>Private subnet → Internet (Outbound-only)</td><td><strong>NAT Gateway</strong> (บล็อก Inbound จากเน็ต)</td></tr>
+          <tr><td>Private subnet → Object Storage / OCI Services</td><td><strong>Service Gateway</strong> (All Services in Region OSN)</td></tr>
+          <tr><td>2 VCN ใน Region เดียวกัน (CIDR ไม่ซ้อน)</td><td><strong>LPG</strong> (Local Peering Gateway — Non-transitive)</td></tr>
+          <tr><td>Hub-and-Spoke / Firewall Transit / On-prem / ข้าม Region</td><td><strong>DRG v2</strong> (Import/Export Route Distributions + RPC + IPSec/FastConnect)</td></tr>
+          <tr><td>VNIC-level firewall + อ้างอิง NSG อื่นได้</td><td><strong>NSG</strong> (ต่างจาก Security List ที่ผูกระดับ Subnet)</td></tr>
+          <tr><td>Stateless rules (เช่น High-conn LB)</td><td>ต้องเปิด <strong>Ingress + Egress</strong> เองทั้งคู่ (รวม Ephemeral 1024–65535)</td></tr>
+          <tr><td>L7 HTTP/HTTPS/gRPC, Path routing, SSL Termination</td><td><strong>Flexible Load Balancer</strong> (ใส่ X-Forwarded-For)</td></tr>
+          <tr><td>L3/L4 TCP/UDP/ICMP, Ultra-low latency, Preserve client IP</td><td><strong>Network Load Balancer (NLB)</strong></td></tr>
+          <tr><td>Hybrid DNS (On-prem ↔ VCN)</td><td><strong>OCI Private DNS Resolver</strong> (Listening + Forwarding Endpoints)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>3. Compute, HA &amp; Cloud Native Matrix</h3>
+      <table>
+        <thead><tr><th>บริการ / ฟีเจอร์</th><th>จุดตัดสินใจสำคัญ (Architect Level)</th></tr></thead>
+        <tbody>
+          <tr><td><b>VM (Flex) vs BM vs DVH</b></td><td>Flex = ปรับ OCPU/RAM แยก (BW สเกลตาม OCPU) · BM = Physical 100% (เปลี่ยน Shape ไม่ได้) · <strong>DVH</strong> = Single-tenant hardware รันหลาย VM (BYOL/Compliance)</td></tr>
+          <tr><td><b>Capacity Types</b></td><td><strong>Capacity Reservation</strong> = การันตี Scale/DR · <strong>Preemptible</strong> = ถูก ~50% ไม่มี SLA (Batch) · <strong>Burstable</strong> = Baseline + Burst</td></tr>
+          <tr><td><b>DenseIO (Local NVMe)</b></td><td>IOPS สูงมากแต่ <strong>Ephemeral</strong> + <strong>ไม่รองรับ Live Migration</strong></td></tr>
+          <tr><td><b>Images &amp; Launch Mode</b></td><td>Boot Vol = AD-specific · Custom Image = Regional · <strong>Paravirtualized</strong> (เร็ว) vs <strong>Emulated</strong> (Legacy OS ไม่มี VirtIO)</td></tr>
+          <tr><td><b>Instance Pool HA</b></td><td>Regional Subnet + กระจายข้าม 3 FDs (Single-AD) หรือ 3 ADs (Multi-AD) + Metric/Schedule Autoscaling</td></tr>
+          <tr><td><b>OKE Nodes</b></td><td><strong>Managed</strong> (Oracle แพตช์ node) · <strong>Virtual</strong> (Serverless pods ไม่เห็น VM) · <strong>Self-Managed</strong> (Custom kernel/image)</td></tr>
+          <tr><td><b>Container Instances / Functions</b></td><td><strong>Container Instances</strong> = รัน container เดี่ยวไม่ต้องมี K8s · <strong>Functions + API GW</strong> = Event-driven, Scale to zero</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>4. Storage Decision Matrix</h3>
+      <table>
+        <thead><tr><th>บริการ</th><th>Key Architect Features &amp; Gotchas</th></tr></thead>
+        <tbody>
+          <tr><td><b>Block / Boot Volume</b></td><td>AD-specific · 0–120 VPU · <strong>Auto-Tune</strong> (Perf-based &amp; Detached→0 VPU) · Online Resize (ต้องขยายใน OS ด้วย) · Multi-Attach RW ต้องใช้ <strong>OCFS2/GFS2</strong> · <strong>Volume Group</strong> = Crash-consistent multi-volume backup/replication</td></tr>
+          <tr><td><b>Object Storage</b></td><td>Regional · Namespace system-generated/immutable · <strong>Auto-Tiering</strong> (Standard ↔ IA อัตโนมัติ, ไม่ย้ายไป Archive) · <strong>Lifecycle</strong> (→ IA → Archive → Delete) · <strong>Replication</strong> (ต้องเปิด Versioning ทั้ง 2 ฝั่ง) · <strong>Locked Retention Rule</strong> = WORM ห้าม Admin ลบ · <strong>PAR</strong> = URL ชั่วคราว</td></tr>
+          <tr><td><b>File Storage (FSS)</b></td><td>Shared POSIX NFSv3 · Mount Target (Private IP, ข้าม AD ได้) · Export Options (CIDR, Root Squash) · Ports <strong>TCP 111, 2048–2050 &amp; UDP 111, 2048</strong> · Snapshots &amp; Cross-Region Replication</td></tr>
+          <tr><td><b>Data Transfer</b></td><td>ระดับ PB + เน็ตไม่ไหว → <strong>Data Transfer Appliance</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>5. Database, HA/DR (RTO/RPO) &amp; Observability</h3>
+      <ul>
+        <li><strong>Autonomous DB</strong>: Serverless (Auto-scale 3x, Shared Exadata) vs <strong>Dedicated</strong> (ควบคุม Maintenance window + Isolation); Workloads: <strong>ATP</strong> (OLTP), <strong>ADW</strong> (DWH), <strong>AJD</strong> (JSON), <strong>APEX</strong></li>
+        <li><strong>Base DB / Exadata / HeatWave / NoSQL</strong>: Base DB = เข้า SSH/SYSDBA ได้ (EE-Extreme สำหรับ RAC) · Exadata = Smart Scan/RoCE · <strong>MySQL HeatWave</strong> = OLTP + In-Memory Analytics ไม่ต้อง ETL · NoSQL = Single-digit ms</li>
+        <li><strong>RAC vs Data Guard</strong>: RAC = Active-Active Node HA (RPO=0, ไม่กัน AD/Region ล่ม) · <strong>Data Guard</strong> = Physical Standby Mounted (อ่านไม่ได้) · <strong>Active Data Guard</strong> = Standby เปิด <strong>Read-Only</strong> (Offload Reporting)</li>
+        <li><strong>DG Modes &amp; Roles</strong>: <strong>SYNC</strong> = RPO 0 (Intra-region) · <strong>ASYNC</strong> = Cross-Region (Near-zero RPO) · <strong>Switchover</strong> = Planned (No loss) · <strong>Failover</strong> = Emergency · <strong>Full Stack DR</strong> = Orchestrate ทั้ง Stack + DNS</li>
+        <li><strong>Observability</strong>: <strong>Monitoring (MQL + Alarms)</strong> · <strong>Logging</strong> (Audit 365 วันฟรี, Service, Custom) · <strong>Service Connector Hub</strong> (ส่ง Logs/Metrics → Object Storage/Streaming/Functions) · <strong>Events</strong> (Resource state) · <strong>Cloud Advisor</strong></li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>6. IAM Policy Syntax &amp; Exam Signal Words</h3>
+      <pre style="margin:.2rem 0;font-size:.71rem">Allow group &lt;G&gt; to &lt;verb&gt; &lt;resource-type&gt; in compartment &lt;C&gt; where &lt;cond&gt;</pre>
+      <ul>
+        <li><strong>Policy Logic</strong>: Default Deny → Explicit Allow (Union of allows, <strong>เขียน Explicit Deny ไม่ได้!</strong>); Verbs: <code>inspect &lt; read &lt; use &lt; manage</code></li>
+        <li><strong>TBAC &amp; Principals</strong>: <code>target.resource.tag.&lt;ns&gt;.&lt;key&gt;</code> (Defined Tags เท่านั้น) · Compute เรียก API → <strong>Dynamic Group + Instance Principals</strong> · Function เรียก API → <strong>Resource Principals</strong></li>
+        <li><strong>Security</strong>: <strong>Security Zones</strong> (Preventive บล็อกก่อนสร้าง) vs <strong>Cloud Guard</strong> (Detect + Auto-fix) · <strong>Vault</strong> (HSM FIPS 140-2 L3 vs Software, CMK) · <strong>Bastion</strong> (Time-bound SSH/Port-Forwarding/SOCKS5)</li>
+      </ul>
+      <p style="margin:.3rem 0 0"><strong>Signal Words ด่วน:</strong> "Preserve client IP L4" → <b>NLB</b> · "30+ VPU" → <b>iSCSI</b> · "RW Multi-Attach" → <b>OCFS2/FSS</b> · "WORM admin ลบไม่ได้" → <b>Locked Retention</b> · "Offload report from DR DB" → <b>Active Data Guard</b> · "Archive VCN flow logs 5 yrs" → <b>Service Connector Hub → Object Storage Archive</b></p>
+    </section>
+
+  </div>
+</article>
+</main>
+</div>
+
+<footer class="footer no-print">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบขีดจำกัดล่าสุดกับ docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay no-print" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

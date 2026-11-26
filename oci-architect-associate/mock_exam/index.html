@@ -3,55 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OCI Foundations Mock Exam</title>
+  <title>OCI Architect Associate Mock Exam (1Z0-1072-26)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("oci-study-theme") || localStorage.getItem("oci_mock_theme");
+        if (t !== "dark" && t !== "light") {
+          t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <style>
     /* ==========================================================================
-       CSS VARIABLES & THEMES
+       CSS VARIABLES & THEMES (Warm Paper Light & Dark)
        ========================================================================== */
     :root {
-      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Sarabun", "Noto Sans Thai", Tahoma, sans-serif;
-      --bg-body: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-surface-alt: #f1f5f9;
-      --bg-surface-hover: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --text-subtle: #94a3b8;
-      --border: #e2e8f0;
-      --border-focus: #0284c7;
+      --font-family: "Sarabun", "Noto Sans Thai", "Leelawadee UI", "Tahoma", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+      --bg-body: #faf6ee;
+      --bg-surface: #fffdf6;
+      --bg-surface-alt: #f2ede1;
+      --bg-surface-hover: #e8e0cf;
+      --text-main: #29241c;
+      --text-muted: #6f6554;
+      --text-subtle: #8c8270;
+      --border: #e3dcc9;
+      --border-strong: #cfc5ab;
+      --border-focus: #c74634;
 
       --oracle-red: #c74634;
-      --oracle-red-hover: #a53626;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --primary-light: #e0f2fe;
-      --primary-subtle: #f0f9ff;
+      --oracle-red-hover: #a83524;
+      --primary: #0f6f6b;
+      --primary-hover: #0b5754;
+      --primary-btn: #0f6f6b;
+      --primary-btn-hover: #0b5754;
+      --primary-light: #e0efec;
+      --primary-subtle: #f1f7f6;
 
-      --success: #10b981;
-      --success-hover: #059669;
-      --success-light: #ecfdf5;
-      --success-border: #a7f3d0;
-      --success-text: #065f46;
+      --success: #1e7a3c;
+      --success-hover: #17612f;
+      --success-light: #e2f0e5;
+      --success-border: #a7d4b4;
+      --success-text: #14532d;
 
-      --danger: #ef4444;
-      --danger-hover: #dc2626;
-      --danger-light: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #991b1b;
+      --danger: #c74634;
+      --danger-hover: #a83524;
+      --danger-light: #f6e3de;
+      --danger-border: #e6b4aa;
+      --danger-text: #7f2316;
 
-      --warning: #f59e0b;
-      --warning-hover: #d97706;
-      --warning-light: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --warning: #9a6b00;
+      --warning-hover: #7c5600;
+      --warning-light: #f7ecd2;
+      --warning-border: #e3cb8f;
+      --warning-text: #6b4900;
 
-      --flag: #ea580c;
-      --flag-light: #fff7ed;
+      --flag: #c74634;
+      --flag-light: #f6e3de;
 
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 2px 0 rgba(41, 36, 28, 0.06);
+      --shadow-md: 0 4px 6px -1px rgba(41, 36, 28, 0.08), 0 2px 4px -2px rgba(41, 36, 28, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(41, 36, 28, 0.1), 0 4px 6px -4px rgba(41, 36, 28, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(41, 36, 28, 0.12), 0 8px 10px -6px rgba(41, 36, 28, 0.06);
 
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -63,36 +78,50 @@
     }
 
     [data-theme="dark"] {
-      --bg-body: #0b1120;
-      --bg-surface: #1e293b;
-      --bg-surface-alt: #0f172a;
-      --bg-surface-hover: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
-      --border: #334155;
-      --border-focus: #38bdf8;
+      --bg-body: #1b1814;
+      --bg-surface: #23201a;
+      --bg-surface-alt: #2b2720;
+      --bg-surface-hover: #38332a;
+      --text-main: #ece5d6;
+      --text-muted: #a79c8b;
+      --text-subtle: #7f7566;
+      --border: #38332a;
+      --border-strong: #4d463a;
+      --border-focus: #e2684f;
 
-      --primary: #38bdf8;
-      --primary-hover: #0284c7;
-      --primary-light: #082f49;
-      --primary-subtle: #0c1a2e;
+      --oracle-red: #e2684f;
+      --oracle-red-hover: #ee8b74;
+      --primary: #4db3ac;
+      --primary-hover: #69c7c0;
+      --primary-btn: #0f6f6b;
+      --primary-btn-hover: #148580;
+      --primary-light: #1d3230;
+      --primary-subtle: #182725;
 
-      --success-light: #064e3b;
-      --success-border: #059669;
-      --success-text: #a7f3d0;
+      --success: #58bd7d;
+      --success-hover: #42a868;
+      --success-light: #1f3325;
+      --success-border: #2e593b;
+      --success-text: #a7e3bc;
 
-      --danger-light: #7f1d1d;
-      --danger-border: #dc2626;
-      --danger-text: #fecaca;
+      --danger: #e2684f;
+      --danger-hover: #ee8b74;
+      --danger-light: #3a2521;
+      --danger-border: #6e3930;
+      --danger-text: #f7c2b6;
 
-      --warning-light: #78350f;
-      --warning-border: #d97706;
-      --warning-text: #fde68a;
+      --warning: #d9b45a;
+      --warning-hover: #e6c675;
+      --warning-light: #332c18;
+      --warning-border: #635224;
+      --warning-text: #f0db9c;
 
-      --flag-light: #431407;
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      --flag: #e2684f;
+      --flag-light: #3a2521;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.55);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.65);
     }
 
     /* ==========================================================================
@@ -172,7 +201,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .header-nav-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--oracle-red);
+      color: var(--oracle-red);
+      background-color: var(--bg-surface);
+      text-decoration: none;
     }
 
     .brand {
@@ -317,19 +385,19 @@
     }
 
     .btn-primary {
-      background-color: var(--primary);
+      background-color: var(--primary-btn);
       color: #ffffff;
     }
     .btn-primary:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--primary-btn-hover);
     }
 
     .btn-oracle {
-      background-color: var(--oracle-red);
+      background-color: #c74634;
       color: #ffffff;
     }
     .btn-oracle:hover {
-      background-color: var(--oracle-red-hover);
+      background-color: #a83524;
     }
 
     .btn-success {
@@ -417,6 +485,134 @@
     .import-hero p {
       color: var(--text-muted);
       font-size: 1rem;
+    }
+
+    /* Built-in Question Bank Presets */
+    .presets-section {
+      max-width: 920px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .presets-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .presets-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .presets-header p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+    }
+
+    .preset-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: all var(--transition-fast);
+    }
+
+    .preset-card:hover {
+      border-color: var(--oracle-red);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .preset-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .preset-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .preset-code-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .preset-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .preset-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .preset-domains {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .preset-domain-chip {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .import-divider {
+      max-width: 720px;
+      margin: 1.5rem auto 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .import-divider::before,
+    .import-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border);
     }
 
     .dropzone {
@@ -515,7 +711,7 @@
     }
 
     .summary-header {
-      background: linear-gradient(135deg, var(--primary), #0284c7);
+      background: linear-gradient(135deg, #c74634, #9e3121);
       color: #ffffff;
       padding: 1.5rem;
     }
@@ -972,9 +1168,9 @@
     }
 
     .option-card.selected .option-letter {
-      background-color: var(--primary);
+      background-color: var(--primary-btn);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--primary-btn);
     }
 
     .option-text {
@@ -1205,8 +1401,8 @@
     }
 
     .nav-item.answered {
-      background-color: var(--primary);
-      border-color: var(--primary);
+      background-color: var(--primary-btn);
+      border-color: var(--primary-btn);
       color: #ffffff;
     }
 
@@ -1520,8 +1716,8 @@
     }
 
     .filter-pill.active {
-      background-color: var(--primary);
-      border-color: var(--primary);
+      background-color: var(--primary-btn);
+      border-color: var(--primary-btn);
       color: #ffffff;
     }
 
@@ -1744,16 +1940,22 @@
        ========================================================================== -->
   <header class="app-header">
     <div class="header-content">
-      <div class="brand" id="brand-logo" role="button" tabindex="0" title="กลับหน้าแรก">
-        <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-          </svg>
+      <div class="header-left">
+        <div class="brand" id="brand-logo" role="button" tabindex="0" title="กลับหน้าแรก">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>OCI Architect Associate Mock Exam</h1>
+            <span id="header-subtitle">Oracle Cloud Infrastructure 2026 (1Z0-1072-26)</span>
+          </div>
         </div>
-        <div class="brand-text">
-          <h1>OCI Foundations Mock Exam</h1>
-          <span id="header-subtitle">Oracle Cloud Infrastructure 2026</span>
-        </div>
+        <nav class="header-nav-pills" aria-label="นำทางหลัก">
+          <a href="../index.html" class="nav-pill">← คู่มือ Architect</a>
+          <a href="../../index.html" class="nav-pill">Hub</a>
+        </nav>
       </div>
 
       <div class="header-center">
@@ -1802,9 +2004,20 @@
          ========================================================================== -->
     <section id="view-import" class="view-section active">
       <div class="import-hero">
-        <h2>ระบบจำลองการสอบ OCI Foundations Associate</h2>
-        <p>นำเข้าชุดข้อสอบมาตรฐาน JSON เพื่อเริ่มต้นการฝึกฝนหรือทดสอบความพร้อมก่อนสอบจริง</p>
+        <h2>ระบบจำลองการสอบ OCI Architect Associate</h2>
+        <p>เลือกชุดข้อสอบในตัวแบบ 1-Click หรือนำเข้าชุดข้อสอบมาตรฐาน JSON เพื่อเริ่มต้นการฝึกฝนหรือทดสอบความพร้อมก่อนสอบจริง</p>
       </div>
+
+      <!-- 1-Click Built-in Question Bank Presets -->
+      <div id="presets-section" class="presets-section">
+        <div class="presets-header">
+          <h3>ชุดข้อสอบมาตรฐานในระบบ (1-Click)</h3>
+          <p>คลิกปุ่ม "เลือกชุดข้อสอบนี้" เพื่อโหลดชุดข้อสอบเข้าสู่ระบบจำลองทันที — ใช้งานได้ทั้งแบบออนไลน์และออฟไลน์ (file://)</p>
+        </div>
+        <div id="presets-grid" class="presets-grid"></div>
+      </div>
+
+      <div class="import-divider"><span>หรือนำเข้าไฟล์ JSON จากเครื่องของคุณ</span></div>
 
       <!-- Dropzone -->
       <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="อัปโหลดไฟล์ JSON ข้อสอบ">
@@ -1837,8 +2050,8 @@
       <!-- Exam Summary Box (Rendered on valid import) -->
       <div id="exam-summary-card" class="summary-card" style="display: none;">
         <div class="summary-header">
-          <h3 id="sum-title">OCI Foundations Associate</h3>
-          <p id="sum-code">รหัสวิชา: 1Z0-1085-26</p>
+          <h3 id="sum-title">OCI Architect Associate</h3>
+          <p id="sum-code">รหัสวิชา: 1Z0-1072-26</p>
         </div>
         <div class="summary-grid">
           <div class="summary-stat">
@@ -1921,7 +2134,7 @@
               <input type="radio" name="opt-qcount" id="qcount-custom" value="custom" onchange="App.onQuestionCountModeChange()">
               <span>ระบุจำนวนข้อ:</span>
             </label>
-            <input type="number" id="input-custom-qcount" min="1" max="100" value="20" disabled style="width: 90px; padding: 0.35rem 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+            <input type="number" id="input-custom-qcount" min="1" max="100" value="20" disabled style="width: 90px; padding: 0.35rem 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background-color: var(--bg-surface); color: var(--text-main);">
           </div>
         </div>
 
@@ -2351,6 +2564,9 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
+  <!-- Built-in Offline/Online Question Bank Presets -->
+  <script src="question-bank/presets.js"></script>
+
   <!-- ==========================================================================
        VANILLA JAVASCRIPT APPLICATION CODE
        ========================================================================== -->
@@ -2618,14 +2834,14 @@
     const Normalizer = {
       normalizeExamData(json) {
         const examObj = (typeof json.exam === "object") ? json.exam : { code: String(json.exam), title: String(json.exam) };
-        const examCode = examObj.code || examObj.exam_code || "1Z0-1085-26";
-        const examTitle = examObj.title || examObj.name || "Oracle Cloud Infrastructure Foundations Associate";
+        const examCode = examObj.code || examObj.exam_code || "1Z0-1072-26";
+        const examTitle = examObj.title || examObj.name || "Oracle Cloud Infrastructure 2026 Architect Associate";
 
         const setObj = json.set || {};
-        const setId = setObj.id || "oci-foundations-set-default";
-        const setName = setObj.name || setObj.title || "ชุดข้อสอบ OCI Foundations";
+        const setId = setObj.id || "oci-architect-set-default";
+        const setName = setObj.name || setObj.title || "ชุดข้อสอบ OCI Architect Associate";
         const questionCount = Number(setObj.question_count) || json.questions.length;
-        const timeLimit = Number(setObj.time_limit_minutes) || 60;
+        const timeLimit = Number(setObj.time_limit_minutes) || 90;
         const passingScore = Number(setObj.passing_score_percent) || 68;
 
         const normalizedQuestions = json.questions.map((q, idx) => {
@@ -2737,7 +2953,7 @@
        5. LOCAL STORAGE SESSION MANAGER
        ========================================================================== */
     const Storage = {
-      KEY: "oci_foundations_mock_session_v1",
+      KEY: "oci_architect_mock_session_v1",
 
       saveSession(sessionData) {
         try {
@@ -2820,6 +3036,7 @@
          ========================================================================== */
       init() {
         this.initTheme();
+        this.renderPresets();
         this.initDragAndDrop();
         this.initKeyboardNav();
         this.initBeforeUnload();
@@ -2884,24 +3101,100 @@
       },
 
       /* ==========================================================================
-         THEME HANDLING
+         THEME HANDLING (Synced with oci-study-theme & oci_mock_theme)
          ========================================================================== */
       initTheme() {
-        const savedTheme = localStorage.getItem("oci_mock_theme");
-        if (savedTheme === "dark" || savedTheme === "light") {
+        const sharedTheme = localStorage.getItem("oci-study-theme");
+        const mockTheme = localStorage.getItem("oci_mock_theme");
+        const savedTheme = (sharedTheme === "dark" || sharedTheme === "light")
+          ? sharedTheme
+          : ((mockTheme === "dark" || mockTheme === "light") ? mockTheme : null);
+
+        if (savedTheme) {
           this.setTheme(savedTheme);
         } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
           this.setTheme("dark");
         } else {
           this.setTheme("light");
         }
+
+        window.addEventListener("storage", (e) => {
+          if ((e.key === "oci-study-theme" || e.key === "oci_mock_theme") && (e.newValue === "dark" || e.newValue === "light")) {
+            document.documentElement.setAttribute("data-theme", e.newValue);
+            const sun = document.getElementById("icon-sun");
+            const moon = document.getElementById("icon-moon");
+            if (sun) sun.style.display = e.newValue === "dark" ? "block" : "none";
+            if (moon) moon.style.display = e.newValue === "dark" ? "none" : "block";
+          }
+        });
       },
 
       setTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("oci-study-theme", theme);
         localStorage.setItem("oci_mock_theme", theme);
-        document.getElementById("icon-sun").style.display = theme === "dark" ? "block" : "none";
-        document.getElementById("icon-moon").style.display = theme === "dark" ? "none" : "block";
+        const sun = document.getElementById("icon-sun");
+        const moon = document.getElementById("icon-moon");
+        if (sun) sun.style.display = theme === "dark" ? "block" : "none";
+        if (moon) moon.style.display = theme === "dark" ? "none" : "block";
+      },
+
+      /* ==========================================================================
+         BUILT-IN QUESTION BANK PRESETS (1-Click Load)
+         ========================================================================== */
+      renderPresets() {
+        const grid = document.getElementById("presets-grid");
+        const section = document.getElementById("presets-section");
+        if (!grid || !section) return;
+
+        grid.innerHTML = "";
+        const presets = Array.isArray(window.MOCK_EXAM_PRESETS) ? window.MOCK_EXAM_PRESETS : [];
+        if (presets.length === 0) {
+          const fallback = DOM.create("div", { className: "card", style: "text-align: center; color: var(--text-muted); margin-bottom: 0;" },
+            "ไม่พบชุดข้อสอบในตัว (presets.js) กรุณานำเข้าไฟล์ JSON ด้านล่าง"
+          );
+          grid.appendChild(fallback);
+          return;
+        }
+
+        presets.forEach(preset => {
+          const card = DOM.create("div", { className: "preset-card" });
+
+          const top = DOM.create("div", { className: "preset-card-top" });
+          const title = DOM.create("div", { className: "preset-card-title" }, preset.title || preset.id);
+          const codeBadge = DOM.create("span", { className: "preset-code-badge" }, preset.exam_code || "OCI");
+          top.appendChild(title);
+          top.appendChild(codeBadge);
+
+          const stats = DOM.create("div", { className: "preset-stats-row" });
+          stats.appendChild(DOM.create("span", { className: "preset-stat-pill" }, `📝 ${preset.question_count} ข้อ`));
+          stats.appendChild(DOM.create("span", { className: "preset-stat-pill" }, `⏱ ${preset.time_limit_minutes} นาที`));
+          stats.appendChild(DOM.create("span", { className: "preset-stat-pill" }, `🎯 ผ่าน ${preset.passing_score_percent}%`));
+
+          const domainsWrap = DOM.create("div", { className: "preset-domains" });
+          const breakdown = preset.domain_breakdown || {};
+          Object.entries(breakdown).forEach(([dom, cnt]) => {
+            domainsWrap.appendChild(DOM.create("span", { className: "preset-domain-chip" }, `${dom}: ${cnt}`));
+          });
+
+          const btn = DOM.create("button", {
+            type: "button",
+            className: "btn btn-oracle",
+            style: "width: 100%;",
+            onclick: () => {
+              this.processLoadedJSON(preset.data, preset.filename || `${preset.id}.json`);
+            }
+          }, "เลือกชุดข้อสอบนี้");
+
+          const body = DOM.create("div", { style: "display: flex; flex-direction: column; gap: 0.7rem;" });
+          body.appendChild(top);
+          body.appendChild(stats);
+          body.appendChild(domainsWrap);
+
+          card.appendChild(body);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
       },
 
       /* ==========================================================================
@@ -2979,7 +3272,7 @@
         const reader = new FileReader();
         reader.onload = (e) => {
           try {
-            const parsed = JSON.parse(e.target.result);
+            const parsed = JSON.parse(String(e.target.result || "").replace(/^\uFEFF/, ""));
             this.processLoadedJSON(parsed, file.name);
           } catch (err) {
             this.showImportErrors([`ไฟล์ JSON มีรูปแบบไวยากรณ์ไม่ถูกต้อง (JSON Parse Error): ${err.message}`]);
@@ -4193,7 +4486,7 @@
         if (!this.results) return;
         const jsonStr = JSON.stringify(this.results, null, 2);
         const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-        this.downloadBlob(blob, `OCI_Exam_Result_${this.getTimestamp()}.json`);
+        this.downloadBlob(blob, `OCI_Architect_Exam_Result_${this.getTimestamp()}.json`);
       },
 
       exportResultsCSV() {
@@ -4201,7 +4494,7 @@
         const r = this.results;
 
         let csv = "\uFEFF"; // UTF-8 BOM for Thai support in Microsoft Excel
-        csv += "=== สรุปผลการสอบ OCI Foundations Mock Exam ===\n";
+        csv += "=== สรุปผลการสอบ OCI Architect Associate Mock Exam ===\n";
         csv += `ชุดข้อสอบ,"${r.examTitle}"\n`;
         csv += `รหัสวิชา,"${r.examCode}"\n`;
         csv += `วันที่ทดสอบ,"${new Date(r.date).toLocaleString('th-TH')}"\n`;
@@ -4227,7 +4520,7 @@
         });
 
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-        this.downloadBlob(blob, `OCI_Exam_Summary_${this.getTimestamp()}.csv`);
+        this.downloadBlob(blob, `OCI_Architect_Exam_Summary_${this.getTimestamp()}.csv`);
       },
 
       downloadBlob(blob, filename) {

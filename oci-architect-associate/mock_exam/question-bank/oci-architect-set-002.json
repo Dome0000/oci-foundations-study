@@ -1,0 +1,1873 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "1Z0-1072-26",
+    "title": "Oracle Cloud Infrastructure 2026 Architect Associate",
+    "syllabus_version": "1Z0-1072-26",
+    "question_language": "en"
+  },
+  "set": {
+    "id": "oci-architect-set-002",
+    "title": "OCI Architect Associate Mock Exam - Set 002 (Architecture & Troubleshooting)",
+    "created_at": "2026-11-26T00:00:00Z",
+    "question_count": 50,
+    "time_limit_minutes": 90,
+    "passing_score_percent": 68,
+    "blueprint": [
+      {
+        "domain": "Identity & Access Management (IAM)",
+        "question_count": 8
+      },
+      {
+        "domain": "Networking & Connectivity",
+        "question_count": 15
+      },
+      {
+        "domain": "Compute & High Availability",
+        "question_count": 10
+      },
+      {
+        "domain": "Storage Solutions",
+        "question_count": 10
+      },
+      {
+        "domain": "Database, HA/DR & Observability",
+        "question_count": 7
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "oci-arch-002-q001",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Instance Principals", "Dynamic Groups", "Troubleshooting"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A developer deployed a new Compute VM in compartment `App-Prod` and configured the application to authenticate via Instance Principals to read secrets from an OCI Vault in compartment `Security-Shared`. Even though the Dynamic Group rule is `instance.compartment.id = '<App-Prod-OCID>'` and an IAM policy in `App-Prod` grants `Allow dynamic-group AppDG to read secret-family in compartment App-Prod`, the application receives a 404/NotAuthorizedOrNotFound error when fetching the secret. What is the root cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The IAM policy grants access only in `App-Prod`, whereas the Vault secrets reside in `Security-Shared`; the policy must grant access in `Security-Shared` (or a common parent compartment)."
+        },
+        {
+          "id": "B",
+          "text": "Dynamic Groups cannot access OCI Vault secrets across compartments even with proper IAM policies."
+        },
+        {
+          "id": "C",
+          "text": "Instance Principals only work when the Compute VM has a Public IP address attached."
+        },
+        {
+          "id": "D",
+          "text": "The Dynamic Group matching rule must specify `resource.type = 'vaultsecret'` instead of the instance's compartment."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การเข้าถึงทรัพยากรใน Compartment อื่น (ในที่นี้คือ Vault Secret ใน `Security-Shared`) จำเป็นต้องเขียน IAM Policy ที่ระบุเป้าหมายเป็น `in compartment Security-Shared` และต้องแนบ Policy นั้นที่ Compartment `Security-Shared` หรือที่ Parent/Root Compartment ที่ครอบคลุมปลายทาง การแนบ Policy ใน `App-Prod` จะมีผลเฉพาะทรัพยากรที่อยู่ใน `App-Prod` เท่านั้น\n- ตัวเลือก B ผิด เพราะ Dynamic Group สามารถเข้าถึงข้าม Compartment ได้หากเขียนและวาง Policy ในตำแหน่งที่ถูกต้อง\n- ตัวเลือก C ผิด เพราะ Instance Principals ทำงานผ่าน Metadata service ภายใน (169.254.169.254) และ Service Gateway ไม่จำเป็นต้องมี Public IP\n- ตัวเลือก D ผิด เพราะ Dynamic Group ของ Compute VM ใช้ matching rule เช่น `instance.compartment.id` หรือ `instance.id`",
+      "tags": ["iam", "dynamic-groups", "vault", "troubleshooting"],
+      "references": [
+        {
+          "title": "Managing Dynamic Groups and Policies",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingdynamicgroups.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q002",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Tag-Based Access Control", "Defined Tags"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A platform team wants to ensure that database administrators can terminate ONLY non-production DB systems tagged with `Operations.Environment = 'Dev'` inside a shared compartment, without giving them permission to delete `Operations.Environment = 'Prod'` databases in the same compartment. How should this be implemented?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Defined Tags (`Operations.Environment`) with a Tag Default and add `where target.resource.tag.Operations.Environment = 'Dev'` to the DBA IAM policy."
+        },
+        {
+          "id": "B",
+          "text": "Use Free-form Tags with a Tag-based IAM policy condition."
+        },
+        {
+          "id": "C",
+          "text": "Create a Network Security Group rule blocking delete API calls for Prod databases."
+        },
+        {
+          "id": "D",
+          "text": "Assign the DBAs the `inspect` verb on `database-family`, which automatically checks resource tags."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การควบคุมสิทธิ์แบบ Tag-based Access Control ใน OCI IAM Policies รองรับเฉพาะ **Defined Tags** (ที่มี Tag Namespace เช่น `Operations.Environment`) โดยใช้เงื่อนไข `where target.resource.tag.<namespace>.<key> = '<value>'` ร่วมกับ Tag Defaults เพื่อบังคับติด Tag อัตโนมัติ\n- ตัวเลือก B ผิด เพราะ Free-form Tags ไม่สามารถใช้ใน IAM Policy conditions ได้\n- ตัวเลือก C ผิด เพราะ NSG ทำงานระดับเครือข่าย Layer 3/4 ไม่สามารถกรอง OCI Control Plane API ตาม Tag ได้\n- ตัวเลือก D ผิด เพราะ `inspect` ไม่อนุญาตให้ลบทรัพยากรและไม่ได้ตรวจสอบ Tag โดยอัตโนมัติ",
+      "tags": ["iam", "defined-tags", "tag-based-access-control"],
+      "references": [
+        {
+          "title": "Tag-Based Access Control in OCI",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/tagbasedaccesscontrol.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q003",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["IAM Policies", "Cross-Service Permissions"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An operations engineer receives an authorization error when trying to enable Cross-Region Replication on an OCI Block Volume, even though their group has `Allow group Ops to manage volume-family in compartment Storage`. What additional permission or configuration is commonly required when using customer-managed Vault keys or cross-service Block Volume operations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ensure the OCI Block Storage service principal (e.g., `service blockstorage`) is authorized to use the Vault keys if CMK is used, and the user has `manage volume-family` permissions in both source and destination regions/compartments."
+        },
+        {
+          "id": "B",
+          "text": "Grant `manage virtual-network-family` because Block Volume replication uses VCN peering."
+        },
+        {
+          "id": "C",
+          "text": "Convert the IAM group into a Dynamic Group before enabling replication."
+        },
+        {
+          "id": "D",
+          "text": "Attach the Block Volume to an OCI Bastion host."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การทำ Cross-Region Replication (โดยเฉพาะเมื่อใช้ Customer-Managed Keys จาก Vault หรือข้าม Region) ต้องให้สิทธิ์แก่ Service Principal ของ `blockstorage` ในการใช้ Keys รวมถึงผู้ใช้ต้องมีสิทธิ์ `manage volume-family` ครอบคลุมทั้งปลายทางและต้นทางด้วย\n- ตัวเลือก B ผิด เพราะ Cross-region block replication ทำงานบน Oracle backbone ของ Block Storage Service ไม่ได้ผ่าน VCN Peering ของลูกค้า\n- ตัวเลือก C ผิด เพราะผู้ใช้ที่เป็นมนุษย์ยังคงอยู่ใน IAM Group ปกติ\n- ตัวเลือก D ผิด เพราะ Bastion ไม่เกี่ยวข้องกับการ Replication ของ Block Storage",
+      "tags": ["iam", "service-principal", "block-volume", "vault"],
+      "references": [
+        {
+          "title": "IAM Policies for Block Volume Replication and KMS",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumereplication.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q004",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Compartment Design", "Governance"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "An enterprise is onboarding three independent business units (Retail, Finance, Healthcare) into a single OCI tenancy and wants strict blast-radius isolation, independent IAM administration per unit, and accurate cost tracking per unit. Which TWO IAM design practices should the architect implement? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create a dedicated top-level Compartment for each business unit (with nested sub-compartments for Prod/Non-Prod up to 6 levels deep)."
+        },
+        {
+          "id": "B",
+          "text": "Delegate compartment-level `manage all-resources` (or scoped resource families) to each business unit's admin group rather than granting tenancy-wide admin access."
+        },
+        {
+          "id": "C",
+          "text": "Place all resources in the Root Compartment and rely solely on resource naming prefixes for cost isolation."
+        },
+        {
+          "id": "D",
+          "text": "Create separate physical tenancies in different Identity Domains and link them with Local Peering Gateways."
+        },
+        {
+          "id": "E",
+          "text": "Disable OCI Audit Logs per compartment to reduce IAM evaluation latency."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "(A) การแยก Compartment หลักสำหรับแต่ละ Business Unit (รองรับการซ้อนสูงสุด 6 ระดับ) ช่วยแยกทรัพยากร คำนวณค่าใช้จ่าย และจำกัดขอบเขตผลกระทบได้อย่างชัดเจน (B) มอบสิทธิ์การบริหารจัดการเฉพาะภายใน Compartment ของแต่ละหน่วยธุรกิจแทนการให้สิทธิ์ Root/Tenancy Admin ทั้งหมด\n- ตัวเลือก C ผิด เพราะการวางทุกอย่างใน Root compartment ไม่สามารถแยกสิทธิ์และแยกขอบเขต Security/Quota ได้ดี\n- ตัวเลือก D ผิด เพราะโฆษณาให้ทำใน single OCI tenancy และ LPG เชื่อม VCN ไม่ใช่เชื่อม Tenancies\n- ตัวเลือก E ผิด เพราะ OCI Audit Logs ไม่สามารถปิดได้และไม่ได้ทำให้ IAM ช้าลง",
+      "tags": ["iam", "compartments", "multi-tenant-design", "governance"],
+      "references": [
+        {
+          "title": "OCI Compartment Design Best Practices",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/bestpractices.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q005",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Resource Principals", "OCI Functions"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An OCI Function written in Go needs to insert records into an Autonomous Database or publish messages to an OCI Streaming stream without embedding credentials in its container image. What IAM mechanism does OCI Functions use for this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Resource Principals: create a Dynamic Group matching `resource.type = 'fnfunc'` and `resource.compartment.id = '<compartment_ocid>'`, then grant IAM permissions to that Dynamic Group."
+        },
+        {
+          "id": "B",
+          "text": "Instance Principals: attach a Compute Instance OCID directly to the Function's configuration."
+        },
+        {
+          "id": "C",
+          "text": "API Signing Keys mounted via an FSS NFS export inside the Function container."
+        },
+        {
+          "id": "D",
+          "text": "Pre-Authenticated Requests (PARs) generated for OCI Streaming."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI Functions ใช้ **Resource Principals** (ไม่ใช่ Instance Principals เพราะ Serverless Function ไม่ได้ผูกกับ Compute VM ของผู้ใช้) โดยกำหนด Dynamic Group Matching Rule ด้วย `resource.type = 'fnfunc'` และ `resource.compartment.id` แล้วให้สิทธิ์แก่ Dynamic Group นั้นใน IAM Policy\n- ตัวเลือก B ผิด เพราะ Functions ไม่มี Compute Instance OCID ของผู้ใช้\n- ตัวเลือก C ผิด เพราะผิดแนวทาง Serverless และไม่จำเป็นต้องจัดการ API Keys เอง\n- ตัวเลือก D ผิด เพราะ PAR เป็นฟีเจอร์ของ Object Storage ไม่ใช่ของ OCI Streaming",
+      "tags": ["iam", "resource-principals", "functions", "dynamic-groups"],
+      "references": [
+        {
+          "title": "Accessing Other OCI Resources from Functions (Resource Principals)",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsaccessingociresources.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q006",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["IAM Policy Troubleshooting", "Object Storage"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A data engineer needs to upload files into an Object Storage bucket and also inspect existing objects, but must NOT be allowed to delete the bucket itself or delete objects. You see the policy: `Allow group DataEng to manage objects in compartment Analytics`. What is the risk with this policy, and how should it be corrected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The `manage objects` permission includes `OBJECT_DELETE`, allowing engineers to delete objects; change it to `use objects` or add `where request.permission != 'OBJECT_DELETE'`."
+        },
+        {
+          "id": "B",
+          "text": "The `manage objects` permission also grants `BUCKET_DELETE`, so change `objects` to `buckets`."
+        },
+        {
+          "id": "C",
+          "text": "The `manage objects` permission does not allow uploading files; add `manage buckets`."
+        },
+        {
+          "id": "D",
+          "text": "Nothing is wrong; `manage objects` only allows uploading and listing objects."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "`manage objects` ให้สิทธิ์สร้าง แก้ไข และ **ลบ Object (`OBJECT_DELETE`)** ด้วย หากไม่ต้องการให้ลบไฟล์ ควรใช้สิทธิ์ `read` + เงื่อนไข `OBJECT_CREATE` หรือใช้ `manage objects` ร่วมกับเงื่อนไข `where request.permission != 'OBJECT_DELETE'` (หรือ `use` ตามขอบเขต) โดยทั่วไป `use objects` ใน Object Storage อนุญาตอ่าน/เขียนโดยไม่ลบ Object (หรือจำกัดด้วย `request.permission != 'OBJECT_DELETE'`) และ `objects` ไม่รวม `BUCKET_DELETE` (ซึ่งอยู่ใน `buckets`)\n- ตัวเลือก B ผิด เพราะ `objects` ไม่ได้ให้สิทธิ์ลบ Bucket (`BUCKET_DELETE` อยู่ใน `buckets` หรือ `object-family`)\n- ตัวเลือก C ผิด เพราะ `manage objects` อัปโหลดไฟล์ได้อยู่แล้ว\n- ตัวเลือก D ผิด เพราะ `manage objects` รวมสิทธิ์ลบ Object ด้วย",
+      "tags": ["iam", "least-privilege", "object-storage", "policies"],
+      "references": [
+        {
+          "title": "Details for Object Storage IAM Policies",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/objectstoragepolicyreference.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q007",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Vault", "Secrets", "Key Rotation"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An organization encrypts its Block Volumes using a Customer-Managed Master Encryption Key (MEK) in OCI Vault. The security team rotates the MEK by creating a new key version. What happens to existing encrypted Block Volume data and new data written afterward?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Existing Data Encryption Keys (DEKs) remain decryptable using the previous key version, while new data/DEKs use the new active key version; previous key versions must NOT be deleted."
+        },
+        {
+          "id": "B",
+          "text": "All Block Volumes become unreadable until manually decrypted and re-encrypted offline."
+        },
+        {
+          "id": "C",
+          "text": "Rotating the MEK automatically deletes all previous key versions immediately."
+        },
+        {
+          "id": "D",
+          "text": "Key rotation is only supported on Software-protected keys, not HSM keys."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "เมื่อทำการ Rotate Master Encryption Key (MEK) ใน OCI Vault ระบบจะสร้าง Key Version ใหม่ขึ้นมาเป็น Active version สำหรับการเข้ารหัสใหม่ ในขณะที่ Key Version เก่ายังคงถูกเก็บไว้ใน Vault เพื่อใช้ถอดรหัส Data Encryption Keys (DEKs) เดิมได้โดยไม่มี Downtime จึงห้ามลบ Key Version เก่าตราบใดที่ยังมีข้อมูลที่ใช้คีย์นั้นเข้ารหัสอยู่\n- ตัวเลือก B และ C ผิด เพราะข้อมูลยังอ่านได้ปกติและ Key version เก่าไม่ถูกลบอัตโนมัติ\n- ตัวเลือก D ผิด เพราะการ Rotate รองรับทั้ง HSM และ Software protection mode",
+      "tags": ["iam", "vault", "key-rotation", "encryption"],
+      "references": [
+        {
+          "title": "Rotating Keys in OCI Vault",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Tasks/managingkeys.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q008",
+      "domain": "Identity & Access Management (IAM)",
+      "subtopics": ["Cloud Guard", "Detector & Responder"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "A Cloud Guard Target is configured at the root compartment with Oracle-managed Detector and Responder recipes. Cloud Guard detects an Object Storage bucket that was accidentally made public. Which TWO statements describe how Cloud Guard handles this? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Configuration Detector identifies the public bucket as a Problem with a risk score and displays it in the Cloud Guard console."
+        },
+        {
+          "id": "B",
+          "text": "If the corresponding Responder rule is enabled (automated or manual approval), Cloud Guard can remediate the issue by making the bucket private."
+        },
+        {
+          "id": "C",
+          "text": "Cloud Guard automatically deletes the bucket and all objects inside it within 60 seconds."
+        },
+        {
+          "id": "D",
+          "text": "Cloud Guard only monitors Compute instances and cannot inspect Object Storage buckets."
+        },
+        {
+          "id": "E",
+          "text": "Cloud Guard requires installing an OS agent inside every Object Storage bucket."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "(A) Configuration Detector ของ Cloud Guard ตรวจสอบการตั้งค่าที่ผิดมาตรฐาน (เช่น Public Bucket) แล้วรายงานเป็น Problem พร้อม Risk Score (B) Responder Recipe สามารถสั่งแก้ไขปัญหา (เช่น เปลี่ยน Bucket visibility กลับเป็น Private) แบบอัตโนมัติหรือรออนุมัติได้\n- ตัวเลือก C ผิด เพราะ Cloud Guard ไม่ได้ลบข้อมูลใน Bucket ทิ้ง\n- ตัวเลือก D ผิด เพราะ Cloud Guard ตรวจสอบทรัพยากร OCI หลากหลาย รวมถึง Object Storage, IAM, VCN, DB ฯลฯ\n- ตัวเลือก E ผิด เพราะ Cloud Guard ทำงานแบบ Agentless ระดับ Control plane ของ OCI",
+      "tags": ["iam", "cloud-guard", "detectors", "responders"],
+      "references": [
+        {
+          "title": "OCI Cloud Guard Concepts",
+          "url": "https://docs.oracle.com/en-us/iaas/cloud-guard/using/overview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q009",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Troubleshooting", "Route Tables", "Security Lists"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "An engineer launches a Linux VM in a Public Subnet with an Ephemeral Public IP and an Internet Gateway attached to the VCN. The Security List allows TCP port 22 ingress from 0.0.0.0/0, and the OS firewall allows SSH. However, SSH attempts from the engineer's laptop time out. Using Network Path Analyzer, what is the most likely missing configuration?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Public Subnet's Route Table is missing a route rule for `0.0.0.0/0` targeting the Internet Gateway."
+        },
+        {
+          "id": "B",
+          "text": "A NAT Gateway is required in addition to the Internet Gateway for inbound SSH."
+        },
+        {
+          "id": "C",
+          "text": "The VCN must be attached to a Service Gateway to route SSH traffic."
+        },
+        {
+          "id": "D",
+          "text": "An Ephemeral Public IP does not support TCP port 22; a Reserved Public IP is mandatory."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "แม้จะสร้าง Internet Gateway ใน VCN แล้ว แต่ถ้า Route Table ของ Public Subnet ไม่มีกฎส่ง `0.0.0.0/0` ไปยัง Internet Gateway ทราฟฟิกตอบกลับจาก VM ก็ไม่สามารถออกไปหา Client ได้ ทำให้การเชื่อมต่อ Time out\n- ตัวเลือก B ผิด เพราะ Public Subnet ที่มี IGW ไม่จำเป็นต้องใช้ NAT Gateway\n- ตัวเลือก C ผิด เพราะ Service Gateway ใช้เข้าถึง Oracle Services Network เท่านั้น\n- ตัวเลือก D ผิด เพราะ Ephemeral Public IP รองรับทุกพอร์ตและโปรโตคอลรวมถึง SSH (22)",
+      "tags": ["networking", "troubleshooting", "internet-gateway", "route-table"],
+      "references": [
+        {
+          "title": "Internet Gateway and Route Table Configuration",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingIGs.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q010",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Asymmetric Routing", "Load Balancer", "Troubleshooting"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A private OCI Network Load Balancer (NLB) sits in Subnet-A (10.0.1.0/24) and forwards TCP traffic to backend VMs in Subnet-B (10.0.2.0/24). Because the NLB preserves client source IPs, an on-premises client (192.168.10.50) connects to the NLB over a DRG/FastConnect link, but the backend VMs fail health checks or drop return packets. Why might return traffic fail if the backend subnet's Security List/NSG only allows traffic from Subnet-A (10.0.1.0/24)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because NLB preserves the original client IP (192.168.10.50), the backend VM sees source IP 192.168.10.50 rather than the NLB's IP, so the backend NSG/Security List must allow ingress from the client CIDR (192.168.10.0/24) as well as NLB health check IPs."
+        },
+        {
+          "id": "B",
+          "text": "NLB requires an Internet Gateway in Subnet-B to translate client IPs back to 10.0.1.0/24."
+        },
+        {
+          "id": "C",
+          "text": "NLB cannot route traffic from a DRG/FastConnect client to a different subnet."
+        },
+        {
+          "id": "D",
+          "text": "The backend VMs must be placed in a Public Subnet for NLB source IP preservation to work."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "เนื่องจาก Network Load Balancer (NLB) ทำงานแบบ Pass-through โดยไม่เปลี่ยน Source IP ของ Client เป็น IP ของ NLB (Source IP Preservation) ดังนั้นแพ็กเก็ตที่มาถึง Backend VM จะมี Source IP เป็น `192.168.10.50` (IP จาก On-premises) หาก Security List/NSG ของ Backend อนุญาตแค่ CIDR ของ Subnet-A (`10.0.1.0/24`) ทราฟฟิกจาก Client จะถูกบล็อก จึงต้องอนุญาต Client CIDR และ IP ช่วง Health check ของ NLB ด้วย\n- ตัวเลือก B, C, D ผิด เพราะ NLB ทำงานข้าม Subnet ใน Private VCN และผ่าน DRG/FastConnect ได้ปกติโดยไม่ต้องใช้ IGW หรือ Public Subnet",
+      "tags": ["networking", "nlb", "source-ip-preservation", "troubleshooting"],
+      "references": [
+        {
+          "title": "Network Load Balancer Security and Source IP Preservation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/NetworkLoadBalancer/NetworkLoadBalancers/overview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q011",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["DRG", "Transitive Routing", "On-Premises Connectivity"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "On-premises servers connect via FastConnect to a DRG attached to VCN-Hub (10.10.0.0/16). VCN-Hub is peered to VCN-Spoke (10.20.0.0/16) using a Local Peering Gateway (LPG). On-premises servers can reach VCN-Hub, and VCN-Hub can reach VCN-Spoke, but on-premises servers CANNOT reach VCN-Spoke. What is the correct architectural fix?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Detach the LPG and attach VCN-Spoke directly to the DRG (alongside VCN-Hub and FastConnect) so the DRG routes between on-premises and both VCNs."
+        },
+        {
+          "id": "B",
+          "text": "Enable 'Transitive Routing' checkbox on the Local Peering Gateway."
+        },
+        {
+          "id": "C",
+          "text": "Add a route to `10.20.0.0/16` pointing to the Service Gateway in VCN-Hub."
+        },
+        {
+          "id": "D",
+          "text": "Change VCN-Spoke's CIDR to overlap with VCN-Hub so they share the same DRG attachment."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Local Peering Gateway (LPG) ไม่รองรับ Transitive Routing ผ่าน VCN-Hub ไปยัง On-premises (แม้ตั้งค่า LPG Transit routing แบบเดิมก็ซับซ้อนและจำกัด หรือไม่สามารถส่งต่อข้าม LPG-to-LPG/LPG-to-DRG ในรูปแบบใหม่ได้ง่ายเท่า DRG v2) แนวทางมาตรฐานของ OCI คือ **แนบ VCN-Spoke เข้ากับ DRG โดยตรง** เพื่อให้ DRG ทำหน้าที่เป็น Router กลางระหว่าง FastConnect, VCN-Hub และ VCN-Spoke\n- ตัวเลือก B ผิด เพราะ LPG ไม่มี Checkbox ให้ส่งต่อทราฟฟิกข้ามแบบนั้นอย่างเสรีเหมือน DRG v2\n- ตัวเลือก C ผิด เพราะ Service Gateway ไม่ได้ส่งทราฟฟิกไปยัง VCN อื่น\n- ตัวเลือก D ผิด เพราะการตั้ง CIDR ซ้อนทับกันจะทำให้ Routing ล้มเหลว",
+      "tags": ["networking", "drg", "lpg", "transitive-routing"],
+      "references": [
+        {
+          "title": "DRG Routing and Transit Scenarios",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingDRGs.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q012",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["DRG", "Remote Peering", "Cross-Region"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An architect needs to connect a production VCN in `us-ashburn-1` (CIDR 10.1.0.0/16) privately to a disaster recovery VCN in `us-phoenix-1` (CIDR 10.2.0.0/16) over the Oracle backbone without traversing the public internet. Which components are required?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Attach each VCN to a DRG in its respective region, create a Remote Peering Connection (RPC) on each DRG, establish the peering between the two RPCs, and update VCN route tables."
+        },
+        {
+          "id": "B",
+          "text": "Create a Local Peering Gateway (LPG) in `us-ashburn-1` and peer it directly with the VCN in `us-phoenix-1`."
+        },
+        {
+          "id": "C",
+          "text": "Attach a Service Gateway to each VCN and add a route for the remote VCN CIDR."
+        },
+        {
+          "id": "D",
+          "text": "Configure a NAT Gateway in Ashburn pointing to the public IP of a NAT Gateway in Phoenix."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การเชื่อมต่อ VCN แบบส่วนตัวข้าม Region (Cross-Region VCN Peering) ใช้ **DRG + Remote Peering Connection (RPC)** ในแต่ละ Region จากนั้นเชื่อมต่อ RPC ทั้งสองเข้าด้วยกันและเพิ่ม Route ใน VCN Route Tables (และ DRG Route Tables) เพื่อให้ทราฟฟิกวิ่งบนโครงข่ายภายในของ Oracle\n- ตัวเลือก B ผิด เพราะ LPG ใช้ได้เฉพาะภายใน Region เดียวกันเท่านั้น\n- ตัวเลือก C และ D ผิด เพราะ Service Gateway และ NAT Gateway ไม่ได้ใช้ทำ Private VCN Peering ข้าม Region",
+      "tags": ["networking", "rpc", "drg", "cross-region"],
+      "references": [
+        {
+          "title": "Remote VCN Peering Using a DRG",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/remoteVCNpeering.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q013",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Load Balancer", "Health Checks", "Troubleshooting"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "All backend instances behind an OCI Flexible Load Balancer show status 'CRITICAL' in the Load Balancer health check dashboard, even though the web application responds with HTTP 200 when tested directly inside each VM via `curl localhost:8080/health`. Which TWO issues are most likely causing the health checks to fail? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Security List or NSG of the backend instances does not allow ingress TCP port 8080 from the Load Balancer subnet's CIDR or NSG."
+        },
+        {
+          "id": "B",
+          "text": "The OS-level firewall (`firewalld`/`iptables`) on the backend VMs blocks incoming TCP port 8080 from non-localhost interfaces, or the Load Balancer Health Check URL path/port is misconfigured."
+        },
+        {
+          "id": "C",
+          "text": "The Load Balancer is missing a Service Gateway route to Object Storage."
+        },
+        {
+          "id": "D",
+          "text": "The backend instances do not have Ephemeral Public IPs assigned."
+        },
+        {
+          "id": "E",
+          "text": "The Load Balancer subnet must be configured as an AD-specific subnet rather than a Regional subnet."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "เมื่อทดสอบ `curl localhost:8080/health` บนเครื่องได้ปกติแต่ Load Balancer แสดง CRITICAL สาเหตุที่พบบ่อยที่สุดคือ: (A) Security List/NSG ของ Backend Subnet ไม่เปิดรับพอร์ต 8080 จาก Load Balancer Subnet/NSG หรือ (B) Firewall ใน OS (เช่น firewalld) บล็อกพอร์ต 8080 จากภายนอก (เพราะ localhost ไม่ผ่าน NIC/firewalld เหมือน external interface) หรือค่า Health Check path/port ใน LB ตั้งไม่ตรง\n- ตัวเลือก C, D, E ผิด เพราะ LB คุยกับ Backend ผ่าน Private IP ใน VCN จึงไม่ต้องใช้ Service Gateway, ไม่ต้องมี Public IP บน Backend และ Regional Subnet เป็นค่าแนะนำสำหรับ LB",
+      "tags": ["networking", "load-balancer", "health-checks", "troubleshooting"],
+      "references": [
+        {
+          "title": "Troubleshooting Load Balancer Health Checks",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Balance/Tasks/editinghealthchecks.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q014",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["FastConnect", "Redundancy", "HA"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A financial organization uses OCI FastConnect for mission-critical hybrid workloads and needs maximum link resiliency against a single physical router, fiber cut, or FastConnect PoP failure. How should the hybrid network be architected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Provision two redundant FastConnect virtual circuits across two different FastConnect locations/providers (or diverse edge routers) with BGP, and optionally configure an OCI Site-to-Site VPN as a tertiary backup."
+        },
+        {
+          "id": "B",
+          "text": "Order one 10 Gbps FastConnect circuit, which automatically includes dual physically diverse fiber paths across two cities."
+        },
+        {
+          "id": "C",
+          "text": "Attach a single FastConnect circuit to two different DRGs in the same VCN."
+        },
+        {
+          "id": "D",
+          "text": "Enable Load Balancer Session Persistence on the FastConnect Virtual Circuit."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "FastConnect Virtual Circuit 1 เส้นเป็นเพียง Single circuit ผ่าน PoP เดียว เพื่อความพร้อมใช้งานสูงระดับ High Availability (ป้องกันปัญหา Router ล่ม, Fiber ขาด หรือ PoP ล่ม) ควรสร้าง FastConnect สองวงจรแยกกัน (Diverse PoPs / Diverse Providers / Diverse Edge Devices) โดยใช้ BGP และสามารถเสริม Site-to-Site VPN เป็นทางสำรองผ่านอินเทอร์เน็ตได้\n- ตัวเลือก B ผิด เพราะวงจรเดี่ยวไม่ได้รับประกันความซ้ำซ้อนระดับ Physical diversity ข้าม PoP\n- ตัวเลือก C ผิด เพราะ VCN หนึ่งวงผูกได้กับ DRG เดียวเท่านั้น\n- ตัวเลือก D ผิด เพราะ FastConnect Virtual Circuit ไม่ได้มีฟีเจอร์ LB Session Persistence",
+      "tags": ["networking", "fastconnect", "high-availability", "redundancy"],
+      "references": [
+        {
+          "title": "FastConnect Redundancy Best Practices",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/fastconnectredundancy.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q015",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["VCN", "CIDR Expansion", "Subnet Sizing"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A production VCN currently uses `10.0.0.0/24` and has run out of IP addresses for new OKE pods and worker nodes. The architect wants to add more IP capacity WITHOUT tearing down the existing VCN or recreating existing instances. What can the architect do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add a secondary non-overlapping IPv4 CIDR block (e.g., `10.1.0.0/16`) to the existing VCN and create new subnets from that new CIDR block."
+        },
+        {
+          "id": "B",
+          "text": "Modify the existing subnet's prefix length in place from `/24` to `/16` while instances are running."
+        },
+        {
+          "id": "C",
+          "text": "Assign IP addresses from `192.168.0.0/16` directly inside the existing `10.0.0.0/24` subnet."
+        },
+        {
+          "id": "D",
+          "text": "Delete the Internet Gateway to free up 128 reserved IP addresses in the subnet."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "ใน OCI คุณสามารถเพิ่ม **Secondary CIDR Blocks** ให้กับ VCN ที่มีอยู่แล้วได้ (สูงสุด 5 CIDR blocks ต่อ VCN โดยต้องไม่ซ้อนทับกัน) และสร้าง Subnet ใหม่จาก CIDR ใหม่นั้นโดยไม่ต้องลบ VCN หรือสร้าง Instance เดิมใหม่\n- ตัวเลือก B ผิด เพราะไม่สามารถขยาย Subnet ที่มีอยู่แล้วแบบ in-place ได้หากมีทรัพยากรใช้งานอยู่ (หรือเปลี่ยนขนาด CIDR ของ Subnet เดิมตรงๆ เมื่อมี VNICs)\n- ตัวเลือก C ผิด เพราะ IP ของ VNIC ต้องอยู่ในช่วง CIDR ของ Subnet นั้น\n- ตัวเลือก D ผิด เพราะ IGW ไม่ได้กิน IP ใน Subnet และ Subnet สงวนเพียง 3 IP",
+      "tags": ["networking", "vcn", "cidr-expansion"],
+      "references": [
+        {
+          "title": "Managing VCN CIDR Blocks",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingVCNs.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q016",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Service Gateway", "Object Storage", "Security"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A security policy mandates that private Compute instances in VCN-A can access ONLY the company's own Object Storage buckets in `ap-tokyo-1` via a Service Gateway, and must NOT be able to reach Object Storage buckets belonging to external third-party tenancies. How can you enforce this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Combine the Service Gateway with an IAM Policy on the Compute instances' Dynamic Group restricting Object Storage access to specific buckets in your tenancy, and/or use Object Storage bucket policies / VCN-scoped IAM conditions (`request.networkSource.name`)."
+        },
+        {
+          "id": "B",
+          "text": "Configure the Service Gateway CIDR label to `My-Tenancy-Object-Storage-Only`."
+        },
+        {
+          "id": "C",
+          "text": "Use a NAT Gateway instead of a Service Gateway, which automatically blocks external tenancies."
+        },
+        {
+          "id": "D",
+          "text": "Add a Security List rule blocking the external tenancy's OCID on port 443."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Service Gateway เปิดทางเชื่อมต่อระดับเครือข่ายไปยัง Service Endpoints ทั้งหมดของ Oracle Services Network ใน Region นั้น ดังนั้นการจำกัดไม่ให้เครื่องส่งข้อมูลออกไปยัง Bucket ของ Tenancy อื่น (Data Exfiltration prevention) ต้องใช้ **IAM Policy / Network Source** หรือกลไกการจำกัดสิทธิ์ระดับ Bucket/Tenancy (เช่น Restricting Instance Principal permissions และ Security Zones/IAM policies)\n- ตัวเลือก B ผิด เพราะ Service Gateway ไม่มี CIDR label แยกเฉพาะ Tenancy ของตัวเอง\n- ตัวเลือก C ผิด เพราะ NAT Gateway ยิ่งเปิดให้ออกอินเทอร์เน็ตได้กว้างกว่า\n- ตัวเลือก D ผิด เพราะ Security List กรองด้วย IP CIDR ไม่ได้กรองด้วย Tenancy OCID",
+      "tags": ["networking", "service-gateway", "data-exfiltration", "iam"],
+      "references": [
+        {
+          "title": "Service Gateway Security Considerations",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/servicegateway.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q017",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["OKE Networking", "VCN-Native Pod Networking"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A Kubernetes team is deploying an OKE cluster that must assign each Pod its own native VCN private IP address so that VCN Flow Logs, NSGs, and on-premises FastConnect firewalls can identify and filter traffic per Pod directly. Which OKE CNI plugin should be selected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI VCN-Native Pod Networking CNI"
+        },
+        {
+          "id": "B",
+          "text": "Flannel Overlay CNI"
+        },
+        {
+          "id": "C",
+          "text": "Classic VCN with NAT-only Pods"
+        },
+        {
+          "id": "D",
+          "text": "Site-to-Site VPN Pod Bridge"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI VCN-Native Pod Networking CNI กำหนด Private IP ของ VCN จริงๆ ให้กับทุก Pod โดยตรง (ผ่าน Secondary VNICs บน Worker Nodes) ทำให้ Pod สามารถสื่อสารด้วย VCN IP จริง รองรับการติด NSG เฉพาะกลุ่ม Pod เห็นใน VCN Flow Logs และลด Overhead ของ Overlay encapsulation\n- ตัวเลือก B (Flannel Overlay) ใช้ IP ภายใน Virtual overlay network ที่ซ่อนหลัง IP ของ Worker Node ทำให้ VCN Flow Logs และ NSG ไม่เห็น IP ของแต่ละ Pod โดยตรง\n- ตัวเลือก C และ D ไม่มีจริงในสถาปัตยกรรม CNI ของ OKE",
+      "tags": ["networking", "oke", "cni", "vcn-native-pods"],
+      "references": [
+        {
+          "title": "OKE VCN-Native Pod Networking",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengnetworkconfig.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q018",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Load Balancer", "SSL Termination", "End-to-End TLS"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "Strict healthcare compliance mandates that HTTP traffic from clients must be encrypted all the way from the client browser to the OCI Flexible Load Balancer AND re-encrypted between the Load Balancer and the backend application servers. Which Load Balancer SSL configuration meets this requirement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "End-to-End SSL: configure SSL on BOTH the Load Balancer Listener (for client-to-LB) and the Backend Set (for LB-to-backend)."
+        },
+        {
+          "id": "B",
+          "text": "SSL Termination: configure SSL only on the Listener and use HTTP port 80 to the backend."
+        },
+        {
+          "id": "C",
+          "text": "SSL Tunneling using an HTTP-only listener on port 80."
+        },
+        {
+          "id": "D",
+          "text": "Use a Service Gateway between the Load Balancer and the backend servers."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การทำ **End-to-End SSL** บน OCI Load Balancer ต้องตั้งค่า SSL Certificate ทั้งฝั่ง Listener (เข้ารหัสระหว่าง Client กับ LB) และฝั่ง Backend Set (LB เชื่อมต่อไปยัง Backend ด้วย HTTPS และตรวจสอบ Certificate ของ Backend) เพื่อให้ข้อมูลถูกเข้ารหัสตลอดเส้นทาง\n- ตัวเลือก B (SSL Termination) ถอดรหัสที่ LB แล้วส่ง HTTP plain text ไปยัง Backend ซึ่งไม่ตรงตามข้อกำหนด End-to-end encryption\n- ตัวเลือก C และ D ไม่ใช่การทำ End-to-End TLS บน L7 Load Balancer",
+      "tags": ["networking", "load-balancer", "ssl", "end-to-end-tls"],
+      "references": [
+        {
+          "title": "Managing SSL Certificates for Load Balancers",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Balance/Tasks/managingcertificates.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q019",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Network Path Analyzer", "VTAP", "Troubleshooting"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "A network architect is diagnosing intermittent packet drops and unexpected firewall rejections between a Compute VM in VCN-1 and an Autonomous Database private endpoint in VCN-2 across a DRG. Which TWO OCI tools are specifically designed for virtual network path tracing and deep packet inspection? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Network Path Analyzer (NPA)"
+        },
+        {
+          "id": "B",
+          "text": "OCI Virtual Test Access Point (VTAP)"
+        },
+        {
+          "id": "C",
+          "text": "OCI Compartment Quotas"
+        },
+        {
+          "id": "D",
+          "text": "OCI Pre-Authenticated Requests"
+        },
+        {
+          "id": "E",
+          "text": "OCI Cost Analysis"
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "(A) OCI Network Path Analyzer (NPA) จำลองและวิเคราะห์เส้นทางเครือข่าย (Route Tables, DRG, Security Lists, NSGs) เพื่อระบุจุดที่แพ็กเก็ตถูกดรอปหรือ Route ผิดพลาด (B) VTAP (Virtual Test Access Point) ทำ Packet Mirroring คัดลอกทราฟฟิกจริงจาก VNIC/Subnet/LB ไปยัง Network Load Balancer เพื่อวิเคราะห์ Packet ในเชิงลึก (เช่น Wireshark/IDS)\n- ตัวเลือก C, D, E ไม่ใช่เครื่องมือวิเคราะห์และตรวจสอบปัญหาเครือข่าย",
+      "tags": ["networking", "network-path-analyzer", "vtap", "troubleshooting"],
+      "references": [
+        {
+          "title": "Network Path Analyzer and VTAP",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/network_path_analyzer.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q020",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Traffic Management", "Failover", "Health Checks"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A company has an Active-Passive disaster recovery setup across Tokyo (primary) and Osaka (standby). Both regions have public Load Balancers. The architect wants 100% of user traffic directed to Tokyo normally, and ONLY shifted to Osaka when Tokyo fails HTTP health checks. Which OCI Traffic Management policy type should be chosen?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Failover steering policy"
+        },
+        {
+          "id": "B",
+          "text": "Load Balancer steering policy with equal 50/50 weights"
+        },
+        {
+          "id": "C",
+          "text": "IP Prefix steering policy"
+        },
+        {
+          "id": "D",
+          "text": "ASN steering policy"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Failover Steering Policy ออกแบบมาสำหรับสถาปัตยกรรม Active-Passive โดยจะตอบ DNS ด้วย Pool หลัก (Tokyo) 100% ตราบเท่าที่ Health Check ผ่าน และจะสลับไปตอบ Pool สำรอง (Osaka) เฉพาะเมื่อ Pool หลักไม่ผ่าน Health Check\n- ตัวเลือก B (Load Balancer 50/50) ส่งทราฟฟิกไปทั้งสอง Region ตลอดเวลา (Active-Active)\n- ตัวเลือก C และ D (IP Prefix / ASN) ใช้เลือกเส้นทางตาม IP ต้นทางหรือ Autonomous System Number ของผู้ให้บริการอินเทอร์เน็ต ไม่ใช่ Active-Passive failover ตามความพร้อมใช้งาน",
+      "tags": ["networking", "traffic-management", "failover", "dr"],
+      "references": [
+        {
+          "title": "Traffic Management Failover Steering",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/TrafficManagement/Concepts/trafficmanagement.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q021",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Bastion", "Port Forwarding", "Autonomous Database"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A developer needs to connect SQL Developer from a laptop to an Autonomous Database configured with a Private Endpoint inside a private VCN subnet (no public access). The company does not have a VPN or FastConnect. How can the developer securely connect via OCI Bastion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Create an OCI Bastion SSH Port Forwarding session targeting the Private Endpoint IP and port 1522 of the Autonomous Database, then tunnel SQL Developer through localhost."
+        },
+        {
+          "id": "B",
+          "text": "Create a Managed SSH session directly into the Autonomous Database Serverless OS shell."
+        },
+        {
+          "id": "C",
+          "text": "Attach an Internet Gateway and assign an Ephemeral Public IP directly to the Autonomous Database Private Endpoint."
+        },
+        {
+          "id": "D",
+          "text": "Use a Service Gateway from the developer's laptop over the public internet."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "สำหรับบริการแบบ PaaS หรือฐานข้อมูลอย่าง Autonomous Database ที่ไม่มี SSH shell ให้เข้าไปในเครื่องได้ OCI Bastion มีโหมด **SSH Port Forwarding (Dynamic/Port Forwarding session)** ที่ช่วยเปิด Tunnel จากเครื่องนักพัฒนาผ่าน Bastion ไปยัง Private IP และพอร์ต 1522 ของ Autonomous Database ได้อย่างปลอดภัย\n- ตัวเลือก B ผิด เพราะ Autonomous Database Serverless ไม่อนุญาตให้ผู้ใช้เข้า OS shell ด้วย Managed SSH\n- ตัวเลือก C ผิด เพราะ Autonomous Database Private Endpoint ไม่สามารถติด Public IP ได้โดยตรง\n- ตัวเลือก D ผิด เพราะ Service Gateway ไม่สามารถใช้งานจาก Laptop บนอินเทอร์เน็ตสาธารณะได้",
+      "tags": ["networking", "bastion", "port-forwarding", "autonomous-db"],
+      "references": [
+        {
+          "title": "Connecting to Private Resources with OCI Bastion Port Forwarding",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/creatingasession.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q022",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["Routing", "Longest Prefix Match", "DRG"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A private subnet's Route Table has two rules: Rule 1 routes `0.0.0.0/0` to a NAT Gateway, and Rule 2 routes `172.16.0.0/16` (corporate on-premises network) to a DRG. An instance in that subnet sends a packet to `172.16.5.20`. Which gateway receives the packet?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The DRG, because `172.16.0.0/16` is a more specific match than `0.0.0.0/0` (longest prefix match)."
+        },
+        {
+          "id": "B",
+          "text": "The NAT Gateway, because Rule 1 is listed first in the table."
+        },
+        {
+          "id": "C",
+          "text": "Both gateways receive a copy of the packet via ECMP."
+        },
+        {
+          "id": "D",
+          "text": "The packet is dropped because overlapping CIDR rules in a Route Table are invalid."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI VCN Route Table ใช้หลักการ **Longest Prefix Match** (เลือกเส้นทางที่มี Prefix ยาวและเจาะจงที่สุด) ดังนั้นปลายทาง `172.16.5.20` จะตรงกับ `/16` ของ DRG มากกว่า `/0` ของ NAT Gateway\n- ตัวเลือก B ผิด เพราะ Route Table ไม่ได้เลือกตามลำดับบรรทัดบน-ล่าง\n- ตัวเลือก C ผิด เพราะ ECMP ไม่ได้ส่งข้าม Gateway ต่างประเภทพร้อมกันและ prefix ไม่เท่ากัน\n- ตัวเลือก D ผิด เพราะการมี Default route `0.0.0.0/0` คู่กับ Prefix ที่เฉพาะเจาะจงกว่าเป็นเรื่องปกติและถูกต้อง",
+      "tags": ["networking", "route-table", "longest-prefix-match"],
+      "references": [
+        {
+          "title": "VCN Route Tables",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q023",
+      "domain": "Networking & Connectivity",
+      "subtopics": ["IPv6", "Dual-Stack VCN"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "An application must serve public IPv6 clients natively alongside IPv4 traffic inside an OCI VCN. Which networking statement is accurate for enabling IPv6 in OCI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enable IPv6 on the VCN and Subnet (OCI assigns an Oracle-allocated `/56` IPv6 prefix or BYOIPv6 to the VCN and `/64` to each subnet), add `::/0` routes via IGW/DRG as needed, and update Security Lists/NSGs for IPv6 rules."
+        },
+        {
+          "id": "B",
+          "text": "OCI subnets automatically route IPv6 traffic through a NAT Gateway using 1:1 NAT."
+        },
+        {
+          "id": "C",
+          "text": "IPv6 requires creating a separate IPv6-only VCN because dual-stack VCNs are not supported."
+        },
+        {
+          "id": "D",
+          "text": "Security Lists apply only to IPv4 and ignore IPv6 traffic automatically."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI รองรับ Dual-stack (IPv4 + IPv6) โดยเมื่อเปิด IPv6 บน VCN จะได้รับ Prefix ขนาด `/56` (หรือ BYOIPv6) และแบ่งเป็น `/64` ให้ Subnet จากนั้นตั้งค่า Route rule `::/0` บน Internet Gateway (หรือ Egress-only internet / DRG) และกำหนดกฎ Security Lists/NSGs สำหรับ IPv6\n- ตัวเลือก B ผิด เพราะ IPv6 ใน OCI ใช้ Globally routable IPv6 addresses ไม่ได้ใช้ NAT46/NAT66 บน NAT Gateway\n- ตัวเลือก C ผิด เพราะ OCI รองรับ Dual-stack VCN\n- ตัวเลือก D ผิด เพราะ Security Lists และ NSGs ควบคุมทั้ง IPv4 และ IPv6 (ต้องระบุกฎ IPv6 ด้วยจึงจะผ่านได้)",
+      "tags": ["networking", "ipv6", "dual-stack"],
+      "references": [
+        {
+          "title": "IPv6 Addresses in OCI VCNs",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/ipv6.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q024",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Multi-AD High Availability", "Load Balancer", "Instance Pools"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An e-commerce application requires 99.99% availability in a multi-AD OCI region (such as `us-ashburn-1`). Which deployment architecture eliminates Availability Domain failure as a single point of failure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploy a Regional Public Load Balancer across a Regional Subnet and distribute an Instance Pool of stateless web/app VMs across all three Availability Domains."
+        },
+        {
+          "id": "B",
+          "text": "Deploy all VMs in AD-1 across three Fault Domains and attach an AD-specific Load Balancer."
+        },
+        {
+          "id": "C",
+          "text": "Use a single large Bare Metal instance in AD-1 with Burstable CPU enabled."
+        },
+        {
+          "id": "D",
+          "text": "Place the Load Balancer in AD-1 and all backend instances in AD-1, backing them up nightly to Object Storage."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "ใน Region ที่มีหลาย AD (Multi-AD Region) การป้องกันความล่มสลายระดับทั้ง Availability Domain ทำได้โดยใช้ Regional Subnet, Regional Flexible Load Balancer (ที่กระจาย Primary/Standby ข้าม AD อัตโนมัติ) และกระจาย Instance Pool ของ App/Web VMs ไปยังทุก AD\n- ตัวเลือก B ผิด เพราะหาก AD-1 ทั้ง AD ล่ม ระบบทั้งหมดจะหยุดทำงาน\n- ตัวเลือก C ผิด เพราะ Bare Metal เครื่องเดียวเป็น Single point of failure และ Bare Metal ไม่ใช้ Burstable CPU\n- ตัวเลือก D ผิด เพราะ Backups ไม่ช่วยป้องกัน Downtime ทันทีเมื่อ AD-1 ล่ม",
+      "tags": ["compute", "high-availability", "multi-ad", "instance-pool"],
+      "references": [
+        {
+          "title": "High Availability Architecture in OCI",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q025",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Single-AD Region", "Fault Domains", "HA"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A company must host its workloads exclusively in `ap-singapore-1` (a Single-AD region) due to data residency requirements. How can the architect still achieve High Availability for the stateless application tier inside this region?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Distribute the application VMs across all three Fault Domains (FD-1, FD-2, FD-3) behind a Regional Load Balancer, and optionally configure cross-region DR if allowed by policy."
+        },
+        {
+          "id": "B",
+          "text": "Create three separate VCNs in the same AD, which automatically guarantees physical hardware separation."
+        },
+        {
+          "id": "C",
+          "text": "Single-AD regions cannot have High Availability because there is only one Fault Domain."
+        },
+        {
+          "id": "D",
+          "text": "Use Local Peering Gateways between Fault Domains."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "แม้ใน Single-AD Region ก็ยังมี 3 Fault Domains (FD-1, FD-2, FD-3) ที่แยกแร็ค ไฟ และเครือข่ายออกจากกันเสมอ และการสร้าง Regional Load Balancer ใน Single-AD Region จะวาง Primary และ Standby ไว้คนละ Fault Domain โดยอัตโนมัติ\n- ตัวเลือก B ผิด เพราะการสร้างหลาย VCN เป็นการแยกเครือข่ายเชิงตรรกะ ไม่ได้แยก Physical hardware\n- ตัวเลือก C ผิด เพราะ Single-AD Region มี 3 Fault Domains\n- ตัวเลือก D ผิด เพราะ LPG ใช้เชื่อม VCN ไม่ได้เชื่อมระหว่าง Fault Domains",
+      "tags": ["compute", "single-ad-region", "fault-domains", "ha"],
+      "references": [
+        {
+          "title": "Fault Domains and High Availability in Single-AD Regions",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q026",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Live Migration", "Maintenance", "Compute Lifecycle"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "Oracle announces scheduled infrastructure maintenance on the physical host running a standard VM (`VM.Standard.E4.Flex`). What happens to this VM during planned host maintenance by default?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI performs VM Live Migration to move the running VM seamlessly to another healthy host without rebooting or losing memory state."
+        },
+        {
+          "id": "B",
+          "text": "The VM is permanently terminated and must be restored from a Boot Volume backup."
+        },
+        {
+          "id": "C",
+          "text": "The VM is powered off for 4 hours while the physical server is upgraded."
+        },
+        {
+          "id": "D",
+          "text": "Only Bare Metal instances support Live Migration; VMs always reboot."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Standard VMs (ที่ไม่ใช่ DenseIO ที่มี Local NVMe หรือ GPU/Bare Metal) รองรับ **Live Migration** ในระหว่างการซ่อมบำรุงโครงสร้างพื้นฐานตามแผน (Planned maintenance) ทำให้ VM ย้ายไปยัง Physical host อื่นได้โดยไม่ Restart และไม่เสีย State ในหน่วยความจำ\n- ตัวเลือก B และ C ผิด เพราะ VM ปกติไม่ได้ถูก Terminate หรือปิดเครื่องนาน 4 ชั่วโมง\n- ตัวเลือก D ผิด เพราะ Bare Metal ไม่รองรับ Live Migration (เป็น Physical host ทั้งเครื่อง) แต่ Standard VM รองรับ",
+      "tags": ["compute", "live-migration", "maintenance"],
+      "references": [
+        {
+          "title": "Infrastructure Maintenance and Live Migration",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/infrastructure-maintenance.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q027",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Burstable Instances", "Cost Optimization"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A low-traffic internal web portal sits idle 90% of the day (using under 10% CPU) and occasionally needs full CPU power for short bursts when generating reports. Which Compute option optimizes costs for this usage pattern?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enable Burstable VM configuration (12.5% or 50% baseline CPU utilization) on a Flexible VM shape."
+        },
+        {
+          "id": "B",
+          "text": "Provision a Bare Metal shape with 128 OCPUs so reports finish in 1 second."
+        },
+        {
+          "id": "C",
+          "text": "Configure a 10-node Instance Pool with Schedule-based scaling running 24/7."
+        },
+        {
+          "id": "D",
+          "text": "Use a Capacity Reservation with 100% baseline allocation."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Burstable VMs ออกแบบมาเฉพาะสำหรับ Workload ที่ใช้งาน CPU ต่ำเกือบตลอดเวลาแต่ต้องการ Burst ชั่วคราว โดยให้เลือก Baseline 12.5% หรือ 50% ซึ่งช่วยลดค่าใช้จ่าย Compute ลงมากเทียบกับ Standard Flex เต็มราคา\n- ตัวเลือก B และ C ผิด เพราะสิ้นเปลืองค่าใช้จ่ายเกินความจำเป็นอย่างมาก\n- ตัวเลือก D ผิด เพราะ Capacity Reservation จองกำลังการผลิตไม่ได้ลดราคาแบบ Burstable",
+      "tags": ["compute", "burstable-vm", "cost-optimization"],
+      "references": [
+        {
+          "title": "Burstable Instances in OCI Compute",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/References/burstable-instances.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q028",
+      "domain": "Compute & High Availability",
+      "subtopics": ["OKE", "Cluster Autoscaler", "HPA"],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": true,
+      "question": "An engineering team runs microservices on OKE Managed Nodes. During traffic surges, existing pods hit CPU limits and new pods are scheduled, but soon new pods become stuck in `Pending` state due to `Insufficient cpu`. Which TWO Kubernetes/OKE autoscaling components work together to solve both Pod scaling and Worker Node scaling automatically? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Horizontal Pod Autoscaler (HPA) to increase/decrease Pod replicas based on CPU/memory metrics"
+        },
+        {
+          "id": "B",
+          "text": "Kubernetes Cluster Autoscaler to add/remove OKE Managed Worker Nodes when Pods are Pending due to insufficient node capacity"
+        },
+        {
+          "id": "C",
+          "text": "OCI Storage Gateway to expand Pod memory limits"
+        },
+        {
+          "id": "D",
+          "text": "OCI Network Load Balancer to automatically add worker nodes to the OKE cluster"
+        },
+        {
+          "id": "E",
+          "text": "VCN Flow Logs to automatically reschedule Pending pods"
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "ใน OKE Managed Nodes: (A) Horizontal Pod Autoscaler (HPA) ทำหน้าที่เพิ่ม/ลดจำนวน Pod Replicas ตามการใช้งาน CPU/Memory และเมื่อ Node เต็มจน Pod ติดสถานะ `Pending` (B) Cluster Autoscaler จะเพิ่มจำนวน Worker Nodes ใน OKE Node Pool โดยอัตโนมัติ (และลดโหนดลงเมื่อไม่ใช้งาน)\n- ตัวเลือก C, D, E ไม่ใช่กลไกขยาย Pod หรือ Worker Nodes ใน Kubernetes",
+      "tags": ["compute", "oke", "cluster-autoscaler", "hpa"],
+      "references": [
+        {
+          "title": "Using the Kubernetes Cluster Autoscaler with OKE",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengusingclusterautoscaler.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q029",
+      "domain": "Compute & High Availability",
+      "subtopics": ["API Gateway", "OCI Functions", "Serverless"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A mobile backend consists of several OCI Functions that must be exposed over HTTPS with JWT token validation, request rate limiting, and custom domain routing (`/v1/orders`, `/v1/users`). Which OCI service should sit in front of the Functions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI API Gateway"
+        },
+        {
+          "id": "B",
+          "text": "OCI Network Load Balancer (L4)"
+        },
+        {
+          "id": "C",
+          "text": "OCI Bastion"
+        },
+        {
+          "id": "D",
+          "text": "OCI Local Peering Gateway"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI API Gateway ทำหน้าที่เป็น Serverless API front-door ที่รวมกับ OCI Functions ได้โดยตรง พร้อมฟีเจอร์ตรวจสอบ JWT/Auth, Rate Limiting, CORS, Request/Response Transformation และ Path-based routing\n- ตัวเลือก B (NLB) ทำงานที่ Layer 4 ไม่สามารถเรียกใช้ OCI Functions โดยตรงหรือทำ JWT validation/rate limiting ได้\n- ตัวเลือก C และ D ไม่ใช่บริการสำหรับจัดการ HTTP APIs",
+      "tags": ["compute", "api-gateway", "functions", "serverless"],
+      "references": [
+        {
+          "title": "OCI API Gateway Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/APIGateway/Concepts/apigatewayoverview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q030",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Dedicated Virtual Machine Hosts", "Compliance"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A legacy software vendor requires strict physical single-tenancy isolation at the hypervisor level for licensing compliance, yet the operations team still wants the flexibility to run multiple smaller VMs rather than a single Bare Metal OS. Which OCI Compute feature satisfies this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dedicated Virtual Machine Hosts (DVH)"
+        },
+        {
+          "id": "B",
+          "text": "Preemptible VM instances"
+        },
+        {
+          "id": "C",
+          "text": "OKE Virtual Nodes"
+        },
+        {
+          "id": "D",
+          "text": "Container Instances"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Dedicated Virtual Machine Hosts (DVH) มอบ Physical Server แบบ Single-tenant ให้เฉพาะองค์กรคุณใช้งานและอนุญาตให้คุณสร้างหลาย VMs ลงบนโฮสต์ส่วนตัวนั้นได้ จึงตอบโจทย์ทั้งการแยก Physical hardware เพื่อ License/Compliance และความยืดหยุ่นแบบ VM\n- ตัวเลือก B, C, D รันบนโครงสร้างพื้นฐานแบบ Multi-tenant shared host (ยกเว้น Bare Metal ซึ่งไม่มีหลาย VMs จากแพลตฟอร์ม OCI บนเครื่องเดียว)",
+      "tags": ["compute", "dvh", "single-tenancy", "compliance"],
+      "references": [
+        {
+          "title": "Dedicated Virtual Machine Hosts",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/dedicatedvmhosts.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q031",
+      "domain": "Compute & High Availability",
+      "subtopics": ["OS Management Hub", "Patching", "Run Command"],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "An IT administrator needs to automate monthly Linux and Windows security patching across 200 Compute instances located in private subnets across multiple compartments without giving engineers direct SSH/RDP access to the VMs. Which OCI service is built for this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI OS Management Hub"
+        },
+        {
+          "id": "B",
+          "text": "OCI Data Transfer Service"
+        },
+        {
+          "id": "C",
+          "text": "OCI Vault"
+        },
+        {
+          "id": "D",
+          "text": "OCI Traffic Management"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI OS Management Hub ใช้จัดการ Software sources, ตรวจสอบและติดตั้ง OS Security/Bugfix Patches แบบรวมศูนย์ตามกำหนดเวลาหรือกลุ่มทรัพยากร (ทั้ง Linux และ Windows) โดยทำงานผ่าน Oracle Cloud Agent บน VM ใน Private Subnet ได้โดยไม่ต้องเปิด SSH/RDP\n- ตัวเลือก B, C, D ไม่ได้ใช้บริหารจัดการ OS Patching",
+      "tags": ["compute", "os-management-hub", "patching"],
+      "references": [
+        {
+          "title": "OCI OS Management Hub Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/osmh/doc/overview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q032",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Container Instances", "Serverless Containers"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A team has a single Dockerized data-processing job that runs for 45 minutes every night and requires 4 OCPUs and 16 GB RAM. Setting up a full Kubernetes cluster (OKE) is too complex, and OCI Functions has a 5-minute execution timeout. Which OCI service is ideal?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Container Instances"
+        },
+        {
+          "id": "B",
+          "text": "OCI Functions with increased memory"
+        },
+        {
+          "id": "C",
+          "text": "OCI Bastion"
+        },
+        {
+          "id": "D",
+          "text": "OCI API Gateway"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI Container Instances ช่วยให้รัน Container แบบ Serverless ได้ทันทีโดยไม่ต้องจัดการ Server หรือ Kubernetes Control Plane และไม่มีขีดจำกัด Timeout 5 นาทีเหมือน Functions จึงเหมาะอย่างยิ่งสำหรับงาน Batch/Data-processing แบบ Dockerized ที่รัน 45 นาที\n- ตัวเลือก B ผิด เพราะ OCI Functions มี Timeout สูงสุดเพียง 300 วินาที (5 นาที)\n- ตัวเลือก C และ D ไม่ใช่ Runtime สำหรับรัน Container",
+      "tags": ["compute", "container-instances", "serverless"],
+      "references": [
+        {
+          "title": "OCI Container Instances Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/container-instances/home.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q033",
+      "domain": "Compute & High Availability",
+      "subtopics": ["Capacity Reservations", "Availability"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "A retail business expects massive holiday sales and must guarantee that Compute capacity for 50 `VM.Standard.E4.Flex` instances will be available in `ap-tokyo-1` AD-1 during peak week, even if regional demand surges. Which TWO statements apply to OCI Capacity Reservations? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "You create a Capacity Reservation in the target Availability Domain (and optional Fault Domain) specifying the shape and instance count ahead of time."
+        },
+        {
+          "id": "B",
+          "text": "Unused reserved capacity is billed at a discounted rate (or partial cost) compared to running instances, and when you launch instances into the reservation you pay the normal instance rate for running capacity."
+        },
+        {
+          "id": "C",
+          "text": "Capacity Reservations are completely free even if you reserve 1,000 Bare Metal GPU servers and never launch them."
+        },
+        {
+          "id": "D",
+          "text": "Capacity Reservations automatically replicate running VM memory across regions."
+        },
+        {
+          "id": "E",
+          "text": "Preemptible capacity is used as the underlying guarantee for Capacity Reservations."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "(A) Capacity Reservations ให้คุณจองกำลังการผลิตของ Shape ที่ต้องการใน AD ที่ระบุไว้ล่วงหน้าเพื่อให้มั่นใจว่ามีทรัพยากรพร้อมเมื่อ Launch (B) สำหรับ Capacity ที่จองไว้แต่ยังไม่ได้ใช้งานจะมีค่าใช้จ่ายตามอัตราจอง (ใน OCI คิด ~85% ของ On-demand CPU สำหรับ unused reserved capacity ในหลายรูปแบบ หรือไม่คิดซ้ำซ้อนเมื่อใช้งานจริง) และเมื่อ Launch Instance เข้าสู่ Reservation จะใช้งานโควต้านั้นได้ทันที\n- ตัวเลือก C ผิด เพราะ Unused capacity reservation มีค่าใช้จ่ายเพื่อป้องกันการกักตุนทรัพยากรโดยไม่ใช้\n- ตัวเลือก D ผิด เพราะไม่ได้ทำ Memory replication ข้าม Region\n- ตัวเลือก E ผิด เพราะ Preemptible สามารถถูกเรียกคืนได้ ซึ่งตรงข้ามกับจุดประสงค์ของ Capacity Reservation",
+      "tags": ["compute", "capacity-reservations", "planning"],
+      "references": [
+        {
+          "title": "Compute Capacity Reservations",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/reserve-capacity.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q034",
+      "domain": "Storage Solutions",
+      "subtopics": ["Block Volume", "Multi-Attach", "Clustered Filesystem"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "Two Linux Compute instances in the same Availability Domain are running a clustered application that requires attaching the SAME Block Volume simultaneously with Read/Write access from both VMs. An engineer attaches the volume in Read/Write-Shareable mode and mounts an `ext4` filesystem on both VMs. What major issue will occur, and how should it be fixed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standard filesystems like `ext4` or `xfs` are not cluster-aware and will suffer severe filesystem corruption; a clustered filesystem such as OCFS2 or GFS2 (or switching to OCI File Storage Service) must be used."
+        },
+        {
+          "id": "B",
+          "text": "OCI automatically converts `ext4` into an NFS share when Read/Write-Shareable mode is enabled."
+        },
+        {
+          "id": "C",
+          "text": "The volume must be placed in two different Availability Domains to prevent `ext4` corruption."
+        },
+        {
+          "id": "D",
+          "text": "Changing the Block Volume from iSCSI to Paravirtualized makes `ext4` safe for concurrent multi-host writes."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "เมื่อแนบ Block Volume แบบ Read/Write-Shareable (Multi-attach) ไปยังหลาย VM พร้อมกัน Block Volume เป็นเพียง Raw block device ที่ไม่รู้จัก Lock ระดับไฟล์ หากใช้ไฟล์ซิสเต็มทั่วไปอย่าง `ext4` หรือ `xfs` จะเกิดข้อมูลเสียหาย (Filesystem corruption) ทันที ต้องใช้ Clustered filesystem (เช่น OCFS2, GFS2) หรือเปลี่ยนไปใช้ OCI File Storage (FSS) แทน\n- ตัวเลือก B, C, D ผิด เพราะ Block Storage ไม่ได้แปลง `ext4` เป็น NFS และ Paravirtualized ก็ไม่ช่วยแก้ปัญหาความไม่รองรับ Multi-writer ของ `ext4`",
+      "tags": ["storage", "block-volume", "multi-attach", "ocfs2"],
+      "references": [
+        {
+          "title": "Attaching a Volume to Multiple Instances",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attachingtoMultipleInstances.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q035",
+      "domain": "Storage Solutions",
+      "subtopics": ["Object Storage", "Archive Tier", "Restore"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A compliance auditor urgently requests a 10 GB log bundle currently stored in the Object Storage `Archive` tier. The engineer clicks Download in the console and receives an error stating the object is archived and cannot be read directly. What steps are required?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Initiate an Archive Restore operation (which takes up to 1 hour), specify the restore window (1 to 24 hours), wait for restoration to complete, and then download the object."
+        },
+        {
+          "id": "B",
+          "text": "Generate a Pre-Authenticated Request (PAR) URL, which bypasses the Archive tier restore delay immediately."
+        },
+        {
+          "id": "C",
+          "text": "Change the bucket's default storage tier from Archive to Standard, which restores all objects in 5 seconds."
+        },
+        {
+          "id": "D",
+          "text": "Attach the Archive object directly to a Compute instance as a Block Volume."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Object ที่อยู่ใน **Archive Tier** ไม่สามารถดาวน์โหลดหรืออ่านได้ทันที ต้องสั่ง **Restore** ก่อน (ใช้เวลาประมาณไม่เกิน 1 ชั่วโมง) โดยสามารถระบุระยะเวลาที่เปิดให้ดาวน์โหลดได้ระหว่าง 1 ถึง 24 ชั่วโมงก่อนที่สถานะจะกลับไปเป็น Archived\n- ตัวเลือก B ผิด เพราะ PAR ไม่สามารถข้ามขั้นตอนการ Restore ของ Archive tier ได้\n- ตัวเลือก C ผิด เพราะ Default tier ของ Bucket มีผลเฉพาะ Object ใหม่ที่อัปโหลดเข้าในอนาคต ไม่ได้เปลี่ยน Tier ของ Object เดิมทันที\n- ตัวเลือก D ผิด เพราะ Object Storage ไม่สามารถ Mount เป็น Block Volume ได้",
+      "tags": ["storage", "object-storage", "archive", "restore"],
+      "references": [
+        {
+          "title": "Restoring Archived Objects in OCI Object Storage",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/restoringarchivedobjects.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q036",
+      "domain": "Storage Solutions",
+      "subtopics": ["Object Storage", "Infrequent Access", "Minimum Retention"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A developer places temporary build artifacts into an Object Storage bucket using the `Infrequent Access` tier to save storage costs, and deletes them every 7 days as part of CI/CD cleanup. Why might the monthly bill be higher than expected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infrequent Access has a 31-day minimum storage duration charge (early deletion fees apply if deleted before 31 days) plus data retrieval charges."
+        },
+        {
+          "id": "B",
+          "text": "Infrequent Access automatically creates 3 cross-region copies that are billed separately."
+        },
+        {
+          "id": "C",
+          "text": "Infrequent Access bills per HTTP PUT request at 100x the price of Standard storage."
+        },
+        {
+          "id": "D",
+          "text": "Infrequent Access objects cannot be deleted for 90 days."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Tier **Infrequent Access** คิดค่าเก็บรักษาขั้นต่ำ **31 วัน** (และมีค่าธรรมเนียมการอ่าน/ดึงข้อมูล Retrieval fee) ดังนั้นหากอัปโหลดไฟล์ชั่วคราวแล้วลบภายใน 7 วัน จะยังคงถูกคิดค่าบริการครบ 31 วัน และหากอ่านบ่อยจะเสียค่า Retrieval ทำให้ Standard tier คุ้มค่ากว่ามาก (ส่วน Archive มีขั้นต่ำ 90 วัน)\n- ตัวเลือก B, C, D ผิด (ข้อ D สับสนกับกฎ 90 วันของ Archive แต่แม้ใน Archive ก็ลบได้เพียงแต่เสียค่าปรับระยะเวลาขั้นต่ำ)",
+      "tags": ["storage", "object-storage", "infrequent-access", "pricing"],
+      "references": [
+        {
+          "title": "OCI Object Storage Tiers",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/understandingstoragetiers.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q037",
+      "domain": "Storage Solutions",
+      "subtopics": ["Block Volume", "Online Resizing", "Performance"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A production database's 500 GB Block Volume is reaching 90% disk capacity. The operations team needs to expand it to 2 TB without detaching the volume or stopping the database instance. What is the correct procedure in OCI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increase the Block Volume size to 2 TB in the OCI Console/CLI (online expansion), rescan the iSCSI/block device on the Linux OS, and extend the partition/filesystem (e.g., `resize2fs` or `xfs_growfs`)."
+        },
+        {
+          "id": "B",
+          "text": "Stop the instance, detach the volume, clone it to a 2 TB volume, and delete the original."
+        },
+        {
+          "id": "C",
+          "text": "You can only shrink Block Volumes online; expanding a Block Volume always requires downtime."
+        },
+        {
+          "id": "D",
+          "text": "Change VPUs from 10 to 20, which automatically doubles the GB capacity of the volume."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI Block Volume รองรับการขยายขนาดแบบออนไลน์ (Online Volume Resizing) โดยไม่ต้อง Detach หรือ Stop VM หลังจากขยายขนาดใน OCI Console แล้ว ผู้ดูแลระบบเพียง Rescan device ใน OS และสั่งขยาย Partition/Filesystem (เช่น `growpart` + `xfs_growfs`/`resize2fs`) ก็ใช้งานพื้นที่ใหม่ได้ทันที (หมายเหตุ: ห้ามลดขนาด Block Volume ลง)\n- ตัวเลือก B และ C ผิด เพราะไม่จำเป็นต้องมี Downtime และไม่รองรับการลดขนาด (Shrinking)\n- ตัวเลือก D ผิด เพราะการปรับ VPU เพิ่มความเร็ว IOPS/Throughput ไม่ได้เพิ่มขนาด GB",
+      "tags": ["storage", "block-volume", "online-resize"],
+      "references": [
+        {
+          "title": "Resizing a Block Volume Online",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/resizingavolume.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q038",
+      "domain": "Storage Solutions",
+      "subtopics": ["File Storage Service", "Cross-Region Replication", "DR"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An application relies heavily on shared files in OCI File Storage Service (FSS) in `eu-frankfurt-1` and needs an automated, native way to replicate those files to a standby FSS file system in `eu-amsterdam-1` for disaster recovery. Which feature should be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI File Storage Cross-Region Replication"
+        },
+        {
+          "id": "B",
+          "text": "Mount the Frankfurt FSS target over the public internet from Amsterdam and run `cron` + `rsync`"
+        },
+        {
+          "id": "C",
+          "text": "Object Storage Lifecycle Management rules"
+        },
+        {
+          "id": "D",
+          "text": "Local Volume Groups"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI File Storage Service มีฟีเจอร์ **FSS Replication** ในตัวที่สามารถจำลองข้อมูลแบบ Asynchronous จาก Source File System ใน Region หนึ่งไปยัง Target File System ในอีก Region หนึ่ง (หรือข้าม AD) ตามช่วงเวลาที่กำหนด (RPO ต่ำสุดระดับ 15 นาที) โดยไม่ต้องรันเซิร์ฟเวอร์ `rsync` เอง\n- ตัวเลือก B ผิด เพราะการ Mount NFS ข้ามอินเทอร์เน็ตไม่ปลอดภัยและจัดการความสอดคล้องของข้อมูลได้ยากกว่า native replication\n- ตัวเลือก C และ D ไม่ใช่ฟีเจอร์ของ FSS",
+      "tags": ["storage", "fss", "replication", "disaster-recovery"],
+      "references": [
+        {
+          "title": "OCI File Storage Replication",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/File/Tasks/replication.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q039",
+      "domain": "Storage Solutions",
+      "subtopics": ["Object Storage", "Replication", "Cross-Region"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A media company uploads thousands of video assets daily into an Object Storage bucket in Ashburn and needs an asynchronous replica in Phoenix for DR. They enable Object Storage Replication Policy on the Ashburn bucket. What important behavior should the architect be aware of regarding existing objects and destination bucket writability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replication applies only to objects created or updated AFTER the policy is enabled (existing objects must be copied separately), and the destination bucket becomes read-only while acting as a replication target."
+        },
+        {
+          "id": "B",
+          "text": "Both source and destination buckets remain active-active writable, and existing objects are backfilled automatically within 5 minutes."
+        },
+        {
+          "id": "C",
+          "text": "Replication requires a dedicated FastConnect link between Ashburn and Phoenix."
+        },
+        {
+          "id": "D",
+          "text": "Deleting an object in the source bucket never deletes it from the destination bucket."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "กฎของ Object Storage Replication Policy: (1) จะจำลองเฉพาะ Object ที่ถูกสร้างหรือแก้ไข **หลังจาก** เปิดใช้งาน Policy เท่านั้น (Object เก่าก่อนหน้าต้อง Sync/Copy เอง เช่น ใช้ `oci os object bulk-copy`) และ (2) Destination Bucket จะถูกตั้งค่าเป็น **Read-only** เพื่อป้องกันความขัดแย้งของข้อมูล\n- ตัวเลือก B ผิด เพราะ Destination ไม่รองรับการเขียนแบบ Active-active และไม่ Backfill object เก่าให้อัตโนมัติ\n- ตัวเลือก C ผิด เพราะทำงานผ่านเครือข่ายภายในของ Oracle โดยอัตโนมัติ\n- ตัวเลือก D ผิด เพราะการลบ Object ใน Source จะ Replicate คำสั่งลบไปยัง Destination ด้วย (ยกเว้นมี Retention rule)",
+      "tags": ["storage", "object-storage", "replication", "dr"],
+      "references": [
+        {
+          "title": "Object Storage Replication",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingreplication.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q040",
+      "domain": "Storage Solutions",
+      "subtopics": ["File Storage Service", "Troubleshooting", "Security Lists"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A Compute VM in Subnet-A (10.0.1.0/24) fails with `mount.nfs: Connection timed out` when attempting to mount an OCI File Storage Mount Target located in Subnet-B (10.0.2.0/24). You verified the Mount Target exists and export path `/app-data` allows `10.0.1.0/24`. Which network firewall ports MUST be permitted in the Security List / NSGs between Subnet-A and Subnet-B?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stateful ingress to Subnet-B (Mount Target) for TCP 111, 2048-2050 and UDP 111, 2048 from source 10.0.1.0/24"
+        },
+        {
+          "id": "B",
+          "text": "Only TCP port 22 (SSH) and TCP port 443 (HTTPS) from source 10.0.1.0/24"
+        },
+        {
+          "id": "C",
+          "text": "Only TCP port 3260 (iSCSI) from source 10.0.1.0/24"
+        },
+        {
+          "id": "D",
+          "text": "Only ICMP ping traffic between Subnet-A and Subnet-B"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การ Mount OCI File Storage (NFS) ต้องเปิดพอร์ตขาเข้า (Ingress) ที่ Security List หรือ NSG ของ Subnet ที่ Mount Target อยู่ (และ Egress ที่ฝั่ง Client หากไม่ได้เปิด `0.0.0.0/0` ออก) ได้แก่ **TCP 111, 2048-2050** และ **UDP 111, 2048** (สำหรับ NFSv3/mountd/rpcbind/lockd)\n- ตัวเลือก B ผิด เพราะพอร์ต 22/443 ไม่ใช่พอร์ตโปรโตคอล NFS\n- ตัวเลือก C ผิด เพราะพอร์ต 3260 เป็นโปรโตคอล iSCSI ของ Block Volume ไม่ใช่ FSS\n- ตัวเลือก D ผิด เพราะ ICMP ไม่ได้เปิดทางให้พอร์ต NFS",
+      "tags": ["storage", "fss", "nfs-ports", "troubleshooting"],
+      "references": [
+        {
+          "title": "Configuring VCN Security Rules for File Storage",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/File/Tasks/securingfilesystems.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q041",
+      "domain": "Storage Solutions",
+      "subtopics": ["Data Migration", "Large Dataset Transfer"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An enterprise must migrate 200 TB of historical medical imaging files from an on-premises datacenter to OCI Object Storage. The company only has a shared 100 Mbps corporate internet link, and transferring over the internet would take over 6 months. What is the fastest and most practical OCI transfer mechanism?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Data Transfer Service (Data Transfer Appliance) — copy data to physical encrypted appliances locally and ship them to Oracle for high-speed ingestion into Object Storage."
+        },
+        {
+          "id": "B",
+          "text": "Run `oci os object bulk-upload` over the 100 Mbps link with 1,000 parallel threads."
+        },
+        {
+          "id": "C",
+          "text": "Create a Site-to-Site VPN to compress the 200 TB to 1 TB."
+        },
+        {
+          "id": "D",
+          "text": "Upload files one by one via Pre-Authenticated Requests in a web browser."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "เมื่อมีข้อมูลขนาดใหญ่มาก (เช่น 200 TB) และมีแบนด์วิดท์เครือข่ายจำกัด (100 Mbps) วิธีที่เร็วและคุ้มค่าที่สุดคือ **OCI Data Transfer Service (Data Transfer Appliance)** ซึ่ง Oracle จะส่งอุปกรณ์จัดเก็บข้อมูลเข้ารหัส (AES-256) มาให้คัดลอกข้อมูลใน Data Center แล้วส่งกลับให้ Oracle อัปโหลดขึ้น Object Storage โดยตรง\n- ตัวเลือก B ผิด เพราะการเพิ่ม Threads ไม่สามารถขยายความเร็วเหนือขีดจำกัด 100 Mbps ของลิงก์ WAN ได้\n- ตัวเลือก C และ D ผิด ทั้งแง่ความเร็วและขีดจำกัดทางเทคนิค",
+      "tags": ["storage", "data-transfer", "migration", "object-storage"],
+      "references": [
+        {
+          "title": "OCI Data Transfer Service Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/DataTransfer/Concepts/overview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q042",
+      "domain": "Storage Solutions",
+      "subtopics": ["Object Storage", "Performance", "Data Encryption"],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO statements accurately describe encryption and durability in OCI Object Storage? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "All objects in OCI Object Storage are encrypted at rest by default using AES-256, and you can optionally assign your own Master Encryption Key from OCI Vault."
+        },
+        {
+          "id": "B",
+          "text": "OCI Object Storage automatically stores data redundantly across multiple storage servers and across Availability Domains (or Fault Domains in single-AD regions) within the region."
+        },
+        {
+          "id": "C",
+          "text": "Object Storage data is NOT encrypted unless the user checks 'Enable Encryption' at bucket creation."
+        },
+        {
+          "id": "D",
+          "text": "Individual objects in Object Storage are limited to a maximum size of 100 GB even with Multipart Upload."
+        },
+        {
+          "id": "E",
+          "text": "Object Storage buckets are tied to a single Availability Domain and become unavailable if that AD fails."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "(A) Object Storage เข้ารหัสข้อมูลขณะจัดเก็บ (At-rest) ด้วย AES-256 ให้โดยอัตโนมัติเสมอ และสามารถเลือกใช้ Customer-Managed Key จาก OCI Vault ได้ (B) Object Storage เป็นบริการระดับ **Regional** ที่กระจายสำเนาข้อมูลข้ามหลายอุปกรณ์และข้าม AD/FD ภายใน Region เพื่อความทนทานระดับ 99.999999999% (11 9s)\n- ตัวเลือก C ผิด เพราะการเข้ารหัสเปิดใช้งานเป็นค่าเริ่มต้นเสมอ\n- ตัวเลือก D ผิด เพราะ Object Storage รองรับขนาดไฟล์สูงสุดถึง **10 TiB** ต่อ Object ผ่าน Multipart Upload\n- ตัวเลือก E ผิด เพราะเป็น Regional service ไม่ได้ผูกกับ AD เดียว",
+      "tags": ["storage", "object-storage", "encryption", "durability"],
+      "references": [
+        {
+          "title": "OCI Object Storage Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/objectstorageoverview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q043",
+      "domain": "Storage Solutions",
+      "subtopics": ["Block Volume", "Auto-Tuning", "Performance"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A reporting workload runs heavy batch queries on a Block Volume only during the last 3 days of every month, while remaining mostly idle the rest of the month. The architect wants the Block Volume to dynamically scale VPUs up during heavy I/O and scale back down when detached or idle to save costs. Which feature should be enabled?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Block Volume Performance-based Auto-Tuning (Elastic Performance)"
+        },
+        {
+          "id": "B",
+          "text": "Object Lifecycle Management"
+        },
+        {
+          "id": "C",
+          "text": "File Storage Snapshots"
+        },
+        {
+          "id": "D",
+          "text": "Block Volume Clone to Archive"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "Block Volume **Performance-based Auto-Tuning** (และ Detached Volume Auto-Tuning) ช่วยปรับระดับ VPU ของ Block Volume อัตโนมัติตามปริมาณ I/O จริง (เช่น ขยับขึ้นเมื่อติดคอขวดและลดระดับลงเมื่อไม่ได้ใช้งานหรือ Detach) ช่วยประหยัดค่าใช้จ่ายโดยไม่ต้องปรับมือทุกสิ้นเดือน\n- ตัวเลือก B, C, D ไม่ใช่ฟีเจอร์ปรับ VPU อัตโนมัติของ Block Volume",
+      "tags": ["storage", "block-volume", "auto-tuning", "elastic-performance"],
+      "references": [
+        {
+          "title": "Block Volume Performance Auto-Tuning",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeelasticperformance.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q044",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["Autonomous Database", "Network Isolation", "Private Endpoint"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "A bank deploys an Autonomous Transaction Processing (ATP) Serverless database and mandates that it must NEVER have a public IP address, must be accessible only over private VCN IPs from application servers, and must restrict access to specific app server VNICs via Network Security Groups (NSGs). How should the ATP network access be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Configure ATP with 'Private endpoint access only', place it in a private VCN subnet, and attach an NSG permitting TCP port 1522 only from the app servers' NSG."
+        },
+        {
+          "id": "B",
+          "text": "Configure ATP with 'Allow secure access from everywhere' and add an Access Control List (ACL) with the app servers' private IPs."
+        },
+        {
+          "id": "C",
+          "text": "Disable mTLS wallet requirement on a public endpoint."
+        },
+        {
+          "id": "D",
+          "text": "Deploy ATP behind a public Flexible Load Balancer."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การตั้งค่า **Private Endpoint Access Only** บน Autonomous Database จะสร้าง Private IP ภายใน Subnet ของ VCN ที่กำหนด ไม่มี Public IP และรองรับการผูก **NSG** เพื่อจำกัดสิทธิ์การเชื่อมต่อระดับ VNIC/NSG (พอร์ต 1522) จาก Application servers เท่านั้น\n- ตัวเลือก B ผิด เพราะ 'Allow secure access from everywhere' เปิด Public endpoint (และ ACL รับเฉพาะ Public IP/VCN OCID ไม่ใช่ Private IP ของเครื่องที่ไม่ผ่าน Private Endpoint)\n- ตัวเลือก C และ D ผิด เพราะยังเปิดรับจาก Public internet และไม่รองรับการปกป้อง Private Endpoint ด้วย NSG ตามโจทย์",
+      "tags": ["database", "autonomous-database", "private-endpoint", "nsg"],
+      "references": [
+        {
+          "title": "Autonomous Database Private Endpoints",
+          "url": "https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/network-private-endpoint.html"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q045",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["MySQL HeatWave", "High Availability"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An application built on MySQL requires automatic high availability with zero data loss (RPO = 0) and automatic failover across Availability/Fault Domains, plus fast in-memory OLAP analytics without ETL pipelines. Which OCI database configuration meets both requirements?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI MySQL HeatWave DB System with High Availability (3-node MySQL Group Replication) and HeatWave cluster enabled"
+        },
+        {
+          "id": "B",
+          "text": "Standalone MySQL DB System with daily manual exports to Object Storage"
+        },
+        {
+          "id": "C",
+          "text": "Autonomous JSON Database (AJD) with MySQL compatibility turned on"
+        },
+        {
+          "id": "D",
+          "text": "OCI Cache with Redis cluster mode"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "OCI MySQL HeatWave รองรับโหมด **High Availability** ที่สร้างกลุ่มเซิร์ฟเวอร์ 3 โหนดข้าม AD/FD โดยใช้เทคโนโลยี Paxos-based Group Replication (Zero data loss / Automatic failover) และสามารถเปิด **HeatWave Cluster** เพื่อประมวลผล Analytics แบบ In-memory บนฐานข้อมูลเดียวกันโดยไม่ต้องทำ ETL แยก\n- ตัวเลือก B ผิด เพราะไม่มี Automatic HA failover และไม่มี HeatWave\n- ตัวเลือก C ผิด เพราะ AJD เป็น Oracle Database สำหรับ JSON ไม่ใช่ MySQL HeatWave\n- ตัวเลือก D ผิด เพราะ OCI Cache เป็น In-memory key-value cache ไม่ใช่ Relational MySQL + HeatWave",
+      "tags": ["database", "mysql-heatwave", "high-availability"],
+      "references": [
+        {
+          "title": "OCI MySQL HeatWave High Availability",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/high-availability.html"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q046",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["DR Strategy", "RTO/RPO", "Cost vs Speed"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A non-critical internal HR portal can tolerate up to 4 hours of downtime (RTO = 4 hours) and up to 1 hour of data loss (RPO = 1 hour) during a rare regional disaster. The CTO wants to keep standby region costs as low as possible while meeting these SLAs. Which DR architecture is most appropriate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pilot Light (or Warm Standby): replicate the database/storage continuously to the DR region and provision/scale up the stateless application VMs via Resource Manager or Instance Pools only during a disaster."
+        },
+        {
+          "id": "B",
+          "text": "Active-Active Multi-Region deployment running 100% full production capacity in both regions 24/7."
+        },
+        {
+          "id": "C",
+          "text": "Weekly manual backups kept only in the primary region's Block Volume."
+        },
+        {
+          "id": "D",
+          "text": "Rely solely on Fault Domains within the primary Availability Domain."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "เมื่อ RTO อยู่ที่หลักชั่วโมง (4 ชม.) และ RPO 1 ชม. โดยต้องการประหยัดงบประมาณที่สุดใน Region สำรอง กลยุทธ์ **Pilot Light** (จำลองฐานข้อมูล/Storage ต่อเนื่องเพื่อคุม RPO <= 1 ชม. แล้วเปิดใช้งาน Compute/App server เต็มรูปแบบเมื่อเกิดภัยพิบัติ) ตอบโจทย์ที่สุด\n- ตัวเลือก B (Active-Active) มีค่าใช้จ่ายสูงเกินจำเป็น (จ่าย 200% สำหรับระบบที่ไม่วิกฤต)\n- ตัวเลือก C ผิด เพราะ Backup สัปดาห์ละครั้งทำ RPO 1 ชม. ไม่ได้ และหากเก็บใน Region เดียวกันจะกู้คืนไม่ได้เมื่อ Region ล่ม\n- ตัวเลือก D ผิด เพราะ Fault Domain ไม่ได้ป้องกันเหตุการณ์ระดับทั้ง Region ล่ม",
+      "tags": ["ha-dr", "pilot-light", "rto", "rpo"],
+      "references": [
+        {
+          "title": "Disaster Recovery Topologies in OCI",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/dr_overview.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q047",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["Data Guard", "Base Database Service", "Switchover vs Failover"],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "An architect configured Oracle Data Guard between a primary VM DB System in `ap-tokyo-1` and a standby VM DB System in `ap-osaka-1`. During a planned DR test, the team wants to swap roles cleanly with zero data loss and later swap back without recreating the primary database. Which Data Guard operation should they execute?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Switchover"
+        },
+        {
+          "id": "B",
+          "text": "Failover"
+        },
+        {
+          "id": "C",
+          "text": "Reinstate via manual RMAN restore"
+        },
+        {
+          "id": "D",
+          "text": "Terminate Primary and Clone Standby"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "**Switchover** ใช้สำหรับการสลับบทบาทระหว่าง Primary และ Standby ตามแผน (Planned role reversal / DR test) โดยส่ง Redo ที่เหลือทั้งหมดก่อนสลับ จึงไม่มีข้อมูลสูญหายและสามารถสลับกลับได้ทันทีโดยไม่ต้องสร้างฐานข้อมูลใหม่\n- ตัวเลือก B (**Failover**) ใช้ในสถานการณ์ฉุกเฉินเมื่อ Primary ล่มกะทันหันที่ไม่สามารถติดต่อได้ (Unplanned outage) ซึ่งอาจต้อง Re-instate หรือสร้าง Standby ใหม่ในภายหลัง\n- ตัวเลือก C และ D ไม่ใช่วิธีมาตรฐานสำหรับการทดสอบ DR ตามแผน",
+      "tags": ["database", "data-guard", "switchover", "dr"],
+      "references": [
+        {
+          "title": "Oracle Data Guard in Base Database Service",
+          "url": "https://docs.oracle.com/en-us/iaas/dbcs/doc/use-oracle-data-guard.html"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q048",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["Logging", "Unified Monitoring Agent", "Custom Logs"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "A Linux application running on an OCI Compute VM writes custom error logs to `/var/log/myapp/error.log`. The operations team wants these OS-level application logs centralized in the OCI Logging service for search and alerting. What must be configured?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Enable the Unified Monitoring Agent plugin on the Compute instance (via Oracle Cloud Agent), create an Agent Configuration in OCI Logging targeting `/var/log/myapp/error.log`, and ensure Dynamic Group IAM permissions allow log ingestion."
+        },
+        {
+          "id": "B",
+          "text": "Enable VCN Flow Logs on the VM's subnet, which automatically reads `/var/log/myapp/error.log`."
+        },
+        {
+          "id": "C",
+          "text": "Enable OCI Audit Logs, which automatically tail all application log files on every Linux VM."
+        },
+        {
+          "id": "D",
+          "text": "Store `/var/log/myapp/error.log` in Local NVMe so OCI Monitoring parses it automatically."
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "การส่ง Custom Application Logs จากภายใน OS ของ Compute VM มายัง OCI Logging ทำได้โดยเปิดใช้ **Unified Monitoring Agent** (ผ่าน Oracle Cloud Agent), สร้าง **Agent Configuration** ใน OCI Logging เพื่อระบุ Path `/var/log/myapp/error.log` และให้สิทธิ์ Dynamic Group (`log-content` generate/write) สำหรับการส่ง Log\n- ตัวเลือก B (VCN Flow Logs) เก็บเฉพาะ Metadata แพ็กเก็ตเครือข่าย\n- ตัวเลือก C (Audit Logs) เก็บเฉพาะการเรียก OCI Control-Plane API\n- ตัวเลือก D ผิด เพราะ OCI Monitoring ไม่ได้อ่านไฟล์ Log บน Local NVMe อัตโนมัติ",
+      "tags": ["observability", "logging", "custom-logs", "unified-monitoring-agent"],
+      "references": [
+        {
+          "title": "Creating Custom Logs with Unified Monitoring Agent",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Logging/Tasks/creating_custom_logs.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q049",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["Autonomous Database", "Exadata", "Dedicated vs Serverless"],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": true,
+      "question": "A large enterprise is choosing between Autonomous Database Serverless (ADB-S) and Autonomous Database on Dedicated Exadata Infrastructure (ADB-D). Which TWO capabilities are unique advantages of Dedicated Exadata Infrastructure (ADB-D)? (Choose TWO)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Complete physical hardware isolation (dedicated Exadata compute and storage servers) for a single tenant, enabling customizable maintenance schedules and tighter compliance control."
+        },
+        {
+          "id": "B",
+          "text": "Ability to consolidate multiple Autonomous Container Databases and Autonomous Databases onto your own isolated Exadata fleet with custom CPU overprovisioning."
+        },
+        {
+          "id": "C",
+          "text": "ADB-D is the ONLY deployment option that supports Auto Scaling or Automatic Backups."
+        },
+        {
+          "id": "D",
+          "text": "ADB-D allows deploying an Autonomous Database with zero minimum OCPU commitment (pay strictly per 1-minute serverless usage with no Exadata infra)."
+        },
+        {
+          "id": "E",
+          "text": "ADB-D runs MySQL HeatWave natively inside Oracle Exadata storage cells."
+        }
+      ],
+      "correct_answer": ["A", "B"],
+      "explanation": "จุดเด่นเฉพาะของ **Autonomous Database on Dedicated Exadata Infrastructure (ADB-D)** คือ: (A) ได้รับฮาร์ดแวร์ Exadata ที่แยกเฉพาะสำหรับองค์กรเดียว (Single-tenant physical isolation) พร้อมควบคุมตารางเวลา Maintenance/Patching และ Security posture เองได้มากกว่า และ (B) สามารถบริหาร Autonomous Container Databases (ACD) และ Autonomous Databases หลายตัวรวมบน Exadata fleet ของตนเองพร้อมจัดการ Overprovisioning ได้\n- ตัวเลือก C ผิด เพราะ ADB-S (Serverless) ก็มี Auto Scaling และ Automatic Backups\n- ตัวเลือก D ผิด เพราะ ADB-D ต้องจอง Exadata Infrastructure ขั้นต่ำ ต่างจาก ADB-S ที่เริ่มจากขนาดเล็กและไม่ผูกโครงสร้างพื้นฐาน Exadata ทั้งชุด\n- ตัวเลือก E ผิด เพราะ MySQL HeatWave ไม่ได้รันบน Exadata cells",
+      "tags": ["database", "autonomous-database", "adb-d", "exadata"],
+      "references": [
+        {
+          "title": "Autonomous Database on Dedicated Exadata Infrastructure",
+          "url": "https://docs.oracle.com/en-us/iaas/autonomous-database-dedicated/doc/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "oci-arch-002-q050",
+      "domain": "Database, HA/DR & Observability",
+      "subtopics": ["OCI Monitoring", "Alarms", "MQL"],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "An architect wants to configure an OCI Monitoring Alarm that triggers ONLY when a metric breaches a threshold across multiple consecutive evaluation intervals (for example, 3 consecutive 1-minute intervals of Load Balancer 5xx errors > 50) to avoid false-positive alerts from brief 10-second blips. Which Alarm setting controls this behavior?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Trigger Delay Minutes (e.g., set Trigger Delay to 3 minutes on a 1-minute interval query)"
+        },
+        {
+          "id": "B",
+          "text": "Repeat Notification Interval"
+        },
+        {
+          "id": "C",
+          "text": "Suppression Start/End Time"
+        },
+        {
+          "id": "D",
+          "text": "Notification Topic Protocol (SMS vs Email)"
+        }
+      ],
+      "correct_answer": ["A"],
+      "explanation": "**Trigger Delay Minutes** ใน OCI Monitoring Alarm กำหนดว่าสภาวะที่เกินเกณฑ์ (Condition met) ต้องเกิดขึ้นต่อเนื่องกันนานกี่นาทีก่อนที่ Alarm จะเปลี่ยนสถานะเป็น `FIRING` และส่งการแจ้งเตือน จึงช่วยลด False-positive จาก Spike สั้นๆ ได้อย่างมีประสิทธิภาพ\n- ตัวเลือก B (Repeat Notification Interval) กำหนดความถี่ในการส่งซ้ำ *หลังจาก* Alarm อยู่ในสถานะ FIRING แล้ว\n- ตัวเลือก C (Suppression) ใช้ปิดเสียงแจ้งเตือนชั่วคราวในช่วงเวลาที่ระบุ (เช่น ช่วง Maintenance)\n- ตัวเลือก D ไม่เกี่ยวข้องกับ Logic การประเมิน Threshold",
+      "tags": ["observability", "monitoring", "alarms", "trigger-delay"],
+      "references": [
+        {
+          "title": "Managing Alarms in OCI Monitoring",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/managingalarms.htm"
+        }
+      ]
+    }
+  ]
+}

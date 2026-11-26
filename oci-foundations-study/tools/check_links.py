@@ -8,7 +8,7 @@ import re
 import sys
 import urllib.parse
 
-BASE = r"C:\Users\Windows\Downloads\cheatsheet\oci-foundations-study"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ATTR = re.compile(r'(?:href|src)\s*=\s*"([^"]+)"', re.I)
 
 def main():

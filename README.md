@@ -1,127 +1,116 @@
-# 🌩️ OCI Foundations Study (1Z0-1085-26)
+# 🌩️ OCI Certification Study Hub (1Z0-1085-26 & 1Z0-1072-26)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Active-brightgreen?logo=github&style=flat-square)](https://dome0000.github.io/oci-foundations-study/)
-[![Certification](https://img.shields.io/badge/Oracle-1Z0--1085--26-F80000?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
+[![Foundations](https://img.shields.io/badge/Oracle-1Z0--1085--26-F80000?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
+[![Architect](https://img.shields.io/badge/Oracle-1Z0--1072--26-0F6F6B?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
 [![Tech Stack](https://img.shields.io/badge/Stack-Vanilla%20HTML%20%2F%20CSS%20%2F%20JS-blue?style=flat-square)](#)
-[![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)](#)
 
-> **เว็บแอปพลิเคชันและคู่มือเตรียมสอบ Oracle Cloud Infrastructure 2026 Foundations Associate (1Z0-1085-26) ภาษาไทยฉบับสมบูรณ์**  
-> ครอบคลุมครบวงจร: สรุปเนื้อหา 5 Domains · Flashcards 200 ใบ · Quiz 150 ข้อ · ระบบจำลองสอบเสมือนจริง · ทำงานได้ 100% ทั้งแบบออนไลน์และออฟไลน์ (Zero Dependencies)
+> **Multi-Course Study Hub ภาษาไทยสำหรับเตรียมสอบ Oracle Cloud Infrastructure 2026**  
+> ครอบคลุมทั้ง **OCI Foundations Associate (1Z0-1085-26)** และ **OCI Architect Associate (1Z0-1072-26)**  
+> พัฒนาด้วย Vanilla HTML5 + CSS3 + JavaScript ล้วน ทำงานได้ 100% ทั้งบน GitHub Pages และแบบออฟไลน์ (`file://`)
 
 ---
 
 ## 🌐 เข้าใช้งานออนไลน์ (Live Demo)
 
-สามารถเข้าใช้งานผ่าน **GitHub Pages** ได้ทันทีโดยไม่ต้องติดตั้งโปรแกรมใดๆ:
-
-| ส่วนการใช้งาน | ลิงก์เข้าใช้งาน | รายละเอียด |
+| หลักสูตร / ระบบ | ลิงก์เข้าใช้งาน | รายละเอียด |
 | :--- | :--- | :--- |
-| **🚀 Main Hub Portal** | [**คลิกที่นี่เพื่อเข้าสู่ระบบหลัก**](https://dome0000.github.io/oci-foundations-study/) | หน้า Portal รวมทางเข้าทุกระบบ พร้อม Redirect อัตโนมัติ |
-| **📖 Interactive Study Guide** | [**เปิดคู่มือติวสอบฉบับเต็ม**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/) | สรุปเนื้อหาตาม Blueprint, แบบฝึกหัด, Flashcards และจำลองสอบ |
-| **📝 Mock Exam Simulator** | [**เปิดระบบจำลองสอบ (JSON Bank)**](https://dome0000.github.io/oci-foundations-study/mock_exam/) | ระบบสอบจำลองจับเวลาจริง รองรับการนำเข้าชุดข้อสอบ 140 ข้อ |
-| **⚡ Quick Cheat Sheet** | [**เปิด Cheat Sheet สรุปย่อ**](https://dome0000.github.io/oci-foundations-study/mock_exam/oci_1z0-1085-26_cheat_sheet.html) | สรุปนิยามและคีย์เวิร์ดสำคัญแบบกระชับ เหมาะสำหรับทบทวนหน้าห้องสอบ |
+| **🏠 Multi-Course Study Hub** | [**เปิดหน้า Hub หลัก**](https://dome0000.github.io/oci-foundations-study/) | รวมสถิติทั้ง 2 หลักสูตร, Streak, Theme/Font และ Global Backup/Restore |
+| **📘 Foundations Study Guide** | [**1Z0-1085-26 Study Guide**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/) | เนื้อหา 4 Domains (10 Objectives), Quiz 150 ข้อ, Flashcards 200 ใบ, Exam Sim 40 ข้อ |
+| **📝 Foundations Mock Exam (JSON)** | [**1Z0-1085-26 Mock Exam**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/mock_exam/) | ระบบจำลองสอบนำเข้าคลังข้อสอบ JSON (140 ข้อ) |
+| **⚡ Foundations Cheat Sheet** | [**1Z0-1085-26 Cheat Sheet**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/mock_exam/oci_1z0-1085-26_cheat_sheet.html) | สรุปย่อก่อนเข้าสอบฉบับกระชับ |
+| **🏛️ Architect Study Guide** | [**1Z0-1072-26 Study Guide**](https://dome0000.github.io/oci-foundations-study/oci-architect-associate/) | เนื้อหา 5 Domains (16 Objectives), Quiz 150 ข้อ, Flashcards 200 ใบ, Glossary 100+ คำ, Exam Sim 50 ข้อ |
+| **📝 Architect Mock Exam (JSON)** | [**1Z0-1072-26 Mock Exam**](https://dome0000.github.io/oci-foundations-study/oci-architect-associate/mock_exam/) | ระบบจำลองสอบ Architect ระดับองค์กรจากคลังข้อสอบ JSON |
 
 ---
 
-## ✨ จุดเด่นของโปรเจกต์ (Key Features)
+## 📊 เปรียบเทียบทั้ง 2 หลักสูตร
 
-### 1. 📚 คลังเนื้อหาภาษาไทย สรุปกระชับ ตรงจุดสอบ
-- อธิบายด้วยภาษาไทยที่เข้าใจง่าย คงคำศัพท์เทคนิคและชื่อบริการเป็นภาษาอังกฤษตรงตามข้อสอบจริง
-- มีแผนการอ่านแบบ Step-by-step 3 สัปดาห์ พร้อมระบบบันทึกความคืบหน้า (Progress Tracking) ในตัวเบราว์เซอร์
-
-### 2. 🗂️ Flashcards คำศัพท์สำคัญ 200 ใบ (Leitner System)
-- ใช้หลักการเว้นระยะทบทวน (Spaced Repetition) ด้วยกล่อง Leitner 5 ระดับ
-- พลิกการ์ดด้วยปุ่มลัด `Space` / `Enter` จดจำได้รวดเร็วและแม่นยำ
-
-### 3. 🎯 คลังแบบฝึกหัด Quiz 150 ข้อ
-- คัดสรรและออกแบบตามแนวข้อสอบจริง กรองตาม Domain, Objective, ระดับความยาก (Recall / Understand / Apply)
-- เฉลยพร้อมคำอธิบายแบบละเอียดทั้งข้อถูกและข้อผิด
-
-### 4. ⏱️ ระบบจำลองสอบ (Exam Simulation)
-- **โหมด 40 ข้อ 60 นาที (Passing 65%)**: สุ่มข้อสอบตามน้ำหนัก Blueprint จริง (15% / 50% / 25% / 10%)
-- กราฟประวัติพัฒนาการคะแนนย้อนหลัง วิเคราะห์จุดอ่อนรายโดเมน
-- **โหมด Mock Exam Simulator**: รองรับการนำเข้าชุดข้อสอบ JSON มาตรฐาน (มีชุดข้อสอบแถมในตัว 140 ข้อ)
-
-### 5. 🔍 ระบบค้นหาอัจฉริยะ (Instant Search)
-- กดคีย์ลัด `/` เพื่อค้นหาคำศัพท์ บริการ หรือแนวข้อสอบได้ทันทีทั่วทั้งเว็บไซต์
-
-### 6. 📴 Zero Dependencies & Offline-First
-- พัฒนาด้วย **Vanilla HTML, CSS และ JavaScript ล้วน**
-- ไม่มี Build Step, ไม่ต้องติดตั้ง Node.js/npm และไม่ต้องต่ออินเทอร์เน็ต สามารถดับเบิลคลิกเปิดไฟล์ `index.html` แบบ `file://` ได้ทันที
+| หัวข้อ | OCI Foundations Associate (`1Z0-1085-26`) | OCI Architect Associate (`1Z0-1072-26`) |
+| :--- | :--- | :--- |
+| **จำนวนข้อสอบจริง / เวลา** | 40 ข้อ · 60 นาที | 50 ข้อ · 90 นาที |
+| **เกณฑ์สอบผ่าน** | **65%** ขึ้นไป | **68%** ขึ้นไป |
+| **สัดส่วนโดเมน** | • D1: Getting Started (15%)<br>• D2: Core OCI Services (50%)<br>• D3: Security Services (25%)<br>• D4: Governance & Cost (10%) | • D1: IAM & Governance (15%)<br>• D2: Networking (30%)<br>• D3: Compute & HA (20%)<br>• D4: Storage (20%)<br>• D5: Database & Observability (15%) |
+| **จำนวน Objectives** | 10 Objectives (7 บทเรียน) | 16 Objectives (6 บทเรียนเชิงลึก) |
+| **คลังฝึกในเว็บ** | Quiz 150 ข้อ · Flashcards 200 ใบ · Exam Sim 40Q/60m · Mock JSON | Quiz 150 ข้อ · Flashcards 200 ใบ · Glossary 100+ · Exam Sim 50Q/90m · Mock JSON |
 
 ---
 
-## 🏗️ โครงสร้างไฟล์ในโปรเจกต์ (Project Structure)
+## ✨ จุดเด่นและฟีเจอร์ใหม่
+
+- **📊 Readiness Dashboard & Daily Streak:** สรุปความคืบหน้าบทเรียน, ความแม่นยำ Quiz พร้อมชี้เป้าโดเมนที่อ่อนที่สุด, จำนวน Flashcards ที่จำได้แม่น (Box 4–5), ผลสอบจำลองล่าสุด และจำนวนวันอ่านต่อเนื่อง (`oci-study-streak-v1`)
+- **💾 Global Backup & Restore:** ที่หน้า Hub สามารถส่งออก (Export) และนำเข้า (Import) ข้อมูลของทั้ง 2 หลักสูตร (`oci-study-*` และ `oci-arch-*`) พร้อมธีมและ Streak ในไฟล์ JSON เดียว
+- **🌓 Warm Paper + Dark Mode & Font Scaling:** โทนสีอ่านสบายตาทั้งกลางวัน/กลางคืน พร้อมปุ่มปรับขนาดตัวอักษร `A-` / `A` / `A+`
+- **🎯 Quiz & Exam Simulator ขั้นสูง:**
+  - Quiz: สลับลำดับตัวเลือก (Shuffle Options), ปุ่มทบทวนข้อผิด/ข้อ Bookmark พร้อมตัวเลข badge, คีย์ลัด `1-6`, `Enter`, `B`
+  - Exam Sim: **Auto-save & Resume** เมื่อเผลอปิดหน้า, ตัวกรอง Palette (`ทั้งหมด` / `ยังไม่ตอบ` / `ปักธง`), ตัวกรองหน้าทบทวน (`ทั้งหมด` / `ผิด` / `ถูก` / `ปักธง`), Export ผลสอบเป็น CSV/JSON และกราฟ SVG Score Trend
+- **🔍 Instant Search + Glossary Merge:** กด `/` หรือ `Ctrl+K` (`Cmd+K`) เพื่อค้นหาหัวข้อ บทเรียน และคำศัพท์พร้อมไฮไลต์คำค้น `<mark>`
+- **🧩 เครื่องมือช่วยอ่าน:** แถบ Reading Progress ด้านบนสุด, ปุ่มคัดลอก (`Copy`) บนโค้ดบล็อกอัตโนมัติ, ปุ่ม `เปิดเฉลยทั้งหมด / ซ่อนทั้งหมด` ในช่วง Check yourself, ปุ่ม Back-to-Top และหน้าต่างคีย์ลัด (`?`)
+- **📴 Zero Dependencies & Offline-First:** ไม่มี Build Step ไม่ใช้ CDN ภายนอก ทำงานได้บน `file://` ทันที
+
+---
+
+## ⌨️ คีย์ลัดการใช้งาน (Keyboard Shortcuts)
+
+| บริบท | คีย์ลัด | การทำงาน |
+| :--- | :--- | :--- |
+| **ทุกหน้า (Global)** | <kbd>/</kbd> หรือ <kbd>Ctrl</kbd>+<kbd>K</kbd> | เปิดกล่องค้นหาแบบด่วน (Instant Search) |
+| **ทุกหน้า (Global)** | <kbd>?</kbd> | เปิด/ปิดหน้าต่างรวมคีย์ลัด |
+| **ทุกหน้า (Global)** | <kbd>Esc</kbd> | ปิดกล่องค้นหา / หน้าต่างคีย์ลัด / เมนูมือถือ |
+| **Quiz** | <kbd>1</kbd> – <kbd>6</kbd> | เลือกตัวเลือก A – F |
+| **Quiz** | <kbd>Enter</kbd> | ตรวจคำตอบ หรือไปข้อถัดไป |
+| **Quiz** | <kbd>B</kbd> | Bookmark / ยกเลิก Bookmark ข้อปัจจุบัน |
+| **Exam Sim** | <kbd>1</kbd> – <kbd>6</kbd> | เลือกตัวเลือก A – F |
+| **Exam Sim** | <kbd>←</kbd> / <kbd>→</kbd> | ย้อนกลับข้อก่อนหน้า / ไปข้อถัดไป |
+| **Exam Sim** | <kbd>F</kbd> | ปักธงข้อสอบ (Flag question) |
+| **Flashcards** | <kbd>Space</kbd> / <kbd>Enter</kbd> | พลิกการ์ดหน้า / หลัง |
+| **Flashcards** | <kbd>1</kbd> · <kbd>2</kbd> · <kbd>→</kbd> | ยังจำไม่ได้ (1) · จำได้แล้ว (2) · ข้าม (→) |
+
+---
+
+## 🏗️ โครงสร้างไฟล์ (Project Structure)
 
 ```text
-oci-foundations-study/
-├── index.html                           # หน้าหลัก Hub Portal & Auto-redirect
-├── .nojekyll                            # สำหรับ GitHub Pages
+OCI-exam/
+├── index.html                           # Multi-Course Study Hub (ไม่มี Auto-redirect)
+├── assets/
+│   ├── hub.css                          # Design system สำหรับหน้า Hub (Warm Paper + Dark)
+│   └── hub.js                           # คำนวณสถิติรวม 2 คอร์ส + Global Backup/Restore
 ├── README.md                            # คู่มือการใช้งานโปรเจกต์
 │
-├── oci-foundations-study/               # 📖 เว็บคู่มือติวสอบหลัก (Interactive Study Guide)
-│   ├── index.html                       # หน้าภาพรวมข้อสอบ, แผนการอ่าน, สารบัญหลัก
-│   ├── d1-getting-started.html          # Domain 1: Cloud Concepts & Getting Started (15%)
-│   ├── d2a-compute-cloud-native.html    # Domain 2: Compute & Cloud Native
-│   ├── d2b-networking.html              # Domain 2: Networking (VCN, Gateway, Load Balancer)
-│   ├── d2c-storage-database.html        # Domain 2: Storage (Block/Object/File) & Database
-│   ├── d3a-shared-security-services.html# Domain 3: Security Model, Cloud Guard, Vault
-│   ├── d3b-iam.html                     # Domain 3: IAM, Policies, Compartments
-│   ├── d4-governance-cost.html          # Domain 4: Pricing, Cost Management & Governance (10%)
-│   ├── cheatsheet.html                  # แผ่นพับสรุปย่อ Print-friendly (A4)
-│   ├── glossary.html                    # คลังคำศัพท์ A–Z พร้อมค้นหา
-│   ├── flashcards.html                  # Flashcards 200 ใบ (Leitner 5 กล่อง)
-│   ├── quiz.html                        # แบบฝึกหัด 150 ข้อ
-│   ├── exam.html                        # ระบบจำลองสอบ 40 ข้อ 60 นาที
-│   ├── assets/                          # สไตล์ชีตและฐานข้อมูล JavaScript
-│   └── tools/                           # สคริปต์ตรวจสอบข้อมูลและสร้าง Search Index (Python)
+├── oci-foundations-study/               # 📘 Track 1: 1Z0-1085-26 Foundations Associate
+│   ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 3 สัปดาห์
+│   ├── d1-getting-started.html .. d4-governance-cost.html
+│   ├── quiz.html, exam.html, flashcards.html, cheatsheet.html, glossary.html
+│   ├── assets/{css/style.css, js/app.js, js/*-data.js, js/search-index.js}
+│   ├── tools/{validate_data.py, build_search_index.py, check_links.py}
+│   └── mock_exam/                       # ระบบจำลองสอบจาก JSON + Cheat Sheet
 │
-└── mock_exam/                           # 📝 ระบบจำลองสอบแบบชุดข้อสอบ JSON
-    ├── index.html                       # Mock Exam App
-    ├── oci_1z0-1085-26_cheat_sheet.html # OCI Foundations Cheat Sheet
-    └── question-bank/                   # คลังข้อสอบ JSON (Set 001: 100 ข้อ, Set 002: 40 ข้อ)
+└── oci-architect-associate/             # 🏛️ Track 2: 1Z0-1072-26 Architect Associate
+    ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 4 สัปดาห์
+    ├── d1-iam-governance.html .. d5-database-observability.html
+    ├── quiz.html, exam.html, flashcards.html, cheatsheet.html, glossary.html
+    ├── assets/{css/style.css, js/app.js, js/*-data.js, js/search-index.js}
+    ├── tools/{validate_data.py, build_search_index.py, check_links.py}
+    └── mock_exam/                       # ระบบจำลองสอบจาก JSON + Cheat Sheet
 ```
 
 ---
 
-## 💻 วิธีการรันในเครื่อง (Local Setup)
-
-คุณสามารถดาวน์โหลดหรือ Clone โปรเจกต์นี้มาเปิดอ่านแบบ Offline ได้ทันที:
+## 💻 วิธีการใช้งานแบบ Offline (Local Setup)
 
 ```bash
-# โคลนโปรเจกต์ลงเครื่อง
 git clone https://github.com/Dome0000/oci-foundations-study.git
-
-# เข้าสู่โฟลเดอร์โปรเจกต์
 cd oci-foundations-study
 ```
 
-- **เปิดหน้าหลัก:** ดับเบิลคลิกที่ไฟล์ `index.html` หรือเปิดด้วยเว็บเบราว์เซอร์
-- **เปิดคู่มือติว:** ดับเบิลคลิกที่ไฟล์ `oci-foundations-study/index.html`
-- **เปิดระบบจำลองสอบ:** ดับเบิลคลิกที่ไฟล์ `mock_exam/index.html`
-
----
-
-## 📊 ข้อมูลการสอบ Oracle 1Z0-1085-26
-
-| หัวข้อ | รายละเอียด |
-| :--- | :--- |
-| **รหัสการสอบ** | 1Z0-1085-26 (Oracle Cloud Infrastructure 2026 Foundations Associate) |
-| **จำนวนข้อสอบ** | 40 ข้อ (ปรนัยเลือก 1 ข้อ หรือเลือกหลายข้อ) |
-| **เวลาในการสอบ** | 60 นาที |
-| **เกณฑ์ผ่าน** | 65% ขึ้นไป (ตอบถูกอย่างน้อย 26 ข้อ) |
-| **สัดส่วนเนื้อหา** | • **Domain 1: Cloud Concepts & Getting Started** (15%)<br>• **Domain 2: Core OCI Services** (50%) — Compute, Network, Storage, DB<br>• **Domain 3: Security and Compliance** (25%) — IAM, Shared Security<br>• **Domain 4: Pricing, Operations & Support** (10%) |
-
----
-
-## ⌨️ คีย์ลัดสำหรับการใช้งาน (Keyboard Shortcuts)
-
-| คีย์ | การทำงาน |
-| :--- | :--- |
-| <kbd>/</kbd> | เปิดกล่องค้นหาแบบด่วน (Instant Search) |
-| <kbd>Esc</kbd> | ปิดกล่องค้นหา / ปิดเมนูบนมือถือ |
-| <kbd>Space</kbd> / <kbd>Enter</kbd> | พลิกการ์ด Flashcard หน้า/หลัง |
-| <kbd>F</kbd> | ปักธงข้อสอบ (Flag question) ในหน้าจำลองสอบ |
+- **เปิด Study Hub หลัก:** ดับเบิลคลิกไฟล์ `index.html` ด้วยเบราว์เซอร์ใดก็ได้ (ไม่ต้องรัน Web Server)
+- **ตรวจสอบข้อมูลด้วย Python (ถ้าต้องการ):**
+  ```bash
+  python oci-foundations-study/tools/validate_data.py
+  python oci-foundations-study/tools/build_search_index.py
+  python oci-foundations-study/tools/check_links.py
+  ```
 
 ---
 
@@ -129,7 +118,7 @@ cd oci-foundations-study
 
 - เว็บไซต์และเอกสารชุดนี้จัดทำขึ้นเพื่อเป็น **สื่อการเรียนรู้สำหรับการเตรียมตัวสอบเท่านั้น (Unofficial Study Guide)**
 - ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองอย่างเป็นทางการจาก Oracle Corporation
-- ข้อมูลและแนวข้อสอบจัดทำขึ้นตามวัตถุประสงค์การสอบ (Exam Blueprint) แนะนำให้ตรวจสอบรายละเอียดและอัปเดตล่าสุดกับทาง [Oracle University](https://education.oracle.com/) ก่อนสอบจริงเสมอ
+- แนะนำให้ตรวจสอบรายละเอียดรหัสสอบ จำนวนข้อ เวลาสอบ และ Exam Blueprint ล่าสุดกับ [Oracle University](https://education.oracle.com/) ก่อนเข้าสอบจริงเสมอ
 
 ---
 

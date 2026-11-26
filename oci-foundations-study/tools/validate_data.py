@@ -11,11 +11,12 @@
 ลบ /* */ comments, quote unquoted keys, แล้ว json.loads
 """
 import json
+import os
 import re
 import sys
 import math
 
-BASE = r"C:\Users\Windows\Downloads\cheatsheet\oci-foundations-study"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_js_array(path, var_name):
     with open(path, encoding="utf-8") as f:
@@ -66,7 +67,7 @@ def main():
     problems = []
 
     # ---------- quiz ----------
-    quiz = load_js_array(BASE + r"\assets\js\quiz-data.js", "window.QUIZ_DATA")
+    quiz = load_js_array(os.path.join(BASE, "assets", "js", "quiz-data.js"), "window.QUIZ_DATA")
     print(f"quiz questions: {len(quiz)}")
     if len(quiz) < 150:
         problems.append(f"quiz has {len(quiz)} questions (< 150)")
@@ -123,7 +124,7 @@ def main():
     print("difficulty distribution:", difficulty_count)
 
     # ---------- flashcards ----------
-    fc_path = BASE + r"\assets\js\flashcard-data.js"
+    fc_path = os.path.join(BASE, "assets", "js", "flashcard-data.js")
     try:
         fc = load_js_array(fc_path, "window.FLASHCARD_DATA")
     except Exception as e:
@@ -143,7 +144,7 @@ def main():
                 problems.append(f"{c.get('id', '?')}: bad domain")
 
     # ---------- glossary ----------
-    gloss = load_js_array(BASE + r"\assets\js\glossary-data.js", "window.GLOSSARY_DATA")
+    gloss = load_js_array(os.path.join(BASE, "assets", "js", "glossary-data.js"), "window.GLOSSARY_DATA")
     print(f"glossary terms: {len(gloss)}")
     for g in gloss:
         if not str(g.get("term", "")).strip() or not str(g.get("def", "")).strip():

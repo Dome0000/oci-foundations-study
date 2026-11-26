@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5: Database, HA/DR &amp; Observability | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Domain 5: Autonomous Database (Serverless vs Dedicated, ATP/ADW/AJD/APEX), Base DB, Exadata, MySQL HeatWave, NoSQL, RAC, Data Guard vs Active Data Guard, Full Stack DR, Monitoring/MQL, Logging, Service Connector Hub, Events และ Cloud Advisor">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 Database Selection Matrix</a></li>
+      <li><a href="#obj-5-2">5.2 Database &amp; Full Stack HA/DR</a></li>
+      <li><a href="#obj-5-3">5.3 Observability &amp; Operations</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> Database, HA/DR &amp; Observability</nav>
+<article class="article">
+
+  <h1>Domain 5: Database, HA/DR &amp; Observability <span class="badge badge-d5">D5 · 15%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~15% (~7 ข้อ) · ครอบคลุม Objectives 5.1, 5.2, 5.3 — เน้นการเลือกบริการฐานข้อมูลที่เหมาะสม, สถาปัตยกรรม RAC/Data Guard/Full Stack DR ตาม RTO/RPO และระบบ Monitoring/Logging/Service Connector Hub</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญสำหรับ Cloud Architect</h2>
+  <p>ความล้มเหลวของระบบส่วนใหญ่เกิดขึ้นที่ชั้น Database และความสามารถในการมองเห็นปัญหา (Observability) ข้อสอบ Architect Associate จึงทดสอบว่าคุณสามารถจับคู่ Business SLA (RTO = Recovery Time Objective ระยะเวลาที่ยอมให้ระบบล่มได้, RPO = Recovery Point Objective ปริมาณข้อมูลที่ยอมให้หายได้) เข้ากับสถาปัตยกรรม Database HA/DR ได้ถูกต้องหรือไม่ รวมถึงรู้จักใช้ Service Connector Hub เพื่อลำเลียง Logs/Metrics ออกไปเก็บระยะยาวหรือแจ้งเตือนอัตโนมัติ</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม</span><br>
+  <strong>Oracle RAC</strong> = เครื่องยนต์คู่ในห้องเครื่องเดียวกัน ถ้าเครื่องหนึ่งดับ อีกเครื่องหมุนต่อได้ทันที (Zero downtime ระดับ Node) · <strong>Data Guard</strong> = โรงงานสำรองอีกเมืองที่จดบันทึกทุกคำสั่งไว้ตลอดเวลา (ถ้าเป็น <strong>Active Data Guard</strong> ลูกค้ายังเข้ามาอ่านรายงานที่โรงงานสำรองได้ด้วย) · <strong>Service Connector Hub</strong> = สายพานลำเลียงกลางที่รวบรวม Telemetry ทั้งเมืองส่งเข้าคลัง Object Storage หรือระบบแจ้งเตือน</div>
+
+  <h2 id="obj-5-1">5.1 Database Selection Matrix — เลือกฐานข้อมูลบน OCI</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน Objective 5.1 จบแล้ว
+  </label>
+
+  <h3>1) Autonomous Database: Serverless vs Dedicated Infrastructure</h3>
+  <ul>
+    <li><strong>Autonomous Database (ADB)</strong> — Self-driving (Auto-provisioning, Auto-indexing, Auto-scaling), Self-securing (Auto-patching, Always encrypted), Self-repairing รองรับ Workload 4 รูปแบบ:
+      <ul>
+        <li><strong>ATP (Autonomous Transaction Processing)</strong> — OLTP, Microservices, Mixed workload</li>
+        <li><strong>ADW (Autonomous Data Warehouse)</strong> — Columnar storage, BI, Analytics, Data Lakehouse</li>
+        <li><strong>AJD (Autonomous JSON Database)</strong> — Document/JSON-native API (MongoDB-compatible API) ราคาประหยัดกว่า ATP เมื่อเก็บข้อมูลหลักเป็น JSON</li>
+        <li><strong>APEX Application Development</strong> — Low-code Web Application platform บน OCI</li>
+      </ul>
+    </li>
+    <li><strong>Serverless vs Dedicated Exadata Infrastructure</strong>:
+      <ul>
+        <li><strong>Serverless</strong>: ใช้งานร่วมกันบน Shared Exadata, Auto-scale Compute/Storage ได้ถึง 3x, ดูแลง่ายที่สุดและเริ่มใช้งานในหลักนาที (รองรับ Private Endpoint ใน VCN + mTLS/TLS)</li>
+        <li><strong>Dedicated Infrastructure</strong>: ได้ Physical Exadata Rack/Cluster แยกเฉพาะ Tenancy ควบคุมรอบ <strong>Maintenance Scheduling</strong> (เลื่อน/กำหนด Patch Window เองได้), Network Isolation ระดับ VCN/AVM และจัดสรร Container DBs หลายตัวตาม Compliance</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2) ตารางเปรียบเทียบ OCI Database Services</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>บริการ</th><th>Deployment &amp; Control</th><th>จุดเด่นเชิงสถาปัตยกรรม</th><th>เหมาะกับงานใด</th></tr></thead>
+    <tbody>
+      <tr><td><b>Autonomous Database (Serverless / Dedicated)</b></td><td>Fully Managed (No OS/DB SSH access)</td><td>Auto-tuning, Auto-patching, Auto-scaling (สูงสุด 3x), Autonomous Data Guard</td><td>งานใหม่, ทีม DBA น้อย, ต้องการลด OpEx และการแพตช์อัตโนมัติ</td></tr>
+      <tr><td><b>Base Database Service (VM / BM)</b></td><td>Co-Managed (เข้า SSH / SYSDBA ได้)</td><td>เลือก Standard Edition 2 หรือ Enterprise Edition (EE / EE-Extreme Performance สำหรับ 2-node RAC &amp; Active Data Guard)</td><td>แอป Legacy ที่ต้องเข้าถึง OS/SYSDBA, แก้ Init parameters เอง, หรือ Lift-and-Shift Oracle DB</td></tr>
+      <tr><td><b>Exadata Database Service (Dedicated / Cloud@Customer)</b></td><td>Co-Managed บน Exadata Hardware</td><td>Storage Cell Smart Scan, Persistent Memory/RDMA, 100 Gbps RoCE, รองรับ Multi-node RAC ขนาดใหญ่</td><td>Mission-critical OLTP/DWH ขนาดใหญ่มาก หรือองค์กรที่ต้องการ Exadata ใน Datacenter ตัวเอง (ExaC@C)</td></tr>
+      <tr><td><b>MySQL HeatWave</b></td><td>Managed MySQL + HeatWave Engine</td><td>รวม OLTP + In-Memory Analytics + Lakehouse ในฐานข้อมูลเดียว ไม่ต้องทำ ETL แยก; มี High Availability 3-node Group Replication</td><td>เว็บ/แอป Open-source บน MySQL ที่ต้องการคิวรี Analytics เร็วกว่า MySQL ปกติหลายร้อยเท่า</td></tr>
+      <tr><td><b>OCI NoSQL Database</b></td><td>Serverless / Provisioned Throughput</td><td>Latency ระดับ Single-digit millisecond, รองรับ Key-Value / Document (JSON) / Table schema, ตั้ง Read/Write Units หรือ On-Demand</td><td>IoT telemetry, Session store, Shopping cart, Gaming leaderboards ที่ต้องการ Scale สูง</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-5-2">5.2 Database &amp; Full Stack HA/DR Patterns (RAC, Data Guard, RTO/RPO)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน Objective 5.2 จบแล้ว
+  </label>
+
+  <h3>1) High Availability ภายใน Region vs Disaster Recovery ข้าม Region</h3>
+  <ul>
+    <li><strong>Oracle RAC (Real Application Clusters)</strong> — บน 2-node VM DB System (ต้องใช้ EE-Extreme Performance) หรือ Exadata DB System มีหลาย Compute Nodes เข้าถึง Shared Storage (ASM) เดียวกันแบบ Active-Active; ป้องกัน Server/Node failure (RPO = 0, RTO ระดับวินาที) <em>แต่ RAC ไม่ป้องกัน Storage/AD failure ทั้งหมด หรือภัยพิบัติระดับ Region!</em></li>
+    <li><strong>Oracle Data Guard vs Active Data Guard</strong>:
+      <ul>
+        <li><strong>Data Guard (Physical Standby)</strong>: ฐานข้อมูลสำรองอยู่ในสถานะ <em>Mounted</em> รับ Redo Logs มา Apply ต่อเนื่อง — <strong>เปิดอ่านไม่ได้</strong> (ต้อง Switchover/Failover ก่อนจึงใช้งานได้)</li>
+        <li><strong>Active Data Guard</strong>: ฐานข้อมูลสำรองเปิดโหมด <strong>Read-Only ขณะ Apply Redo Logs ไปพร้อมกัน</strong> — ใช้ Offload งาน Reporting/Analytics/Read-heavy queries ได้ และมีฟีเจอร์ Automatic Block Repair</li>
+      </ul>
+    </li>
+    <li><strong>Data Guard Sync vs Async Modes</strong>:
+      <ul>
+        <li><strong>SYNC (Maximum Availability / Maximum Protection)</strong>: Primary รอ Standby ยืนยันรับ Redo ก่อน Commit → <strong>RPO = 0</strong> (ข้อมูลไม่หาย) เหมาะกับ Intra-region (ข้าม AD/FD) ที่มี Latency ต่ำมาก ไม่เหมาะข้ามทวีปเพราะจะหน่วงแอป</li>
+        <li><strong>ASYNC (Maximum Performance)</strong>: Primary Commit ทันทีแล้วส่ง Redo ตามไป → <strong>RPO ต่ำมาก (หลักวินาที)</strong> ไม่กระทบ Latency ของแอป เหมาะกับ <strong>Cross-Region DR</strong></li>
+      </ul>
+    </li>
+    <li><strong>Switchover vs Failover</strong> — <strong>Switchover</strong> คือการสลับบทบาท Primary ↔ Standby แบบวางแผนล่วงหน้า (Planned, Zero data loss, Standby เดิมกลายเป็น Primary ใหม่) · <strong>Failover</strong> คือการสลับฉุกเฉินเมื่อ Primary ล่ม (Unplanned, อาจมี Data loss หากใช้โหมด Async)</li>
+    <li><strong>Autonomous Data Guard</strong> — มีทั้งแบบ <strong>Local Standby</strong> (ใน Region เดียวกัน ข้าม AD/FD) และ <strong>Cross-Region Standby</strong> (กำหนด RTO/RPO ต่ำระดับนาทีบน Serverless และปรับแต่งได้บน Dedicated)</li>
+    <li><strong>OCI Full Stack Disaster Recovery (Full Stack DR)</strong> — บริการ Orchestration ระดับทั้ง Application Stack (Load Balancer, Compute Instance Pools, Block Volume Groups, FSS, Autonomous/Base DB, Custom scripts) เพื่อสร้าง DR Plan และทดสอบ Dry-Run หรือ Execute Switchover/Failover ทั้งระบบได้ในไม่กี่คลิก</li>
+  </ul>
+
+  <h3>2) ตารางเปรียบเทียบกลยุทธ์ HA/DR และ RTO/RPO Trade-offs</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>กลยุทธ์ DR / HA</th><th>RPO (ข้อมูลที่อาจหาย)</th><th>RTO (เวลาฟื้นคืนระบบ)</th><th>Cost &amp; Trade-offs</th></tr></thead>
+    <tbody>
+      <tr><td><b>Backup &amp; Restore (Object Storage / Cross-Region)</b></td><td>ชั่วโมง (ตามรอบ Incremental/Archive log)</td><td>ชั่วโมง (ต้อง Provision &amp; Restore DB)</td><td>ถูกที่สุด (จ่ายเฉพาะค่า Backup storage) เหมาะกับ Tier-3/Dev/Non-critical</td></tr>
+      <tr><td><b>Active Data Guard (Cross-Region Async)</b></td><td>วินาที (Near-Zero RPO)</td><td>นาที (Automate Failover/Switchover)</td><td>จ่ายค่า Standby DB เต็มเท่า Primary แต่คุ้มเพราะใช้ Standby อ่าน Report (Read-only) ได้</td></tr>
+      <tr><td><b>Data Guard (Intra-Region Sync) + RAC</b></td><td><strong>0 (Zero Data Loss)</strong></td><td>วินาที (RAC) / ~1–2 นาที (DG)</td><td>ป้องกันระดับ Node และ AD failure (แต่ไม่ป้องกันภัยพิบัติระดับ Region)</td></tr>
+      <tr><td><b>GoldenGate (Active-Active Multi-Region)</b></td><td>วินาที / Sub-second (Bi-directional)</td><td>เกือบ 0 (Zero Downtime)</td><td>ซับซ้อนและราคาสูงสุด ต้องจัดการ Conflict Resolution</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-5-3">5.3 Observability &amp; Operations — Monitoring, Logging, SCH, Events และ Cloud Advisor</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.3"> ทำเครื่องหมายว่าอ่าน Objective 5.3 จบแล้ว
+  </label>
+
+  <h3>1) Monitoring, MQL และ Alarms</h3>
+  <ul>
+    <li><strong>OCI Monitoring</strong> — เก็บ Time-series Metrics จาก OCI Services และ Custom Metrics แบ่งตาม <code>Namespace</code> (เช่น <code>oci_computeagent</code>, <code>oci_lbaas</code>) และ <code>Dimensions</code> (เช่น <code>resourceId</code>, <code>faultDomain</code>)</li>
+    <li><strong>MQL (Monitoring Query Language)</strong> — ภาษาสำหรับคำนวณและตั้งเงื่อนไข Alarm เช่น <code>CpuUtilization[1m]{faultDomain="FD-1"}.mean() &gt; 80</code> โดย Alarm จะส่ง Notification ไปยัง Topic (Email, Slack, PagerDuty, HTTPS, OCI Functions)</li>
+  </ul>
+
+  <h3>2) Logging, Service Connector Hub และ Events</h3>
+  <ul>
+    <li><strong>OCI Logging (3 ประเภท)</strong>:
+      <ul>
+        <li><strong>Audit Logs</strong> — บันทึกทุก API Call ใน Tenancy อัตโนมัติ (ฟรี, เก็บเริ่มต้น 365 วัน แก้ไขไม่ได้ เพื่อความปลอดภัย)</li>
+        <li><strong>Service Logs</strong> — Log จากบริการ OCI ที่เปิดใช้งาน เช่น VCN Flow Logs, Load Balancer Access/Error Logs, Object Storage Logs, API Gateway Logs</li>
+        <li><strong>Custom Logs</strong> — Application/OS logs ที่ส่งเข้าผ่าน <strong>Unified Monitoring Agent</strong> บน Compute</li>
+      </ul>
+    </li>
+    <li><strong>Service Connector Hub (SCH)</strong> — ตัวกลางเชื่อม Data Pipeline แบบ Managed: ดึงข้อมูลจาก <strong>Source</strong> (Logging, Monitoring, Streaming, Queue) → ผ่าน Task เสริม (เช่น Filter หรือ OCI Functions แปลงข้อมูล) → ส่งไปยัง <strong>Target</strong> (Object Storage สำหรับ Long-term Archive ราคาถูก, Streaming/Kafka, Logging Analytics, Monitoring หรือ Notifications)</li>
+    <li><strong>Events Service + Notifications + Functions</strong> — ตอบสนองต่อการเปลี่ยนแปลงสถานะของ Resource (เช่น <code>com.oraclecloud.objectstorage.createobject</code> หรือ <code>instance.terminate</code>) ตาม Event Rule เพื่อส่ง Alert ผ่าน Notifications หรือรันโค้ดแก้ไขอัตโนมัติด้วย OCI Functions</li>
+    <li><strong>Cloud Advisor</strong> — สแกน Tenancy และให้คำแนะนำ 4 ด้าน: Cost Management (หา Idle VM/Unattached Block Volume/Over-provisioned shapes), High Availability (เช่น Single-FD/No Backup), Performance และ Security</li>
+  </ul>
+
+  <figure class="diagram" role="img" aria-label="แผนภาพสถาปัตยกรรม Multi-Region Active Data Guard DR และ Observability Pipeline">
+    <svg viewBox="0 0 720 345" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="325" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Multi-Region Active Data Guard DR &amp; Observability Pipeline</text>
+
+      <!-- Primary Region -->
+      <rect x="26" y="48" width="315" height="162" rx="10" fill="var(--d5-soft)" stroke="var(--d5)" stroke-width="1.4"/>
+      <text x="183" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Primary Region (เช่น Singapore)</text>
+      <rect x="44" y="80" width="132" height="58" rx="6" fill="var(--surface)" stroke="var(--d5)"/>
+      <text x="110" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2-Node RAC Primary</text>
+      <text x="110" y="116" text-anchor="middle" font-size="9.5" fill="currentColor">Read/Write OLTP</text>
+      <text x="110" y="130" text-anchor="middle" font-size="9.5" fill="var(--d1)">RPO=0 Node HA</text>
+
+      <rect x="192" y="80" width="132" height="58" rx="6" fill="var(--surface)" stroke="var(--d5)" stroke-dasharray="4 3"/>
+      <text x="258" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Local Standby (AD2)</text>
+      <text x="258" y="116" text-anchor="middle" font-size="9.5" fill="currentColor">Data Guard SYNC</text>
+      <text x="258" y="130" text-anchor="middle" font-size="9.5" fill="var(--d1)">Zero Data Loss</text>
+
+      <line x1="176" y1="109" x2="192" y2="109" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="44" y="152" width="280" height="44" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="184" y="170" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Monitoring (MQL) · Logging (Audit/Service/Custom)</text>
+      <text x="184" y="186" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Events → Notifications / Auto-Remediation Functions</text>
+
+      <!-- DR Region -->
+      <rect x="379" y="48" width="315" height="162" rx="10" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="536" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">DR Region (เช่น Tokyo / Osaka)</text>
+      <rect x="405" y="80" width="262" height="58" rx="6" fill="var(--surface)" stroke="var(--d3)"/>
+      <text x="536" y="100" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Active Data Guard Standby DB</text>
+      <text x="536" y="117" text-anchor="middle" font-size="10" fill="currentColor">ASYNC Redo Apply · Offload Read-Only Reports</text>
+      <text x="536" y="131" text-anchor="middle" font-size="9.5" fill="var(--d2)">Switchover (Planned) / Failover (Emergency)</text>
+
+      <rect x="405" y="152" width="262" height="44" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="536" y="170" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">OCI Full Stack DR + DNS Traffic Steering</text>
+      <text x="536" y="186" text-anchor="middle" font-size="9.5" fill="currentColor">1-Click DR Orchestration (App + LB + DB + DNS)</text>
+
+      <!-- Async Link -->
+      <line x1="341" y1="109" x2="405" y2="109" stroke="var(--d2)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="360" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d2)">ASYNC</text>
+
+      <!-- Bottom Service Connector Hub Pipeline -->
+      <rect x="26" y="232" width="668" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="254" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Service Connector Hub (SCH) Telemetry Pipeline</text>
+
+      <rect x="46" y="266" width="175" height="38" rx="6" fill="var(--surface)" stroke="var(--d1)"/>
+      <text x="133" y="283" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Source</text>
+      <text x="133" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">Logs / Metrics / Streaming</text>
+
+      <line x1="221" y1="285" x2="268" y2="285" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="268" y="266" width="175" height="38" rx="6" fill="var(--surface)" stroke="var(--d4)"/>
+      <text x="355" y="283" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Optional Task</text>
+      <text x="355" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">Filter / Functions Transform</text>
+
+      <line x1="443" y1="285" x2="490" y2="285" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="490" y="266" width="184" height="38" rx="6" fill="var(--surface)" stroke="var(--d5)"/>
+      <text x="582" y="283" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Target</text>
+      <text x="582" y="297" text-anchor="middle" font-size="9.5" fill="currentColor">Object Storage / Logging Analytics</text>
+    </svg>
+    <figcaption>สถาปัตยกรรมครบวงจร: RAC + Sync DG ป้องกันระดับ Node/AD, Async Active DG + Full Stack DR ป้องกันระดับ Region, และ SCH ส่ง Logs ระยะยาว</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถาม</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>ต้องการควบคุม Maintenance Window เอง + Isolation ระดับ Rack บน Autonomous DB</strong> → <strong>Autonomous Database on Dedicated Exadata Infrastructure</strong></li>
+      <li><strong>ต้องการ Offload Read-Only Reporting Queries ไปยัง DR Database</strong> → <strong>Active Data Guard</strong> (ไม่ใช่ Data Guard ธรรมดา)</li>
+      <li><strong>ต้องการ RPO = 0 ข้าม Region ไม่ได้เพราะ Latency สูง</strong> → ใช้ <strong>ASYNC</strong> สำหรับ Cross-Region และ <strong>SYNC</strong> สำหรับ Intra-Region (ระหว่าง ADs)</li>
+      <li><strong>ต้องการส่ง VCN Flow Logs / Audit Logs ไปเก็บระยะยาวใน Object Storage หรือ SIEM ภายนอก</strong> → <strong>Service Connector Hub (SCH)</strong></li>
+      <li><strong>Database ต้องการความเร็ว Analytics บน MySQL เดิมโดยไม่ทำ ETL ไป Data Warehouse</strong> → <strong>MySQL HeatWave</strong></li>
+      <li><strong>ต้องการ Trigger แจ้งเตือนหรือรันสคริปต์เมื่อมี Instance หยุดทำงานหรือ Bucket ถูกสร้าง</strong> → <strong>OCI Events + Notifications / Functions</strong> (ต่างจาก Monitoring Alarm ที่ดู Threshold ของ Metric)</li>
+      <li><strong>ต้องการคำแนะนำประหยัดค่าใช้จ่าย Compute Idle / Block Volume ไม่ได้ต่อ</strong> → <strong>Cloud Advisor</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"Oracle RAC ป้องกัน Disaster Recovery ระดับ Region ได้"</strong> — ผิด! RAC อยู่บน Shared Storage ใน AD เดียวกัน ป้องกัน Server/Node failure แต่ไม่ป้องกัน AD หรือ Region outage (ต้องใช้ Data Guard)</li>
+      <li><strong>"Data Guard ปกติเปิดอ่านรายงานบน Standby ได้"</strong> — ผิด! Standby ของ Data Guard ปกติอยู่ในสถานะ Mounted (อ่านไม่ได้ขณะ Apply Redo) ต้องซื้อ/เลือก <strong>Active Data Guard</strong></li>
+      <li><strong>"Autonomous Database Serverless เข้าไปแก้ OS หรือ Root SSH ได้"</strong> — ผิด! ทั้ง Serverless และ Dedicated Autonomous DB ไม่อนุญาตให้เข้าถึง OS/SSH หรือ DBA ระดับ OS (ถ้าต้องเข้า OS ต้องใช้ Base DB Service หรือ Exadata DB Service)</li>
+      <li><strong>"Audit Logs เก็บแค่ 30 วันและต้องเปิดเอง"</strong> — ผิด! Audit Logs เปิดอัตโนมัติฟรีทุก Tenancy และเก็บเริ่มต้น 365 วัน (ส่งต่อผ่าน SCH ไป Object Storage เพื่อเก็บหลายปีได้)</li>
+      <li><strong>"ใช้ OCI Monitoring Alarm จับเหตุการณ์ IAM Policy ถูกแก้ไข"</strong> — ผิด! การเปลี่ยนแปลง Resource/API State ใช้ <strong>OCI Events</strong> (หรือ Service Connector Hub จาก Audit Logs); Monitoring Alarm ใช้กับ Time-series numeric metrics เช่น CPU/Memory/IOPS</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios — โจทย์สถานการณ์ระดับสถาปนิก</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Financial Ledger DB — Zero Data Loss Local + Read-Offload Cross-Region</span><br>
+  ธนาคารรัน Core Ledger บน Oracle Database ที่ต้องทนต่อ Node failure และ AD failure โดยห้ามข้อมูลสูญหาย (RPO = 0) และต้องมีฐานข้อมูลสำรองใน Region อื่นที่สามารถ Offload งานออกรายงานบัญชีประจำวันได้โดยไม่เพิ่มภาระให้ Primary ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong> ใช้ Base DB (EE-Extreme Performance) หรือ Exadata DB Service ที่มี <strong>2-Node RAC</strong> ใน AD1 (กัน Node failure, RPO=0) + <strong>Local Standby Data Guard โหมด SYNC</strong> ไปยัง AD2 (กัน AD failure, RPO=0) + <strong>Cross-Region Active Data Guard โหมด ASYNC</strong> ไปยัง DR Region เพื่อให้เปิดอ่านรายงานแบบ Read-only และเตรียมทำ Failover ได้ทันที</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Centralized Log Archival &amp; Real-Time Security Alerting</span><br>
+  ทีม Security Compliance ต้องการเก็บ VCN Flow Logs และ Audit Logs ทั้งหมดไว้ 5 ปีในราคาประหยัดที่สุด และเมื่อมีการเปลี่ยนค่า Network Security Group (NSG) ให้ส่ง Slack Notification และบันทึกลง External SIEM ทันที ควรประกอบบริการใดบ้าง?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) เก็บ Log 5 ปีราคาถูก → ใช้ <strong>Service Connector Hub</strong> ดึง Logs จาก OCI Logging ส่งเข้า <strong>Object Storage</strong> แล้วตั้ง Lifecycle Policy ย้ายไป Archive Tier (+ Retention Rule 5 ปี) (2) ส่งเข้า External SIEM → ใช้ <strong>Service Connector Hub</strong> ส่ง Log เข้า <strong>OCI Streaming</strong> (Kafka-compatible) ให้ SIEM ดึงไปใช้ (3) แจ้งเตือนเมื่อ NSG เปลี่ยนทันที → ใช้ <strong>OCI Events Rule</strong> จับ Event ของ NSG แล้วส่งเข้า <strong>OCI Notifications</strong> (HTTPS/Slack)</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ความต่างสำคัญระหว่าง Data Guard ปกติ กับ Active Data Guard คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Active Data Guard</strong> เปิดให้ฐานข้อมูล Standby ทำงานแบบ <strong>Read-Only ขณะกำลัง Apply Redo Logs</strong> ได้ ทำให้ Offload งาน Reporting/Read Queries จาก Primary ได้ ส่วน Data Guard ปกติ Standby จะ Mount ไว้เฉย ๆ อ่านไม่ได้</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ต้องการใช้ Autonomous Database แต่ Compliance บังคับให้กำหนดรอบ Maintenance Window เองและไม่แชร์ Exadata กับลูกค้าอื่น เลือกแบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Autonomous Database on Dedicated Exadata Infrastructure</strong> — ให้ Isolation ระดับ Physical Exadata และควบคุม Patch/Maintenance Schedule ได้</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. เมื่อต้องการย้าย Logs จาก OCI Logging ไปเก็บใน Object Storage หรือส่งต่อเข้า Streaming อัตโนมัติโดยไม่เขียน Script เอง ใช้บริการใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Service Connector Hub (SCH)</strong> — บริการ Managed Data Pipeline เชื่อม Logging/Monitoring/Streaming ไปยัง Object Storage, Streaming, Logging Analytics หรือ Functions</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เหตุใดการทำ Cross-Region Data Guard ข้ามทวีปจึงนิยมใช้โหมด ASYNC (Maximum Performance) แทน SYNC?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะโหมด <strong>SYNC</strong> บังคับให้ Primary ต้องรอ Network Round-trip ACK จาก Region ปลายทางก่อน Commit Transaction ซึ่ง Latency ข้ามภูมิภาคจะทำให้แอปพลิเคชันช้ามาก</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หากต้องการตรวจสอบ Resource ที่เปิดทิ้งไว้โดยไม่มีโหลด (Idle VM / Unattached Block Volume) เพื่อลดค่าใช้จ่าย ควรเปิดดูเครื่องมือใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Cloud Advisor</strong> — วิเคราะห์และแนะนำแนวทางปรับปรุงด้าน Cost, High Availability, Performance และ Security ทั้ง Tenancy</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html" target="_blank" rel="noopener">Oracle Autonomous Database (Serverless &amp; Dedicated)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/dbcs/doc/overview-base-database-service.html" target="_blank" rel="noopener">Base Database Service</a> · <a href="https://docs.oracle.com/en-us/iaas/exadata/index.html" target="_blank" rel="noopener">Exadata Database Service</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/index.html" target="_blank" rel="noopener">MySQL HeatWave</a> · <a href="https://docs.oracle.com/en-us/iaas/nosql-database/index.html" target="_blank" rel="noopener">OCI NoSQL Database</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/disaster-recovery/home.htm" target="_blank" rel="noopener">OCI Full Stack Disaster Recovery</a> · <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sbydb/index.html" target="_blank" rel="noopener">Oracle Data Guard Concepts</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm" target="_blank" rel="noopener">Monitoring &amp; MQL</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm" target="_blank" rel="noopener">Logging</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/connector-hub/home.htm" target="_blank" rel="noopener">Service Connector Hub</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Events/home.htm" target="_blank" rel="noopener">Events</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/CloudAdvisor/home.htm" target="_blank" rel="noopener">Cloud Advisor</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-storage.html"><small>ก่อนหน้า</small>← D4 · Storage Solutions</a>
+    <a href="cheatsheet.html" style="text-align:right"><small>ถัดไป</small>Cheatsheet (สรุปก่อนสอบ) →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

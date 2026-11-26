@@ -9,7 +9,7 @@ import re
 import html
 from html.parser import HTMLParser
 
-BASE = r"C:\Users\Windows\Downloads\cheatsheet\oci-foundations-study"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "assets", "js", "search-index.js")
 
 class PageParser(HTMLParser):

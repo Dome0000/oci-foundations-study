@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3: Compute &amp; High Availability | OCI Architect Study</title>
+<meta name="description" content="OCI Architect Domain 3: VM vs Bare Metal vs Dedicated VM Host, Flexible Shapes, Capacity Types, Boot Volumes, Custom Images, cloud-init, Instance Pools, Autoscaling, Multi-AD/3-FD HA, Live Migration, OS Management Hub และ Cloud Native Decision Matrix">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance</a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN &amp; Security</a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1" aria-current="page"><span class="obj-dot"></span>D3 · Compute &amp; HA</a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage</a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-3-1">3.1 Compute Models, Shapes &amp; Capacity</a></li>
+      <li><a href="#obj-3-2">3.2 Images, Boot Volumes &amp; Autoscaling</a></li>
+      <li><a href="#obj-3-3">3.3 HA, Maintenance &amp; Cloud Native Matrix</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architect Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d3">Domain 3</span> Compute &amp; High Availability</nav>
+<article class="article">
+
+  <h1>Domain 3: Compute &amp; High Availability <span class="badge badge-d3">D3 · 20%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~20% (~10 ข้อ) · ครอบคลุม Objectives 3.1, 3.2, 3.3 — เน้นการเลือก Compute Topology, Capacity Reservation, Image Lifecycle, Autoscaling และสถาปัตยกรรม Multi-AD / 3-Fault Domain</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญสำหรับ Cloud Architect</h2>
+  <p>ในระดับ Architect Associate (สถาปนิกคลาวด์) ข้อสอบไม่ได้ถามแค่ว่า Virtual Machine (เครื่องเสมือน) คืออะไร แต่ถามการตัดสินใจเชิงสถาปัตยกรรม เช่น: ต้องรองรับ Compliance ที่ห้ามแชร์ฮาร์ดแวร์แต่ยังอยากใช้ VM ควรเลือกอะไร? ต้องการบูตเครื่องใหม่เร็วขึ้น 50% ด้วย Custom Image (อิมเมจปรับแต่งเอง) ต้องใช้โหมด Launch แบบไหน? หรือจะออกแบบ Web Tier ให้ทนต่อการล่มทั้ง Availability Domain (ศูนย์ข้อมูลอิสระภายใน Region) และลดต้นทุนช่วงกลางคืนด้วย Autoscaling อย่างไร?</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม</span><br>
+  มองการเลือก Compute เหมือนการจัดหาพื้นที่โรงงาน: <strong>VM</strong> = เช่ายูนิตในอาคารร่วม (ปรับขนาด OCPU/RAM ยืดหยุ่น) · <strong>Dedicated VM Host</strong> = เหมาทั้งชั้นตึกแต่แบ่งห้อง VM ของเราเอง (แยกฮาร์ดแวร์แต่ไม่ต้องซ่อมลิฟต์) · <strong>Bare Metal</strong> = ซื้อที่ดินและตัวอาคารทั้งหลัง (เข้าถึง Physical Hardware 100%) · <strong>OKE / Container Instances / Functions</strong> = จ้างระบบสายพานอัตโนมัติที่ไม่ต้องดูแลโครงสร้างตึกเลย</div>
+
+  <h2 id="obj-3-1">3.1 Compute Models, Shapes และ Capacity Types</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.1"> ทำเครื่องหมายว่าอ่าน Objective 3.1 จบแล้ว
+  </label>
+
+  <h3>1) เปรียบเทียบ VM, Bare Metal และ Dedicated VM Host</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติการออกแบบ</th><th>Virtual Machine (VM)</th><th>Bare Metal (BM)</th><th>Dedicated VM Host (DVH)</th></tr></thead>
+    <tbody>
+      <tr><td><b>สถาปัตยกรรม</b></td><td>รันบน Hypervisor (ระบบจำลองเครื่องเสมือน) แบบ Multi-tenant แชร์ Physical Host</td><td>ได้ Physical Server ทั้งเครื่อง ไม่มี Hypervisor ของ OCI คั่นกลาง</td><td>ได้ Physical Server แบบ Single-tenant แต่ยังมี Hypervisor เพื่อสร้างเฉพาะ VM ของคุณเอง</td></tr>
+      <tr><td><b>Isolation &amp; Compliance</b></td><td>ระดับ Hypervisor isolation</td><td>Physical isolation สมบูรณ์ ควบคุม BIOS/Kernel/NIC ได้เต็มที่</td><td>Physical isolation ระดับฮาร์ดแวร์ สำหรับ BYOL (Bring Your Own License) หรือ Compliance เข้มงวด</td></tr>
+      <tr><td><b>การเปลี่ยน Shape</b></td><td>Resize ออนไลน์ได้ (Flex shape ปรับ OCPU/RAM แล้ว reboot)</td><td>เปลี่ยน Shape ไม่ได้โดยตรง (ต้อง Terminate แล้ว Launch ใหม่บน Boot Volume เดิม)</td><td>สร้าง/ลบ VM ภายใน Host ได้จนเต็มความจุ Host (จ่ายราคาต่อ Host ไม่ว่าจะมีกี่ VM)</td></tr>
+      <tr><td><b>Use Case หลัก</b></td><td>Web app, App tier, Microservices, Dev/Test ทั่วไป</td><td>HPC (High Performance Computing), AI training, Custom Hypervisor, Database ต้องการ I/O สูงสุด</td><td>Workload ที่ต้องการรันหลาย VM แต่กฎบริษัท/License ห้ามแชร์ Physical Server กับ Tenant อื่น</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2) Flexible Shapes, Network Scaling, DenseIO และ GPU</h3>
+  <ul>
+    <li><strong>OCPU vs vCPU (ตัวเลขสำคัญ)</strong> — OCPU (Oracle CPU) คือ 1 Physical Core: สำหรับ x86 (AMD EPYC / Intel Xeon) <strong>1 OCPU = 2 vCPUs</strong>; สำหรับ <strong>Ampere Arm A1</strong> <strong>1 OCPU = 1 Core = 1 vCPU</strong> (Single-threaded); สำหรับ Ampere A2/A4 ให้ตรวจสอบสัดส่วน 2 Cores/OCPU ตามรุ่นล่าสุด ทั้งนี้ <strong>Arm Shapes ไม่รองรับ Windows</strong></li>
+    <li><strong>Flexible Shapes (Flex Shapes)</strong> — เช่น <code>VM.Standard.E4.Flex</code>, <code>VM.Standard.E5.Flex</code>, <code>VM.Standard3.Flex</code>, <code>VM.Standard.A1.Flex</code> กำหนด <strong>OCPU และ RAM แยกกันได้อิสระ</strong> (โดยทั่วไป 1–64 GB ต่อ OCPU ตามช่วงที่ Shape กำหนด) และ <strong>Network Bandwidth จะสเกลตามจำนวน OCPU แบบ Linear</strong> (เช่น 1 Gbps/OCPU สูงสุดตามเพดานของ Shape เช่น 40 Gbps) รวมถึงจำนวน VNIC สูงสุดก็เพิ่มตาม OCPU</li>
+    <li><strong>DenseIO Shapes (Local NVMe)</strong> — เช่น <code>VM.DenseIO.E4.Flex</code> หรือ <code>BM.DenseIO.E5.128</code> มาพร้อม <strong>Local NVMe SSD</strong> (Non-Volatile Memory Express) ความเร็วสูงมากและ Latency ต่ำระดับไมโครวินาที แต่ข้อมูลบน Local NVMe เป็น <strong>Ephemeral (ชั่วคราว)</strong> — หาก Instance ถูก Terminate หรือ Stop แล้วเกิด Hardware Failure ข้อมูลใน NVMe อาจหายได้ จึงเหมาะกับ Scratch space, Cache, NoSQL/Clustered DB ที่ทำ Replication เอง (เช่น Cassandra, Elasticsearch)</li>
+    <li><strong>GPU Shapes</strong> — สำหรับ AI/ML Training, Inference, Graphics Rendering (NVIDIA A10, A100, H100, H200, L40S, B200 และ AMD Instinct) รองรับ RDMA (Remote Direct Memory Access) Cluster Networking บน Bare Metal GPU เพื่อทำ Distributed Training</li>
+  </ul>
+
+  <h3>3) Capacity Types (รูปแบบการจัดสรรความจุและราคา)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Capacity Type</th><th>กลไกการทำงาน</th><th>SLA / การการันตี</th><th>เหมาะกับงานแบบใด</th></tr></thead>
+    <tbody>
+      <tr><td><b>On-Demand</b></td><td>สร้างใช้ได้ทันที จ่ายตามการใช้งานจริง (Per-second billing ขั้นต่ำ 1 นาที)</td><td>มี SLA มาตรฐานของ OCI Compute</td><td>Workload ทั่วไปที่มีโหลดผันผวนหรือยังไม่รู้ Baseline แน่นอน</td></tr>
+      <tr><td><b>Capacity Reservations</b></td><td>จอง OCPU/Shape ล่วงหน้าใน AD และ Fault Domain ที่ระบุ (จ่ายค่าจองแม้ยังไม่เปิด VM)</td><td>การันตีว่ามี Capacity พร้อมให้ Launch ทันทีเมื่อ Scale-out หรือ DR</td><td>Disaster Recovery (Warm/Pilot Light), งาน Scale ช่วงแคมเปญใหญ่ที่ห้ามพลาด Capacity</td></tr>
+      <tr><td><b>Preemptible</b></td><td>ใช้ Excess Capacity ราคาถูกกว่า On-Demand มาก (~50%)</td><td><strong>ไม่มี SLA</strong> — OCI สามารถ Reclaim (ยึดคืน) ได้ทุกเมื่อ (แจ้งเตือนสั้น ๆ ~2 นาทีก่อน Terminate)</td><td>Batch processing, CI/CD runners, Video encoding, Fault-tolerant stateless workers</td></tr>
+      <tr><td><b>Burstable</b></td><td>ตั้ง Baseline Utilization (เช่น 12.5% หรือ 50% ของ OCPU) และ Burst ขึ้นไป 100% ได้ชั่วคราวเมื่อมี Credits</td><td>ประหยัดค่า CPU สำหรับงาน Idle บ่อย (จำกัดจำนวน OCPU รวมตามสัดส่วน Baseline)</td><td>Web/App dev, Bastion, Microservices ที่ทราฟฟิกมาเป็นพัก ๆ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-3-2">3.2 Boot Volumes, Custom Images, cloud-init และ Autoscaling</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.2"> ทำเครื่องหมายว่าอ่าน Objective 3.2 จบแล้ว
+  </label>
+
+  <h3>1) Boot Volumes และ Custom Images</h3>
+  <ul>
+    <li><strong>Boot Volume</strong> — เป็น Block Volume ที่เก็บ OS ของ Instance มีสถานะเป็น <strong>AD-specific</strong> (ผูกกับ Availability Domain เดียวกับ Instance) เมื่อ Terminate Instance สามารถเลือก <strong>Preserve Boot Volume</strong> เพื่อเก็บ OS/ข้อมูลไว้สร้าง Instance ใหม่หรือแนบเป็น Data Disk ของเครื่องอื่นเพื่อกู้ระบบ</li>
+    <li><strong>Custom Image (Golden Image)</strong> — สร้าง Snapshot จาก Instance ที่ติดตั้งซอฟต์แวร์พร้อมใช้งาน (ขนาด Image มีลักษณะ <strong>Regional</strong> สามารถใช้สร้าง VM ได้ทุก AD ใน Region นั้น และ Export/Copy ไปยัง Region อื่นผ่าน Object Storage ได้)</li>
+    <li><strong>Image Export/Import &amp; Launch Modes</strong> — Custom Image สามารถ Export ไปเก็บใน Object Storage Bucket เพื่อย้ายข้าม Region/Tenancy หรือ Import VMDK/QCOW2 จาก On-premises เข้ามาได้ โดยมี 2 โหมดสำคัญ:
+      <ul>
+        <li><strong>Paravirtualized Mode</strong> — Driver ที่ปรับแต่งมาเฉพาะ Cloud (เช่น VirtIO) ให้ Throughput ของ Disk และ Network สูงและเสถียร เหมาะกับ Modern Linux/Windows ที่รองรับ Paravirtualized Drivers</li>
+        <li><strong>Emulated Mode</strong> — จำลองฮาร์ดแวร์มาตรฐาน (เช่น IDE/e1000) ความเร็วต่ำกว่า แต่จำเป็นสำหรับการ Import Legacy OS เก่ามากที่ไม่มี VirtIO driver</li>
+        <li><em>หมายเหตุ</em>: Native Mode (SR-IOV) ใช้บน Bare Metal/VFIO เพื่อให้ประสิทธิภาพระดับฮาร์ดแวร์</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2) cloud-init, Instance Configurations และ Instance Pools</h3>
+  <ul>
+    <li><strong>cloud-init (User Data)</strong> — สคริปต์เริ่มต้น (เช่น Shell script หรือ YAML cloud-config) ที่รันอัตโนมัติตอน Boot ครั้งแรก ใช้ติดตั้ง Agent, Mount FSS, ดึง Config จาก Vault/Object Storage โดยต้อง Encode เป็น Base64 เมื่อส่งผ่าน API/Terraform</li>
+    <li><strong>Instance Configuration</strong> — แม่แบบ (Template) ที่เก็บนิยามของ Shape, Image, Subnet, NSG, SSH Key, cloud-init และ Block Volume Attachments</li>
+    <li><strong>Instance Pool</strong> — กลุ่มของ Compute Instances ที่สร้างจาก Instance Configuration เดียวกัน โดยสามารถกำหนด <strong>Placement Configuration</strong> ให้กระจายข้ามหลาย AD และหลาย Fault Domain รวมถึงผูกเข้ากับ Backend Set ของ Load Balancer อัตโนมัติ</li>
+  </ul>
+  <pre><code># ตัวอย่าง cloud-init สำหรับรันครั้งแรกเมื่อ Instance Pool Scale-out
+#cloud-config
+package_update: true
+packages:
+  - nginx
+runcmd:
+  - systemctl enable --now nginx
+  - echo "Healthy from $(hostname)" > /usr/share/nginx/html/health.html</code></pre>
+
+  <h3>3) Metric-Based vs Schedule-Based Autoscaling</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ประเภท Autoscaling</th><th>กลไก Trigger</th><th>พารามิเตอร์สำคัญที่ Architect ต้องตั้ง</th><th>ข้อควรระวัง</th></tr></thead>
+    <tbody>
+      <tr><td><b>Metric-Based</b></td><td>ใช้ Telemetry จาก Monitoring (CPU Utilization, Memory Utilization หรือ Custom Metric)</td><td>Scale-out / Scale-in Threshold, Min/Max/Initial Instances, <strong>Cooldown Period</strong> (ขั้นต่ำ ~300 วินาที เพื่อกันการสวิง/Flapping)</td><td>ต้องแน่ใจว่า Image ติดตั้ง OS Agent หรือรันรวดเร็วพอ มิฉะนั้นจะ Scale ไม่ทันทราฟฟิกพุ่งกระทันหัน</td></tr>
+      <tr><td><b>Schedule-Based</b></td><td>ตั้งเวลาแบบ Cron Expression (UTC) เพิ่ม-ลดจำนวน Instance ล่วงหน้า</td><td>ระบุ Target Pool Size ตามช่วงเวลา (เช่น วันทำงาน 08:00–18:00 เพิ่มเป็น 8 เครื่อง, นอกเวลาลดเหลือ 2)</td><td>แก้ปัญหา Cold-start ของทราฟฟิกที่คาดเดาเวลาได้ (เช่น 09:00 น. เปิดระบบลงทะเบียน) โดยใช้ร่วมกับ Metric-based ได้</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-3-3">3.3 Multi-AD/3-FD High Availability, Live Migration และ Cloud Native Matrix</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.3"> ทำเครื่องหมายว่าอ่าน Objective 3.3 จบแล้ว
+  </label>
+
+  <h3>1) Fault Domains, Multi-AD HA และ Live Migration</h3>
+  <ul>
+    <li><strong>3 Fault Domains (FD1, FD2, FD3) ต่อ 1 AD</strong> — Fault Domain คือกลุ่มฮาร์ดแวร์อิสระ (แยก Rack, Power, Top-of-Rack Switch) ภายใน Availability Domain เดียวกัน หากอยู่ใน Single-AD Region (ซึ่งเป็นส่วนใหญ่ของ OCI) การวาง Instance Pool กระจายครบทั้ง 3 Fault Domains คือแนวทางพื้นฐานที่สุดในการป้องกัน Hardware/Rack Failure</li>
+    <li><strong>Multi-AD Region Architecture</strong> — ใน Region ที่มี 3 ADs (เช่น Ashburn, Phoenix, Frankfurt, London, Chicago) ควรวาง Regional Subnet (ซับเน็ตครอบคลุมทุก AD) แล้วให้ Instance Pool กระจายเครื่องข้าม AD1/AD2/AD3 พร้อม <strong>Regional Load Balancer</strong> (ที่มี Standby LB ในอีก AD อัตโนมัติ)</li>
+    <li><strong>Live Migration &amp; Planned Maintenance</strong> — เมื่อ Oracle ต้องบำรุงรักษา Physical Host (เช่น Firmware/Hypervisor patch):
+      <ul>
+        <li>VM Standard ส่วนใหญ่รองรับ <strong>Live Migration</strong> (ย้าย VM ข้าม Host ขณะยังทำงานอยู่โดยแทบไม่สะดุด ไม่ต้อง Reboot)</li>
+        <li>หากเป็น Shape ที่ไม่รองรับ Live Migration (เช่น <strong>DenseIO</strong> ที่มี Local NVMe หรือ <strong>GPU / Bare Metal</strong>) Oracle จะส่ง Maintenance Notification ล่วงหน้า และทำ Reboot Migration หรือให้ผู้ใช้เลือกช่วงเวลา Maintenance Window เอง</li>
+      </ul>
+    </li>
+    <li><strong>OS Management Hub (OSMH)</strong> — บริการ Managed สำหรับการทำ Patch Management, Package Inventory และ OS Compliance Lifecycle แบบรวมศูนย์ ทั้งบน OCI Compute, On-premises และ Multicloud โดยไม่ต้องสร้าง Patch Server เอง</li>
+  </ul>
+
+  <h3>2) Cloud Native Compute Decision Matrix (ตารางตัดสินใจเชิงสถาปัตยกรรม)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เกณฑ์การเลือก</th><th>Compute (VM/BM/DVH)</th><th>Container Instances</th><th>OKE (Managed / Virtual / Self)</th><th>OCI Functions (+ API Gateway)</th></tr></thead>
+    <tbody>
+      <tr><td><b>การดูแล OS / Patching</b></td><td>ลูกค้าดูแลเอง (ใช้ OSMH ช่วยได้)</td><td>Serverless (Oracle ดูแล Infrastructure)</td><td>Managed Nodes: Oracle ช่วยสร้าง/แพตช์ · Virtual Nodes: Serverless Pods · Self-Managed: ดูแลเอง</td><td>Serverless 100% (Fn Project) ไม่ต้องดูแล Server/Node</td></tr>
+      <tr><td><b>Control &amp; Customization</b></td><td>เต็มที่ (Kernel modules, Windows, Legacy app)</td><td>ระดับ Container image (เลือก OCPU/RAM ต่อ Instance)</td><td>เต็มรูปแบบ Kubernetes API, Helm, Service Mesh, Persistent Volumes</td><td>จำกัดตาม Function runtime &amp; Execution timeout (สูงสุดไม่เกิน ~5 นาที)</td></tr>
+      <tr><td><b>Scaling &amp; Billing</b></td><td>Instance Pool Autoscaling (หลักนาที) จ่ายตาม VM เปิด</td><td>เปิดหลาย Instance พร้อมกัน จ่ายตาม vCPU/RAM ที่จองขณะรัน</td><td>Cluster Autoscaler + HPA (Horizontal Pod Autoscaler); Virtual Nodes จ่ายระดับ Pod</td><td>Auto-scale ถึง 0 และขยายทันทีตาม Event; จ่ายเฉพาะจำนวน Invocation + GB-sec</td></tr>
+      <tr><td><b>Signal Words ในข้อสอบ</b></td><td>"Windows OS", "Kernel tuning", "BYOL hardware isolation"</td><td>"Single container", "No Kubernetes overhead", "Quick batch container"</td><td>"Microservices orchestration", "Kubernetes", "Rolling/Canary pods", "Serverless pods (Virtual Nodes)"</td><td>"Event-driven glue code", "Scale to zero", "Pay only during execution", "Trigger from Events/Object upload"</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="diagram" role="img" aria-label="แผนภาพสถาปัตยกรรม Multi-AD และ 3-Fault-Domain Auto-Scaling High Availability">
+    <svg viewBox="0 0 720 340" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="320" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Multi-AD &amp; 3-FD High Availability Auto-Scaling Architecture (Regional VCN)</text>
+
+      <!-- Regional Load Balancer -->
+      <rect x="210" y="48" width="300" height="44" rx="8" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="1.5"/>
+      <text x="360" y="67" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Regional Load Balancer (Public Subnet)</text>
+      <text x="360" y="83" text-anchor="middle" font-size="10.5" fill="currentColor">Active LB (AD1) + Auto-Failover Standby LB (AD2)</text>
+
+      <!-- Lines from LB to Instance Pool -->
+      <line x1="270" y1="92" x2="135" y2="128" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+      <line x1="360" y1="92" x2="360" y2="128" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+      <line x1="450" y1="92" x2="585" y2="128" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+
+      <!-- Private Regional Subnet Frame -->
+      <rect x="26" y="114" width="668" height="148" rx="10" fill="none" stroke="var(--d3)" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text x="40" y="130" font-size="11" font-weight="bold" fill="var(--d3)">Private Regional Subnet (10.0.2.0/24) · Instance Pool (Golden Image + cloud-init)</text>
+
+      <!-- AD1 / FD1 -->
+      <rect x="40" y="142" width="190" height="106" rx="8" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="135" y="162" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">AD 1 · Fault Domain 1</text>
+      <rect x="55" y="172" width="160" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1"/>
+      <text x="135" y="192" text-anchor="middle" font-size="10.5" fill="currentColor">VM.Standard.E5.Flex (Primary)</text>
+      <text x="135" y="222" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">Preserve Boot Vol · Live Migration</text>
+      <text x="135" y="237" text-anchor="middle" font-size="10" fill="var(--d1)">Health Check: 200 OK</text>
+
+      <!-- AD2 / FD2 -->
+      <rect x="265" y="142" width="190" height="106" rx="8" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="360" y="162" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">AD 2 (หรือ FD 2 ใน Single-AD)</text>
+      <rect x="280" y="172" width="160" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1"/>
+      <text x="360" y="192" text-anchor="middle" font-size="10.5" fill="currentColor">VM.Standard.E5.Flex (Active)</text>
+      <text x="360" y="222" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">NSG: Allow LB → Port 8080</text>
+      <text x="360" y="237" text-anchor="middle" font-size="10" fill="var(--d1)">Health Check: 200 OK</text>
+
+      <!-- AD3 / FD3 (Scale-out) -->
+      <rect x="490" y="142" width="190" height="106" rx="8" fill="var(--d1-soft)" stroke="var(--d1)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="585" y="162" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">AD 3 / FD 3 (Auto Scale-Out)</text>
+      <rect x="505" y="172" width="160" height="32" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1"/>
+      <text x="585" y="192" text-anchor="middle" font-size="10.5" fill="currentColor">New VM (Capacity Reserved)</text>
+      <text x="585" y="222" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">Auto-attached to LB Backend Set</text>
+      <text x="585" y="237" text-anchor="middle" font-size="10" fill="var(--d1)">Metric CPU &gt; 75% (Cooldown 300s)</text>
+
+      <!-- Bottom Control Plane Strip -->
+      <rect x="26" y="274" width="668" height="42" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Autoscaling Configuration (Metric / Schedule) + OS Management Hub + Monitoring Alarms</text>
+      <text x="360" y="308" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.8">Single-AD Region → กระจายข้าม FD1/FD2/FD3 · Multi-AD Region → กระจายข้าม AD1/AD2/AD3 และ FD ภายในแต่ละ AD</text>
+    </svg>
+    <figcaption>Regional Subnet ช่วยให้ Instance Pool กระจายข้ามทุก AD และ Fault Domain ภายใต้ Subnet CIDR เดียวโดยไม่ต้องแก้ Routing</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถามและคำสัญญาณโจทย์</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>Network Bandwidth ของ Flex VM ต่ำเกินไป?</strong> → เพิ่มจำนวน <strong>OCPU</strong> บน Flexible Shape (Network bandwidth และ Max VNICs สเกลตาม OCPU) ไม่ต้องเปลี่ยนไป Bare Metal เว้นแต่เกินเพดาน VM</li>
+      <li><strong>ต้องการ Hardware Isolation สำหรับรันหลาย VM เพื่อ Compliance/BYOL</strong> → <strong>Dedicated VM Host (DVH)</strong></li>
+      <li><strong>ต้องการการันตีว่าตอน Auto-Scale หรือ DR จะมีเครื่องว่างแน่ ๆ</strong> → <strong>Capacity Reservation</strong></li>
+      <li><strong>Import Legacy OS เก่ามากที่ไม่มี VirtIO driver</strong> → เลือก <strong>Emulated Mode</strong> (ไม่ใช่ Paravirtualized)</li>
+      <li><strong>Single-AD Region ต้องทำ HA ให้ Compute Tier</strong> → กระจาย Instance Pool ข้ามทั้ง <strong>3 Fault Domains</strong> ใน Regional Private Subnet</li>
+      <li><strong>เครื่อง DenseIO / GPU กับ Planned Maintenance</strong> → <strong>ไม่รองรับ Live Migration</strong> ต้องวางแผน Reboot/HA ระดับแอปพลิเคชัน</li>
+      <li><strong>OKE ไม่อยากจัดการหรือ Patch Worker Nodes เลย แต่ยังต้องการ Kubernetes API</strong> → <strong>OKE Virtual Nodes</strong>; ถ้าอยากให้ Oracle แพตช์ VM ให้ → <strong>OKE Managed Nodes</strong></li>
+      <li><strong>ต้องการ Single HTTPS Endpoint หน้า Functions พร้อม Auth + Rate Limiting</strong> → <strong>API Gateway + OCI Functions</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"DenseIO Local NVMe ปลอดภัยเหมือน Block Volume"</strong> — ผิด! Local NVMe เป็น Ephemeral หาก Terminate หรือเกิด Host Failure ข้อมูลจะหาย ต้องทำ Replication ระดับแอปพลิเคชันหรือสำรองลง Object/Block Storage</li>
+      <li><strong>"Bare Metal เปลี่ยน Shape ออนไลน์ได้เหมือน Flex VM"</strong> — ผิด! Bare Metal เปลี่ยน Shape ไม่ได้ ต้อง Terminate (เลือก Preserve Boot Volume) แล้ว Launch เครื่องใหม่</li>
+      <li><strong>"Arm (Ampere A1) มี 2 vCPU ต่อ 1 OCPU และรัน Windows ได้"</strong> — ผิดทั้งคู่! A1 นับ 1 OCPU = 1 Core = 1 vCPU และไม่รองรับ Windows</li>
+      <li><strong>"Custom Image ย้ายข้าม AD ไม่ได้เหมือน Boot Volume"</strong> — ผิด! Boot Volume เป็น AD-specific แต่ Custom Image เป็น <strong>Regional</strong> สร้างจาก Instance ใน AD1 แล้วนำไป Launch ใน AD2/AD3 ได้ทันที และ Export/Copy ข้าม Region ได้</li>
+      <li><strong>"Preemptible Instances เหมาะกับ Web Tier หลักเพื่อลดค่าใช้จ่าย"</strong> — อันตราย! Preemptible ไม่มี SLA และถูกยึดคืนได้ทุกเมื่อ เหมาะเฉพาะ Fault-tolerant/Batch/Stateless worker ที่ทนการถูก Terminate กลางคันได้</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architect Scenarios — โจทย์สถานการณ์ระดับสถาปนิก</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: High-Throughput Web App + Predictable Traffic Spike</span><br>
+  เว็บแอป E-commerce รันบน Compute Flexible VMs ใน Single-AD Region โดยทุกวันจันทร์–ศุกร์เวลา 09:00 น. จะมีผู้ใช้งานพุ่งขึ้น 4 เท่าทันทีภายใน 2 นาที ทำให้ Metric-based Autoscaling ขยายเครื่องไม่ทันและเกิด Timeout นอกจากนี้ข้อมูล Audit Compliance ระบุว่าต้องไม่แชร์ Physical Host กับลูกค้าอื่น ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) ความต้องการด้าน Compliance ที่ยังใช้ VM ได้ → วาง VMs บน <strong>Dedicated VM Host</strong> หรือใช้ <strong>Capacity Reservation</strong> เพื่อการันตีทรัพยากร (2) ปัญหา Spike ฉับพลันตอน 09:00 น. → ใช้ <strong>Schedule-based Autoscaling</strong> เพิ่ม Instance Pool ล่วงหน้า (เช่น 08:45 น.) คู่กับ <strong>Golden Custom Image + cloud-init</strong> เพื่อให้ Boot เร็วที่สุด และกระจายเครื่องข้ามทั้ง <strong>3 Fault Domains</strong> ใน Regional Subnet หลัง Load Balancer</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Event-Driven Image Processing vs Microservices Platform</span><br>
+  บริษัทมี 2 Workload: (A) เมื่อผู้ใช้อัปโหลดไฟล์ PDF ลง Object Storage ให้แปลงเป็น Text และบันทึก Metadata ลง Autonomous DB โดยบางวันไม่มีการอัปโหลดเลย (B) แพลตฟอร์ม Microservices 25 บริการที่ใช้ Helm charts และ Service Mesh อยู่แล้วบน Kubernetes แต่ทีม Ops มีคนน้อย ไม่อยากจัดการ Control Plane หรือ OS Patching ของ Worker Nodes เลย ควรเลือกบริการใดสำหรับ A และ B?<br>
+  <strong>วิธีวิเคราะห์:</strong> (A) งานเบา สั้น Trigger จาก Event และต้องการ Scale-to-Zero → ใช้ <strong>OCI Events + OCI Functions</strong> (เชื่อมต่อผ่าน Service Gateway/Private Subnet) (B) ต้องการ Kubernetes API/Helm เต็มรูปแบบโดยไม่อยากดูแลทั้ง Control Plane และ Worker Node OS → ใช้ <strong>OKE with Virtual Nodes</strong> (Serverless Pods) ซึ่ง Oracle จัดการ Infrastructure ทั้ง Control Plane และ Node Isolation ระดับ Pod ให้ทั้งหมด</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. หาก VM.Standard.E4.Flex มี Network Bandwidth ไม่พอสำหรับแอปที่ส่งข้อมูลหนัก แต่วัด CPU แล้วยังเหลือ วิธีปรับปรุงที่เร็วที่สุดโดยไม่ต้องย้ายไป Bare Metal คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ปรับเพิ่มจำนวน <strong>OCPU</strong> ของ Flexible Shape — เพราะ Network Bandwidth และจำนวน VNIC สูงสุดบน OCI Flex Shapes จะสเกลขึ้นแบบแปรผันตรงตามจำนวน OCPU</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ต้องการนำภาพระบบ (Image) ของระบบปฏิบัติการ Legacy เก่าจาก On-premises ที่ไม่มี VirtIO driver เข้ามา Launch บน OCI ควรเลือก Launch Mode แบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Emulated Mode</strong> — จำลองอุปกรณ์ฮาร์ดแวร์มาตรฐาน (IDE/e1000) ให้ Legacy OS บูตได้แม้ไม่มี Paravirtualized/VirtIO driver (แลกกับ I/O ที่ช้ากว่า Paravirtualized Mode)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. Shape ประเภทใดที่ไม่รองรับ Live Migration ระหว่างการบำรุงรักษา (Planned Maintenance) ของ Oracle?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>DenseIO</strong> (ที่มี Local NVMe), <strong>GPU Shapes</strong> และ <strong>Bare Metal</strong> — เครื่องเหล่านี้ต้องใช้กลยุทธ์ HA ระดับแอปพลิเคชันและจัดการ Reboot Maintenance Window แทน</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. Instance Pool ที่สร้างไว้สามารถป้องกันการเกิด Flapping (ขยายแล้วลดสลับไปมาถี่เกินไป) ใน Metric-based Autoscaling ได้ด้วยค่าใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Cooldown Period</strong> (ขั้นต่ำ 300 วินาที) — เป็นระยะเวลาหน่วงหลังการ Scale-out หรือ Scale-in เพื่อรอให้ Metric นิ่งก่อนประเมินรอบถัดไป</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หากต้องการย้าย Compute Instance พร้อม OS เดิมจาก AD-1 ไปยัง AD-2 ใน Region เดียวกัน ต้องทำอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">สร้าง <strong>Custom Image</strong> (ซึ่งเป็น Regional resource) หรือสร้าง Boot Volume Backup/Clone ข้าม AD แล้ว Launch Instance ใหม่ใน AD-2 (เพราะตัว Boot Volume เดิมผูกติดแบบ AD-specific)</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm" target="_blank" rel="noopener">OCI Compute Overview</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener">Compute Shapes (OCPU, Flex, DenseIO, GPU)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/capacity-reservations.htm" target="_blank" rel="noopener">Capacity Reservations</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/preemptible.htm" target="_blank" rel="noopener">Preemptible Instances</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/burstable-instances.htm" target="_blank" rel="noopener">Burstable Instances</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingcustomimages.htm" target="_blank" rel="noopener">Managing Custom Images &amp; Launch Modes</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/autoscaling.htm" target="_blank" rel="noopener">Autoscaling Instance Pools</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/infrastructure-maintenance.htm" target="_blank" rel="noopener">Live Migration &amp; Planned Maintenance</a> · <a href="https://docs.oracle.com/en-us/iaas/osmh/index.htm" target="_blank" rel="noopener">OS Management Hub</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/ContEng/home.htm" target="_blank" rel="noopener">Oracle Kubernetes Engine (OKE)</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Functions/home.htm" target="_blank" rel="noopener">OCI Functions</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/APIGateway/home.htm" target="_blank" rel="noopener">API Gateway</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2b-hybrid-connectivity-lb-dns.html"><small>ก่อนหน้า</small>← D2B · Hybrid, LB &amp; DNS</a>
+    <a href="d4-storage.html" style="text-align:right"><small>ถัดไป</small>D4 · Storage Solutions →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

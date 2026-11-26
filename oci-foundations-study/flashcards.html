@@ -8,15 +8,19 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
   </button>
   <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Foundations Study<small>1Z0-1085-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link active" href="index.html" aria-current="true">Foundations</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
   <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
     <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
   </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
   <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
   </button>
@@ -42,9 +46,16 @@
     <ol>
       <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
       <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam (JSON)</a></li>
       <li><a href="flashcards.html" aria-current="page">Flashcards</a></li>
       <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="mock_exam/oci_1z0-1085-26_cheat_sheet.html">Cheat Sheet สรุปย่อ</a></li>
       <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">OCI Study Hub</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect Associate (1Z0-1072-26)</a></li>
     </ol>
   </nav>
 </aside>
@@ -54,10 +65,18 @@
 <div class="quiz-shell">
 
   <h1>Flashcards <span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)"><span id="fc-total">0</span> ใบ · Leitner 5 กล่อง</span></h1>
-  <p style="color:var(--muted);font-size:.9rem">ตอบจำได้แล้ว = กล่องขยับขึ้น (ทบทวนห่างขึ้น) · ตอบไม่ได้ = กลับไปกล่อง 1 · กดการ์ดหรือ Enter/Space เพื่อพลิก</p>
+  <p style="color:var(--muted);font-size:.9rem">ตอบจำได้แล้ว = กล่องขยับขึ้น (ทบทวนห่างขึ้น) · ตอบไม่ได้ = กลับไปกล่อง 1 · คีย์ลัด: <kbd class="kbd">Space</kbd>/<kbd class="kbd">Enter</kbd> พลิก · <kbd class="kbd">1</kbd> ยังจำไม่ได้ · <kbd class="kbd">2</kbd> จำได้แล้ว · <kbd class="kbd">→</kbd> ข้าม</p>
 
   <div id="fc-filters" role="group" aria-label="กรองตามโดเมน" style="margin-bottom:.35rem"></div>
   <div id="fc-order" role="group" aria-label="ลำดับการทบทวน" style="margin-bottom:.5rem"></div>
+
+  <div style="margin:.45rem 0 .65rem">
+    <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.2rem">
+      <span>ความเชี่ยวชาญ (Mastery · Box 4–5)</span>
+      <span id="fc-mastery-label">0/0 ใบ (0%)</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="fc-mastery-bar" style="background:var(--ok)"></span></div>
+  </div>
 
   <div id="leitner-stats" aria-label="การกระจายตัวของกล่อง" style="font-size:.85rem;color:var(--muted);margin-bottom:.25rem"></div>
   <div class="q-palette" id="box-bars" style="margin-bottom:.75rem"></div>
@@ -78,9 +97,9 @@
   </div>
 
   <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
-    <button class="btn" id="fc-wrong" type="button" style="border-color:var(--accent);color:var(--accent-strong)">ยังจำไม่ได้</button>
-    <button class="btn btn-primary" id="fc-right" type="button">จำได้แล้ว</button>
-    <button class="btn btn-ghost" id="fc-skip" type="button">ข้าม</button>
+    <button class="btn" id="fc-wrong" type="button" style="border-color:var(--accent);color:var(--accent-strong)">1 · ยังจำไม่ได้</button>
+    <button class="btn btn-primary" id="fc-right" type="button">2 · จำได้แล้ว</button>
+    <button class="btn btn-ghost" id="fc-skip" type="button">→ ข้าม</button>
   </div>
   <p id="fc-counter" style="text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:.5rem"></p>
   <div style="text-align:center"><button class="btn btn-ghost btn-sm" id="fc-reset" type="button">รีเซ็ตกล่องทั้งหมด</button></div>
@@ -133,6 +152,7 @@
     var boxes = loadBoxes();
     boxes[id] = { box: box, last: new Date().toISOString() };
     saveBoxes(boxes);
+    if (window.OCIStudy && window.OCIStudy.touchStreak) window.OCIStudy.touchStreak();
   }
   function isDue(id) {
     var b = getBox(id);
@@ -159,6 +179,11 @@
     var boxes = [0, 0, 0, 0, 0, 0];
     DATA.forEach(function (c) { boxes[getBox(c.id).box]++; });
     var dueCount = DATA.filter(function (c) { return isDue(c.id); }).length;
+    var mastered = boxes[4] + boxes[5];
+    var masteryPct = DATA.length ? Math.round((100 * mastered) / DATA.length) : 0;
+    $('fc-mastery-label').textContent = mastered + '/' + DATA.length + ' ใบ (' + masteryPct + '%)';
+    $('fc-mastery-bar').style.width = masteryPct + '%';
+
     $('leitner-stats').textContent = 'กล่อง 1 (ทบทวนบ่อย): ' + boxes[1] + ' · กล่อง 2: ' + boxes[2] + ' · กล่อง 3: ' + boxes[3] + ' · กล่อง 4: ' + boxes[4] + ' · กล่อง 5 (จำได้แล้ว): ' + boxes[5] + ' · ถึงรอบทบทวน: ' + dueCount + ' ใบ';
     var bar = $('box-bars');
     bar.innerHTML = '';
@@ -196,6 +221,7 @@
 
   function answer(known) {
     var card = state.queue[state.index];
+    if (!card) return;
     var b = getBox(card.id).box;
     setBox(card.id, known ? Math.min(5, b + 1) : 1);
     renderStats();
@@ -244,14 +270,34 @@
     fc.classList.toggle('flipped', state.revealed);
   }
   fc.addEventListener('click', flip);
-  fc.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
-  });
   $('fc-right').addEventListener('click', function () { answer(true); });
   $('fc-wrong').addEventListener('click', function () { answer(false); });
   $('fc-skip').addEventListener('click', nextCard);
   $('fc-reset').addEventListener('click', function () {
     if (window.confirm('รีเซ็ตกล่อง Leitner ของการ์ดทุกใบ?')) { saveBoxes({}); renderStats(); window.ociToast('รีเซ็ตแล้ว'); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    var searchOpen = document.getElementById('search-overlay') && document.getElementById('search-overlay').classList.contains('open');
+    var shortcutOpen = document.getElementById('shortcut-modal') && document.getElementById('shortcut-modal').classList.contains('open');
+    if (searchOpen || shortcutOpen) return;
+
+    if (e.key === ' ' || e.key === 'Enter') {
+      if (e.target !== fc && e.target.closest('button, a')) return;
+      e.preventDefault();
+      flip();
+    } else if (e.key === '1') {
+      e.preventDefault();
+      answer(false);
+    } else if (e.key === '2') {
+      e.preventDefault();
+      answer(true);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextCard();
+    }
   });
 
   state.queue = visibleCards();

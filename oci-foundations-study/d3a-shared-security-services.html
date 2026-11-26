@@ -8,15 +8,19 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
   </button>
   <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Foundations Study<small>1Z0-1085-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link active" href="index.html" aria-current="true">Foundations</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
   <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
     <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
   </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
   <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
   </button>
@@ -42,9 +46,16 @@
     <ol>
       <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
       <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam (JSON)</a></li>
       <li><a href="flashcards.html">Flashcards</a></li>
       <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="mock_exam/oci_1z0-1085-26_cheat_sheet.html">Cheat Sheet สรุปย่อ</a></li>
       <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">OCI Study Hub</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect Associate (1Z0-1072-26)</a></li>
     </ol>
     <div class="toc-title">ในหน้านี้</div>
     <ol>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCI Architect Study — 1Z0-1072-26 | เตรียมสอบภาษาไทย</title>
+<meta name="description" content="คู่มือเตรียมสอบ Oracle Cloud Infrastructure 2026 Architect Associate (1Z0-1072-26) ภาษาไทย: IAM, VCN/DRG v2, Compute/OKE, Storage, Database HA/DR และ Observability">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Architect Study<small>1Z0-1072-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol>
+      <li><a href="index.html" aria-current="page">ภาพรวมข้อสอบ</a></li>
+    </ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-iam-governance.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · IAM &amp; Governance <small>(15%)</small></a></li>
+      <li><a href="d2a-vcn-routing-security.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · VCN &amp; Security <small>(30%)</small></a></li>
+      <li><a href="d2b-hybrid-connectivity-lb-dns.html" data-objective-link="2.3"><span class="obj-dot"></span>D2 · Hybrid, LB &amp; DNS</a></li>
+      <li><a href="d3-compute-ha.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Compute &amp; HA <small>(20%)</small></a></li>
+      <li><a href="d4-storage.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Storage <small>(20%)</small></a></li>
+      <li><a href="d5-database-observability.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Database &amp; Ops <small>(15%)</small></a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ 50 ข้อ / 90 นาที</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards (Leitner)</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet (พิมพ์ได้)</a></li>
+      <li><a href="glossary.html">Glossary A–Z</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Hub</a> › Architect Associate (1Z0-1072-26)</nav>
+
+    <div class="banner-warn" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:.1rem"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>ตรวจสอบรายละเอียดข้อสอบกับ Oracle University ก่อนลงทะเบียนสอบ</strong> — น้ำหนักโดเมน จำนวนข้อ เวลา และรหัสสอบ (1Z0-1072-26 / 1Z0-1072-25) บนหน้านี้จัดทำขึ้นตามโครงสร้างหลักสูตร Architect Associate จากข้อมูลที่เผยแพร่สาธารณะและเอกสารทางการบน docs.oracle.com กรุณาตรวจสอบ Blueprint ล่าสุดบน Oracle University ก่อนสอบจริง ดูรายละเอียดใน <a href="SOURCES.md">SOURCES.md</a> และ <a href="NOTES.md">NOTES.md</a></span>
+    </div>
+
+    <h1>Oracle Cloud Infrastructure <br>2026 Architect Associate (1Z0-1072-26)</h1>
+    <p>คู่มือเตรียมสอบระดับสถาปนิกคลาวด์ (Cloud Architect) ภาษาไทย เน้นการออกแบบสถาปัตยกรรมจริง การเปรียบเทียบ Trade-offs (ข้อดี-ข้อเสียเชิงวิศวกรรม) และการแก้ปัญหาเชิงลึก — อ่านเนื้อหา → ฝึก Policy/Architecture → ทำ Quiz → สอบจำลอง 50 ข้อ → ทบทวนจุดอ่อน</p>
+
+    <div class="stat-row" aria-label="ข้อมูลข้อสอบ">
+      <div class="stat"><b>50</b><span>ข้อ (Single &amp; Multi-Select)</span></div>
+      <div class="stat"><b>90<span style="font-size:.6em"> นาที</span></b><span>เวลาทำข้อสอบ</span></div>
+      <div class="stat"><b>68%</b><span>คะแนนผ่าน</span></div>
+      <div class="stat"><b>5</b><span>โดเมนหลัก</span></div>
+    </div>
+
+    <section id="readiness-dashboard" class="readiness-grid" aria-label="สรุปความพร้อมสอบ"></section>
+
+    <h2 id="domains">โครงสร้างข้อสอบและน้ำหนักตามโดเมน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>โดเมน</th><th>หัวข้อหลัก (Objectives)</th><th>น้ำหนักโดยประมาณ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-d1">D1</span> IAM &amp; Governance</td><td>1.1 Identity Domains, Compartments, Tagging &amp; Budgets · 1.2 IAM Policies &amp; TBAC · 1.3 Dynamic Groups, Federation, Vault, Cloud Guard &amp; Bastion</td><td>15% (~8 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d2">D2</span> Networking &amp; Connectivity</td><td>2.1 VCN, CIDRs, Subnets &amp; VNICs · 2.2 Gateways, Route Tables &amp; Security Lists/NSGs · 2.3 DRG v2, Peering, VPN &amp; FastConnect · 2.4 LB/NLB, DNS &amp; Troubleshooting</td><td>30% (~15 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d3">D3</span> Compute &amp; High Availability</td><td>3.1 VM/BM/DVH, Flex Shapes &amp; Capacity Types · 3.2 Boot Volumes, Custom Images &amp; Autoscaling · 3.3 Multi-AD/3-FD HA, Live Migration &amp; Cloud Native Matrix</td><td>20% (~10 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d4">D4</span> Storage Solutions</td><td>4.1 Block Volumes (VPU, Multi-Attach, Replication) · 4.2 Object Storage (Tiers, Lifecycle, WORM, PAR) · 4.3 File Storage (NFSv3, Ports, Replication) &amp; Data Transfer</td><td>20% (~10 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d5">D5</span> Database, HA/DR &amp; Observability</td><td>5.1 Database Selection Matrix · 5.2 Database &amp; Full Stack HA/DR (RAC, Data Guard, RTO/RPO) · 5.3 Monitoring, Logging, Service Connector Hub &amp; Events</td><td>15% (~7 ข้อ)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="progress">ความคืบหน้าของคุณ <span style="font-size:.55em;color:var(--muted);font-weight:400">(เก็บในเครื่องนี้เท่านั้น)</span></h2>
+    <p style="margin:.2rem 0 .6rem;font-size:.9rem;color:var(--muted)">ติ๊กเมื่ออ่านและเข้าใจแต่ละ objective อย่างถ่องแท้ — ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์ (localStorage)</p>
+
+    <div class="table-wrap" aria-label="ความคืบหน้าตามโดเมน">
+      <table>
+        <thead><tr><th>โดเมน</th><th>แถบความคืบหน้า</th><th>ติ๊ก objectives (16 หัวข้อ)</th></tr></thead>
+        <tbody>
+          <tr data-progress-block>
+            <td><span class="badge badge-d1">D1</span></td>
+            <td><div class="domain-strip strip-d1" aria-hidden="true"><span data-progress-for="1" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.1"> 1.1 Identity Domains, Compartments, Tagging &amp; Budgets</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.2"> 1.2 IAM Policy Logic, Conditions &amp; TBAC</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.3"> 1.3 Dynamic Groups, Federation, Vault, Cloud Guard &amp; Bastion</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d2">D2</span></td>
+            <td><div class="domain-strip strip-d2" aria-hidden="true"><span data-progress-for="2" data-total="4"></span></div><small data-progress-label>0/4 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.1"> 2.1 VCN Design, CIDRs, Subnets, VNICs &amp; IPs</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.2"> 2.2 Gateways, Route Tables &amp; Security Lists vs NSGs</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.3"> 2.3 DRG v2, Peering, Site-to-Site VPN &amp; FastConnect</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.4"> 2.4 Load Balancers (L7/NLB), DNS &amp; Network Troubleshooting</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d3">D3</span></td>
+            <td><div class="domain-strip strip-d3" aria-hidden="true"><span data-progress-for="3" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.1"> 3.1 Compute Shapes (VM/BM/DVH), Flex &amp; Capacity Types</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.2"> 3.2 Boot Volumes, Custom Images, cloud-init &amp; Autoscaling</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.3"> 3.3 Multi-AD/3-FD HA, Live Migration &amp; Cloud Native Matrix</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d4">D4</span></td>
+            <td><div class="domain-strip strip-d4" aria-hidden="true"><span data-progress-for="4" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.1"> 4.1 Block Volumes (VPU, Auto-Tune, Multi-Attach, Volume Groups)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.2"> 4.2 Object Storage (Tiers, Lifecycle, WORM, Replication, PAR)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.3"> 4.3 File Storage (NFSv3, Ports, Replication), NVMe &amp; Data Transfer</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d5">D5</span></td>
+            <td><div class="domain-strip strip-d5" aria-hidden="true"><span data-progress-for="5" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.1"> 5.1 Database Selection Matrix (ADB, Base DB, Exadata, MySQL, NoSQL)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.2"> 5.2 Database &amp; Full Stack HA/DR (RAC, Data Guard, RTO/RPO)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.3"> 5.3 Observability &amp; Ops (Monitoring, Logging, SCH, Events, Cloud Advisor)</label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="no-print" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1.5rem">
+      <button class="btn btn-sm" id="export-progress" type="button">ส่งออกความคืบหน้า (JSON)</button>
+      <button class="btn btn-sm" id="import-progress-trigger" type="button">นำเข้าความคืบหน้า</button>
+      <input type="file" id="import-progress-file" accept="application/json,.json" hidden>
+      <button class="btn btn-sm" id="reset-progress" type="button">รีเซ็ตความคืบหน้า</button>
+      <span style="align-self:center;font-size:.85rem;color:var(--muted)">จบแล้ว <b data-progress-total>0</b>/16 objectives</span>
+    </div>
+
+    <h2 id="study-plan">แผนเตรียมสอบ Architect 4 สัปดาห์</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>สัปดาห์</th><th>โฟกัสหลัก</th><th>เป้าหมายเชิงปฏิบัติ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>สัปดาห์ 1</b><br><small>D1 + D2A (IAM &amp; VCN Core)</small></td>
+            <td>Governance, IAM Policy Logic, VCN &amp; Security Rules</td>
+            <td>อ่าน <a href="d1-iam-governance.html">D1</a> ฝึกเขียน Policy + TBAC + Dynamic Groups · อ่าน <a href="d2a-vcn-routing-security.html">D2A</a> เข้าใจ CIDR planning, Longest-Prefix Match และ NSG vs Stateless Security List · ทำ Quiz D1 &amp; D2.1–2.2 ≥ 80%</td>
+          </tr>
+          <tr>
+            <td><b>สัปดาห์ 2</b><br><small>D2B + D3 (Hybrid Network &amp; Compute HA)</small></td>
+            <td>DRG v2 Transit, Load Balancers, DNS, Compute &amp; OKE</td>
+            <td>อ่าน <a href="d2b-hybrid-connectivity-lb-dns.html">D2B</a> วาด Hub-and-Spoke DRG v2 + Route Distributions และแยก L7 LB vs NLB · อ่าน <a href="d3-compute-ha.html">D3</a> เปรียบเทียบ Flex/Capacity/Autoscaling และ Multi-AD/3-FD HA · ทบทวน Flashcards 25 ใบ/วัน</td>
+          </tr>
+          <tr>
+            <td><b>สัปดาห์ 3</b><br><small>D4 + D5 (Storage, DB HA/DR &amp; Ops)</small></td>
+            <td>VPU, WORM/PAR, NFS Ports, Data Guard &amp; Observability</td>
+            <td>อ่าน <a href="d4-storage.html">D4</a> จำ VPU tiers, Multi-Attach เงื่อนไข RO vs RW, Object Lifecycle/WORM, FSS ports 111/2048–2050 · อ่าน <a href="d5-database-observability.html">D5</a> ออกแบบ Data Guard / Active Data Guard / RTO-RPO และ Service Connector Hub</td>
+          </tr>
+          <tr>
+            <td><b>สัปดาห์ 4</b><br><small>Full Simulation &amp; Gap Closing</small></td>
+            <td>จับเวลา 90 นาที + ทบทวนข้อผิดพลาด</td>
+            <td>ทบทวน <a href="cheatsheet.html">Cheatsheet</a> · ทำ <a href="exam.html">จำลองสอบ 50 ข้อ</a> และ <a href="mock_exam/index.html">Mock Exam Sets (001 &amp; 002)</a> ตั้งเป้า ≥ 75–80% ก่อนเข้าห้องสอบจริง · ใช้โหมดทบทวนข้อที่ผิดใน Quiz ปิดช่องโหว่โดเมนที่ต่ำกว่า 70%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="shortcuts">ทางลัดทุกส่วนของหลักสูตร</h2>
+    <div class="card-grid">
+      <a class="card" href="d1-iam-governance.html"><span class="badge badge-d1">D1 · 15%</span><h3>IAM &amp; Governance</h3><p>Identity Domains · Compartments · Policies &amp; TBAC · Dynamic Groups · Vault · Cloud Guard</p></a>
+      <a class="card" href="d2a-vcn-routing-security.html"><span class="badge badge-d2">D2 · Part A</span><h3>VCN, Routing &amp; Security</h3><p>CIDR Planning · Secondary VNICs/IPs · Gateways · Security Lists vs NSG · Stateless Rules</p></a>
+      <a class="card" href="d2b-hybrid-connectivity-lb-dns.html"><span class="badge badge-d2">D2 · Part B</span><h3>Hybrid, LB &amp; DNS</h3><p>DRG v2 Transit · LPG vs RPC · Site-to-Site VPN · FastConnect · L7 LB vs NLB · Private DNS</p></a>
+      <a class="card" href="d3-compute-ha.html"><span class="badge badge-d3">D3 · 20%</span><h3>Compute &amp; High Availability</h3><p>VM/BM/DVH · Flex &amp; Capacity Types · Custom Images · Autoscaling · 3-FD HA · OKE &amp; Functions</p></a>
+      <a class="card" href="d4-storage.html"><span class="badge badge-d4">D4 · 20%</span><h3>Storage Solutions</h3><p>Block VPU &amp; Multi-Attach · Object Tiers/WORM/PAR · File Storage NFSv3 &amp; Ports · Data Transfer</p></a>
+      <a class="card" href="d5-database-observability.html"><span class="badge badge-d5">D5 · 15%</span><h3>Database, HA/DR &amp; Ops</h3><p>Autonomous/Exadata/HeatWave · RAC &amp; Active Data Guard · Full Stack DR · Monitoring &amp; SCH</p></a>
+      <a class="card" href="quiz.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ฝึก 150 ข้อ</span><h3>Quiz Mode</h3><p>กรองตามโดเมน/objective/ระดับความยาก · เฉลยละเอียดไทย-อังกฤษ · โหมดทบทวนข้อที่ผิด</p></a>
+      <a class="card" href="exam.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำลอง 50 ข้อ</span><h3>Exam Simulation</h3><p>50 ข้อ 90 นาที เกณฑ์ 68% · บันทึกเซสชันอัตโนมัติ · Filter ข้อปักธง · กราฟแนวโน้มคะแนน</p></a>
+      <a class="card" href="mock_exam/index.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">Mock JSON</span><h3>Mock Exam Simulator</h3><p>ชุดข้อสอบจำลอง Set 001 &amp; 002 (100 ข้อ) โหลดคลิกเดียวหรือนำเข้า JSON เองได้</p></a>
+      <a class="card" href="flashcards.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำ 200 ใบ</span><h3>Flashcards (Leitner)</h3><p>พลิกการ์ดทบทวนคีย์เวิร์ดสถาปัตยกรรม + ระบบ Leitner 5 กล่อง</p></a>
+      <a class="card" href="cheatsheet.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ก่อนสอบ</span><h3>Cheatsheet</h3><p>สรุป 2 คอลัมน์พิมพ์ A4: ตัวเลข VPU/NFS/CIDR, Gateway, Storage &amp; DR Matrix</p></a>
+      <a class="card" href="glossary.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ศัพท์ A–Z</span><h3>Glossary A–Z</h3><p>คลังคำศัพท์ OCI Architect กว่า 100 คำ พร้อมคำอธิบายภาษาไทยและค้นหาทันที</p></a>
+    </div>
+  </article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation ชื่อบริการและเครื่องหมายการค้าทั้งหมดเป็นของเจ้าของแต่ละราย · เนื้อหาเรียบเรียงใหม่จากเอกสารสาธารณะบน docs.oracle.com (ดู <a href="SOURCES.md">SOURCES.md</a>)</p>
+  <p>กด <kbd class="kbd">/</kbd> หรือ <kbd class="kbd">Ctrl+K</kbd> เพื่อค้นหา · กด <kbd class="kbd">?</kbd> ดูคีย์ลัดทั้งหมด · ข้อมูลความคืบหน้าเก็บในเบราว์เซอร์ของคุณเท่านั้น (localStorage)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'architect', code:'1Z0-1072-26', name:'OCI Architect Associate', progressKey:'oci-arch-progress-v1', leitnerKey:'oci-arch-leitner-v1', wrongIdsKey:'oci-arch-wrong-ids', examSessionKey:'oci-arch-exam-session-v1', exportFilename:'oci-architect-progress.json', totalObjectives:16, passPct:68, domains:{'1':{name:'D1 · IAM & Governance',page:'d1-iam-governance.html',totalObj:3},'2':{name:'D2 · Networking',page:'d2a-vcn-routing-security.html',totalObj:4},'3':{name:'D3 · Compute & HA',page:'d3-compute-ha.html',totalObj:3},'4':{name:'D4 · Storage',page:'d4-storage.html',totalObj:3},'5':{name:'D5 · Database & Ops',page:'d5-database-observability.html',totalObj:3}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
