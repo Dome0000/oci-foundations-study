@@ -82,24 +82,24 @@
   <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="พลิกการ์ด (Enter หรือ Space)">
     <div class="flashcard-inner">
       <div class="flashcard-face flashcard-front">
-        <span class="fc-label">คำถาม · <span id="fc-domain">D?</span></span>
-        <div id="fc-front" style="font-size:1.08rem;font-weight:600">…</div>
-        <span class="fc-label" style="margin-top:auto">แตะการ์ด หรือกด Space/Enter เพื่อดูเฉลย</span>
+        <span class="fc-label">คำถาม <span class="badge badge-d1" id="fc-domain">D?</span></span>
+        <div id="fc-front" style="font-size:1.12rem;font-weight:700;line-height:1.5;color:var(--ink)">…</div>
+        <span class="fc-label" style="margin-top:auto">แตะการ์ด หรือกด Space / Enter เพื่อดูเฉลย</span>
       </div>
       <div class="flashcard-face flashcard-back">
         <span class="fc-label">เฉลย</span>
-        <div id="fc-back">…</div>
+        <div id="fc-back" style="font-size:1rem;line-height:1.6;color:var(--ink)">…</div>
         <span class="fc-label" style="margin-top:auto">กล่อง <span id="fc-box">1</span>/5</span>
       </div>
     </div>
   </div>
 
-  <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+  <div class="fc-actions">
     <button class="btn" id="fc-wrong" type="button" style="border-color:var(--accent);color:var(--accent-strong)"><kbd class="kbd">1</kbd> ยังจำไม่ได้</button>
     <button class="btn btn-primary" id="fc-right" type="button"><kbd class="kbd">2</kbd> จำได้แล้ว</button>
     <button class="btn btn-ghost" id="fc-skip" type="button"><kbd class="kbd">→</kbd> ข้าม</button>
   </div>
-  <p id="fc-counter" style="text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:.5rem"></p>
+  <p id="fc-counter" style="text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;margin:.65rem 0 .25rem;font-size:.86rem"></p>
   <div style="text-align:center"><button class="btn btn-ghost btn-sm" id="fc-reset" type="button">รีเซ็ตกล่องทั้งหมด</button></div>
 
 </div>
@@ -214,7 +214,9 @@
     state.revealed = false;
     var fc = $('flashcard');
     fc.classList.remove('flipped');
-    $('fc-domain').textContent = 'D' + card.domain + (card.tags ? ' · ' + card.tags : '');
+    var domBadge = $('fc-domain');
+    domBadge.textContent = 'D' + card.domain + (card.tags ? ' · ' + card.tags : '');
+    domBadge.className = 'badge badge-d' + card.domain;
     $('fc-front').textContent = card.front;
     $('fc-back').textContent = card.back;
     $('fc-box').textContent = getBox(card.id).box;

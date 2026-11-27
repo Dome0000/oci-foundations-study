@@ -6,6 +6,7 @@
   var THEME_KEY = 'oci-study-theme';
   var FONT_KEY = 'oci-study-font-scale';
   var STREAK_KEY = 'oci-study-streak-v1';
+  var RING_CIRCUMFERENCE = 150.8;
 
   var ALL_BACKUP_KEYS = [
     'oci-study-theme',
@@ -20,6 +21,9 @@
     'oci-arch-wrong-ids',
     'oci-arch-exam-session-v1'
   ];
+
+  var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+  var MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
   var memoryStore = {};
   var storageOK = (function () {
@@ -62,8 +66,8 @@
       el.id = 'hub-toast';
       el.setAttribute('role', 'status');
       el.style.cssText = 'position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);' +
-        'background:var(--ink);color:var(--bg);padding:.45rem 1rem;border-radius:6px;' +
-        'font-size:.85rem;z-index:70;box-shadow:var(--shadow);transition:opacity .2s ease;';
+        'background:var(--ink);color:var(--bg);padding:.5rem 1.05rem;border-radius:8px;' +
+        'font-size:.85rem;font-weight:600;z-index:70;box-shadow:var(--shadow-lg);transition:opacity .2s ease;';
       document.body.appendChild(el);
     }
     el.textContent = msg;
@@ -73,10 +77,30 @@
   }
 
   /* ---------- theme & font ---------- */
+  function isEffectiveDark() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark') return true;
+    if (attr === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function updateThemeToggleIcon() {
+    var btn = document.querySelector('[data-theme-toggle]');
+    if (!btn) return;
+    var dark = isEffectiveDark();
+    var mode = document.documentElement.getAttribute('data-theme') || 'auto';
+    btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    var label = mode === 'dark' ? 'โหมดมืด' : (mode === 'light' ? 'โหมดสว่าง' : 'ตามระบบ');
+    btn.title = 'สลับธีม (ปัจจุบัน: ' + label + ')';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+
   function applyTheme(theme) {
     if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
     else document.documentElement.removeAttribute('data-theme');
+    updateThemeToggleIcon();
   }
+
   function applyFontScale(scale) {
     var s = (scale === 'sm' || scale === 'lg') ? scale : 'md';
     if (s === 'md') document.documentElement.removeAttribute('data-font');
@@ -90,6 +114,11 @@
 
   applyTheme(storeGet(THEME_KEY) || '');
   applyFontScale(storeGet(FONT_KEY) || 'md');
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', updateThemeToggleIcon);
+  }
 
   document.addEventListener('click', function (e) {
     var tBtn = e.target.closest('[data-theme-toggle]');
@@ -161,18 +190,30 @@
     };
   }
 
+  function updateProgressRing(barId, pctId, pct) {
+    var ring = document.getElementById(barId);
+    if (ring) {
+      var offset = RING_CIRCUMFERENCE * (1 - pct / 100);
+      ring.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      ring.style.strokeDashoffset = offset.toFixed(2);
+    }
+    var pctEl = document.getElementById(pctId);
+    if (pctEl) pctEl.textContent = pct + '%';
+  }
+
   function renderHub() {
     var streak = parseJSON(storeGet(STREAK_KEY), { lastDate: '', count: 0 }) || { lastDate: '', count: 0 };
     var streakEl = document.getElementById('hub-streak');
     if (streakEl) {
       var count = Number(streak.count) || 0;
-      streakEl.innerHTML = '🔥 Streak: <strong>' + count + '</strong> วัน';
+      var countEl = streakEl.querySelector('strong');
+      if (countEl) countEl.textContent = String(count);
       if (streak.lastDate) streakEl.title = 'อัปเดตล่าสุด: ' + streak.lastDate;
     }
 
     var fnd = readCourseStats('oci-study-progress-v1', 'oci-study-leitner-v1', 10, 65);
     document.getElementById('fnd-obj-text').textContent = fnd.objDone + '/' + fnd.totalObjectives;
-    document.getElementById('fnd-obj-bar').style.width = fnd.objPct + '%';
+    updateProgressRing('fnd-obj-bar', 'fnd-obj-pct', fnd.objPct);
     document.getElementById('fnd-quiz-acc').textContent = fnd.quizAcc;
     document.getElementById('fnd-fc-mastered').textContent = fnd.fcMastered + ' ใบ';
     var fndExam = document.getElementById('fnd-exam-latest');
@@ -181,7 +222,7 @@
 
     var arch = readCourseStats('oci-arch-progress-v1', 'oci-arch-leitner-v1', 16, 68);
     document.getElementById('arch-obj-text').textContent = arch.objDone + '/' + arch.totalObjectives;
-    document.getElementById('arch-obj-bar').style.width = arch.objPct + '%';
+    updateProgressRing('arch-obj-bar', 'arch-obj-pct', arch.objPct);
     document.getElementById('arch-quiz-acc').textContent = arch.quizAcc;
     document.getElementById('arch-fc-mastered').textContent = arch.fcMastered + ' ใบ';
     var archExam = document.getElementById('arch-exam-latest');
@@ -191,8 +232,8 @@
     var note = document.getElementById('hub-storage-note');
     if (note) {
       note.textContent = storageOK
-        ? 'สถานะ localStorage พร้อมใช้งาน · เก็บข้อมูลเฉพาะบนเครื่องนี้'
-        : 'คำเตือน: เบราว์เซอร์ปิดกั้น localStorage ข้อมูลจะเก็บชั่วคราวระหว่างเปิดหน้า';
+        ? '· localStorage พร้อมใช้งาน (เก็บข้อมูลเฉพาะเครื่องนี้)'
+        : '· คำเตือน: เบราว์เซอร์ปิดกั้น localStorage (เก็บชั่วคราว)';
     }
   }
 

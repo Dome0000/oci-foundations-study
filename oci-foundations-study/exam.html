@@ -91,11 +91,11 @@
   </section>
 
   <section id="exam-session" hidden aria-label="ทำข้อสอบจำลอง">
-    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem">
+    <div class="quiz-stage-top">
       <span class="timer" id="exam-timer" role="timer" aria-live="off">60:00</span>
-      <span id="exam-progress" style="color:var(--muted);font-variant-numeric:tabular-nums"></span>
+      <span id="exam-progress" style="color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600"></span>
       <button class="btn btn-sm" id="flag-question" type="button" aria-pressed="false">⚑ flag ข้อนี้</button>
-      <button class="btn btn-sm" id="finish-exam" type="button" style="margin-left:auto">ส่งข้อสอบ</button>
+      <button class="btn btn-sm btn-primary" id="finish-exam" type="button" style="margin-left:auto">ส่งข้อสอบ</button>
     </div>
 
     <div class="filter-tabs" id="palette-filters" role="group" aria-label="กรองเลขข้อ">
@@ -105,27 +105,34 @@
     </div>
     <div class="q-palette" id="exam-palette" aria-label="เลือกข้อ"></div>
 
-    <h2 id="exam-question-text" style="border:none;padding-top:.5rem;margin-bottom:.25rem"></h2>
-    <p id="exam-question-hint" style="color:var(--muted);font-size:.85rem;margin-top:0"></p>
-    <div id="exam-options"></div>
+    <div class="quiz-stage">
+      <h2 id="exam-question-text" style="border:none;padding-top:0;margin:0 0 .25rem;font-size:1.18rem;line-height:1.45"></h2>
+      <p id="exam-question-hint" style="color:var(--muted);font-size:.85rem;margin:0 0 .75rem"></p>
+      <div id="exam-options"></div>
 
-    <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap;align-items:center">
-      <button class="btn" id="exam-prev" type="button">← ข้อก่อนหน้า</button>
-      <button class="btn" id="exam-next" type="button">ข้อถัดไป →</button>
-      <span style="margin-left:auto;font-size:.78rem;color:var(--muted)">คีย์ลัด: <kbd class="kbd">1–6</kbd> · <kbd class="kbd">←</kbd>/<kbd class="kbd">→</kbd> · <kbd class="kbd">F</kbd></span>
+      <div class="quiz-stage-actions">
+        <button class="btn" id="exam-prev" type="button">← ข้อก่อนหน้า</button>
+        <button class="btn btn-primary" id="exam-next" type="button">ข้อถัดไป →</button>
+        <span class="quiz-shortcut-hint">คีย์ลัด: <kbd class="kbd">1–6</kbd> เลือก · <kbd class="kbd">←</kbd>/<kbd class="kbd">→</kbd> เปลี่ยนข้อ · <kbd class="kbd">F</kbd> ปักธง</span>
+      </div>
     </div>
   </section>
 
   <section id="exam-result" hidden aria-label="สรุปผลสอบ">
-    <h2 style="border:none">ผลสอบจำลอง</h2>
-    <div class="stat-row">
-      <div class="stat"><b id="res-score">0/40</b><span>คะแนน</span></div>
-      <div class="stat"><b id="res-pct">0%</b><span>เปอร์เซ็นต์</span></div>
-      <div class="stat"><b id="res-verdict">—</b><span>ผล (ผ่าน ≥ 65%)</span></div>
+    <div class="exam-result-hero" id="res-hero">
+      <div class="exam-result-hero-head">
+        <h2>ผลสอบจำลอง</h2>
+        <span class="exam-verdict-pill" id="res-verdict-pill">—</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b id="res-score">0/40</b><span>คะแนน</span></div>
+        <div class="stat"><b id="res-pct">0%</b><span>เปอร์เซ็นต์</span></div>
+        <div class="stat"><b id="res-verdict">—</b><span>ผล (ผ่าน ≥ 65%)</span></div>
+      </div>
     </div>
     <div id="res-domains"></div>
     <div class="callout callout-tip" id="res-advice"></div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem">
+    <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem">
       <button class="btn btn-primary" id="retry-exam" type="button">สอบใหม่อีกรอบ</button>
       <a class="btn" href="quiz.html">ไปฝึกตามโดเมนที่อ่อน →</a>
       <button class="btn btn-sm" id="export-exam-csv" type="button">Export CSV</button>
@@ -486,6 +493,15 @@
 
     $('exam-session').hidden = true;
     $('exam-result').hidden = false;
+    var hero = $('res-hero');
+    if (hero) {
+      hero.classList.toggle('passed', pass);
+      hero.classList.toggle('failed', !pass);
+    }
+    var pill = $('res-verdict-pill');
+    if (pill) {
+      pill.textContent = pass ? ('ผ่านเกณฑ์ ≥ ' + PASS_PCT + '%') : ('ยังไม่ถึงเกณฑ์ ' + PASS_PCT + '%');
+    }
     $('res-score').textContent = correct + '/' + total;
     $('res-pct').textContent = pct + '%';
     $('res-verdict').textContent = pass ? 'ผ่าน' : 'ไม่ผ่าน';
@@ -538,15 +554,15 @@
     });
     var polyline = points.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
     var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="140" role="img" aria-label="กราฟเปอร์เซ็นต์คะแนนจำลองสอบแต่ละครั้ง">' +
-      '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="currentColor" opacity="0.35"/>' +
-      '<line x1="' + pad + '" y1="' + (h - pad - 0.65 * (h - 2 * pad)) + '" x2="' + (w - pad) + '" y2="' + (h - pad - 0.65 * (h - 2 * pad)) + '" stroke="#c74634" stroke-dasharray="4 4" opacity="0.8"/>' +
+      '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="currentColor" opacity="0.3"/>' +
+      '<line x1="' + pad + '" y1="' + (h - pad - 0.65 * (h - 2 * pad)) + '" x2="' + (w - pad) + '" y2="' + (h - pad - 0.65 * (h - 2 * pad)) + '" stroke="#C74634" stroke-dasharray="4 4" opacity="0.75"/>' +
       '<text x="' + (pad - 4) + '" y="' + (h - pad - 0.65 * (h - 2 * pad) + 4) + '" font-size="10" text-anchor="end" fill="currentColor">65%</text>' +
-      '<polyline points="' + polyline + '" fill="none" stroke="#c74634" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<polyline points="' + polyline + '" fill="none" stroke="#C74634" stroke-width="2.5" stroke-linejoin="round"/>' +
       points.map(function (p) {
-        return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="' + (p.r.pct >= PASS_PCT ? '#1e7a3c' : '#c74634') + '"><title>' + p.r.pct + '% (' + p.r.correct + '/' + p.r.total + ') ' + new Date(p.r.date).toLocaleDateString('th-TH') + '</title></circle>';
+        return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="' + (p.r.pct >= PASS_PCT ? '#15803D' : '#C74634') + '"><title>' + p.r.pct + '% (' + p.r.correct + '/' + p.r.total + ') ' + new Date(p.r.date).toLocaleDateString('th-TH') + '</title></circle>';
       }).join('') +
       '</svg>';
-    holder.innerHTML = svg + '<p style="font-size:.82rem;color:var(--muted);margin:.25rem 0">แต่ละจุด = ผลสอบจำลองหนึ่งครั้ง (เขียว = ผ่าน, แดง = ยังไม่ผ่าน) · เส้นประ = เกณฑ์ผ่าน 65% · ล่าสุด ' + history.length + ' ครั้ง</p>';
+    holder.innerHTML = svg + '<p class="exam-legend"><span><span class="exam-legend-dot" style="background:var(--ok)"></span>ผ่าน (≥ 65%)</span><span><span class="exam-legend-dot" style="background:var(--accent)"></span>ยังไม่ผ่าน</span><span>เส้นประ = เกณฑ์ผ่าน 65% · ล่าสุด ' + history.length + ' ครั้ง</span></p>';
   }
 
   /* ---------- wire up ---------- */

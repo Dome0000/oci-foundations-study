@@ -15,11 +15,14 @@
         <span class="brand-name">Certification Study Hub<small>Oracle Cloud Infrastructure 2026 · ภาษาไทย · Offline-First</small></span>
       </a>
       <div class="hub-actions">
-        <span class="streak-pill" id="hub-streak" title="จำนวนวันอ่านต่อเนื่อง">🔥 Streak: <strong>0</strong> วัน</span>
+        <span class="streak-pill" id="hub-streak" title="จำนวนวันอ่านต่อเนื่อง">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4-3 6.5-3 10a5 5 0 0 0 10 0c0-3.5-2.5-5.5-3-10-1 2.5-2.5 3.5-4 0z"/></svg>
+          <span>Streak: <strong>0</strong> วัน</span>
+        </span>
         <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร">
-          <button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button>
-          <button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button>
-          <button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button>
+          <button class="font-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button>
+          <button class="font-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button>
+          <button class="font-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button>
         </div>
         <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ" title="สลับธีม (สว่าง / มืด / ตามระบบ)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
@@ -29,45 +32,83 @@
   </header>
 
   <main class="hub-container">
-    <section class="hub-hero" aria-label="ภาพรวมและสำรองข้อมูล">
-      <div class="hub-hero-copy">
-        <span class="hub-eyebrow">OCI 2026 · Multi-Course Study Portal</span>
+    <!-- Full-Width Editorial Hero Banner -->
+    <section class="hub-hero" aria-label="ภาพรวมคลังเตรียมสอบ OCI">
+      <div class="hero-content">
+        <span class="hub-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          OCI 2026 CERTIFICATION ACADEMY
+        </span>
         <h1>คลังเตรียมสอบ Oracle Cloud Infrastructure ภาษาไทย</h1>
-        <p>ครบทั้งระดับเริ่มต้น <strong>Foundations Associate (1Z0-1085-26)</strong> และระดับสถาปนิกระบบ <strong>Architect Associate (1Z0-1072-26)</strong> — อ่านเนื้อหา ทำแบบฝึกหัด Flashcards และจำลองสอบจับเวลาจริงได้ 100% แม้เปิดแบบออฟไลน์ (<code>file://</code>)</p>
-      </div>
-      <div class="hub-backup-panel" aria-label="สำรองและกู้คืนความคืบหน้าทั้งหมด">
-        <div class="backup-title">Global Backup &amp; Restore</div>
-        <p class="backup-desc">ส่งออกหรือนำเข้าข้อมูลความคืบหน้า ผลสอบ Flashcards และ Streak ของทั้ง 2 หลักสูตรพร้อมกันเป็นไฟล์ JSON เดียว</p>
-        <div class="backup-btns">
-          <button class="btn btn-primary btn-sm" id="hub-export-all" type="button">ส่งออกทั้งหมด (JSON)</button>
-          <button class="btn btn-sm" id="hub-import-trigger" type="button">นำเข้าจากไฟล์</button>
-          <input type="file" id="hub-import-file" accept="application/json,.json" hidden>
+        <p class="hero-subtitle">ครบทั้งระดับเริ่มต้น <strong>Foundations Associate (1Z0-1085-26)</strong> และระดับสถาปนิกระบบ <strong>Architect Associate (1Z0-1072-26)</strong> — อ่านเนื้อหาเจาะลึก ฝึกทำข้อสอบ Flashcards และจำลองสอบจับเวลาจริงได้ 100% แม้เปิดแบบออฟไลน์ (<code>file://</code>)</p>
+        <div class="hero-ctas">
+          <a class="btn btn-fnd" href="oci-foundations-study/index.html">เริ่มจาก Foundations →</a>
+          <a class="btn btn-primary" href="oci-architect-associate/index.html">ต่อยอดสู่ Architect Associate →</a>
         </div>
-        <div class="backup-status" id="hub-storage-note"></div>
+      </div>
+
+      <div class="hero-metrics" aria-label="สรุปคลังเนื้อหาทั้งหมด">
+        <div class="metric-item">
+          <span class="metric-val">2 หลักสูตร</span>
+          <span class="metric-lbl">Foundations &amp; Architect</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">540+ ข้อสอบ</span>
+          <span class="metric-lbl">Quiz &amp; Mock Exam JSON</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">400 Flashcards</span>
+          <span class="metric-lbl">ระบบทบทวน Leitner 5 กล่อง</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">100% Offline</span>
+          <span class="metric-lbl">รองรับ GitHub Pages &amp; file://</span>
+        </div>
       </div>
     </section>
 
+    <!-- 2-Column Track Cards -->
     <section class="courses-section" aria-label="เลือกหลักสูตร">
       <div class="section-head">
         <h2>หลักสูตรเตรียมสอบ (2 Tracks)</h2>
-        <span class="section-sub">สถิติอัปเดตอัตโนมัติจากข้อมูลในเบราว์เซอร์ของคุณ</span>
+        <span class="section-sub">สถิติความคืบหน้าอัปเดตอัตโนมัติจากข้อมูลในเบราว์เซอร์ของคุณ</span>
       </div>
 
       <div class="courses-grid">
         <!-- Foundations Associate -->
         <article class="course-card" data-course="foundations">
-          <div class="course-head">
-            <span class="badge badge-d1">Track 1 · Beginner</span>
-            <span class="exam-code">1Z0-1085-26</span>
+          <div class="course-top">
+            <div class="course-emblem emblem-fnd" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12.5 12 17.5l9-5"/><path d="M3 17l9 5 9-5"/></svg>
+            </div>
+            <div class="course-meta">
+              <span class="badge badge-d1">Track 1 · Beginner</span>
+              <span class="exam-code">1Z0-1085-26</span>
+            </div>
           </div>
-          <h3>OCI Foundations Associate</h3>
-          <p class="course-summary">ปูพื้นฐาน Cloud Concepts, บริการหลัก Compute/Network/Storage/DB, Security/IAM และ Pricing &amp; Governance (4 Domains · 40 ข้อ · 60 นาที · ผ่าน 65%)</p>
+
+          <div class="course-title-wrap">
+            <h3>OCI Foundations Associate</h3>
+            <p class="course-summary">ปูพื้นฐาน Cloud Concepts, บริการหลัก Compute/Network/Storage/DB, Security/IAM และ Pricing &amp; Governance (4 Domains · 40 ข้อ · 60 นาที · ผ่าน 65%)</p>
+          </div>
 
           <div class="course-stats">
-            <div class="cstat">
-              <div class="cstat-row"><span>ความคืบหน้าบทเรียน</span><strong id="fnd-obj-text">0/10</strong></div>
-              <div class="progress" aria-hidden="true"><span id="fnd-obj-bar"></span></div>
+            <div class="ring-kpi-row">
+              <div class="progress-ring-box">
+                <div class="ring-wrap">
+                  <svg class="progress-ring" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+                    <circle class="ring-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"/>
+                    <circle class="ring-fill ring-fnd" id="fnd-obj-bar" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 29 29)"/>
+                  </svg>
+                  <span class="ring-pct" id="fnd-obj-pct">0%</span>
+                </div>
+                <div class="ring-meta">
+                  <span class="ring-label">ความคืบหน้าบทเรียน</span>
+                  <strong class="ring-count" id="fnd-obj-text">0/10</strong>
+                </div>
+              </div>
             </div>
+
             <div class="cstat-grid">
               <div class="cstat-mini">
                 <span class="cm-label">Quiz Accuracy</span>
@@ -75,7 +116,7 @@
               </div>
               <div class="cstat-mini">
                 <span class="cm-label">Flashcards (Box 4–5)</span>
-                <b id="fnd-fc-mastered">0</b>
+                <b id="fnd-fc-mastered">0 ใบ</b>
               </div>
               <div class="cstat-mini">
                 <span class="cm-label">ผลสอบล่าสุด</span>
@@ -84,33 +125,91 @@
             </div>
           </div>
 
-          <div class="course-primary-cta">
-            <a class="btn btn-primary" href="oci-foundations-study/index.html">เปิดคู่มือ Foundations →</a>
+          <div class="domain-weights" aria-label="สัดส่วนโดเมนข้อสอบ Foundations">
+            <div class="dw-head">
+              <span>สัดส่วนข้อสอบ (Exam Blueprint)</span>
+              <span>4 Domains</span>
+            </div>
+            <div class="dw-bar" role="img" aria-label="D1 15%, D2 50%, D3 25%, D4 10%">
+              <span class="dw-seg seg-d1" style="width:15%" title="D1 Getting Started: 15%"></span>
+              <span class="dw-seg seg-d2" style="width:50%" title="D2 Core Services: 50%"></span>
+              <span class="dw-seg seg-d3" style="width:25%" title="D3 Security &amp; IAM: 25%"></span>
+              <span class="dw-seg seg-d4" style="width:10%" title="D4 Governance &amp; Pricing: 10%"></span>
+            </div>
+            <div class="dw-legend">
+              <span><i class="dot dot-d1"></i>D1 Start 15%</span>
+              <span><i class="dot dot-d2"></i>D2 Core 50%</span>
+              <span><i class="dot dot-d3"></i>D3 Sec 25%</span>
+              <span><i class="dot dot-d4"></i>D4 Gov 10%</span>
+            </div>
           </div>
-          <div class="quick-links" aria-label="ทางลัด Foundations">
-            <a class="qlink" href="oci-foundations-study/index.html">Study Guide</a>
-            <a class="qlink" href="oci-foundations-study/quiz.html">Quiz (150)</a>
-            <a class="qlink" href="oci-foundations-study/exam.html">Exam Sim</a>
-            <a class="qlink" href="oci-foundations-study/mock_exam/index.html">Mock Exam JSON</a>
-            <a class="qlink" href="oci-foundations-study/flashcards.html">Flashcards (200)</a>
-            <a class="qlink" href="oci-foundations-study/cheatsheet.html">Cheatsheet</a>
+
+          <div class="course-primary-cta">
+            <a class="btn btn-fnd" href="oci-foundations-study/index.html">เปิดคู่มือ Foundations →</a>
+          </div>
+
+          <div class="quick-tiles" aria-label="ทางลัด Foundations">
+            <a class="qtile" href="oci-foundations-study/index.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Study Guide</span>
+            </a>
+            <a class="qtile" href="oci-foundations-study/quiz.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Quiz 150</span>
+            </a>
+            <a class="qtile" href="oci-foundations-study/exam.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+              <span>Exam Sim</span>
+            </a>
+            <a class="qtile" href="oci-foundations-study/mock_exam/index.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              <span>Mock Exam JSON</span>
+            </a>
+            <a class="qtile" href="oci-foundations-study/flashcards.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg>
+              <span>Flashcards 200</span>
+            </a>
+            <a class="qtile" href="oci-foundations-study/cheatsheet.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Cheatsheet</span>
+            </a>
           </div>
         </article>
 
         <!-- Architect Associate -->
         <article class="course-card" data-course="architect">
-          <div class="course-head">
-            <span class="badge badge-d3">Track 2 · Associate</span>
-            <span class="exam-code">1Z0-1072-26</span>
+          <div class="course-top">
+            <div class="course-emblem emblem-arch" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"/><path d="M12 13v1"/></svg>
+            </div>
+            <div class="course-meta">
+              <span class="badge badge-d2">Track 2 · Associate</span>
+              <span class="exam-code">1Z0-1072-26</span>
+            </div>
           </div>
-          <h3>OCI Architect Associate</h3>
-          <p class="course-summary">ออกแบบสถาปัตยกรรมระดับองค์กร: IAM TBAC, VCN/DRG v2/NSG/Hybrid DNS, Multi-AD HA, Storage VPU/FSS/WORM และ Database/Ops (5 Domains · 50 ข้อ · 90 นาที · ผ่าน 68%)</p>
+
+          <div class="course-title-wrap">
+            <h3>OCI Architect Associate</h3>
+            <p class="course-summary">ออกแบบสถาปัตยกรรมระดับองค์กร: IAM TBAC, VCN/DRG v2/NSG/Hybrid DNS, Multi-AD HA, Storage VPU/FSS/WORM และ Database/Ops (5 Domains · 50 ข้อ · 90 นาที · ผ่าน 68%)</p>
+          </div>
 
           <div class="course-stats">
-            <div class="cstat">
-              <div class="cstat-row"><span>ความคืบหน้าบทเรียน</span><strong id="arch-obj-text">0/16</strong></div>
-              <div class="progress" aria-hidden="true"><span id="arch-obj-bar"></span></div>
+            <div class="ring-kpi-row">
+              <div class="progress-ring-box">
+                <div class="ring-wrap">
+                  <svg class="progress-ring" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+                    <circle class="ring-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"/>
+                    <circle class="ring-fill ring-arch" id="arch-obj-bar" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 29 29)"/>
+                  </svg>
+                  <span class="ring-pct" id="arch-obj-pct">0%</span>
+                </div>
+                <div class="ring-meta">
+                  <span class="ring-label">ความคืบหน้าบทเรียน</span>
+                  <strong class="ring-count" id="arch-obj-text">0/16</strong>
+                </div>
+              </div>
             </div>
+
             <div class="cstat-grid">
               <div class="cstat-mini">
                 <span class="cm-label">Quiz Accuracy</span>
@@ -118,7 +217,7 @@
               </div>
               <div class="cstat-mini">
                 <span class="cm-label">Flashcards (Box 4–5)</span>
-                <b id="arch-fc-mastered">0</b>
+                <b id="arch-fc-mastered">0 ใบ</b>
               </div>
               <div class="cstat-mini">
                 <span class="cm-label">ผลสอบล่าสุด</span>
@@ -127,26 +226,118 @@
             </div>
           </div>
 
+          <div class="domain-weights" aria-label="สัดส่วนโดเมนข้อสอบ Architect Associate">
+            <div class="dw-head">
+              <span>สัดส่วนข้อสอบ (Exam Blueprint)</span>
+              <span>5 Domains</span>
+            </div>
+            <div class="dw-bar" role="img" aria-label="D1 15%, D2 30%, D3 20%, D4 20%, D5 15%">
+              <span class="dw-seg seg-d1" style="width:15%" title="D1 IAM &amp; Governance: 15%"></span>
+              <span class="dw-seg seg-d2" style="width:30%" title="D2 Networking: 30%"></span>
+              <span class="dw-seg seg-d3" style="width:20%" title="D3 Compute &amp; HA: 20%"></span>
+              <span class="dw-seg seg-d4" style="width:20%" title="D4 Storage: 20%"></span>
+              <span class="dw-seg seg-d5" style="width:15%" title="D5 Database &amp; Ops: 15%"></span>
+            </div>
+            <div class="dw-legend">
+              <span><i class="dot dot-d1"></i>D1 IAM 15%</span>
+              <span><i class="dot dot-d2"></i>D2 Net 30%</span>
+              <span><i class="dot dot-d3"></i>D3 Comp 20%</span>
+              <span><i class="dot dot-d4"></i>D4 Stor 20%</span>
+              <span><i class="dot dot-d5"></i>D5 DB 15%</span>
+            </div>
+          </div>
+
           <div class="course-primary-cta">
             <a class="btn btn-primary" href="oci-architect-associate/index.html">เปิดคู่มือ Architect →</a>
           </div>
-          <div class="quick-links" aria-label="ทางลัด Architect">
-            <a class="qlink" href="oci-architect-associate/index.html">Study Guide</a>
-            <a class="qlink" href="oci-architect-associate/quiz.html">Quiz (150)</a>
-            <a class="qlink" href="oci-architect-associate/exam.html">Exam Sim</a>
-            <a class="qlink" href="oci-architect-associate/mock_exam/index.html">Mock Exam JSON</a>
-            <a class="qlink" href="oci-architect-associate/flashcards.html">Flashcards (200)</a>
-            <a class="qlink" href="oci-architect-associate/cheatsheet.html">Cheatsheet</a>
+
+          <div class="quick-tiles" aria-label="ทางลัด Architect">
+            <a class="qtile" href="oci-architect-associate/index.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Study Guide</span>
+            </a>
+            <a class="qtile" href="oci-architect-associate/quiz.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Quiz 150</span>
+            </a>
+            <a class="qtile" href="oci-architect-associate/exam.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+              <span>Exam Sim</span>
+            </a>
+            <a class="qtile" href="oci-architect-associate/mock_exam/index.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              <span>Mock Exam JSON</span>
+            </a>
+            <a class="qtile" href="oci-architect-associate/flashcards.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg>
+              <span>Flashcards 200</span>
+            </a>
+            <a class="qtile" href="oci-architect-associate/cheatsheet.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Cheatsheet</span>
+            </a>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Compact Global Backup & Restore Utility Bar -->
+    <section class="backup-bar" aria-label="สำรองและกู้คืนความคืบหน้าทั้งหมด">
+      <div class="backup-info">
+        <div class="backup-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </div>
+        <div class="backup-copy">
+          <div class="backup-title-row">
+            <strong>Global Backup &amp; Restore</strong>
+            <span class="backup-status" id="hub-storage-note"></span>
+          </div>
+          <p class="backup-desc">ส่งออกหรือนำเข้าความคืบหน้า ผลสอบ Flashcards และ Streak ของทั้ง 2 หลักสูตรพร้อมกันเป็นไฟล์ JSON เดียว</p>
+        </div>
+      </div>
+      <div class="backup-btns">
+        <button class="btn btn-primary btn-sm" id="hub-export-all" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>ส่งออกทั้งหมด (JSON)</span>
+        </button>
+        <button class="btn btn-sm" id="hub-import-trigger" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>นำเข้าจากไฟล์</span>
+        </button>
+        <input type="file" id="hub-import-file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <!-- Certification Path Stepper + Comparison Table -->
     <section class="path-section" aria-label="เปรียบเทียบเส้นทางการสอบ">
       <div class="section-head">
-        <h2>เปรียบเทียบเส้นทางใบรับรอง (Certification Path)</h2>
+        <h2>เส้นทางใบรับรอง (Certification Path)</h2>
         <span class="section-sub">แนะนำให้เริ่มจาก Foundations หากยังใหม่กับ OCI แล้วต่อยอดไป Architect Associate</span>
       </div>
+
+      <div class="path-stepper" aria-label="ลำดับขั้นการสอบ OCI">
+        <a class="step-card step-1" href="oci-foundations-study/index.html">
+          <div class="step-num">Step 01</div>
+          <div class="step-body">
+            <strong>OCI Foundations Associate</strong>
+            <span>1Z0-1085-26 · ปูพื้นฐานบริการหลักและโครงสร้าง Cloud</span>
+          </div>
+          <span class="step-tag">40 ข้อ · 65%</span>
+        </a>
+        <div class="step-connector" aria-hidden="true">
+          <span class="connector-line"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <a class="step-card step-2" href="oci-architect-associate/index.html">
+          <div class="step-num">Step 02</div>
+          <div class="step-body">
+            <strong>OCI Architect Associate</strong>
+            <span>1Z0-1072-26 · ออกแบบเครือข่าย HA, Security และ Multi-AD</span>
+          </div>
+          <span class="step-tag">50 ข้อ · 68%</span>
+        </a>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -191,7 +382,7 @@
             <tr>
               <td><strong>คลังฝึกหัดในเว็บนี้</strong></td>
               <td>10 Objectives · Quiz 150 ข้อ · Flashcards 200 ใบ · Exam Sim + Mock JSON (140 ข้อ)</td>
-              <td>16 Objectives · Quiz 150 ข้อ · Flashcards 200 ใบ · Glossary 100+ · Exam Sim + Mock JSON</td>
+              <td>16 Objectives · Quiz 150 ข้อ · Flashcards 200 ใบ · Glossary 100+ · Exam Sim + Mock JSON (100 ข้อ)</td>
             </tr>
           </tbody>
         </table>

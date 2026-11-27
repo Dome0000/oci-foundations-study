@@ -26,6 +26,23 @@
   var CFG = Object.assign({}, DEFAULT_CONFIG, userCfg);
   if (!CFG.domains || typeof CFG.domains !== 'object') CFG.domains = DEFAULT_CONFIG.domains;
 
+  /* ---------- SVG icon helper ---------- */
+  function createSvg(size, className, innerMarkup) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    if (className) svg.setAttribute('class', className);
+    svg.innerHTML = innerMarkup;
+    return svg;
+  }
+
   /* ---------- storage with fallback ---------- */
   var memoryStore = {};
   var storageOK = (function () {
@@ -248,8 +265,8 @@
       el.id = 'toast';
       el.setAttribute('role', 'status');
       el.style.cssText = 'position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);' +
-        'background:var(--ink);color:var(--bg);padding:.45rem 1rem;border-radius:6px;' +
-        'font-size:.85rem;z-index:70;box-shadow:var(--shadow);transition:opacity .2s ease;';
+        'background:var(--ink);color:var(--bg);padding:.48rem 1.05rem;border-radius:8px;' +
+        'font-size:.85rem;font-weight:600;z-index:70;box-shadow:var(--shadow-lg);transition:opacity .2s ease;';
       document.body.appendChild(el);
     }
     el.textContent = msg;
@@ -259,14 +276,45 @@
   }
   window.ociToast = toast;
 
-  /* ---------- theme & font init ---------- */
+  /* ---------- theme & font init + dynamic Sun/Moon swap ---------- */
+  var SUN_ICON = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
+  var MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+  function isEffectiveDark() {
+    var explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark') return true;
+    if (explicit === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function syncThemeIcons() {
+    var dark = isEffectiveDark();
+    var mode = document.documentElement.getAttribute('data-theme');
+    var label = mode === 'dark'
+      ? 'โหมดมืด (คลิกเพื่อสลับเป็นโหมดสว่าง)'
+      : (mode === 'light' ? 'โหมดสว่าง (คลิกเพื่อสลับตามระบบ)' : 'โหมดตามระบบ (คลิกเพื่อสลับเป็นโหมดมืด)');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.innerHTML = '';
+      btn.appendChild(createSvg(18, null, dark ? SUN_ICON : MOON_ICON));
+    });
+  }
+
   function applyTheme(theme) {
     if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
     else document.documentElement.removeAttribute('data-theme');
+    syncThemeIcons();
   }
   applyTheme(storeGet(THEME_KEY) || '');
   applyFontScale(getFontScale());
   touchStreak();
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', syncThemeIcons);
+    else if (mq.addListener) mq.addListener(syncThemeIcons);
+  }
 
   document.addEventListener('click', function (e) {
     var themeBtn = e.target.closest('[data-theme-toggle]');
@@ -286,6 +334,40 @@
       setFontScale(fontBtn.getAttribute('data-font-scale'));
     }
   });
+
+  /* ---------- sidebar nav icons ---------- */
+  var NAV_ICONS = {
+    overview: '<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    quiz: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    exam: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
+    mock: '<path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    flashcards: '<rect x="3" y="7" width="16" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/>',
+    cheatsheet: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+    glossary: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    hub: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    switchCourse: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'
+  };
+
+  function enhanceSidebarIcons() {
+    document.querySelectorAll('.sidebar a').forEach(function (a) {
+      if (a.querySelector('.obj-dot, .nav-ico, svg')) return;
+      var href = (a.getAttribute('href') || '').trim();
+      if (!href || href.charAt(0) === '#') return;
+      var key = null;
+      if (href === '../index.html') key = 'hub';
+      else if (href.indexOf('../oci-') === 0) key = 'switchCourse';
+      else if (href === 'index.html') key = 'overview';
+      else if (href.indexOf('quiz.html') >= 0) key = 'quiz';
+      else if (href.indexOf('exam.html') >= 0) key = 'exam';
+      else if (href.indexOf('mock_exam/index.html') >= 0) key = 'mock';
+      else if (href.indexOf('flashcards.html') >= 0) key = 'flashcards';
+      else if (href.indexOf('cheatsheet') >= 0 || href.indexOf('cheat_sheet') >= 0) key = 'cheatsheet';
+      else if (href.indexOf('glossary.html') >= 0) key = 'glossary';
+      if (!key || !NAV_ICONS[key]) return;
+      a.insertBefore(createSvg(15, 'nav-ico', NAV_ICONS[key]), a.firstChild);
+    });
+  }
+  enhanceSidebarIcons();
 
   /* ---------- drawer (mobile) ---------- */
   var backdrop = document.querySelector('.drawer-backdrop');
@@ -369,30 +451,57 @@
   updateScrollUI();
 
   /* ---------- readiness dashboard ---------- */
-  function createReadinessCard(label, value, sub, linkHref, linkText) {
-    var card = document.createElement('div');
-    card.className = 'readiness-card';
+  var RC_ICONS = {
+    objectives: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/>',
+    flashcards: '<rect x="3" y="7" width="16" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/>',
+    exam: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+    streak: '<path d="M12 2c1 4 5 6 5 10a5 5 0 1 1-10 0c0-2 1-4 2.5-5.5C9.5 9 11 9.5 11 9.5S10.5 5 12 2z"/>'
+  };
 
+  function createReadinessCard(opts) {
+    var card = document.createElement('div');
+    card.className = 'readiness-card' + (opts.accent ? ' ' + opts.accent : '');
+
+    var head = document.createElement('div');
+    head.className = 'rc-head';
+    if (opts.icon && RC_ICONS[opts.icon]) {
+      var ico = document.createElement('span');
+      ico.className = 'rc-ico';
+      ico.appendChild(createSvg(14, null, RC_ICONS[opts.icon]));
+      head.appendChild(ico);
+    }
     var lbl = document.createElement('div');
     lbl.className = 'rc-label';
-    lbl.textContent = label;
-    card.appendChild(lbl);
+    lbl.textContent = opts.label;
+    head.appendChild(lbl);
+    card.appendChild(head);
 
     var val = document.createElement('div');
     val.className = 'rc-value';
-    val.textContent = value;
+    val.textContent = opts.value;
     card.appendChild(val);
+
+    if (typeof opts.progressPct === 'number') {
+      var bar = document.createElement('div');
+      bar.className = 'rc-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      var fill = document.createElement('span');
+      fill.style.width = Math.min(100, Math.max(0, opts.progressPct)) + '%';
+      bar.appendChild(fill);
+      card.appendChild(bar);
+    }
 
     var subEl = document.createElement('div');
     subEl.className = 'rc-sub';
-    subEl.textContent = sub;
+    subEl.textContent = opts.sub;
     card.appendChild(subEl);
 
-    if (linkHref && linkText) {
+    if (opts.linkHref && opts.linkText) {
       var a = document.createElement('a');
       a.className = 'rc-link';
-      a.href = linkHref;
-      a.textContent = linkText;
+      a.href = opts.linkHref;
+      a.textContent = opts.linkText;
       card.appendChild(a);
     }
     return card;
@@ -424,7 +533,8 @@
         weakDom = d;
       }
     });
-    var qAcc = qTotal ? Math.round((qCorrect / qTotal) * 100) + '%' : '—';
+    var qAccNum = qTotal ? Math.round((qCorrect / qTotal) * 100) : null;
+    var qAcc = qAccNum !== null ? (qAccNum + '%') : '—';
     var weakInfo = CFG.domains[weakDom];
     var quizSub = qTotal
       ? ('ตอบถูก ' + qCorrect + '/' + qTotal + ' ข้อ' + (weakInfo ? ' · อ่อนสุด: ' + weakInfo.name.split('·')[0].trim() + ' (' + weakPct + '%)' : ''))
@@ -441,6 +551,7 @@
       var b = typeof entry === 'number' ? entry : (entry && typeof entry.box === 'number' ? entry.box : 1);
       if (b >= 4) mastered++;
     });
+    var fcPct = seenCards ? Math.round((mastered / seenCards) * 100) : 0;
 
     var exams = p.examHistory || [];
     var latestExam = exams.length ? exams[exams.length - 1] : null;
@@ -452,41 +563,53 @@
 
     var streak = getStreak();
 
-    host.appendChild(createReadinessCard(
-      'ความคืบหน้าบทเรียน',
-      objPct + '%',
-      'จบแล้ว ' + objDone + '/' + totalObj + ' objectives',
-      '#progress',
-      'ดูรายการ objectives ↓'
-    ));
-    host.appendChild(createReadinessCard(
-      'ความแม่นยำ Quiz',
-      qAcc,
-      quizSub,
-      quizLink,
-      quizLinkText
-    ));
-    host.appendChild(createReadinessCard(
-      'Flashcards (Box 4–5)',
-      mastered + ' ใบ',
-      seenCards ? ('จำได้แม่นจากทั้งหมด ' + seenCards + ' ใบที่เคยเปิด') : 'เริ่มทบทวนแบบ Leitner',
-      'flashcards.html',
-      'ฝึก Flashcards →'
-    ));
-    host.appendChild(createReadinessCard(
-      'ผลสอบจำลองล่าสุด',
-      examVal,
-      examSub,
-      'exam.html',
-      latestExam ? 'สอบจำลองอีกครั้ง →' : 'เริ่มจำลองสอบ →'
-    ));
-    host.appendChild(createReadinessCard(
-      'วินัยการอ่าน (Streak)',
-      streak.count + ' วัน',
-      streak.lastDate ? ('อัปเดตล่าสุด ' + streak.lastDate) : 'เริ่มสะสมวันต่อเนื่อง',
-      null,
-      null
-    ));
+    host.appendChild(createReadinessCard({
+      label: 'ความคืบหน้าบทเรียน',
+      value: objPct + '%',
+      sub: 'จบแล้ว ' + objDone + '/' + totalObj + ' objectives',
+      linkHref: '#progress',
+      linkText: 'ดูรายการ objectives ↓',
+      accent: 'rc-accent-d1',
+      icon: 'objectives',
+      progressPct: objPct
+    }));
+    host.appendChild(createReadinessCard({
+      label: 'ความแม่นยำ Quiz',
+      value: qAcc,
+      sub: quizSub,
+      linkHref: quizLink,
+      linkText: quizLinkText,
+      accent: qAccNum === null ? 'rc-accent-d3' : (qAccNum >= passPct ? 'rc-accent-ok' : 'rc-accent-warn'),
+      icon: 'quiz'
+    }));
+    host.appendChild(createReadinessCard({
+      label: 'Flashcards (Box 4–5)',
+      value: mastered + ' ใบ',
+      sub: seenCards ? ('จำได้แม่นจาก ' + seenCards + ' ใบที่เคยเปิด (' + fcPct + '%)') : 'เริ่มทบทวนแบบ Leitner',
+      linkHref: 'flashcards.html',
+      linkText: 'ฝึก Flashcards →',
+      accent: 'rc-accent-ok',
+      icon: 'flashcards',
+      progressPct: fcPct
+    }));
+    host.appendChild(createReadinessCard({
+      label: 'ผลสอบจำลองล่าสุด',
+      value: examVal,
+      sub: examSub,
+      linkHref: 'exam.html',
+      linkText: latestExam ? 'สอบจำลองอีกครั้ง →' : 'เริ่มจำลองสอบ →',
+      accent: latestExam ? (latestExam.pct >= passPct ? 'rc-accent-ok' : 'rc-accent-d2') : 'rc-accent-d2',
+      icon: 'exam'
+    }));
+    host.appendChild(createReadinessCard({
+      label: 'วินัยการอ่าน (Streak)',
+      value: streak.count + ' วัน',
+      sub: streak.lastDate ? ('อัปเดตล่าสุด ' + streak.lastDate) : 'เริ่มสะสมวันต่อเนื่อง',
+      linkHref: null,
+      linkText: null,
+      accent: 'rc-accent-warn',
+      icon: 'streak'
+    }));
   }
 
   /* ---------- objective checkboxes & progress bars ---------- */
@@ -568,8 +691,27 @@
     reader.readAsText(file);
   });
 
-  /* ---------- check yourself toggles + Expand/Collapse All ---------- */
+  /* ---------- check yourself toggles + chevrons + Expand/Collapse All ---------- */
+  function enhanceCheckItems() {
+    document.querySelectorAll('.check-q').forEach(function (qBtn) {
+      if (qBtn.querySelector('.check-chevron')) return;
+      var chevron = createSvg(16, 'check-chevron', '<polyline points="6 9 12 15 18 9"/>');
+      var meta = document.createElement('span');
+      meta.className = 'check-q-meta';
+      var hint = qBtn.querySelector('.check-toggle-hint');
+      if (hint) {
+        qBtn.insertBefore(meta, hint);
+        meta.appendChild(hint);
+        meta.appendChild(chevron);
+      } else {
+        meta.appendChild(chevron);
+        qBtn.appendChild(meta);
+      }
+    });
+  }
+
   function enhanceCheckGroups() {
+    enhanceCheckItems();
     var items = Array.prototype.slice.call(document.querySelectorAll('.check-item'));
     if (!items.length) return;
     var visited = [];
