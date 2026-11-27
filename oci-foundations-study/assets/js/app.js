@@ -1095,6 +1095,56 @@
     });
   }
 
+  /* ---------- course switcher dropdown ---------- */
+  (function initCourseDropdown() {
+    var dropdowns = document.querySelectorAll('[data-course-dropdown]');
+    if (!dropdowns.length) return;
+
+    function closeDropdown(dd, restoreFocus) {
+      var trigger = dd.querySelector('.cs-trigger');
+      var menu = dd.querySelector('.cs-menu');
+      var wasOpen = dd.classList.contains('open');
+      dd.classList.remove('open');
+      if (menu) menu.setAttribute('hidden', '');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus && wasOpen) trigger.focus();
+      }
+    }
+
+    function closeAll(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd !== except) closeDropdown(dd, false);
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var trigger = dd.querySelector('.cs-trigger');
+      var menu = dd.querySelector('.cs-menu');
+      if (!trigger || !menu) return;
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var nextOpen = !dd.classList.contains('open');
+        closeAll(dd);
+        dd.classList.toggle('open', nextOpen);
+        if (nextOpen) menu.removeAttribute('hidden');
+        else menu.setAttribute('hidden', '');
+        trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-course-dropdown]')) closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      dropdowns.forEach(function (dd) {
+        if (dd.classList.contains('open')) closeDropdown(dd, true);
+      });
+    });
+  })();
+
   /* ---------- init ---------- */
   refreshProgressUI();
 })();

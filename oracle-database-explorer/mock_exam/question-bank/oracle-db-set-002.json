@@ -1,0 +1,1805 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "DB-EXPLORER",
+    "title": "Oracle Database Explorer",
+    "syllabus_version": "DB-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "oracle-db-set-002",
+    "title": "Oracle Database Explorer Mock Exam - Set 002 (40 ข้อ)",
+    "created_at": "2026-11-27T00:00:00Z",
+    "question_count": 40,
+    "time_limit_minutes": 60,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: Oracle Database Overview & Deployment",
+        "question_count": 8
+      },
+      {
+        "domain": "D2: Oracle Database Architecture",
+        "question_count": 10
+      },
+      {
+        "domain": "D3: Accessing an Oracle Database",
+        "question_count": 8
+      },
+      {
+        "domain": "D4: Creating an Oracle Database Using DBCA",
+        "question_count": 6
+      },
+      {
+        "domain": "D5: Database Startup & Shutdown",
+        "question_count": 8
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "DB-S2-001",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Multi-Model",
+        "JSON"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ข้อใดเป็นประโยชน์ของการใช้ Oracle Converged Database เมื่อองค์กรมีข้อมูลทั้ง Relational และ JSON?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ต้องติดตั้งซอฟต์แวร์ฐานข้อมูลแยกกัน 2 ตัวเสมอ"
+        },
+        {
+          "id": "B",
+          "text": "สามารถเก็บ ค้นหา และ Join ข้อมูล Relational กับ JSON ด้วย SQL ได้ในฐานข้อมูลเดียว"
+        },
+        {
+          "id": "C",
+          "text": "ข้อมูล JSON จะถูกบังคับแปลงเป็นไฟล์ CSV ก่อนบันทึก"
+        },
+        {
+          "id": "D",
+          "text": "ไม่สามารถทำ ACID Transaction ข้ามโมเดลข้อมูลได้"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Oracle Converged Database รองรับ JSON Duality และ SQL/JSON ในเอนจินเดียว พร้อมคุณสมบัติ ACID Transaction เต็มรูปแบบ",
+      "tags": [
+        "converged-database",
+        "json"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-002",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Multitenant",
+        "CDB$ROOT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในสถาปัตยกรรม Multitenant องค์ประกอบใดที่เก็บ Oracle-supplied Metadata (Data Dictionary ของระบบ) และผู้ใช้ทั่วไปไม่ควรสร้างตารางแอปพลิเคชันไว้ในนั้น?",
+      "options": [
+        {
+          "id": "A",
+          "text": "PDB1"
+        },
+        {
+          "id": "B",
+          "text": "PDB$SEED"
+        },
+        {
+          "id": "C",
+          "text": "CDB$ROOT"
+        },
+        {
+          "id": "D",
+          "text": "Application Container"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "CDB$ROOT เก็บ Metadata ของระบบ Oracle เองและจัดการระดับ CDB ส่วนข้อมูลและ Schema ของแอปพลิเคชันควรแยกเก็บใน PDB แต่ละตัว",
+      "tags": [
+        "cdb-root",
+        "multitenant"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-003",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Multitenant",
+        "Benefits"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ประโยชน์หลักของสถาปัตยกรรม Oracle Multitenant (CDB/PDB) คือข้อใด? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "รวมหลายฐานข้อมูล (Consolidation) มาใช้ SGA และ Background Processes ร่วมกัน ช่วยประหยัดทรัพยากร"
+        },
+        {
+          "id": "B",
+          "text": "สามารถ Unplug PDB จาก CDB หนึ่งไป Plug เข้ากับอีก CDB หนึ่งได้อย่างรวดเร็ว"
+        },
+        {
+          "id": "C",
+          "text": "แต่ละ PDB ต้องใช้ Instance แยกคนละตัวบน OS เสมอ"
+        },
+        {
+          "id": "D",
+          "text": "PDB ไม่สามารถ Clone หรือ Backup แยกกันได้"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Multitenant ช่วยทำ Database Consolidation ใช้ Instance (SGA/Processes) ร่วมกัน ลด Overhead และย้าย/โคลน/Patch ระดับ PDB ได้สะดวก",
+      "tags": [
+        "multitenant",
+        "consolidation"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-004",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Deployment Options",
+        "Base Database"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "บริการใดบน OCI ที่ให้ลูกค้าควบคุม OS (เช่น SSH เข้า VM) และจัดการ Oracle Database ด้วยตนเองบนโครงสร้างพื้นฐานคลาวด์?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Autonomous Database Serverless"
+        },
+        {
+          "id": "B",
+          "text": "OCI Base Database Service (VM DB)"
+        },
+        {
+          "id": "C",
+          "text": "Oracle Cloud Infrastructure Object Storage"
+        },
+        {
+          "id": "D",
+          "text": "Oracle APEX Application Development"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "OCI Base Database Service ให้ VM ที่ติดตั้ง Oracle Database โดยลูกค้ามีสิทธิ์เข้าถึงระดับ OS (opc/oracle) และควบคุมการตั้งค่า Database ได้เต็มที่",
+      "tags": [
+        "base-database",
+        "oci"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-005",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Autonomous Database",
+        "ATP vs ADW"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "บริการ Autonomous Database ประเภทใดที่เหมาะกับงาน Transaction Processing (OLTP) และ Mixed Workloads?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Autonomous Data Warehouse (ADW)"
+        },
+        {
+          "id": "B",
+          "text": "Autonomous Transaction Processing (ATP)"
+        },
+        {
+          "id": "C",
+          "text": "Autonomous JSON Database (เฉพาะ NoSQL)"
+        },
+        {
+          "id": "D",
+          "text": "Oracle NoSQL Database Cloud"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ATP ถูกปรับจูนสำหรับงาน Transaction ที่ต้องการ Response time ต่ำและการเข้าถึงแถวแบบเจาะจง ส่วน ADW ปรับจูนสำหรับการสแกนข้อมูลขนาดใหญ่ (Analytics)",
+      "tags": [
+        "atp",
+        "adw",
+        "autonomous"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-006",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Exadata Cloud@Customer"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ธนาคารแห่งหนึ่งมีข้อกำหนดทางกฎหมาย (Data Residency) ห้ามนำข้อมูลลูกค้าออกนอกศูนย์ข้อมูลของธนาคาร แต่ต้องการประสบการณ์และฮาร์ดแวร์ Exadata แบบคลาวด์ที่จัดการ Control Plane จาก OCI ควรเลือกตัวเลือกใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Public OCI Exadata Database Service"
+        },
+        {
+          "id": "B",
+          "text": "Exadata Cloud@Customer (ExaCC)"
+        },
+        {
+          "id": "C",
+          "text": "Oracle Database@Azure"
+        },
+        {
+          "id": "D",
+          "text": "Autonomous Database Serverless บน Public Region"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Exadata Cloud@Customer ติดตั้งฮาร์ดแวร์ Exadata ไว้ใน Data Center ของลูกค้าเอง ทำให้ข้อมูลอยู่ภายในองค์กรตลอดเวลา แต่บริหารจัดการด้วยโมเดลคลาวด์",
+      "tags": [
+        "exacc",
+        "data-residency"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-007",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "AI Vector Search"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน Oracle AI Database ความสามารถ AI Vector Search ใช้เพื่อจุดประสงค์ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "บีบอัดไฟล์ Backup ให้เล็กลง 10 เท่า"
+        },
+        {
+          "id": "B",
+          "text": "ค้นหาข้อมูลตามความหมายเชิงความคล้าย (Semantic Similarity Search) และทำ RAG ร่วมกับ LLM"
+        },
+        {
+          "id": "C",
+          "text": "แทนที่ Primary Key ด้วยรูปภาพ"
+        },
+        {
+          "id": "D",
+          "text": "เรียงลำดับตัวเลขแบบ Binary Sort"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "AI Vector Search เก็บและค้นหา Vector Embeddings เพื่อทำ Semantic Search และ Retrieval-Augmented Generation (RAG) ร่วมกับข้อมูลธุรกิจใน Oracle Database",
+      "tags": [
+        "ai-vector-search",
+        "converged-database"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-008",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Multitenant",
+        "Isolation"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "หากเชื่อมต่อเข้าไปที่ PDB1 แอปพลิเคชันจะมองเห็นฐานข้อมูลอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "มองเห็นตารางของ PDB2 และ PDB3 ทั้งหมดอัตโนมัติ"
+        },
+        {
+          "id": "B",
+          "text": "มองเห็นเสมือนเป็นฐานข้อมูลเดี่ยว (Non-CDB) ที่แยกอิสระจาก PDB อื่นๆ"
+        },
+        {
+          "id": "C",
+          "text": "ต้องระบุชื่อ CDB นำหน้าทุกคำสั่ง SELECT"
+        },
+        {
+          "id": "D",
+          "text": "ไม่สามารถใช้ SQL*Plus เชื่อมต่อ PDB โดยตรงได้"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "PDB มีการแยก Isolation ทั้งระดับข้อมูลและ Schema ทำให้แอปพลิเคชันเดิมทำงานได้ทันทีโดยไม่ต้องแก้ไขโค้ด",
+      "tags": [
+        "pdb",
+        "isolation"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-009",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "SGA",
+        "Shared Pool"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "องค์ประกอบย่อยหลัก 2 ส่วนที่อยู่ภายใน Shared Pool ของ SGA คือข้อใด? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Library Cache (เก็บ Execution Plans และ Parsed SQL)"
+        },
+        {
+          "id": "B",
+          "text": "Database Buffer Cache"
+        },
+        {
+          "id": "C",
+          "text": "Data Dictionary Cache (เก็บ Metadata ของตารางและสิทธิ์ผู้ใช้)"
+        },
+        {
+          "id": "D",
+          "text": "Redo Log Buffer"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "Shared Pool ประกอบด้วย Library Cache (เก็บ SQL/PLSQL ที่ Parse แล้วและ Execution Plan) และ Data Dictionary Cache (Row Cache) สำหรับ Metadata\n- B และ D เป็นส่วนแยกต่างหากใน SGA",
+      "tags": [
+        "shared-pool",
+        "library-cache",
+        "data-dictionary-cache"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-010",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "SGA",
+        "Redo Log Buffer"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Redo Log Buffer ใน SGA มีหน้าที่ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เก็บข้อมูลผลลัพธ์ของคำสั่ง SELECT"
+        },
+        {
+          "id": "B",
+          "text": "เก็บข้อมูลการเปลี่ยนแปลง (Redo Entries) ชั่วคราวก่อนที่ LGWR จะเขียนลง Online Redo Log Files"
+        },
+        {
+          "id": "C",
+          "text": "เก็บไฟล์รูปภาพ BLOB ของผู้ใช้"
+        },
+        {
+          "id": "D",
+          "text": "เก็บ Execution Plan ของคำสั่ง SQL"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Redo Log Buffer เป็น Circular buffer ขนาดเล็กใน SGA ที่พัก Redo Entries ทุกการเปลี่ยนแปลงข้อมูล (DML/DDL) ก่อนถูกเขียนลงดิสก์โดย LGWR",
+      "tags": [
+        "redo-log-buffer",
+        "sga"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-011",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Background Processes",
+        "PMON"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "เมื่อ Client Process ขาดการติดต่อไปอย่างกะทันหัน Background Process ใดทำหน้าที่ทำความสะอาด Session ที่ค้าง คืน Lock และปลดปล่อย Buffer ที่ใช้งานอยู่?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SMON"
+        },
+        {
+          "id": "B",
+          "text": "PMON (Process Monitor)"
+        },
+        {
+          "id": "C",
+          "text": "CKPT"
+        },
+        {
+          "id": "D",
+          "text": "ARCn"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "PMON (Process Monitor) ดูแลการกู้คืนและทำความสะอาดเมื่อ User/Server Process ล่ม (Process Recovery) รวมถึงคืน Locks และทรัพยากรของ Session นั้น",
+      "tags": [
+        "pmon",
+        "background-processes"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-012",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Background Processes",
+        "SMON"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "หน้าที่หลักของ SMON (System Monitor) คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เขียน Dirty Buffers ลง Datafiles"
+        },
+        {
+          "id": "B",
+          "text": "ทำ Instance/Crash Recovery เมื่อเปิดฐานข้อมูลหลังการปิดแบบไม่ปกติ และรวมพื้นที่ว่าง (Coalesce) / เก็บกวาด Temporary Segments"
+        },
+        {
+          "id": "C",
+          "text": "ลงทะเบียน Service Name กับ Listener"
+        },
+        {
+          "id": "D",
+          "text": "คัดลอก Online Redo Log ไปยัง Archive Destination"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SMON รับผิดชอบงานระดับระบบ ได้แก่ Instance Recovery เมื่อ Startup และทำความสะอาด Temporary Segments ที่ไม่ใช้แล้ว",
+      "tags": [
+        "smon",
+        "background-processes"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-013",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Background Processes",
+        "DBWn"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Background Process ใดเป็นผู้เขียน Modified (Dirty) Buffers จาก Database Buffer Cache ลงสู่ Datafiles?",
+      "options": [
+        {
+          "id": "A",
+          "text": "LGWR"
+        },
+        {
+          "id": "B",
+          "text": "DBWn (Database Writer)"
+        },
+        {
+          "id": "C",
+          "text": "PMON"
+        },
+        {
+          "id": "D",
+          "text": "LREG"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "DBWn (Database Writer) เขียน Dirty Blocks จาก Buffer Cache ลง Datafiles แบบ Batch/Asynchronous เพื่อประสิทธิภาพ I/O",
+      "tags": [
+        "dbwn",
+        "background-processes"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-014",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Background Processes",
+        "CKPT",
+        "LREG"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดจับคู่ Background Process กับหน้าที่ได้ถูกต้อง? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "CKPT: อัปเดต Checkpoint information ใน Control File และ Datafile Headers แล้วส่งสัญญาณให้ DBWn เขียนข้อมูล"
+        },
+        {
+          "id": "B",
+          "text": "LREG: ลงทะเบียนข้อมูล Instance และ Services เข้ากับ Oracle Net Listener"
+        },
+        {
+          "id": "C",
+          "text": "ARCn: ทำหน้าที่ Parse คำสั่ง SQL ของผู้ใช้"
+        },
+        {
+          "id": "D",
+          "text": "MMON: เขียนข้อมูลลง Online Redo Log เมื่อผู้ใช้สั่ง COMMIT"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "CKPT อัปเดต Header ของ Datafiles/Control File และสั่ง DBWn ส่วน LREG (Listener Registration) ลงทะเบียน Database Services กับ Listener\n- ARCn คัดลอก Redo Log เป็น Archived Redo Log\n- MMON เก็บสถิติ AWR และ Alert",
+      "tags": [
+        "ckpt",
+        "lreg",
+        "background-processes"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-015",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "SPFILE vs PFILE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ความแตกต่างสำคัญระหว่าง SPFILE (Server Parameter File) และ PFILE (init.ora) คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "PFILE เป็นไฟล์ไบนารี ส่วน SPFILE เป็นไฟล์ข้อความที่แก้ด้วย Notepad ได้โดยตรง"
+        },
+        {
+          "id": "B",
+          "text": "SPFILE เป็นไฟล์ไบนารีฝั่ง Server ที่รองรับการแก้ไขค่าแบบถาวรขณะระบบทำงานผ่านคำสั่ง ALTER SYSTEM ... SCOPE=SPFILE/BOTH"
+        },
+        {
+          "id": "C",
+          "text": "PFILE สามารถอัปเดตตัวเองอัตโนมัติเมื่อรัน ALTER SYSTEM"
+        },
+        {
+          "id": "D",
+          "text": "Oracle ไม่สามารถบูตด้วย PFILE ได้"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SPFILE เป็นไฟล์ไบนารีฝั่งเซิร์ฟเวอร์ที่แก้ไขด้วย ALTER SYSTEM ได้แบบ Persistent โดยไม่ต้องรีสตาร์ท (สำหรับ Dynamic parameters) ส่วน PFILE เป็น Text file ต้องแก้ด้วยมือ",
+      "tags": [
+        "spfile",
+        "pfile"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-016",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "FRA"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Fast Recovery Area (FRA) มีไว้เพื่อจุดประสงค์ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เก็บหน่วยความจำ SGA ชั่วคราวใน RAM"
+        },
+        {
+          "id": "B",
+          "text": "เป็นพื้นที่จัดเก็บบนดิสก์แบบรวมศูนย์สำหรับไฟล์ที่เกี่ยวข้องกับการกู้คืน เช่น Backups, Archived Redo Logs และ Flashback Logs"
+        },
+        {
+          "id": "C",
+          "text": "เก็บไฟล์โปรแกรมติดตั้ง Oracle Database"
+        },
+        {
+          "id": "D",
+          "text": "ใช้แทน Tablespace SYSTEM"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "FRA (Fast Recovery Area) ช่วยจัดการพื้นที่ไฟล์ Recovery อัตโนมัติ (เช่น RMAN backups, Archived logs) โดยลบไฟล์เก่าที่หมดอายุตามนโยบายเมื่อพื้นที่ใกล้เต็ม",
+      "tags": [
+        "fra",
+        "recovery"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-017",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Logical Storage",
+        "Tablespace"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Tablespace ใดใน Oracle Database ที่จำเป็นต้องมีอยู่เสมอเพราะเก็บ Data Dictionary และ Metadata หลักของระบบ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "USERS"
+        },
+        {
+          "id": "B",
+          "text": "TEMP"
+        },
+        {
+          "id": "C",
+          "text": "SYSTEM"
+        },
+        {
+          "id": "D",
+          "text": "EXAMPLE"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "SYSTEM Tablespace เก็บ Data Dictionary ของฐานข้อมูลและต้องออนไลน์อยู่เสมอ ส่วน SYSAUX เป็น Tablespace เสริมของ SYSTEM",
+      "tags": [
+        "system-tablespace",
+        "logical-storage"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-018",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Physical Storage",
+        "Password File"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ไฟล์ใดที่ช่วยให้ผู้ดูแลระบบสามารถล็อกอินด้วยสิทธิ์ SYSDBA จากเครื่อง Client ระยะไกล (Remote) ได้ แม้ฐานข้อมูลยังไม่ถูก Mount หรือ Open?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Control File"
+        },
+        {
+          "id": "B",
+          "text": "Password File (orapw<SID>)"
+        },
+        {
+          "id": "C",
+          "text": "tnsnames.ora"
+        },
+        {
+          "id": "D",
+          "text": "Online Redo Log File"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Password File เก็บรหัสผ่านของผู้ใช้ที่มีสิทธิ์ SYSDBA/SYSOPER/SYSBACKUP เพื่อให้ยืนยันตัวตนระยะไกลได้เมื่อ Data Dictionary ยังไม่เปิดใช้งาน",
+      "tags": [
+        "password-file",
+        "sysdba"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-019",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Oracle Net",
+        "tnsnames.ora"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ไฟล์ tnsnames.ora มีหน้าที่หลักใดในการเชื่อมต่อ Oracle Database?",
+      "options": [
+        {
+          "id": "A",
+          "text": "กำหนดรหัสผ่านของทุก User"
+        },
+        {
+          "id": "B",
+          "text": "แปลงชื่อ Net Service Name (Alias) ให้เป็นข้อมูล Host, Port และ Service Name สำหรับการเชื่อมต่อ"
+        },
+        {
+          "id": "C",
+          "text": "เก็บ Log การ Query ที่ช้า"
+        },
+        {
+          "id": "D",
+          "text": "กำหนดขนาด SGA ของฐานข้อมูล"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "tnsnames.ora เป็น Local Naming file ที่จับคู่ Alias (เช่น ORCL_PROD) กับ Connect Descriptor (HOST, PORT, SERVICE_NAME)",
+      "tags": [
+        "tnsnames-ora",
+        "oracle-net"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-020",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Dedicated vs Shared Server"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ระบบงานมีผู้ใช้เชื่อมต่อพร้อมกันหลักหมื่น Session แต่ละ Session ใช้งานจริงน้อยมาก (Idle นาน) และ RAM บนเซิร์ฟเวอร์มีจำกัด ควรเลือกสถาปัตยกรรมใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dedicated Server"
+        },
+        {
+          "id": "B",
+          "text": "Shared Server (ใช้ Dispatchers และ Shared Server Processes ร่วมกัน)"
+        },
+        {
+          "id": "C",
+          "text": "ยกเลิกการใช้ Listener"
+        },
+        {
+          "id": "D",
+          "text": "ปิด PGA ทั้งหมด"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Shared Server ใช้ Dispatcher และ Pool ของ Shared Server Processes ร่วมกัน ลดจำนวน Process และหน่วยความจำเมื่อมี Idle connections จำนวนมาก (ส่วน Dedicated Server สร้าง 1 Server Process ต่อ 1 Client)",
+      "tags": [
+        "shared-server",
+        "dedicated-server"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-021",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Oracle Net",
+        "Connection Flow"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในสถาปัตยกรรม Dedicated Server หลังจาก Oracle Net Listener รับคำขอจาก Client และส่งต่อให้ Server Process แล้ว บทบาทของ Listener ต่อการรับส่ง SQL ระหว่าง Client กับ Server Process นั้นเป็นอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SQL ทุกคำสั่งต้องวิ่งผ่าน Listener ตลอดเวลา"
+        },
+        {
+          "id": "B",
+          "text": "Client สื่อสารกับ Server Process โดยตรงโดยไม่ผ่าน Listener อีก (Listener กลับไปรอรับการเชื่อมต่อใหม่)"
+        },
+        {
+          "id": "C",
+          "text": "Listener จะปิดตัวเองลงทันที"
+        },
+        {
+          "id": "D",
+          "text": "Listener จะแปลง SQL เป็น JSON"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Listener ทำหน้าที่เฉพาะตอน Handshake/จัดตั้งการเชื่อมต่อ (Establish connection) หลังจากนั้น Client จะสื่อสารกับ Dedicated Server Process โดยตรง",
+      "tags": [
+        "listener",
+        "connection-flow"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-022",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "EM Database Express vs Cloud Control"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ความแตกต่างระหว่าง Oracle Enterprise Manager (EM) Database Express กับ EM Cloud Control คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "EM Database Express ใช้จัดการได้ครั้งละหลายร้อยฐานข้อมูลพร้อมกัน"
+        },
+        {
+          "id": "B",
+          "text": "EM Database Express ฝังตัวในตัว DB จัดการได้ทีละ 1 ฐานข้อมูลผ่านเว็บ ส่วน EM Cloud Control ใช้จัดการฐานข้อมูลและระบบ Oracle จำนวนมากจากศูนย์กลาง"
+        },
+        {
+          "id": "C",
+          "text": "EM Cloud Control ไม่มีหน้าเว็บ GUI"
+        },
+        {
+          "id": "D",
+          "text": "EM Database Express ใช้ได้เฉพาะบน Linux"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "EM Database Express เป็นเครื่องมือ Lightweight ที่ติดมากับฐานข้อมูล (1 DB ต่อ 1 Console) ส่วน EM Cloud Control เป็นแพลตฟอร์มระดับ Enterprise สำหรับมอนิเตอร์ทั้ง Fleet",
+      "tags": [
+        "em-express",
+        "em-cloud-control"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-023",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "sqlnet.ora"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ไฟล์ใดของ Oracle Net Services ที่ใช้กำหนดลำดับวิธีการแปลงชื่อ (เช่น TNSNAMES, EZCONNECT) และพารามิเตอร์ความปลอดภัย/การเข้ารหัสระดับ Network?",
+      "options": [
+        {
+          "id": "A",
+          "text": "sqlnet.ora"
+        },
+        {
+          "id": "B",
+          "text": "listener.ora"
+        },
+        {
+          "id": "C",
+          "text": "spfile.ora"
+        },
+        {
+          "id": "D",
+          "text": "alert.log"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "sqlnet.ora ใช้กำหนดโปรไฟล์การทำงานของ Oracle Net ทั้งฝั่ง Client/Server เช่น NAMES.DIRECTORY_PATH, SQLNET.EXPIRE_TIME และการเข้ารหัส",
+      "tags": [
+        "sqlnet-ora",
+        "oracle-net"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-024",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "User vs Schema"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน Oracle Database ความสัมพันธ์ระหว่าง 'User' และ 'Schema' คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "User กับ Schema ไม่เกี่ยวข้องกันเลย"
+        },
+        {
+          "id": "B",
+          "text": "Schema คือชุดของ Database Objects (เช่น Table, View, Index) ที่เป็นเจ้าของโดย User ซึ่งมีชื่อเดียวกันกับ User นั้น"
+        },
+        {
+          "id": "C",
+          "text": "1 User มีได้หลายร้อย Schema ที่ชื่อต่างกัน"
+        },
+        {
+          "id": "D",
+          "text": "Schema เก็บเฉพาะรหัสผ่านของผู้ใช้"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ใน Oracle เมื่อสร้าง User จะเกิด Schema ชื่อเดียวกันสำหรับเก็บวัตถุ (Tables, Views, Indexes) ที่ User นั้นเป็นเจ้าของ",
+      "tags": [
+        "schema",
+        "user"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-025",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Roles",
+        "Privileges"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดถูกต้องเกี่ยวกับ System Privileges, Object Privileges และ Roles ใน Oracle Database? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "CREATE TABLE และ CREATE SESSION จัดเป็น System Privileges"
+        },
+        {
+          "id": "B",
+          "text": "SELECT ON hr.employees จัดเป็น Object Privilege"
+        },
+        {
+          "id": "C",
+          "text": "Role ไม่สามารถรวบรวมทั้ง System และ Object Privileges ไว้ด้วยกันได้"
+        },
+        {
+          "id": "D",
+          "text": "ผู้ใช้ใหม่ที่เพิ่งถูกสร้างด้วย CREATE USER สามารถล็อกอินได้ทันทีโดยไม่ต้อง GRANT CREATE SESSION"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "System Privileges ควบคุมสิทธิ์ระดับระบบ (เช่น CREATE SESSION/TABLE) ส่วน Object Privileges ควบคุมสิทธิ์บนวัตถุเฉพาะ (เช่น SELECT/UPDATE ON table) และสามารถรวมไว้ใน Role ได้",
+      "tags": [
+        "privileges",
+        "roles"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-026",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Tools",
+        "SQLcl"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งพิเศษใน SQLcl ที่ช่วยส่งออกผลลัพธ์ของคำสั่ง SELECT ให้อยู่ในรูปแบบ JSON หรือ CSV โดยอัตโนมัติคือคำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SET SQLFORMAT json / csv"
+        },
+        {
+          "id": "B",
+          "text": "EXPORT TO JSON"
+        },
+        {
+          "id": "C",
+          "text": "CONVERT OUTPUT"
+        },
+        {
+          "id": "D",
+          "text": "FORMAT AS JSON"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "SQLcl มีคำสั่ง SET SQLFORMAT (เช่น ansiconsole, csv, json, insert) เพื่อจัดรูปแบบผลลัพธ์ Query ได้ทันที",
+      "tags": [
+        "sqlcl",
+        "sqlformat"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-027",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Global DB Name & SID"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในการตั้งค่า DBCA ระหว่าง Global Database Name และ SID (System Identifier) ข้อใดกล่าวถูกต้อง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SID คือชื่อเฉพาะของ Oracle Instance บนเครื่องเซิร์ฟเวอร์ ส่วน Global Database Name คือชื่อเต็มของฐานข้อมูล (เช่น db_name.db_domain)"
+        },
+        {
+          "id": "B",
+          "text": "Global Database Name ห้ามมีจุด (.) คั่น"
+        },
+        {
+          "id": "C",
+          "text": "SID ต้องยาวอย่างน้อย 32 ตัวอักษร"
+        },
+        {
+          "id": "D",
+          "text": "ทั้งสองค่าต้องต่างกันเสมอ"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "SID ระบุตัวตนของ Instance (เช่น orcl) ส่วน Global Database Name ใช้ระบุฐานข้อมูลในระดับเครือข่าย/โดเมน (เช่น orcl.example.com)",
+      "tags": [
+        "dbca",
+        "sid",
+        "global-db-name"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-028",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Memory Management"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ตัวเลือกจัดการหน่วยความจำใดใน DBCA ที่ให้ Oracle บริหารจัดการทั้งขนาด SGA และ PGA รวมกันแบบอัตโนมัติภายใต้ MEMORY_TARGET?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Manual Shared Memory Management"
+        },
+        {
+          "id": "B",
+          "text": "Automatic Memory Management (AMM)"
+        },
+        {
+          "id": "C",
+          "text": "Automatic Shared Memory Management (ASMM)"
+        },
+        {
+          "id": "D",
+          "text": "Static Fixed Memory"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "AMM (Automatic Memory Management) ใช้ MEMORY_TARGET เพื่อปรับสมดุลระหว่าง SGA และ PGA อัตโนมัติ ส่วน ASMM ใช้ SGA_TARGET ปรับเฉพาะองค์ประกอบย่อยภายใน SGA",
+      "tags": [
+        "amm",
+        "asmm",
+        "dbca"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-029",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Storage Options"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "DBCA รองรับตัวเลือกการจัดเก็บข้อมูล (Storage Type) ใดบ้างเมื่อสร้างฐานข้อมูล? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "File System (ระบบไฟล์ปกติของ OS)"
+        },
+        {
+          "id": "B",
+          "text": "Automatic Storage Management (ASM)"
+        },
+        {
+          "id": "C",
+          "text": "HTML LocalStorage"
+        },
+        {
+          "id": "D",
+          "text": "Browser IndexedDB"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "DBCA รองรับการจัดเก็บไฟล์ฐานข้อมูลบน File System ปกติ (มักใช้คู่กับ OMF - Oracle Managed Files) หรือบน Oracle ASM (Automatic Storage Management)",
+      "tags": [
+        "dbca",
+        "asm",
+        "storage"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-030",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "CDB vs Non-CDB"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน Oracle Database ยุคปัจจุบัน (19c/21c/23ai) เมื่อสร้างฐานข้อมูลด้วย DBCA สถาปัตยกรรมใดเป็นมาตรฐานหลักที่รองรับการสร้าง PDB?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Single-Tenant Non-CDB"
+        },
+        {
+          "id": "B",
+          "text": "Container Database (CDB)"
+        },
+        {
+          "id": "C",
+          "text": "Flat File Database"
+        },
+        {
+          "id": "D",
+          "text": "Client-Only Cache"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Oracle แนะนำให้สร้างเป็น Container Database (CDB) ซึ่งใน 21c/23ai เป็นสถาปัตยกรรมเดียวที่รองรับอย่างเป็นทางการ",
+      "tags": [
+        "dbca",
+        "cdb"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-031",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Operations"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "นอกจากการสร้างฐานข้อมูลใหม่แล้ว DBCA ยังสามารถทำหน้าที่ใดได้อีก?",
+      "options": [
+        {
+          "id": "A",
+          "text": "จัดการ Plug/Unplug/Clone PDB, ลบฐานข้อมูล และจัดการ Templates"
+        },
+        {
+          "id": "B",
+          "text": "เขียนโปรแกรม Frontend HTML/CSS"
+        },
+        {
+          "id": "C",
+          "text": "ติดตั้งระบบปฏิบัติการ Windows Server"
+        },
+        {
+          "id": "D",
+          "text": "แก้ไขข้อมูลแถวในตาราง EMPLOYEES โดยตรง"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "DBCA ทำได้ทั้ง Create Database, Configure Database Options, Delete Database, Manage Templates และ Manage Pluggable Databases (PDBs)",
+      "tags": [
+        "dbca",
+        "pdb"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-032",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "OMF"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "การใช้ Oracle Managed Files (OMF) ร่วมกับ DBCA มีข้อดีอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Oracle จะตั้งชื่อและจัดการสร้าง/ลบไฟล์ Datafiles, Control Files และ Redo Logs ให้อัตโนมัติภายใต้ไดเรกทอรีที่กำหนด"
+        },
+        {
+          "id": "B",
+          "text": "ไม่ต้องใช้ Control File อีกต่อไป"
+        },
+        {
+          "id": "C",
+          "text": "ทำให้ขนาดไฟล์ลดลงเหลือ 0 ไบต์"
+        },
+        {
+          "id": "D",
+          "text": "บังคับให้ต้องตั้งชื่อไฟล์ยาว 64 ตัวอักษรด้วยตนเอง"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "OMF ช่วยลดความผิดพลาดของมนุษย์ โดย Oracle สร้างชื่อไฟล์ที่ไม่ซ้ำกันให้อัตโนมัติ และลบไฟล์ออกจาก OS ให้เองเมื่อ Drop Tablespace",
+      "tags": [
+        "omf",
+        "dbca"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-033",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup Sequence"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ลำดับสถานะที่ถูกต้องเมื่อสั่งคำสั่ง STARTUP ปกติใน Oracle Database คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN -> MOUNT -> NOMOUNT -> OPEN"
+        },
+        {
+          "id": "B",
+          "text": "SHUTDOWN -> NOMOUNT -> MOUNT -> OPEN"
+        },
+        {
+          "id": "C",
+          "text": "NOMOUNT -> OPEN -> MOUNT -> SHUTDOWN"
+        },
+        {
+          "id": "D",
+          "text": "MOUNT -> NOMOUNT -> OPEN -> SHUTDOWN"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ลำดับการสตาร์ทคือ SHUTDOWN -> NOMOUNT (อ่าน Parameter file, เปิด Instance) -> MOUNT (อ่าน Control file) -> OPEN (เปิด Datafiles & Redo logs)",
+      "tags": [
+        "startup",
+        "sequence"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-034",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup",
+        "ALTER DATABASE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "หากฐานข้อมูลกำลังอยู่ในสถานะ MOUNT และ DBA ตรวจสอบเรียบร้อยแล้ว ต้องการเปิดให้ผู้ใช้ทั่วไปเข้ามาใช้งานได้ ต้องรันคำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "STARTUP NOMOUNT;"
+        },
+        {
+          "id": "B",
+          "text": "ALTER DATABASE OPEN;"
+        },
+        {
+          "id": "C",
+          "text": "ALTER DATABASE MOUNT;"
+        },
+        {
+          "id": "D",
+          "text": "SHUTDOWN NORMAL;"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "คำสั่ง ALTER DATABASE OPEN; ใช้เลื่อนสถานะจาก MOUNT ไปยัง OPEN (และจาก NOMOUNT ไป MOUNT ใช้ ALTER DATABASE MOUNT;)",
+      "tags": [
+        "alter-database-open",
+        "startup"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-035",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup",
+        "READ ONLY"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดใช้เปิดฐานข้อมูลให้ผู้ใช้ Query ข้อมูลได้อย่างเดียว แต่ไม่อนุญาตให้แก้ไขข้อมูล (DML)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "STARTUP NOMOUNT;"
+        },
+        {
+          "id": "B",
+          "text": "ALTER DATABASE OPEN READ ONLY;"
+        },
+        {
+          "id": "C",
+          "text": "ALTER DATABASE MOUNT;"
+        },
+        {
+          "id": "D",
+          "text": "STARTUP FORCE;"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ALTER DATABASE OPEN READ ONLY; เปิดฐานข้อมูลในโหมดอ่านอย่างเดียว (นิยมใช้บน Physical Standby Database หรือเพื่อตรวจสอบข้อมูล)",
+      "tags": [
+        "read-only",
+        "open"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-036",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup",
+        "RESTRICT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการเปิดฐานข้อมูลเพื่อบำรุงรักษาระบบ โดยอนุญาตให้เฉพาะผู้ใช้ที่มีสิทธิ์ RESTRICTED SESSION เท่านั้นที่ล็อกอินได้ ควรใช้คำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "STARTUP RESTRICT;"
+        },
+        {
+          "id": "B",
+          "text": "STARTUP NOMOUNT;"
+        },
+        {
+          "id": "C",
+          "text": "SHUTDOWN TRANSACTIONAL;"
+        },
+        {
+          "id": "D",
+          "text": "ALTER DATABASE OPEN PUBLIC;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "STARTUP RESTRICT เปิดฐานข้อมูลโดยจำกัดเฉพาะผู้ใช้ที่มีสิทธิ์ RESTRICTED SESSION (เช่น DBA) เพื่อไม่ให้ผู้ใช้ทั่วไปเข้ามารบกวนขณะบำรุงรักษา",
+      "tags": [
+        "startup-restrict",
+        "maintenance"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-037",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Shutdown Modes",
+        "NORMAL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "พฤติกรรมของคำสั่ง SHUTDOWN (หรือ SHUTDOWN NORMAL) คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ตัดการเชื่อมต่อผู้ใช้ทุกคนทันที"
+        },
+        {
+          "id": "B",
+          "text": "ไม่อนุญาตให้มีการเชื่อมต่อใหม่ และรอจนกว่าผู้ใช้ที่เชื่อมต่ออยู่ทั้งหมดจะ Log out ออกไปเองจึงจะปิดฐานข้อมูล"
+        },
+        {
+          "id": "C",
+          "text": "รอเฉพาะ Transaction ปัจจุบันจบแล้วตัด Session ทันที"
+        },
+        {
+          "id": "D",
+          "text": "ปิดเครื่องเซิร์ฟเวอร์ทันที"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SHUTDOWN NORMAL เป็นโหมดที่นุ่มนวลที่สุดแต่รอนานที่สุด เพราะรอให้ผู้ใช้ทุกคน Disconnect เอง (หากมี Session เปิดทิ้งไว้ ฐานข้อมูลจะค้างรอไม่ยอมปิด)",
+      "tags": [
+        "shutdown-normal",
+        "shutdown"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-038",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Shutdown Modes",
+        "TRANSACTIONAL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการปิดฐานข้อมูลโดยให้ผู้ใช้ที่กำลังรัน Transaction ค้างอยู่ทำงานจน COMMIT หรือ ROLLBACK เสร็จก่อน แล้วจึงตัด Session ทันที (ไม่ต้องรอให้ผู้ใช้กด Log out เอง) ควรใช้โหมดใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN NORMAL"
+        },
+        {
+          "id": "B",
+          "text": "SHUTDOWN TRANSACTIONAL"
+        },
+        {
+          "id": "C",
+          "text": "SHUTDOWN IMMEDIATE"
+        },
+        {
+          "id": "D",
+          "text": "SHUTDOWN ABORT"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SHUTDOWN TRANSACTIONAL อนุญาตให้ Active Transactions ทำงานจนเสร็จ (Commit/Rollback) แล้วจึงตัดการเชื่อมต่อและปิดฐานข้อมูลโดยไม่ต้องรอผู้ใช้ Log out",
+      "tags": [
+        "shutdown-transactional",
+        "shutdown"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-039",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Shutdown Modes",
+        "Comparison"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "โหมด Shutdown ใดบ้างที่รับประกันการปิดฐานข้อมูลอย่างสะอาด (Consistent/Clean Shutdown) โดยไม่ต้องทำ Instance Recovery ในการเปิดครั้งถัดไป? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN NORMAL"
+        },
+        {
+          "id": "B",
+          "text": "SHUTDOWN IMMEDIATE"
+        },
+        {
+          "id": "C",
+          "text": "SHUTDOWN ABORT"
+        },
+        {
+          "id": "D",
+          "text": "การ Kill Process DBWn ในระดับ OS"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "NORMAL, TRANSACTIONAL และ IMMEDIATE ทั้ง 3 โหมดทำ Checkpoint และปิดไฟล์อย่างสมบูรณ์ จึงเป็น Consistent Shutdown\n- C และ D เป็น Unclean shutdown ที่ต้องทำ Instance Recovery เมื่อเปิดใหม่",
+      "tags": [
+        "shutdown",
+        "consistent-shutdown"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S2-040",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup",
+        "FORCE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่ง STARTUP FORCE ทำงานเทียบเท่ากับขั้นตอนใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN NORMAL ตามด้วย STARTUP OPEN"
+        },
+        {
+          "id": "B",
+          "text": "SHUTDOWN ABORT ตามด้วย STARTUP ปกติ"
+        },
+        {
+          "id": "C",
+          "text": "ALTER DATABASE MOUNT ตามด้วย OPEN"
+        },
+        {
+          "id": "D",
+          "text": "SHUTDOWN IMMEDIATE เท่านั้น"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "STARTUP FORCE จะสั่ง SHUTDOWN ABORT เพื่อบังคับปิด Instance ที่ค้างอยู่ทันที แล้วจึงสั่ง STARTUP ขึ้นมาใหม่ (มักใช้เป็นทางเลือกสุดท้ายเมื่อปิดปกติไม่ได้)",
+      "tags": [
+        "startup-force",
+        "startup"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    }
+  ]
+}

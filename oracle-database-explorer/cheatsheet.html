@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet — อ่านคืนก่อนสอบ DB-EXPLORER | Oracle Database Explorer</title>
+<meta name="description" content="สรุป 2 คอลัมน์พิมพ์ A4 ก่อนสอบ Oracle Database Explorer (DB-EXPLORER): SGA/PGA, Background Processes, Physical vs Logical Storage, Oracle Net Files, DBCA Templates, Startup Stages และ Shutdown Modes Matrix">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cheat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.1rem; }
+  @media (max-width: 768px) { .cheat-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cheat-block { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-s); padding: .5rem .65rem; background: var(--surface); break-inside: avoid; font-size: .85rem; }
+  .cheat-block h3 { margin: .1rem 0 .35rem; font-size: .9rem; border-bottom: 2px solid var(--border-strong); padding-bottom: .15rem; }
+  .cheat-block ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+  .cheat-block li { margin: .16rem 0; }
+  .cheat-block pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: auto; }
+  .cheat-block table { font-size: .77rem; width: 100%; }
+  .cheat-block th, .cheat-block td { overflow-wrap: anywhere; word-break: break-word; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    .cheat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+    .cheat-block { min-width: 0; overflow: visible; font-size: 8pt; padding: .28rem .4rem; border-color: #999; }
+    .cheat-block h3 { font-size: 8.8pt; }
+    .cheat-block table { font-size: 7.4pt; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress no-print" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar no-print">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar no-print" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment</a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture</a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Accessing Database</a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Creating DB with DBCA</a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html" aria-current="page">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb no-print" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › Cheatsheet</nav>
+<article class="article" style="max-width:none">
+
+  <h1>Oracle Database Explorer Cheatsheet — สรุปก่อนสอบ <span class="badge badge-d5">พิมพ์ A4 ได้</span></h1>
+  <div class="no-print" style="margin-bottom:.75rem"><button class="btn btn-primary" onclick="window.print()" type="button">พิมพ์หน้านี้ (Print A4)</button> <span style="font-size:.85rem;color:var(--muted)">กด Ctrl+P แล้วเลือกกระดาษ A4 · Portrait · เปิด "Background graphics"</span></div>
+
+  <div class="cheat-grid">
+
+    <section class="cheat-block">
+      <h3>1. Assessment Snapshot &amp; DB Overview (D1)</h3>
+      <ul>
+        <li><strong>Assessment</strong>: <strong>~20 ข้อ</strong> · <strong>30 นาที</strong> · ผ่าน <strong>80%</strong> · 5 Domains (D1 20% / D2 25% / D3 20% / D4 15% / D5 20%)</li>
+        <li><strong>Converged DB</strong>: เอนจินเดียวรองรับ Relational, JSON, Graph, Spatial, AI Vector Search</li>
+        <li><strong>Multitenant (CDB/PDB)</strong>: <code>CDB$ROOT</code> (Metadata + Common Users <code>C##</code>) · <code>PDB$SEED</code> (Read-Only Template) · <code>PDB</code> (ข้อมูลจริง + Local Users แยกอิสระ)</li>
+        <li><strong>Deployments</strong>: On-Premises · Base DB &amp; Exadata (Co-Managed, เข้า OS/SYSDBA) · <strong>Autonomous DB</strong> ATP/ADW (Fully Managed, ห้าม SSH) · <strong>Exadata Cloud@Customer</strong> (วางใน DC ลูกค้า) · <strong>Multicloud</strong> (@Azure/@AWS/@GCP, &lt;2ms)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>2. Memory: SGA (Shared) vs PGA (Private) (D2)</h3>
+      <table>
+        <thead><tr><th>โครงสร้าง</th><th>องค์ประกอบ &amp; หน้าที่</th></tr></thead>
+        <tbody>
+          <tr><td><b>SGA</b><br><small>(Shared)</small></td><td><strong>Shared Pool</strong> (Library Cache = Parsed SQL + Data Dictionary Cache) · <strong>Database Buffer Cache</strong> (Data Blocks / Dirty Buffers) · <strong>Redo Log Buffer</strong> (Change Vectors) · <strong>Large/Java/Streams Pool</strong></td></tr>
+          <tr><td><b>PGA</b><br><small>(Private)</small></td><td><strong>Private SQL Area</strong> (Bind Vars) · <strong>Sort Area</strong> (ORDER BY/GROUP BY) · <strong>Hash Area</strong> (Hash Joins) · <strong>UGA</strong> (อยู่ใน PGA สำหรับ Dedicated; อยู่ใน SGA สำหรับ Shared Server)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>3. Background Processes (D2)</h3>
+      <table>
+        <thead><tr><th>Process</th><th>หน้าที่หลัก</th></tr></thead>
+        <tbody>
+          <tr><td><b><code>DBWn</code></b></td><td>เขียน <strong>Dirty Buffers</strong> จาก Buffer Cache ลง <strong>Datafiles</strong> (Batch)</td></tr>
+          <tr><td><b><code>LGWR</code></b></td><td>เขียน Redo Entries ลง <strong>Online Redo Log</strong> ทันทีเมื่อ <code>COMMIT</code></td></tr>
+          <tr><td><b><code>CKPT</code></b></td><td>อัปเดต <strong>Control File &amp; Datafile Headers</strong> ด้วยหมายเลข SCN</td></tr>
+          <tr><td><b><code>SMON</code></b></td><td>ทำ <strong>Instance Recovery</strong> (Roll Forward + Roll Back) + Cleanup Temp</td></tr>
+          <tr><td><b><code>PMON</code></b></td><td>ทำความสะอาด User Process ที่ตาย, Rollback &amp; Release Locks</td></tr>
+          <tr><td><b><code>LREG</code></b></td><td>ลงทะเบียน Instance/Services เข้ากับ Oracle Net Listener</td></tr>
+          <tr><td><b><code>ARCn</code></b></td><td>คัดลอก Redo Log เต็มเป็น Archived Redo Log (<code>ARCHIVELOG</code>)</td></tr>
+          <tr><td><b><code>MMON</code></b></td><td>เก็บสถิติ AWR Snapshots และ ADDM Alerts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>4. Physical vs Logical Storage &amp; Oracle Net (D2–D3)</h3>
+      <ul>
+        <li><strong>Physical</strong>: Datafiles (<code>.dbf</code>), Control Files (<code>.ctl</code>), Online Redo Logs, Archived Logs, <code>SPFILE</code>/<code>PFILE</code>, Password File (<code>orapw&lt;SID&gt;</code>), <code>FRA</code></li>
+        <li><strong>Logical Hierarchy</strong>: <strong>Database → Tablespace → Segment → Extent → Data Block</strong> (ปกติ 8 KB; 1 Datafile = 1 Tablespace เท่านั้น)</li>
+        <li><strong>Oracle Net (<code>$ORACLE_HOME/network/admin</code>)</strong>: <code>listener.ora</code> (Server Port 1521) · <code>tnsnames.ora</code> (Client Alias) · <code>sqlnet.ora</code> · <strong>Easy Connect</strong> (<code>host:port/service_name</code>)</li>
+        <li><strong>Tools &amp; Privs</strong>: <code>SQL*Plus</code> / <code>SQLcl</code> / <code>SQL Developer</code> / <code>EM DB Express</code> (1 DB) vs <code>EM Cloud Control</code> (Fleet) · <code>CREATE SESSION</code> (Login) · <code>SYSDBA</code> (SYS) vs <code>SYSOPER</code> (PUBLIC, ห้ามดู User Data)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>5. DBCA &amp; Startup Stages (D4–D5)</h3>
+      <ul>
+        <li><strong>DBCA Modes</strong>: Interactive GUI vs <strong>Silent (<code>dbca -silent</code> + Response File)</strong></li>
+        <li><strong>Templates</strong>: General Purpose/OLTP &amp; Data Warehouse (เร็ว, มี Preconfigured Datafiles) vs <strong>Custom Database</strong> (ช้ากว่า, ปรับละเอียด)</li>
+        <li><strong>Checklist</strong>: Global DB Name + <code>ORACLE_SID</code> · <strong><code>AL32UTF8</code></strong> (Unicode) · <strong>ASMM</strong> (<code>SGA_TARGET</code>+<code>PGA_AGGREGATE_TARGET</code>) vs <strong>AMM</strong> (<code>MEMORY_TARGET</code>) · ASM/OMF</li>
+      </ul>
+      <table>
+        <thead><tr><th>Startup Stage</th><th>ไฟล์ที่เปิด/อ่าน</th><th>งานที่ทำได้</th></tr></thead>
+        <tbody>
+          <tr><td><b><code>NOMOUNT</code></b></td><td><code>SPFILE</code> / <code>PFILE</code> (สร้าง SGA)</td><td><code>CREATE DATABASE</code>, Recreate Control File</td></tr>
+          <tr><td><b><code>MOUNT</code></b></td><td><strong>Control Files</strong></td><td>เปิด <code>ARCHIVELOG</code>, Rename Datafiles, Recovery</td></tr>
+          <tr><td><b><code>OPEN</code></b></td><td><strong>Datafiles &amp; Redo Logs</strong></td><td>ใช้งานปกติ + <code>ALTER PLUGGABLE DATABASE ALL OPEN</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>6. Shutdown Modes Matrix &amp; Recovery (D5)</h3>
+      <table>
+        <thead><tr><th>พฤติกรรม</th><th><code>NORMAL</code></th><th><code>TRANSACTIONAL</code></th><th><code>IMMEDIATE</code></th><th><code>ABORT</code></th></tr></thead>
+        <tbody>
+          <tr><td><b>รอ User ออก?</b></td><td>รอทุกคน</td><td>ไม่รอ</td><td>ไม่รอ</td><td>ไม่รอ</td></tr>
+          <tr><td><b>รอ Active Tx?</b></td><td>รอจนจบ</td><td>รอจนจบ Tx</td><td>Rollback ทันที</td><td>ไม่ Rollback</td></tr>
+          <tr><td><b>Consistent?</b></td><td>ใช่</td><td>ใช่</td><td>ใช่</td><td><strong>ไม่ (ต้อง Recover)</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin:.3rem 0 0"><strong>Alert Log &amp; ADR</strong>: เก็บ Log เหตุการณ์ใน <code>DIAGNOSTIC_DEST</code> (ดูด้วย <code>ADRCI</code>) · <strong>Instance Recovery (<code>SMON</code>)</strong> = 1) Roll Forward (Redo) + 2) Roll Back (Undo)</p>
+    </section>
+
+  </div>
+</article>
+</main>
+</div>
+
+<footer class="footer no-print">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบเอกสารทางการบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay no-print" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-11-27T00:00:00Z",
+  "total_sets": 2,
+  "total_questions": 60,
+  "sets": [
+    {
+      "id": "oracle-db-set-001",
+      "filename": "oracle-db-set-001.json",
+      "title": "Oracle Database Explorer Mock Exam - Set 001 (20 ข้อ)",
+      "created_at": "2026-11-27T00:00:00Z",
+      "question_count": 20,
+      "time_limit_minutes": 30,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: Oracle Database Overview & Deployment": 4,
+        "D2: Oracle Database Architecture": 5,
+        "D3: Accessing an Oracle Database": 4,
+        "D4: Creating an Oracle Database Using DBCA": 3,
+        "D5: Database Startup & Shutdown": 4
+      },
+      "types": {
+        "single": 18,
+        "multiple": 2
+      },
+      "difficulties": {
+        "easy": 5,
+        "medium": 14,
+        "hard": 1
+      },
+      "scenario_count": 6
+    },
+    {
+      "id": "oracle-db-set-002",
+      "filename": "oracle-db-set-002.json",
+      "title": "Oracle Database Explorer Mock Exam - Set 002 (40 ข้อ)",
+      "created_at": "2026-11-27T00:00:00Z",
+      "question_count": 40,
+      "time_limit_minutes": 60,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: Oracle Database Overview & Deployment": 8,
+        "D2: Oracle Database Architecture": 10,
+        "D3: Accessing an Oracle Database": 8,
+        "D4: Creating an Oracle Database Using DBCA": 6,
+        "D5: Database Startup & Shutdown": 8
+      },
+      "types": {
+        "single": 34,
+        "multiple": 6
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 27,
+        "hard": 1
+      },
+      "scenario_count": 5
+    }
+  ]
+}

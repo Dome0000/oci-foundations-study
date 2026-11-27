@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle SQL Explorer — SQL-EXPLORER | เตรียมสอบภาษาไทย</title>
+<meta name="description" content="คู่มือเตรียมสอบ Oracle SQL Explorer (SQL-EXPLORER) ภาษาไทย: RDBMS &amp; HR Schema, Basic SELECT &amp; NULL Propagation, WHERE Filtering &amp; ORDER BY/FETCH, Single-Row Functions/Conversion/CASE, ANSI Joins, GROUP BY/HAVING &amp; DML/TCL">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol>
+      <li><a href="index.html" aria-current="page">ภาพรวมข้อสอบ</a></li>
+    </ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro <small>(15%)</small></a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions <small>(25%)</small></a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting <small>(20%)</small></a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Functions &amp; Conversion <small>(20%)</small></a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML <small>(20%)</small></a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ 20 ข้อ / 30 นาที</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards (Leitner)</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet (พิมพ์ได้)</a></li>
+      <li><a href="glossary.html">Glossary A–Z</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Hub</a> › Oracle SQL Explorer (SQL-EXPLORER)</nav>
+
+    <div class="banner-warn" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:.1rem"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>ตรวจสอบรายละเอียด Oracle University Explorer Badge ก่อนทำแบบทดสอบ</strong> — รูปแบบการประเมิน (<strong>~20 ข้อ · 30 นาที · เกณฑ์ผ่าน 80%</strong>) และน้ำหนัก 5 โดเมนบนหน้านี้เรียบเรียงจากหลักสูตร <em>Oracle SQL Explorer</em> (Free Learning Path &amp; Badge Assessment) และเอกสาร Oracle SQL Language Reference กรุณาตรวจสอบรายละเอียดล่าสุดบน Oracle University / Oracle MyLearn ก่อนสอบจริง ดูรายละเอียดใน <a href="SOURCES.md">SOURCES.md</a> และ <a href="NOTES.md">NOTES.md</a></span>
+    </div>
+
+    <h1>Oracle SQL Explorer <br><span style="font-size:.65em;color:var(--muted);font-weight:600">SQL-EXPLORER · Explorer Badge Assessment</span></h1>
+    <p>คู่มือเตรียมสอบและฝึกเขียน Oracle SQL ภาษาไทย ครอบคลุมตั้งแต่พื้นฐาน Relational Database (RDBMS) และตารางตัวอย่าง <strong>Oracle HR Schema</strong> การเขียน <code>SELECT</code> พร้อมนิพจน์คณิตศาสตร์และกับดัก <code>NULL</code> การกรองข้อมูลด้วย <code>WHERE</code> และการจัดเรียงด้วย <code>ORDER BY</code> / <code>FETCH FIRST</code> ฟังก์ชันข้อความ-ตัวเลข-วันที่ การแปลงชนิดข้อมูล <code>NVL</code>/<code>COALESCE</code>/<code>CASE</code> ไปจนถึง <strong>ANSI Joins</strong>, <strong>GROUP BY/HAVING</strong>, Subqueries และภาพรวม <strong>DML/TCL/DDL</strong></p>
+
+    <div class="stat-row" aria-label="ข้อมูลการประเมิน">
+      <div class="stat"><b>~20</b><span>ข้อ (Single &amp; Multi-Select)</span></div>
+      <div class="stat"><b>30<span style="font-size:.6em"> นาที</span></b><span>เวลาทำแบบประเมิน</span></div>
+      <div class="stat"><b>80%</b><span>เกณฑ์ผ่านรับ Badge</span></div>
+      <div class="stat"><b>5</b><span>โดเมน · 13 Objectives</span></div>
+    </div>
+
+    <section id="readiness-dashboard" class="readiness-grid" aria-label="สรุปความพร้อมสอบ"></section>
+
+    <h2 id="domains">โครงสร้างหลักสูตรและน้ำหนักตามโดเมน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>โดเมน</th><th>หัวข้อหลัก (Objectives)</th><th>น้ำหนักโดยประมาณ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-d1">D1</span> <a href="d1-sql-rdbms-intro.html">SQL &amp; RDBMS Intro</a></td><td><a href="d1-sql-rdbms-intro.html#obj-1-1">1.1 RDBMS Concepts, PK/FK/Constraints &amp; SQL Categories (DQL/DML/DDL/DCL/TCL)</a> · <a href="d1-sql-rdbms-intro.html#obj-1-2">1.2 Oracle HR Schema &amp; Oracle Data Types</a></td><td>15% (~3 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d2">D2</span> <a href="d2-basic-select-expressions.html">Basic SELECT &amp; Expressions</a></td><td><a href="d2-basic-select-expressions.html#obj-2-1">2.1 Basic SELECT, Projection/Selection &amp; DESCRIBE</a> · <a href="d2-basic-select-expressions.html#obj-2-2">2.2 Arithmetic, Precedence &amp; NULL Propagation</a> · <a href="d2-basic-select-expressions.html#obj-2-3">2.3 Aliases, Concatenation (||), q'[]' &amp; DISTINCT</a></td><td>25% (~5 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d3">D3</span> <a href="d3-filtering-sorting.html">Filtering &amp; Sorting</a></td><td><a href="d3-filtering-sorting.html#obj-3-1">3.1 WHERE, BETWEEN, IN, LIKE/ESCAPE &amp; IS NULL</a> · <a href="d3-filtering-sorting.html#obj-3-2">3.2 Logical Operators (NOT/AND/OR) &amp; Precedence</a> · <a href="d3-filtering-sorting.html#obj-3-3">3.3 ORDER BY (NULLS FIRST/LAST) &amp; FETCH FIRST/OFFSET</a></td><td>20% (~4 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d4">D4</span> <a href="d4-functions-conversion.html">Functions &amp; Conversion</a></td><td><a href="d4-functions-conversion.html#obj-4-1">4.1 Single-Row Character, Number, Date Functions &amp; DUAL</a> · <a href="d4-functions-conversion.html#obj-4-2">4.2 TO_CHAR/TO_DATE/TO_NUMBER &amp; NVL/NVL2/NULLIF/COALESCE</a> · <a href="d4-functions-conversion.html#obj-4-3">4.3 Conditional Expressions (CASE vs DECODE)</a></td><td>20% (~4 ข้อ)</td></tr>
+          <tr><td><span class="badge badge-d5">D5</span> <a href="d5-joins-aggregation-dml.html">Joins, Aggregation &amp; DML</a></td><td><a href="d5-joins-aggregation-dml.html#obj-5-1">5.1 ANSI Joins (INNER, USING, NATURAL, OUTER, SELF, CROSS)</a> · <a href="d5-joins-aggregation-dml.html#obj-5-2">5.2 Group Functions, GROUP BY/HAVING, Subqueries &amp; DML/TCL/DDL</a></td><td>20% (~4 ข้อ)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="progress">ความคืบหน้าของคุณ <span style="font-size:.55em;color:var(--muted);font-weight:400">(เก็บในเครื่องนี้เท่านั้น)</span></h2>
+    <p style="margin:.2rem 0 .6rem;font-size:.9rem;color:var(--muted)">ติ๊กเมื่ออ่านและเข้าใจแต่ละ objective อย่างถ่องแท้ — ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์ (localStorage)</p>
+
+    <div class="table-wrap" aria-label="ความคืบหน้าตามโดเมน">
+      <table>
+        <thead><tr><th>โดเมน</th><th>แถบความคืบหน้า</th><th>ติ๊ก objectives (13 หัวข้อ)</th></tr></thead>
+        <tbody>
+          <tr data-progress-block>
+            <td><span class="badge badge-d1">D1</span></td>
+            <td><div class="domain-strip strip-d1" aria-hidden="true"><span data-progress-for="1" data-total="2"></span></div><small data-progress-label>0/2 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.1"> 1.1 RDBMS Concepts, PK/FK/Constraints &amp; SQL Categories</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.2"> 1.2 Oracle HR Schema &amp; Oracle Data Types</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d2">D2</span></td>
+            <td><div class="domain-strip strip-d2" aria-hidden="true"><span data-progress-for="2" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.1"> 2.1 Basic SELECT, Projection/Selection &amp; DESCRIBE</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.2"> 2.2 Arithmetic Expressions, Precedence &amp; NULL Propagation</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.3"> 2.3 Column Aliases, Concatenation (||), q'[]' &amp; DISTINCT</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d3">D3</span></td>
+            <td><div class="domain-strip strip-d3" aria-hidden="true"><span data-progress-for="3" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.1"> 3.1 WHERE Clause, BETWEEN, IN, LIKE/ESCAPE &amp; IS NULL</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.2"> 3.2 Logical Operators (NOT/AND/OR) &amp; Precedence Traps</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.3"> 3.3 ORDER BY (NULLS FIRST/LAST) &amp; Row Limiting (FETCH/OFFSET)</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d4">D4</span></td>
+            <td><div class="domain-strip strip-d4" aria-hidden="true"><span data-progress-for="4" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.1"> 4.1 Single-Row Character, Number, Date Functions &amp; DUAL</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.2"> 4.2 Conversion (TO_CHAR/TO_DATE/TO_NUMBER) &amp; NULL Functions</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.3"> 4.3 Conditional Expressions (CASE Simple/Searched vs DECODE)</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d5">D5</span></td>
+            <td><div class="domain-strip strip-d5" aria-hidden="true"><span data-progress-for="5" data-total="2"></span></div><small data-progress-label>0/2 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.1"> 5.1 ANSI SQL Joins (INNER, USING, NATURAL, OUTER, SELF, CROSS)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.2"> 5.2 Group Functions, GROUP BY/HAVING, Subqueries &amp; DML/TCL/DDL</label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="no-print" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1.5rem">
+      <button class="btn btn-sm" id="export-progress" type="button">ส่งออกความคืบหน้า (JSON)</button>
+      <button class="btn btn-sm" id="import-progress-trigger" type="button">นำเข้าความคืบหน้า</button>
+      <input type="file" id="import-progress-file" accept="application/json,.json" hidden>
+      <button class="btn btn-sm" id="reset-progress" type="button">รีเซ็ตความคืบหน้า</button>
+      <span style="align-self:center;font-size:.85rem;color:var(--muted)">จบแล้ว <b data-progress-total>0</b>/13 objectives</span>
+    </div>
+
+    <h2 id="study-plan">แผนเตรียมสอบ Oracle SQL Explorer 2 สัปดาห์</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ช่วงเวลา</th><th>โฟกัสหลัก</th><th>เป้าหมายเชิงปฏิบัติ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>สัปดาห์ 1</b><br><small>D1 + D2 + D3 (Core Querying)</small></td>
+            <td>HR Schema, SELECT, NULL, WHERE &amp; ORDER BY</td>
+            <td>อ่าน <a href="d1-sql-rdbms-intro.html">D1</a> เข้าใจ PK/FK และตาราง HR 6 ตาราง · อ่าน <a href="d2-basic-select-expressions.html">D2</a> แม่นลำดับการทำงานของ SELECT, <code>NULL</code> propagation และ <code>q'[]'</code> · อ่าน <a href="d3-filtering-sorting.html">D3</a> แยก <code>AND</code> vs <code>OR</code>, <code>LIKE/ESCAPE</code> และ <code>FETCH FIRST</code> · ทำ Quiz D1–D3 ≥ 85%</td>
+          </tr>
+          <tr>
+            <td><b>สัปดาห์ 2</b><br><small>D4 + D5 + Badge Simulation</small></td>
+            <td>Functions, Conversion, Joins, Aggregation &amp; DML</td>
+            <td>อ่าน <a href="d4-functions-conversion.html">D4</a> ฝึก <code>TO_CHAR</code>/<code>TO_DATE</code>, <code>NVL</code> vs <code>COALESCE</code> และ <code>CASE</code> · อ่าน <a href="d5-joins-aggregation-dml.html">D5</a> แยก Joins ทุกชนิด, <code>WHERE</code> vs <code>HAVING</code>, Subquery และ <code>COMMIT</code>/<code>ROLLBACK</code> · ทบทวน <a href="cheatsheet.html">Cheatsheet</a> · ทำ <a href="exam.html">จำลองสอบ 20 ข้อ</a> และ <a href="mock_exam/index.html">Mock Exam</a> ตั้งเป้า ≥ 85% (เกณฑ์ผ่านจริง 80%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="shortcuts">ทางลัดทุกส่วนของหลักสูตร</h2>
+    <div class="card-grid">
+      <a class="card" href="d1-sql-rdbms-intro.html"><span class="badge badge-d1">D1 · 15%</span><h3>SQL &amp; RDBMS Intro</h3><p>RDBMS · PK/FK/Constraints · DQL/DML/DDL/DCL/TCL · HR Schema ERD · Oracle Data Types</p></a>
+      <a class="card" href="d2-basic-select-expressions.html"><span class="badge badge-d2">D2 · 25%</span><h3>Basic SELECT &amp; Expressions</h3><p>SELECT/DESC · Arithmetic &amp; NULL Traps · Aliases · || Concatenation · q'[]' · Execution Order</p></a>
+      <a class="card" href="d3-filtering-sorting.html"><span class="badge badge-d3">D3 · 20%</span><h3>Filtering &amp; Sorting</h3><p>WHERE · BETWEEN/IN/LIKE/ESCAPE · IS NULL · NOT/AND/OR Precedence · ORDER BY &amp; FETCH FIRST</p></a>
+      <a class="card" href="d4-functions-conversion.html"><span class="badge badge-d4">D4 · 20%</span><h3>Functions &amp; Conversion</h3><p>SUBSTR/INSTR/ROUND/SYSDATE · DUAL · TO_CHAR/TO_DATE · NVL/COALESCE · CASE vs DECODE</p></a>
+      <a class="card" href="d5-joins-aggregation-dml.html"><span class="badge badge-d5">D5 · 20%</span><h3>Joins, Aggregation &amp; DML</h3><p>INNER/OUTER/SELF/NATURAL Joins · COUNT/GROUP BY/HAVING · Subqueries · INSERT/UPDATE/COMMIT</p></a>
+      <a class="card" href="quiz.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ฝึก 120 ข้อ</span><h3>Quiz Mode</h3><p>กรองตามโดเมน D1–D5 / objective / ระดับความยาก · เฉลยละเอียดไทย-อังกฤษ · ทบทวนข้อที่ผิด</p></a>
+      <a class="card" href="exam.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำลอง 20 ข้อ</span><h3>Exam Simulation</h3><p>20 ข้อ 30 นาที เกณฑ์ผ่าน 80% + โหมด Extended 40 ข้อ · บันทึกอัตโนมัติ · Filter ข้อปักธง</p></a>
+      <a class="card" href="mock_exam/index.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">Mock JSON</span><h3>Mock Exam Simulator</h3><p>ชุดข้อสอบจำลอง Set 001 (20 ข้อ) &amp; Set 002 (40 ข้อ) โหลดคลิกเดียวหรือนำเข้า JSON เองได้</p></a>
+      <a class="card" href="flashcards.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำ 150 ใบ</span><h3>Flashcards (Leitner)</h3><p>พลิกการ์ดทบทวนไวยากรณ์ SQL, ฟังก์ชัน และ HR Schema ครบ 5 โดเมน + ระบบ Leitner 5 กล่อง</p></a>
+      <a class="card" href="cheatsheet.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ก่อนสอบ</span><h3>Cheatsheet</h3><p>สรุป 2 คอลัมน์พิมพ์ A4: HR Tables, Precedence, q'[]', LIKE, NULL, Functions, Joins &amp; Execution Order</p></a>
+      <a class="card" href="glossary.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ศัพท์ A–Z</span><h3>Glossary A–Z</h3><p>คลังคำศัพท์ Oracle SQL &amp; RDBMS กว่า 105 คำ พร้อมคำอธิบายภาษาไทยและค้นหาทันที</p></a>
+    </div>
+  </article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation ชื่อผลิตภัณฑ์และเครื่องหมายการค้าทั้งหมดเป็นของเจ้าของแต่ละราย · เนื้อหาเรียบเรียงใหม่จากเอกสารสาธารณะบน docs.oracle.com (ดู <a href="SOURCES.md">SOURCES.md</a>)</p>
+  <p>กด <kbd class="kbd">/</kbd> หรือ <kbd class="kbd">Ctrl+K</kbd> เพื่อค้นหา · กด <kbd class="kbd">?</kbd> ดูคีย์ลัดทั้งหมด · ข้อมูลความคืบหน้าเก็บในเบราว์เซอร์ของคุณเท่านั้น (localStorage)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

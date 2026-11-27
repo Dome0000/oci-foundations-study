@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 · Functions &amp; Conversion | Oracle SQL Explorer</title>
+<meta name="description" content="Oracle SQL Explorer Domain 4: Single-Row Character, Number, Date Functions &amp; DUAL Table, Conversion Functions (TO_CHAR, TO_DATE, TO_NUMBER &amp; Format Models), NULL Functions (NVL, NVL2, NULLIF, COALESCE) และ Conditional Expressions (CASE vs DECODE)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro</a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions</a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting</a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · Functions &amp; Conversion</a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 Single-Row Functions &amp; DUAL</a></li>
+      <li><a href="#obj-4-2">4.2 Conversion &amp; NULL Functions</a></li>
+      <li><a href="#obj-4-3">4.3 Conditional Expressions (CASE/DECODE)</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> Functions &amp; Conversion</nav>
+<article class="article">
+
+  <h1>Domain 4: Single-Row Functions, Conversion &amp; Conditional Logic <span class="badge badge-d4">D4 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 4.1 – 4.3 · เจาะลึกฟังก์ชันระดับแถว (Character, Number, Date), ตาราง <code>DUAL</code>, การแปลงชนิดข้อมูล (<code>TO_CHAR</code>, <code>TO_DATE</code>, <code>TO_NUMBER</code>), การจัดการค่าว่าง (<code>NVL</code>, <code>NVL2</code>, <code>NULLIF</code>, <code>COALESCE</code>) และเงื่อนไข <code>CASE</code> vs <code>DECODE</code></p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน SQL)</h2>
+  <p><strong>Single-Row Functions</strong> รับค่าเข้าและคืนผลลัพธ์ <strong>1 ค่าต่อ 1 แถว</strong> (ต่างจาก Aggregate Functions ที่ยุบหลายแถวเหลือ 1 ค่า) ในงานจริงและในข้อสอบ Oracle SQL Explorer เราต้องแปลงรูปแบบวันที่/ตัวเลข จัดการข้อความ ป้องกัน <code>NULL</code> ในสูตรคำนวณ และเขียนเงื่อนไข <code>IF-THEN-ELSE</code> ในคำสั่ง <code>SELECT</code> ได้อย่างแม่นยำ</p>
+  <div class="callout callout-tip"><span class="callout-title">ตาราง <code>DUAL</code> คืออะไร?</span><br>
+  <strong><code>DUAL</code></strong> เป็นตารางพิเศษใน Oracle ที่มีเพียง <strong>1 คอลัมน์ (<code>DUMMY</code>) และ 1 แถว (<code>'X'</code>)</strong> ใช้สำหรับทดสอบฟังก์ชันหรือคำนวณนิพจน์ที่ไม่ต้องดึงข้อมูลจากตารางจริง เช่น <code>SELECT SYSDATE, ROUND(15.678, 2) FROM DUAL;</code></div>
+
+  <h2 id="obj-4-1" data-objective="4.1">4.1 Single-Row Character, Number, Date Functions &amp; DUAL</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน objective 4.1 (Single-Row Character, Number, Date Functions &amp; DUAL Table) จบแล้ว
+  </label>
+
+  <h3>Character Functions (จัดการข้อความ — 1-based Indexing!)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟังก์ชัน</th><th>หน้าที่</th><th>ตัวอย่าง &amp; ผลลัพธ์</th></tr></thead>
+    <tbody>
+      <tr><td><code>LOWER</code> / <code>UPPER</code> / <code>INITCAP</code></td><td>แปลงเป็นตัวพิมพ์เล็ก / พิมพ์ใหญ่ / ขึ้นต้นคำด้วยพิมพ์ใหญ่</td><td><code>INITCAP('oracle sql')</code> → <code>'Oracle Sql'</code></td></tr>
+      <tr><td><code>SUBSTR(str, pos [, len])</code></td><td>ตัดข้อความเริ่มที่ตำแหน่ง <code>pos</code> (นับเริ่มที่ <strong>1</strong>; ถ้าติดลบให้นับจากท้าย) ยาว <code>len</code></td><td><code>SUBSTR('ORACLE', 2, 3)</code> → <code>'RAC'</code> · <code>SUBSTR('ORACLE', -3)</code> → <code>'CLE'</code></td></tr>
+      <tr><td><code>INSTR(str, sub [, start [, occ]])</code></td><td>หาตำแหน่งที่พบข้อความย่อย (ไม่พบคืน <code>0</code>)</td><td><code>INSTR('Hello World', 'o')</code> → <code>5</code></td></tr>
+      <tr><td><code>LENGTH(str)</code></td><td>นับจำนวนตัวอักษร</td><td><code>LENGTH('Oracle')</code> → <code>6</code></td></tr>
+      <tr><td><code>TRIM([char FROM] str)</code></td><td>ตัดช่องว่างหรืออักขระหัว-ท้าย</td><td><code>TRIM('S' FROM 'SSMITHS')</code> → <code>'MITH'</code></td></tr>
+      <tr><td><code>LPAD</code> / <code>RPAD(str, len, pad)</code></td><td>เติมอักขระด้านซ้าย/ขวาให้ครบความยาว <code>len</code></td><td><code>LPAD(24000, 8, '*')</code> → <code>'***24000'</code></td></tr>
+      <tr><td><code>REPLACE(str, old [, new])</code></td><td>แทนที่ข้อความ (ถ้าไม่ใส่ <code>new</code> จะลบทิ้ง)</td><td><code>REPLACE('JACK and JUE', 'J', 'BL')</code> → <code>'BLACK and BLUE'</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Number Functions</h3>
+  <ul>
+    <li><strong><code>ROUND(n, [d])</code>:</strong> ปัดเศษทศนิยม <code>d</code> ตำแหน่ง (Default <code>d = 0</code>) · ถ้า <code>d</code> ติดลบจะปัดหลักสิบ/ร้อย เช่น <code>ROUND(45.926, 2)</code> → <code>45.93</code>, <code>ROUND(45.926, -1)</code> → <code>50</code></li>
+    <li><strong><code>TRUNC(n, [d])</code>:</strong> ตัดทิ้งทศนิยมโดย <strong>ไม่ปัดขึ้น</strong> เช่น <code>TRUNC(45.926, 2)</code> → <code>45.92</code>, <code>TRUNC(45.926, -1)</code> → <code>40</code></li>
+    <li><strong><code>MOD(m, n)</code>:</strong> หาเศษจากการหาร (Modulo) เช่น <code>MOD(1600, 300)</code> → <code>100</code> (นิยมใช้ตรวจเลขคู่-คี่ <code>MOD(id, 2) = 0</code>)</li>
+  </ul>
+
+  <h3>Date Functions</h3>
+  <ul>
+    <li><strong><code>SYSDATE</code>:</strong> คืนวันที่และเวลาปัจจุบันของ Database Server (ชนิด <code>DATE</code>)</li>
+    <li><strong><code>MONTHS_BETWEEN(d1, d2)</code>:</strong> หาจำนวนเดือนระหว่าง <code>d1</code> กับ <code>d2</code> (ถ้า <code>d1 &gt; d2</code> ได้ค่าบวก, อาจเป็นทศนิยม)</li>
+    <li><strong><code>ADD_MONTHS(d, n)</code>:</strong> บวก/ลบ <code>n</code> เดือนจากวันที่ <code>d</code> (เช่น <code>ADD_MONTHS(hire_date, 6)</code>)</li>
+    <li><strong><code>NEXT_DAY(d, 'day')</code>:</strong> หาวันที่ถัดไปที่ตรงกับวันในสัปดาห์ เช่น <code>NEXT_DAY('01-SEP-25', 'FRIDAY')</code></li>
+    <li><strong><code>LAST_DAY(d)</code>:</strong> หาวันสุดท้ายของเดือนนั้น เช่น <code>LAST_DAY(SYSDATE)</code></li>
+    <li><strong><code>ROUND(d, 'MONTH'/'YEAR')</code> &amp; <code>TRUNC(d, 'MONTH'/'YEAR')</code>:</strong> ปัดหรือตัดวันที่ให้เหลือต้นเดือน (วันที่ 1) หรือต้นปี (1 ม.ค.) และตัดเวลาเป็น <code>00:00:00</code></li>
+  </ul>
+
+  <h2 id="obj-4-2" data-objective="4.2">4.2 Conversion Functions &amp; NULL Functions</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน objective 4.2 (Conversion Functions TO_CHAR/TO_DATE/TO_NUMBER &amp; NVL/NVL2/NULLIF/COALESCE) จบแล้ว
+  </label>
+
+  <h3>Explicit Conversion Functions (แนะนำให้ใช้เสมอแทน Implicit Conversion)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟังก์ชัน</th><th>การแปลง</th><th>Format Models สำคัญ &amp; ตัวอย่าง</th></tr></thead>
+    <tbody>
+      <tr><td><code>TO_CHAR(date|num, 'fmt')</code></td><td>Date/Number → <code>VARCHAR2</code></td><td><code>TO_CHAR(hire_date, 'YYYY-MM-DD')</code> · <code>TO_CHAR(salary, '$999,999.00')</code> · ใส่ <code>FM</code> (Fill Mode) นำหน้าเพื่อตัดช่องว่างเกิน เช่น <code>'fmDD Month YYYY'</code></td></tr>
+      <tr><td><code>TO_DATE(char, 'fmt')</code></td><td><code>VARCHAR2</code> → <code>DATE</code></td><td><code>TO_DATE('2026-05-15', 'YYYY-MM-DD')</code> · ใช้ <code>FX</code> (Format Exact) เพื่อบังคับให้รูปแบบตรงเป๊ะ</td></tr>
+      <tr><td><code>TO_NUMBER(char, 'fmt')</code></td><td><code>VARCHAR2</code> → <code>NUMBER</code></td><td><code>TO_NUMBER('$12,500.50', '$99,999.99')</code> → <code>12500.5</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>NULL-Related Functions (เทียบ 4 ฟังก์ชันยอดฮิต!)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟังก์ชัน</th><th>จำนวน Argument &amp; การทำงาน</th><th>ข้อควรระวัง (Data Type &amp; Short-Circuit)</th></tr></thead>
+    <tbody>
+      <tr><td><code>NVL(expr1, expr2)</code></td><td>ถ้า <code>expr1</code> เป็น <code>NULL</code> คืน <code>expr2</code>; ไม่งั้นคืน <code>expr1</code></td><td><code>expr1</code> และ <code>expr2</code> ต้องเป็น Data Type ที่เข้ากันได้ เช่น <code>NVL(commission_pct, 0)</code></td></tr>
+      <tr><td><code>NVL2(expr1, expr2, expr3)</code></td><td>ถ้า <code>expr1</code> <strong>NOT NULL</strong> คืน <code>expr2</code>; ถ้า <strong>NULL</strong> คืน <code>expr3</code></td><td><code>NVL2(commission_pct, 'SAL+COMM', 'SAL')</code> · <code>expr1</code> ต่างชนิดกับ <code>expr2/expr3</code> ได้!</td></tr>
+      <tr><td><code>NULLIF(expr1, expr2)</code></td><td>ถ้า <code>expr1 = expr2</code> คืน <strong><code>NULL</code></strong>; ไม่งั้นคืน <code>expr1</code></td><td><code>NULLIF(LENGTH(first_name), LENGTH(last_name))</code> · ใช้ป้องกัน Division by Zero: <code>x / NULLIF(y, 0)</code></td></tr>
+      <tr><td><code>COALESCE(e1, e2, ..., en)</code></td><td>คืนค่า <strong>ตัวแรกที่ไม่ใช่ <code>NULL</code></strong> จากซ้ายไปขวา</td><td>มาตรฐาน ANSI SQL · ทำ <strong>Short-circuit evaluation</strong> (หยุดทันทีที่เจอค่าไม่ NULL) · ทุกตัวต้อง Data Type เดียวกัน</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-3" data-objective="4.3">4.3 Conditional Expressions (CASE Simple &amp; Searched vs DECODE)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.3"> ทำเครื่องหมายว่าอ่าน objective 4.3 (Conditional Expressions CASE Simple/Searched vs Oracle DECODE) จบแล้ว
+  </label>
+
+  <p>Oracle SQL มี 2 วิธีในการเขียนตรรกะแบบ <code>IF-THEN-ELSE</code>:</p>
+  <ul>
+    <li><strong><code>CASE</code> Expression (มาตรฐาน ANSI SQL — แนะนำ):</strong> มี 2 รูปแบบ:
+      <ul>
+        <li><strong>Simple CASE:</strong> เทียบความเท่ากันของ 1 นิพจน์: <code>CASE job_id WHEN 'IT_PROG' THEN 1.10*salary WHEN 'ST_CLERK' THEN 1.15*salary ELSE salary END</code></li>
+        <li><strong>Searched CASE:</strong> รองรับเงื่อนไขซับซ้อน (<code>&gt;</code>, <code>&lt;</code>, <code>BETWEEN</code>, <code>IS NULL</code>, <code>AND/OR</code>): <code>CASE WHEN salary &gt;= 15000 THEN 'High' WHEN salary &gt;= 8000 THEN 'Mid' ELSE 'Low' END</code></li>
+        <li>หากไม่ใส่ <code>ELSE</code> และไม่มีเงื่อนไขใดตรงเลย <code>CASE</code> จะคืนค่า <strong><code>NULL</code></strong></li>
+      </ul>
+    </li>
+    <li><strong><code>DECODE</code> Function (Oracle Proprietary):</strong> เขียนสั้นแต่เทียบได้เฉพาะความเท่ากัน (เหมือน Simple CASE) เช่น <code>DECODE(job_id, 'IT_PROG', 1.10*salary, 'ST_CLERK', 1.15*salary, salary)</code> · <strong>ข้อแตกต่างสำคัญ:</strong> <code>DECODE(col, NULL, 'None', col)</code> มองว่า <code>NULL = NULL</code> เป็นจริง แต่ Simple <code>CASE col WHEN NULL</code> จะ <em>ไม่ตรง</em> (ต้องใช้ Searched <code>CASE WHEN col IS NULL</code>)!</li>
+  </ul>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 4 (Oracle SQL Explorer)</span>
+    <ul>
+      <li>"Which function returns the <strong>first non-null expression</strong> in a list?" → <strong><code>COALESCE</code></strong></li>
+      <li>"Which function returns <strong>NULL if two expressions are equal</strong>?" → <strong><code>NULLIF</code></strong></li>
+      <li>"What does <code>ROUND(45.923, -1)</code> return?" → <strong><code>50</code></strong> (ปัดหลักสิบ!) และ <code>TRUNC(45.923, -1)</code> → <strong><code>40</code></strong></li>
+      <li>"In <code>TO_CHAR(salary, '99,999.00')</code>, what happens if salary has 6 digits (e.g. <code>100000</code>)?" → แสดงเป็น <strong><code>##########</code></strong> เพราะหลักใน Format Model ไม่พอ!</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>NVL(commission_pct, 'No Comm')</code>":</strong> <strong>ORA-01722 Error!</strong> เพราะ <code>commission_pct</code> เป็น <code>NUMBER</code> แต่ <code>'No Comm'</code> เป็นข้อความ จึงต้องครอบด้วย <code>TO_CHAR(commission_pct)</code> ก่อน: <code>NVL(TO_CHAR(commission_pct), 'No Comm')</code></li>
+      <li><strong>กับดัก "<code>TO_CHAR</code> ตัวอักษร <code>MM</code> vs <code>MI</code>":</strong> ใน Format Model ของ Oracle <code>MM</code> คือ <strong>เดือน</strong> ส่วน <strong><code>MI</code> คือ นาที (Minutes)</strong>! (<code>HH24:MI:SS</code> ไม่ใช่ <code>HH24:MM:SS</code>)</li>
+      <li><strong>กับดัก "ลืม <code>END</code> ท้าย <code>CASE</code>":</strong> <code>CASE ... WHEN ... THEN ... ELSE ... END</code> ต้องปิดด้วย <code>END</code> เสมอ</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">SQL Scenarios (ตัวอย่างคำสั่งใช้งานจริงบน HR Schema)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: จัดการวันที่, NULL และการปรับเงินเดือนด้วย CASE</span>
+<pre><code>-- 1. คำนวณรายได้รวมต่อปีโดยจัดการ NULL และจัดรูปแบบตัวเลข
+SELECT last_name,
+       TO_CHAR(salary * 12 + (salary * 12 * NVL(commission_pct, 0)), '$999,999.00') AS total_annual,
+       NVL2(commission_pct, 'Has Commission', 'Salary Only') AS pay_type
+FROM   employees;
+
+-- 2. แบ่งระดับเงินเดือนด้วย Searched CASE และแปลงวันที่เข้างาน
+SELECT last_name,
+       TO_CHAR(hire_date, 'YYYY-MM-DD') AS hired,
+       CASE
+         WHEN salary &gt;= 15000 THEN 'Executive'
+         WHEN salary BETWEEN 8000 AND 14999 THEN 'Senior'
+         ELSE 'Standard'
+       END AS salary_band
+FROM   employees;</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ผลลัพธ์ของ <code>SELECT SUBSTR('DATABASE', -4, 2) FROM DUAL;</code> คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>'BA'</code> เพราะนับจากท้ายมา 4 ตัวอักษรคือตัว <code>B</code> แล้วดึงมา 2 ตัวอักษร</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ผลลัพธ์ของ <code>SELECT NULLIF(10, 10), NULLIF(10, 20) FROM DUAL;</code> คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">คอลัมน์แรกได้ <code>NULL</code> (เพราะ 10 = 10), คอลัมน์ที่สองได้ <code>10</code> (เพราะ 10 ≠ 20 จึงคืนค่าแรก)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. เมื่อไหร่ต้องใช้ Searched <code>CASE</code> แทน <code>DECODE</code>?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เมื่อต้องการตรวจเงื่อนไขช่วงหรือความไม่เท่ากัน (เช่น <code>salary &gt; 10000</code>, <code>BETWEEN</code>, <code>IS NULL</code>, <code>LIKE</code>) ซึ่ง <code>DECODE</code> ทำไม่ได้ตรง ๆ</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ใน Oracle Format Model ตัวอักษรใดแทน "นาที" และตัวอักษรใดแทน "เดือน"?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>MI</code></strong> = นาที (Minutes) · <strong><code>MM</code></strong> = เดือน (Month 01–12)</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Functions.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Single-Row Functions</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Format-Models.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Format Models</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/CASE-Expressions.html" target="_blank" rel="noopener">Oracle SQL Language Reference — CASE Expressions</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-filtering-sorting.html"><small>ก่อนหน้า</small>← D3 · Filtering &amp; Sorting</a>
+    <a href="d5-joins-aggregation-dml.html" style="text-align:right"><small>ถัดไป</small>D5 · Joins, Aggregation &amp; DML →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

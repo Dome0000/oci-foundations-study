@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5 · Joins, Aggregation &amp; DML | Oracle SQL Explorer</title>
+<meta name="description" content="Oracle SQL Explorer Domain 5: ANSI SQL Joins (INNER, USING, NATURAL, LEFT/RIGHT/FULL OUTER, SELF, CROSS, Three-Way Joins), Group Functions, GROUP BY &amp; HAVING vs WHERE, Basic Subqueries และภาพรวม DML/TCL/DDL">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro</a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions</a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting</a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Functions &amp; Conversion</a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 ANSI SQL Joins</a></li>
+      <li><a href="#diagram-joins">แผนภาพ: SQL Join Types</a></li>
+      <li><a href="#obj-5-2">5.2 Aggregation, Subqueries &amp; DML/TCL/DDL</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> Joins, Aggregation &amp; DML</nav>
+<article class="article">
+
+  <h1>Domain 5: Joins, Aggregation, Subqueries &amp; DML <span class="badge badge-d5">D5 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 40–50 นาที · Objectives 5.1 – 5.2 · การเชื่อมตารางแบบ ANSI SQL Joins, การสรุปข้อมูลด้วย Group Functions + <code>GROUP BY</code> / <code>HAVING</code>, Subqueries เบื้องต้น และคำสั่งจัดการข้อมูล/Transaction (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>, <code>CREATE TABLE</code>)</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน SQL)</h2>
+  <p>ในโลก RDBMS ข้อมูลถูกแยกเก็บหลายตาราง (เช่น ชื่อพนักงานอยู่ <code>EMPLOYEES</code> แต่ชื่อแผนกอยู่ <code>DEPARTMENTS</code>) เราจึงต้องใช้ <strong>Joins</strong> เพื่อประกอบข้อมูลกลับเข้าด้วยกัน และใช้ <strong>Group Functions + <code>GROUP BY</code></strong> เพื่อสรุปยอดรวม เช่น เงินเดือนเฉลี่ยต่อแผนก นอกจากนี้การแก้ไขข้อมูลอย่างปลอดภัยด้วย <strong>DML + TCL</strong> (<code>COMMIT</code> / <code>ROLLBACK</code>) เป็นทักษะพื้นฐานที่ขาดไม่ได้ทั้งในการทำงานและการสอบ</p>
+
+  <h2 id="obj-5-1" data-objective="5.1">5.1 ANSI SQL Joins (INNER, USING, NATURAL, OUTER, SELF, CROSS)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน objective 5.1 (ANSI SQL Joins: INNER, USING, NATURAL, OUTER, SELF, CROSS &amp; Three-Way Joins) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>ประเภท Join</th><th>ไวยากรณ์หลัก</th><th>พฤติกรรมและข้อควรจำ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>INNER JOIN ... ON</strong></td><td><code>FROM employees e JOIN departments d ON (e.department_id = d.department_id)</code></td><td>คืนเฉพาะแถวที่จับคู่กันได้ทั้ง 2 ตาราง (ไม่คืนพนักงานที่ <code>department_id IS NULL</code>)</td></tr>
+      <tr><td><strong>JOIN ... USING</strong></td><td><code>FROM employees JOIN departments USING (department_id)</code></td><td>ใช้เมื่อคอลัมน์เชื่อมมีชื่อเดียวกันทั้ง 2 ตาราง · <strong>ห้ามใส่ Table Alias หน้าคอลัมน์ใน <code>USING</code></strong> (เช่น ห้ามเขียน <code>e.department_id</code> ใน <code>SELECT</code> หรือ <code>WHERE</code>!)</td></tr>
+      <tr><td><strong>NATURAL JOIN</strong></td><td><code>FROM employees NATURAL JOIN departments</code></td><td>เชื่อมอัตโนมัติด้วย <em>ทุกคอลัมน์ที่ชื่อและชนิดตรงกัน</em> (ใน HR Schema มีทั้ง <code>DEPARTMENT_ID</code> และ <code>MANAGER_ID</code> ตรงกัน ทำให้เชื่อม 2 คอลัมน์!)</td></tr>
+      <tr><td><strong>LEFT OUTER JOIN</strong></td><td><code>FROM employees e LEFT OUTER JOIN departments d ON ...</code></td><td>คืนแถวทั้งหมดของตารางซ้าย (<code>EMPLOYEES</code>) แม้ไม่มีแผนก (ฝั่งขวาจะเป็น <code>NULL</code>)</td></tr>
+      <tr><td><strong>RIGHT OUTER JOIN</strong></td><td><code>FROM employees e RIGHT OUTER JOIN departments d ON ...</code></td><td>คืนแถวทั้งหมดของตารางขวา (<code>DEPARTMENTS</code>) แม้ยังไม่มีพนักงานในแผนกนั้น</td></tr>
+      <tr><td><strong>FULL OUTER JOIN</strong></td><td><code>FROM employees e FULL OUTER JOIN departments d ON ...</code></td><td>คืนทั้งแถวที่จับคู่ไม่ได้จากฝั่งซ้ายและฝั่งขวา (รวม <code>LEFT + RIGHT</code>)</td></tr>
+      <tr><td><strong>SELF JOIN</strong></td><td><code>FROM employees e JOIN employees m ON (e.manager_id = m.employee_id)</code></td><td>เชื่อมตารางเข้ากับตัวเอง (ต้องตั้ง Table Alias ต่างกัน เช่น <code>e</code> กับ <code>m</code>)</td></tr>
+      <tr><td><strong>CROSS JOIN</strong></td><td><code>FROM employees CROSS JOIN departments</code></td><td>Cartesian Product (<code>M × N</code> แถว) — จับคู่ทุกแถวของตารางแรกกับทุกแถวของตารางที่สอง</td></tr>
+    </tbody>
+  </table></div>
+
+  <p><strong>Three-Way Joins:</strong> สามารถต่อ <code>JOIN</code> เรียงกันหลายตารางได้ เช่น <code>EMPLOYEES e JOIN DEPARTMENTS d ON e.department_id = d.department_id JOIN LOCATIONS l ON d.location_id = l.location_id</code></p>
+
+  <h2 id="diagram-joins">แผนภาพ: SQL Join Types Visual Diagram</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพเปรียบเทียบ SQL Join ทั้ง 4 แบบหลัก: INNER JOIN, LEFT OUTER JOIN, RIGHT OUTER JOIN และ FULL OUTER JOIN">
+    <svg viewBox="0 0 740 205" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- 1. INNER JOIN -->
+      <rect x="12" y="14" width="170" height="175" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="97" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">INNER JOIN</text>
+      <circle cx="75" cy="95" r="38" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+      <circle cx="119" cy="95" r="38" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+      <path d="M 97 64 A 38 38 0 0 1 97 126 A 38 38 0 0 1 97 64 Z" fill="var(--d1)" fill-opacity="0.55"/>
+      <text x="58" y="99" text-anchor="middle" font-size="9" fill="currentColor">A</text>
+      <text x="136" y="99" text-anchor="middle" font-size="9" fill="currentColor">B</text>
+      <text x="97" y="156" text-anchor="middle" font-size="8.8" fill="currentColor">เฉพาะแถวที่</text>
+      <text x="97" y="170" text-anchor="middle" font-size="8.8" fill="currentColor">จับคู่กันได้ (A ∩ B)</text>
+
+      <!-- 2. LEFT OUTER JOIN -->
+      <rect x="194" y="14" width="170" height="175" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="279" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">LEFT OUTER JOIN</text>
+      <circle cx="257" cy="95" r="38" fill="var(--d3)" fill-opacity="0.45" stroke="var(--d3)" stroke-width="1.6"/>
+      <circle cx="301" cy="95" r="38" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+      <text x="240" y="99" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">A</text>
+      <text x="318" y="99" text-anchor="middle" font-size="9" fill="currentColor">B</text>
+      <text x="279" y="156" text-anchor="middle" font-size="8.8" fill="currentColor">ทั้งหมดของ A</text>
+      <text x="279" y="170" text-anchor="middle" font-size="8.8" fill="currentColor">+ ส่วนที่ตรงใน B</text>
+
+      <!-- 3. RIGHT OUTER JOIN -->
+      <rect x="376" y="14" width="170" height="175" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="461" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">RIGHT OUTER JOIN</text>
+      <circle cx="439" cy="95" r="38" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+      <circle cx="483" cy="95" r="38" fill="var(--d4)" fill-opacity="0.45" stroke="var(--d4)" stroke-width="1.6"/>
+      <text x="422" y="99" text-anchor="middle" font-size="9" fill="currentColor">A</text>
+      <text x="500" y="99" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">B</text>
+      <text x="461" y="156" text-anchor="middle" font-size="8.8" fill="currentColor">ทั้งหมดของ B</text>
+      <text x="461" y="170" text-anchor="middle" font-size="8.8" fill="currentColor">+ ส่วนที่ตรงใน A</text>
+
+      <!-- 4. FULL OUTER JOIN -->
+      <rect x="558" y="14" width="170" height="175" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="643" y="36" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">FULL OUTER JOIN</text>
+      <circle cx="621" cy="95" r="38" fill="var(--d5)" fill-opacity="0.4" stroke="var(--d5)" stroke-width="1.6"/>
+      <circle cx="665" cy="95" r="38" fill="var(--d5)" fill-opacity="0.4" stroke="var(--d5)" stroke-width="1.6"/>
+      <text x="604" y="99" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">A</text>
+      <text x="682" y="99" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">B</text>
+      <text x="643" y="156" text-anchor="middle" font-size="8.8" fill="currentColor">ทั้งหมดของ A และ B</text>
+      <text x="643" y="170" text-anchor="middle" font-size="8.8" fill="currentColor">(A ∪ B)</text>
+    </svg>
+    <figcaption>แผนภาพ Venn Diagram แสดงขอบเขตแถวผลลัพธ์ของ ANSI Joins ทั้ง 4 รูปแบบหลัก</figcaption>
+  </figure>
+
+  <h2 id="obj-5-2" data-objective="5.2">5.2 Group Functions, GROUP BY/HAVING, Subqueries &amp; DML/TCL/DDL</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน objective 5.2 (Group Functions, GROUP BY/HAVING, Subqueries &amp; DML/TCL/DDL Overview) จบแล้ว
+  </label>
+
+  <h3>Group (Aggregate) Functions &amp; <code>NULL</code> Behavior</h3>
+  <ul>
+    <li><strong><code>COUNT(*)</code> vs <code>COUNT(col)</code> vs <code>COUNT(DISTINCT col)</code>:</strong>
+      <ul>
+        <li><code>COUNT(*)</code> นับ <strong>ทุกแถวรวมแถวที่เป็น <code>NULL</code></strong></li>
+        <li><code>COUNT(col)</code> นับเฉพาะแถวที่ <code>col</code> <strong>ไม่เป็น <code>NULL</code></strong> (เช่น <code>COUNT(commission_pct)</code> นับเฉพาะคนที่มีค่าคอมฯ)</li>
+        <li><code>COUNT(DISTINCT department_id)</code> นับจำนวนแผนกที่ไม่ซ้ำกัน (ไม่นับ <code>NULL</code>)</li>
+      </ul>
+    </li>
+    <li><strong><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>:</strong> ฟังก์ชันกลุ่มทั้งหมด <strong>ข้ามค่า <code>NULL</code> โดยอัตโนมัติ!</strong> (เช่น <code>AVG(commission_pct)</code> หารด้วยจำนวนคนที่มีค่าคอมฯ เท่านั้น ไม่ได้หารด้วยพนักงานทั้งหมด — หากต้องการรวมคนไม่มีค่าคอมฯ เป็น 0 ต้องเขียน <code>AVG(NVL(commission_pct, 0))</code>)</li>
+  </ul>
+
+  <h3><code>GROUP BY</code> และ <code>HAVING</code> vs <code>WHERE</code></h3>
+  <ul>
+    <li><strong>กฎเหล็กของ <code>GROUP BY</code>:</strong> คอลัมน์ใดก็ตามใน <code>SELECT</code> ที่ <em>ไม่ได้อยู่ใน Group Function</em> <strong>ต้องระบุไว้ใน <code>GROUP BY</code> เสมอ!</strong> (มิฉะนั้นจะเกิด <code>ORA-00979: not a GROUP BY expression</code>)</li>
+    <li><strong><code>WHERE</code> vs <code>HAVING</code>:</strong>
+      <ul>
+        <li><code>WHERE</code> กรอง <strong>แถวเดี่ยว</strong> <em>ก่อน</em> การจัดกลุ่ม (<strong>ห้ามใส่ Group Function</strong> เช่น <code>AVG(salary)</code> ใน <code>WHERE</code>!)</li>
+        <li><code>HAVING</code> กรอง <strong>กลุ่ม</strong> <em>หลัง</em> การจัดกลุ่มแล้ว (ใช้ร่วมกับ Group Function เช่น <code>HAVING AVG(salary) &gt; 8000</code>)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Basic Subqueries (คำสั่งซ้อนใน WHERE)</h3>
+  <ul>
+    <li><strong>Single-Row Subquery:</strong> คืนค่า <strong>1 แถว</strong> ใช้กับ <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&lt;&gt;</code> เช่น <code>WHERE salary &gt; (SELECT salary FROM employees WHERE last_name = 'Abel')</code></li>
+    <li><strong>Multiple-Row Subquery:</strong> คืนค่า <strong>หลายแถว</strong> ต้องใช้กับ <code>IN</code>, <code>ANY</code>, <code>ALL</code> (ห้ามใช้ <code>=</code> มิฉะนั้นเกิด <code>ORA-01427</code>)</li>
+  </ul>
+
+  <h3>DML, TCL &amp; DDL Overview</h3>
+  <ul>
+    <li><strong><code>INSERT INTO table [(cols)] VALUES (vals);</code></strong> — เพิ่มแถวใหม่ (สามารถระบุ <code>NULL</code> หรือละคอลัมน์เพื่อรับค่า Default)</li>
+    <li><strong><code>UPDATE table SET col = val [WHERE cond];</code></strong> — แก้ไขแถว (<strong>ระวัง:</strong> ถ้าลืม <code>WHERE</code> จะอัปเดตทั้งตาราง!)</li>
+    <li><strong><code>DELETE [FROM] table [WHERE cond];</code></strong> — ลบแถว (เป็น DML สามารถ <code>ROLLBACK</code> ได้)</li>
+    <li><strong><code>COMMIT;</code></strong> — บันทึกการเปลี่ยนแปลง DML ถาวร และปล่อย Lock</li>
+    <li><strong><code>ROLLBACK [TO SAVEPOINT sp_name];</code></strong> — ยกเลิกการเปลี่ยนแปลง DML ที่ยังไม่ Commit (หรือย้อนกลับไปถึงจุด <code>SAVEPOINT sp_name;</code>)</li>
+    <li><strong><code>CREATE TABLE ...</code></strong> — คำสั่ง DDL สร้างตารางใหม่ (ทำ Auto-Commit ทันที)</li>
+  </ul>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 5 (Oracle SQL Explorer)</span>
+    <ul>
+      <li>"Which join returns all rows from <code>EMPLOYEES</code> even if <code>department_id</code> is NULL?" → <strong><code>LEFT OUTER JOIN</code></strong> (เมื่อ <code>EMPLOYEES</code> อยู่ฝั่งซ้าย)</li>
+      <li>"Why does <code>SELECT department_id, COUNT(*) FROM employees;</code> fail?" → ขาด <strong><code>GROUP BY department_id</code></strong></li>
+      <li>"Which clause filters <strong>groups</strong> created by <code>GROUP BY</code>?" → <strong><code>HAVING</code></strong></li>
+      <li>"After running <code>UPDATE</code> followed by <code>CREATE TABLE</code>, can you <code>ROLLBACK</code> the <code>UPDATE</code>?" → <strong>ไม่ได้!</strong> เพราะ <code>CREATE TABLE</code> (DDL) ทำ Implicit <code>COMMIT</code> ให้ <code>UPDATE</code> ก่อนหน้านั้นไปแล้ว</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "ใส่ Table Prefix หน้าคอลัมน์ของ <code>USING</code>":</strong> <code>SELECT e.department_id ... JOIN departments d USING (department_id)</code> → <strong>ORA-25154 Error!</strong> คอลัมน์ใน <code>USING</code> ห้ามใส่ <code>e.</code> หรือ <code>d.</code></li>
+      <li><strong>กับดัก "ใส่ Group Function ใน <code>WHERE</code>":</strong> <code>WHERE COUNT(*) &gt; 5</code> → <strong>ORA-00934 Error!</strong> ต้องย้ายไป <code>HAVING COUNT(*) &gt; 5</code></li>
+      <li><strong>กับดัก "<code>AVG(commission_pct)</code>":</strong> อย่าลืมว่า Group Functions <strong>ไม่รวม <code>NULL</code></strong> ในตัวหาร!</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">SQL Scenarios (ตัวอย่างคำสั่งใช้งานจริงบน HR Schema)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: Joins, Aggregation, Subquery และ Transaction</span>
+<pre><code>-- 1. แสดงชื่อพนักงานพร้อมชื่อแผนก (รวมพนักงานที่ยังไม่มีแผนก)
+SELECT e.last_name, d.department_name
+FROM   employees e
+LEFT OUTER JOIN departments d ON (e.department_id = d.department_id);
+
+-- 2. สรุปจำนวนพนักงานและเงินเดือนเฉลี่ยเฉพาะแผนกที่มีเงินเดือนเฉลี่ย &gt; 8,000
+SELECT department_id, COUNT(*) AS emp_cnt, ROUND(AVG(salary), 2) AS avg_sal
+FROM   employees
+WHERE  department_id IS NOT NULL
+GROUP BY department_id
+HAVING AVG(salary) &gt; 8000
+ORDER BY avg_sal DESC;
+
+-- 3. DML + SAVEPOINT + ROLLBACK
+UPDATE employees SET salary = salary * 1.10 WHERE department_id = 60;
+SAVEPOINT sp_after_it;
+DELETE FROM employees WHERE employee_id = 999;
+ROLLBACK TO sp_after_it; -- ยกเลิกเฉพาะ DELETE แต่ UPDATE ยังอยู่
+COMMIT;</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. <code>COUNT(*)</code> กับ <code>COUNT(commission_pct)</code> บนตาราง <code>EMPLOYEES</code> ให้ผลลัพธ์ต่างกันอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>COUNT(*)</code> นับพนักงานทั้งหมด (107 แถว) รวมคนที่ไม่มีค่าคอมมิชชัน ส่วน <code>COUNT(commission_pct)</code> นับเฉพาะพนักงานที่มีค่าคอมมิชชัน (ไม่เป็น <code>NULL</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากต้องการเขียน Self-Join เพื่อแสดงชื่อพนักงานคู่กับชื่อหัวหน้า ต้องใช้คอลัมน์ใดเชื่อมกัน?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>e.manager_id = m.employee_id</code> (โดยตั้ง Alias ตาราง <code>employees</code> เป็น <code>e</code> สำหรับพนักงาน และ <code>m</code> สำหรับหัวหน้า)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ข้อใดเกิด Error: <code>SELECT e.department_id, e.last_name FROM employees e JOIN departments d USING (department_id);</code>?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เกิด <strong>ORA-25154 Error</strong> เพราะคอลัมน์ที่ระบุใน <code>USING (department_id)</code> ห้ามใส่ Qualifier/Alias (ต้องเขียนเป็น <code>SELECT department_id, e.last_name</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อรัน <code>INSERT</code> แล้วตามด้วย <code>DROP TABLE temp_tbl;</code> คำสั่ง <code>ROLLBACK;</code> จะยกเลิก <code>INSERT</code> ได้หรือไม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>ไม่ได้</strong> เพราะ <code>DROP TABLE</code> เป็น DDL ซึ่งทำ Implicit <code>COMMIT</code> ให้อัตโนมัติทันที</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Joins.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Joins</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Aggregate-Functions.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Aggregate Functions &amp; GROUP BY</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Data-Manipulation-Language-DML-Statements.html" target="_blank" rel="noopener">Oracle SQL Language Reference — DML &amp; Transaction Control</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-functions-conversion.html"><small>ก่อนหน้า</small>← D4 · Functions &amp; Conversion</a>
+    <a href="quiz.html" style="text-align:right"><small>ถัดไป</small>ฝึกทำแบบฝึกหัด (Quiz 120 ข้อ) →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

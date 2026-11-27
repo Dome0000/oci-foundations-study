@@ -1,13 +1,15 @@
-# 🌩️ OCI Certification Study Hub (1Z0-1085-26, 1Z0-1144-26 & 1Z0-1072-26)
+# 🌩️ Oracle Cloud & Database Study Hub (5 Tracks)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Active-brightgreen?logo=github&style=flat-square)](https://dome0000.github.io/oci-foundations-study/)
 [![Foundations](https://img.shields.io/badge/Oracle-1Z0--1085--26-0D766E?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
 [![Multicloud](https://img.shields.io/badge/Oracle-1Z0--1144--26-6D48A8?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
 [![Architect](https://img.shields.io/badge/Oracle-1Z0--1072--26-C74634?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
+[![SQL Explorer](https://img.shields.io/badge/Oracle-SQL%20Explorer-0369A1?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
+[![DB Explorer](https://img.shields.io/badge/Oracle-DB%20Explorer-35599C?logo=oracle&logoColor=white&style=flat-square)](https://education.oracle.com/)
 [![Tech Stack](https://img.shields.io/badge/Stack-Vanilla%20HTML%20%2F%20CSS%20%2F%20JS-blue?style=flat-square)](#)
 
-> **Multi-Course Study Hub ภาษาไทยสำหรับเตรียมสอบ Oracle Cloud Infrastructure 2026**  
-> ครอบคลุมทั้ง 3 หลักสูตร: **OCI Foundations Associate (1Z0-1085-26)**, **Oracle Multicloud Foundations (1Z0-1144-26)** และ **OCI Architect Associate (1Z0-1072-26)**  
+> **Multi-Course Study Hub ภาษาไทยสำหรับเตรียมสอบ Oracle Cloud Infrastructure & Oracle Database**  
+> ครอบคลุมทั้ง 5 หลักสูตร: **OCI Foundations Associate (1Z0-1085-26)**, **Oracle Multicloud Foundations (1Z0-1144-26)**, **OCI Architect Associate (1Z0-1072-26)**, **Oracle SQL Explorer** และ **Oracle Database Explorer**  
 > พัฒนาด้วย Vanilla HTML5 + CSS3 + JavaScript ล้วน ทำงานได้ 100% ทั้งบน GitHub Pages และแบบออฟไลน์ (`file://`)
 
 ---
@@ -16,35 +18,32 @@
 
 | หลักสูตร / ระบบ | ลิงก์เข้าใช้งาน | รายละเอียด |
 | :--- | :--- | :--- |
-| **🏠 Multi-Course Study Hub** | [**เปิดหน้า Hub หลัก**](https://dome0000.github.io/oci-foundations-study/) | รวมสถิติทั้ง 3 หลักสูตร, Streak, Theme/Font และ Global Backup/Restore |
+| **🏠 Multi-Course Study Hub** | [**เปิดหน้า Hub หลัก**](https://dome0000.github.io/oci-foundations-study/) | รวมสถิติทั้ง 5 หลักสูตร, Category Filter, Streak, Theme/Font และ Global Backup/Restore |
 | **📘 Foundations Study Guide** | [**1Z0-1085-26 Study Guide**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/) | เนื้อหา 4 Domains (10 Objectives), Quiz 150 ข้อ, Flashcards 200 ใบ, Glossary 90+, Exam Sim 40 ข้อ |
-| **📝 Foundations Mock Exam (JSON)** | [**1Z0-1085-26 Mock Exam**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/mock_exam/) | ระบบจำลองสอบนำเข้าคลังข้อสอบ JSON (140 ข้อ) |
-| **⚡ Foundations Cheat Sheet** | [**1Z0-1085-26 Cheat Sheet**](https://dome0000.github.io/oci-foundations-study/oci-foundations-study/mock_exam/oci_1z0-1085-26_cheat_sheet.html) | สรุปย่อก่อนเข้าสอบฉบับกระชับ |
 | **☁️ Multicloud Study Guide** | [**1Z0-1144-26 Study Guide**](https://dome0000.github.io/oci-foundations-study/oci-multicloud-foundations/) | เนื้อหา 6 Domains (15 Objectives), Quiz 150 ข้อ, Flashcards 200 ใบ, Glossary 100+, Exam Sim 40 ข้อ |
-| **📝 Multicloud Mock Exam (JSON)** | [**1Z0-1144-26 Mock Exam**](https://dome0000.github.io/oci-foundations-study/oci-multicloud-foundations/mock_exam/) | ระบบจำลองสอบ Multicloud จากคลังข้อสอบ JSON (80 ข้อ) |
 | **🏛️ Architect Study Guide** | [**1Z0-1072-26 Study Guide**](https://dome0000.github.io/oci-foundations-study/oci-architect-associate/) | เนื้อหา 5 Domains (16 Objectives), Quiz 150 ข้อ, Flashcards 200 ใบ, Glossary 100+, Exam Sim 50 ข้อ |
-| **📝 Architect Mock Exam (JSON)** | [**1Z0-1072-26 Mock Exam**](https://dome0000.github.io/oci-foundations-study/oci-architect-associate/mock_exam/) | ระบบจำลองสอบ Architect ระดับองค์กรจากคลังข้อสอบ JSON (100 ข้อ) |
+| **💻 Oracle SQL Explorer** | [**SQL Explorer Study Guide**](https://dome0000.github.io/oci-foundations-study/oracle-sql-explorer/) | เนื้อหา 5 Domains (13 Objectives), Quiz 120 ข้อ, Flashcards 150 ใบ, Glossary 100+, Exam Sim 20 ข้อ (80%), Mock JSON (60 ข้อ) |
+| **🗄️ Oracle Database Explorer** | [**DB Explorer Study Guide**](https://dome0000.github.io/oci-foundations-study/oracle-database-explorer/) | เนื้อหา 5 Domains (13 Objectives), Quiz 120 ข้อ, Flashcards 150 ใบ, Glossary 100+, Exam Sim 20 ข้อ (80%), Mock JSON (60 ข้อ) |
 
 ---
 
-## 📊 เปรียบเทียบทั้ง 3 หลักสูตร
+## 📊 เปรียบเทียบทั้ง 5 หลักสูตร
 
-| หัวข้อ | OCI Foundations Associate (`1Z0-1085-26`) | Oracle Multicloud Foundations (`1Z0-1144-26`) | OCI Architect Associate (`1Z0-1072-26`) |
-| :--- | :--- | :--- | :--- |
-| **จำนวนข้อสอบจริง / เวลา** | 40 ข้อ · 60 นาที | 40 ข้อ · 60 นาที | 50 ข้อ · 90 นาที |
-| **เกณฑ์สอบผ่าน** | **65%** ขึ้นไป | **65%** ขึ้นไป | **68%** ขึ้นไป |
-| **สัดส่วนโดเมน** | • D1: Getting Started (15%)<br>• D2: Core OCI Services (50%)<br>• D3: Security Services (25%)<br>• D4: Governance & Cost (10%) | • D1: Multicloud Solutions (10%)<br>• D2: Multicloud Architecture (20%)<br>• D3: Onboarding & Billing (20%)<br>• D4: DB Services & Lifecycle (20%)<br>• D5: Data Resilience & HA (15%)<br>• D6: Migration & Security (15%) | • D1: IAM & Governance (15%)<br>• D2: Networking (30%)<br>• D3: Compute & HA (20%)<br>• D4: Storage (20%)<br>• D5: Database & Observability (15%) |
-| **จำนวน Objectives** | 10 Objectives (7 บทเรียน) | 15 Objectives (6 บทเรียน) | 16 Objectives (6 บทเรียนเชิงลึก) |
-| **คลังฝึกในเว็บ** | Quiz 150 ข้อ · Flashcards 200 ใบ · Exam Sim 40Q/60m · Mock JSON (140 ข้อ) | Quiz 150 ข้อ · Flashcards 200 ใบ · Glossary 100+ · Exam Sim 40Q/60m · Mock JSON (80 ข้อ) | Quiz 150 ข้อ · Flashcards 200 ใบ · Glossary 100+ · Exam Sim 50Q/90m · Mock JSON (100 ข้อ) |
+| หัวข้อ | Foundations (`1Z0-1085-26`) | Multicloud (`1Z0-1144-26`) | Architect (`1Z0-1072-26`) | SQL Explorer (`SQL-EXPLORER`) | DB Explorer (`DB-EXPLORER`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **ข้อสอบ / เวลา** | 40 ข้อ · 60 นาที | 40 ข้อ · 60 นาที | 50 ข้อ · 90 นาที | 20 ข้อ · 30 นาที | 20 ข้อ · 30 นาที |
+| **เกณฑ์ผ่าน** | **65%** ขึ้นไป | **65%** ขึ้นไป | **68%** ขึ้นไป | **80%** ขึ้นไป | **80%** ขึ้นไป |
+| **จำนวน Objectives** | 10 Objectives (7 บท) | 15 Objectives (6 บท) | 16 Objectives (6 บท) | 13 Objectives (5 บท) | 13 Objectives (5 บท) |
+| **คลังฝึกในเว็บ** | Quiz 150 · FC 200 · Mock JSON (140) | Quiz 150 · FC 200 · Mock JSON (80) | Quiz 150 · FC 200 · Mock JSON (100) | Quiz 120 · FC 150 · Mock JSON (60) | Quiz 120 · FC 150 · Mock JSON (60) |
 
-> **รวมทั้งคลัง:** 3 หลักสูตร · 770+ ข้อสอบ (Quiz 450 ข้อ + Mock JSON 320 ข้อ) · 600 Flashcards · 300+ Glossary Terms
+> **รวมทั้งคลัง:** 5 หลักสูตร · Quiz 690 ข้อ · Flashcards 900 ใบ · Mock Exam JSON 440+ ข้อ · 500+ Glossary Terms
 
 ---
 
 ## ✨ จุดเด่นและฟีเจอร์หลัก
 
 - **📊 Readiness Dashboard & Daily Streak:** สรุปความคืบหน้าบทเรียน, ความแม่นยำ Quiz พร้อมชี้เป้าโดเมนที่อ่อนที่สุด, จำนวน Flashcards ที่จำได้แม่น (Box 4–5), ผลสอบจำลองล่าสุด และจำนวนวันอ่านต่อเนื่อง (`oci-study-streak-v1`)
-- **💾 Global Backup & Restore:** ที่หน้า Hub สามารถส่งออก (Export) และนำเข้า (Import) ข้อมูลของทั้ง 3 หลักสูตร (`oci-study-*`, `oci-mc-*` และ `oci-arch-*`) พร้อมธีมและ Streak ในไฟล์ JSON เดียว
+- **💾 Global Backup & Restore:** ที่หน้า Hub สามารถส่งออก (Export) และนำเข้า (Import) ข้อมูลของทั้ง 5 หลักสูตร (`oci-study-*`, `oci-mc-*`, `oci-arch-*`, `oci-sql-*` และ `oci-db-*`) พร้อมธีมและ Streak ในไฟล์ JSON เดียว (Version 3, รองรับไฟล์ v1/v2 เดิม)
 - **🌓 Warm Editorial Refined (Ivory Light + Charcoal Dark) & Font Scaling:** โทนสีอ่านสบายตาทั้งกลางวัน/กลางคืน (`#FAF9F6` / `#141416`) พร้อมปุ่มปรับขนาดตัวอักษร `A-` / `A` / `A+`
 - **🎯 Quiz & Exam Simulator ขั้นสูง:**
   - Quiz: สลับลำดับตัวเลือก (Shuffle Options), ปุ่มทบทวนข้อผิด/ข้อ Bookmark พร้อมตัวเลข badge, คีย์ลัด `1-6`, `Enter`, `B`
@@ -101,13 +100,29 @@ OCI-exam/
 │   ├── tools/{validate_data.py, build_search_index.py, check_links.py}
 │   └── mock_exam/                       # ระบบจำลองสอบจาก JSON (80 ข้อ)
 │
-└── oci-architect-associate/             # 🏛️ Track 3: 1Z0-1072-26 Architect Associate
-    ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 4 สัปดาห์
-    ├── d1-iam-governance.html .. d5-database-observability.html
+├── oci-architect-associate/             # 🏛️ Track 3: 1Z0-1072-26 Architect Associate
+│   ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 4 สัปดาห์
+│   ├── d1-iam-governance.html .. d5-database-observability.html
+│   ├── quiz.html, exam.html, flashcards.html, cheatsheet.html, glossary.html
+│   ├── assets/{css/style.css, js/app.js, js/*-data.js, js/search-index.js}
+│   ├── tools/{validate_data.py, build_search_index.py, check_links.py}
+│   └── mock_exam/                       # ระบบจำลองสอบจาก JSON (100 ข้อ)
+│
+├── oracle-sql-explorer/                 # 💻 Track 4: Oracle SQL Explorer
+│   ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 2 สัปดาห์
+│   ├── d1-sql-rdbms-intro.html .. d5-joins-aggregation-dml.html
+│   ├── quiz.html, exam.html, flashcards.html, cheatsheet.html, glossary.html
+│   ├── assets/{css/style.css, js/app.js, js/*-data.js, js/search-index.js}
+│   ├── tools/{validate_data.py, build_search_index.py, check_links.py}
+│   └── mock_exam/                       # ระบบจำลองสอบจาก JSON (60 ข้อ)
+│
+└── oracle-database-explorer/            # 🗄️ Track 5: Oracle Database Explorer
+    ├── index.html                       # ภาพรวม + Readiness Dashboard + แผนอ่าน 2 สัปดาห์
+    ├── d1-db-overview-deployment.html .. d5-startup-shutdown.html
     ├── quiz.html, exam.html, flashcards.html, cheatsheet.html, glossary.html
     ├── assets/{css/style.css, js/app.js, js/*-data.js, js/search-index.js}
     ├── tools/{validate_data.py, build_search_index.py, check_links.py}
-    └── mock_exam/                       # ระบบจำลองสอบจาก JSON (100 ข้อ)
+    └── mock_exam/                       # ระบบจำลองสอบจาก JSON (60 ข้อ)
 ```
 
 ---
@@ -128,6 +143,10 @@ cd oci-foundations-study
   python oci-multicloud-foundations/tools/check_links.py
   python oci-architect-associate/tools/validate_data.py
   python oci-architect-associate/tools/check_links.py
+  python oracle-sql-explorer/tools/validate_data.py
+  python oracle-sql-explorer/tools/check_links.py
+  python oracle-database-explorer/tools/validate_data.py
+  python oracle-database-explorer/tools/check_links.py
   python tools/build_mock_presets.py --check
   ```
 

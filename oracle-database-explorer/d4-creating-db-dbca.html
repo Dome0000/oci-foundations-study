@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 · Creating an Oracle Database Using DBCA | Oracle Database Explorer</title>
+<meta name="description" content="Oracle Database Explorer Domain 4: DBCA (Database Configuration Assistant) Interactive GUI vs Silent CLI Response File, Templates (General Purpose/OLTP, Data Warehouse, Custom), Global DB Name/SID, CDB/PDB, AL32UTF8, ASMM/AMM, ASM/OMF และ Post-Creation Checks">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment</a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture</a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Accessing Database</a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · Creating DB with DBCA</a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 DBCA Modes &amp; Templates</a></li>
+      <li><a href="#obj-4-2">4.2 DBCA Checklist</a></li>
+      <li><a href="#diagram-dbca">แผนภาพ: DBCA Workflow</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">DBA Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> Creating an Oracle Database Using DBCA</nav>
+<article class="article">
+
+  <h1>Domain 4: Creating an Oracle Database Using DBCA <span class="badge badge-d4">D4 · 15%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 4.1 – 4.2 (น้ำหนัก 15% ของข้อสอบ) · เรียนรู้การใช้ Database Configuration Assistant (DBCA) ทั้งโหมด GUI และ Silent CLI การเลือก Template รวมถึงการตั้งค่า Global DB Name, Character Set, Memory และ Storage</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญ)</h2>
+  <p>แทนที่จะต้องรันคำสั่ง <code>CREATE DATABASE</code> ด้วยมือที่ซับซ้อนและเสี่ยงผิดพลาด Oracle มีเครื่องมือมาตรฐานชื่อ <strong>DBCA (Database Configuration Assistant)</strong> เพื่อช่วยสร้าง ลบ และจัดการฐานข้อมูล (รวมถึงการสร้าง/โคลน/ถอด PDB และสร้าง Template) ได้อย่างเป็นระบบและทำซ้ำได้อัตโนมัติ (Automation)</p>
+
+  <h2 id="obj-4-1">4.1 DBCA Modes &amp; Database Templates</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน objective 4.1 (DBCA Modes: Interactive GUI vs Silent CLI Response File &amp; Templates) จบแล้ว
+  </label>
+
+  <h3>1) โหมดการทำงานของ DBCA</h3>
+  <ul>
+    <li><strong>Interactive Mode (GUI Wizard):</strong> เปิดหน้าต่างกราฟิก (<code>$ORACLE_HOME/bin/dbca</code>) เหมาะสำหรับการสร้างฐานข้อมูลครั้งแรก การทดสอบ หรือเมื่อต้องการปรับแต่งแบบโต้ตอบทีละขั้นตอน (และสามารถสั่ง <em>Save as Response File</em> หรือ <em>Generate Database Creation Scripts</em> เก็บไว้รันภายหลังได้)</li>
+    <li><strong>Silent Mode (Non-Interactive CLI):</strong> รันผ่าน Command Line ด้วย <code>dbca -silent</code> โดยระบุพารามิเตอร์ทั้งหมดใน Command Line หรือส่งไฟล์ <strong>Response File (<code>dbca.rsp</code>)</strong> เหมาะกับงาน <strong>Automation / CI/CD</strong> และเครื่อง Server ที่ไม่มี X-Window/GUI</li>
+  </ul>
+  <pre><code># ตัวอย่างการสร้างฐานข้อมูลแบบ Silent Mode ด้วย DBCA
+dbca -silent -createDatabase \
+  -templateName General_Purpose.dbc \
+  -gdbName orcl.example.com -sid orcl \
+  -createAsContainerDatabase true -numberOfPDBs 1 -pdbName pdb1 \
+  -characterSet AL32UTF8 -memoryMgmtType AUTO_SGA -totalMemory 4096</code></pre>
+
+  <h3>2) DBCA Database Templates</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Template</th><th>กลไกการสร้าง</th><th>เหมาะกับงานประเภทใด</th></tr></thead>
+    <tbody>
+      <tr><td><strong>General Purpose or Transaction Processing (OLTP)</strong></td><td>มี Preconfigured Datafiles (สร้างเสร็จเร็วมาก)</td><td>ระบบ OLTP ทั่วไป, แอปพลิเคชันธุรกิจที่มี Transaction สั้นๆ จำนวนมาก (เป็นค่าเริ่มต้นที่นิยมที่สุด)</td></tr>
+      <tr><td><strong>Data Warehouse</strong></td><td>มี Preconfigured Datafiles (ปรับ Block/Parameters สำหรับงานอ่านข้อมูลใหญ่)</td><td>ระบบ BI, Analytics, Reporting ที่ต้อง Scan ข้อมูลปริมาณมากและทำ Complex Joins/Aggregations</td></tr>
+      <tr><td><strong>Custom Database</strong></td><td><strong>ไม่มี Preconfigured Datafiles</strong> (รัน <code>CREATE DATABASE</code> ใหม่ทั้งหมด จึงใช้เวลานานกว่า)</td><td>เมื่อต้องการควบคุมทุกอย่างเองตั้งแต่ต้น (Block Size เฉพาะ, Options ที่ติดตั้ง, ขนาด Tablespace เริ่มต้น)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-2">4.2 DBCA Configuration Checklist &amp; Post-Creation Checks</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน objective 4.2 (DBCA Configuration Checklist: Global DB Name/SID, CDB/PDB, AL32UTF8, ASMM/AMM, ASM/OMF, Post-Creation) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อการตั้งค่า</th><th>รายละเอียดที่ต้องรู้</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Global DB Name &amp; SID</strong></td><td><strong>Global Database Name</strong> = <code>&lt;db_name&gt;.&lt;db_domain&gt;</code> (ระบุตัวตนฐานข้อมูลในเครือข่าย) ส่วน <strong><code>ORACLE_SID</code></strong> = ชื่อระบุ Instance บนเครื่อง (สูงสุด 12 ตัวอักษรบน Linux/Unix)</td></tr>
+      <tr><td><strong>CDB / PDB Configuration</strong></td><td>เลือกว่าจะสร้างเป็น Container Database (<code>-createAsContainerDatabase true</code>) พร้อมระบุจำนวนและชื่อ PDB เริ่มต้น (เช่น <code>pdb1</code>)</td></tr>
+      <tr><td><strong>Character Set</strong></td><td>ค่าเริ่มต้นที่ Oracle แนะนำคือ <strong><code>AL32UTF8</code></strong> (Unicode UTF-8 รองรับภาษาไทยและทุกภาษาทั่วโลก) — <em>การเปลี่ยน Character Set หลังสร้าง DB ทำได้ยากมาก ควรเลือกให้ถูกตั้งแต่แรก</em></td></tr>
+      <tr><td><strong>Memory Management</strong></td><td>
+        • <strong><code>ASMM</code> (Automatic Shared Memory Management):</strong> กำหนด <code>SGA_TARGET</code> + <code>PGA_AGGREGATE_TARGET</code> แยกกัน (แนะนำสำหรับระบบ Production ขนาดใหญ่ และรองรับ HugePages)<br>
+        • <strong><code>AMM</code> (Automatic Memory Management):</strong> กำหนด <code>MEMORY_TARGET</code> รวมก้อนเดียวให้ Oracle แบ่ง SGA/PGA อัตโนมัติ (ง่าย แต่ไม่รองรับ Linux HugePages)
+      </td></tr>
+      <tr><td><strong>Storage Type &amp; OMF</strong></td><td>เลือกเก็บไฟล์บน <strong>File System</strong> หรือ <strong>Oracle ASM (Automatic Storage Management)</strong> · แนะนำเปิด <strong>OMF (Oracle Managed Files)</strong> เพื่อให้ Oracle ตั้งชื่อและลบไฟล์ Datafiles/Redo/Control อัตโนมัติ พร้อมเปิด <strong>FRA</strong> และ <code>ARCHIVELOG</code></td></tr>
+      <tr><td><strong>Post-Creation Checks</strong></td><td>ตรวจไฟล์ <code>/etc/oratab</code>, ทดสอบ <code>lsnrctl status</code>, ตรวจ <code>SELECT name, open_mode FROM v$pdbs;</code> และเช็ก Alert Log</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="diagram-dbca">แผนภาพ: DBCA Creation Workflow &amp; Decision Steps</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพขั้นตอนการสร้างฐานข้อมูลด้วย DBCA ตั้งแต่เลือก Mode, Template, Identification, Memory, Storage จนถึง Post-Creation Checks">
+    <svg viewBox="0 0 720 230" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="16" y="24" width="122" height="76" rx="8" fill="#A16207" fill-opacity="0.14" stroke="#A16207" stroke-width="1.5"/>
+      <text x="77" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">1. Mode</text>
+      <text x="77" y="65" text-anchor="middle" font-size="8.5" fill="currentColor">Interactive GUI</text>
+      <text x="77" y="80" text-anchor="middle" font-size="8.5" fill="currentColor">vs Silent (-silent)</text>
+
+      <line x1="138" y1="62" x2="158" y2="62" stroke="#A16207" stroke-width="2"/>
+
+      <rect x="158" y="24" width="126" height="76" rx="8" fill="#0369A1" fill-opacity="0.14" stroke="#0369A1" stroke-width="1.5"/>
+      <text x="221" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">2. Template</text>
+      <text x="221" y="65" text-anchor="middle" font-size="8.5" fill="currentColor">OLTP / Data WH</text>
+      <text x="221" y="80" text-anchor="middle" font-size="8.5" fill="currentColor">vs Custom DB</text>
+
+      <line x1="284" y1="62" x2="304" y2="62" stroke="#0369A1" stroke-width="2"/>
+
+      <rect x="304" y="24" width="130" height="76" rx="8" fill="#0D766E" fill-opacity="0.14" stroke="#0D766E" stroke-width="1.5"/>
+      <text x="369" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">3. Identity &amp; CDB</text>
+      <text x="369" y="65" text-anchor="middle" font-size="8.5" fill="currentColor">Global Name + SID</text>
+      <text x="369" y="80" text-anchor="middle" font-size="8.5" fill="currentColor">CDB/PDB + AL32UTF8</text>
+
+      <line x1="434" y1="62" x2="454" y2="62" stroke="#0D766E" stroke-width="2"/>
+
+      <rect x="454" y="24" width="124" height="76" rx="8" fill="#6D48A8" fill-opacity="0.14" stroke="#6D48A8" stroke-width="1.5"/>
+      <text x="516" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">4. Mem &amp; Storage</text>
+      <text x="516" y="65" text-anchor="middle" font-size="8.5" fill="currentColor">ASMM vs AMM</text>
+      <text x="516" y="80" text-anchor="middle" font-size="8.5" fill="currentColor">FS / ASM + OMF + FRA</text>
+
+      <line x1="578" y1="62" x2="598" y2="62" stroke="#6D48A8" stroke-width="2"/>
+
+      <rect x="598" y="24" width="106" height="76" rx="8" fill="#C74634" fill-opacity="0.14" stroke="#C74634" stroke-width="1.5"/>
+      <text x="651" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">5. Verify</text>
+      <text x="651" y="65" text-anchor="middle" font-size="8.5" fill="currentColor">/etc/oratab</text>
+      <text x="651" y="80" text-anchor="middle" font-size="8.5" fill="currentColor">v$pdbs · Listener</text>
+
+      <!-- Bottom summary bar -->
+      <rect x="16" y="124" width="688" height="84" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+      <text x="360" y="148" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">จุดตัดสินใจสำคัญ: Preconfigured Template (เร็ว) vs Custom Database (ยืดหยุ่นสุด)</text>
+      <text x="360" y="170" text-anchor="middle" font-size="9" fill="currentColor">• ASMM (SGA_TARGET + PGA_AGGREGATE_TARGET) เหมาะกับ Production + HugePages | AMM (MEMORY_TARGET) ง่ายแต่ไม่รองรับ HugePages</text>
+      <text x="360" y="190" text-anchor="middle" font-size="9" fill="currentColor">• ใช้ AL32UTF8 เสมอเพื่อรองรับ Multilingual / ภาษาไทย และเปิด ARCHIVELOG + FRA สำหรับการ Backup</text>
+    </svg>
+    <figcaption>ลำดับขั้นตอนการสร้างฐานข้อมูลด้วย DBCA ตั้งแต่การเลือก Mode และ Template จนถึงการตรวจสอบหลังติดตั้ง</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 4</span>
+    <ul>
+      <li>"Automate database creation on headless Linux servers without a GUI" → <strong>DBCA Silent Mode</strong> (<code>dbca -silent -responseFile dbca.rsp</code>)</li>
+      <li>"Fastest DBCA template for transactional applications using preconfigured datafiles" → <strong>General Purpose or Transaction Processing</strong></li>
+      <li>"Template that does NOT include preconfigured datafiles and allows full customization" → <strong>Custom Database</strong></li>
+      <li>"Recommended Unicode character set supporting Thai and multilingual data" → <strong><code>AL32UTF8</code></strong></li>
+      <li>"Automatically manages both SGA and PGA from a single total memory target" → <strong>AMM (Automatic Memory Management — <code>MEMORY_TARGET</code>)</strong></li>
+      <li>"Oracle manages file naming and deletion automatically on ASM or File System" → <strong>OMF (Oracle Managed Files)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "Custom Database Template สร้างเสร็จเร็วกว่า General Purpose":</strong> ผิด! <strong>Custom Database ไม่มี Preconfigured Datafiles</strong> จึงต้องรันสคริปต์สร้าง Data Dictionary ใหม่ทั้งหมด ทำให้ใช้เวลานานกว่า</li>
+      <li><strong>กับดัก "เปลี่ยน Character Set เป็น AL32UTF8 ทีหลังได้ง่ายๆ ด้วยคำสั่งเดียว":</strong> ผิด! การเปลี่ยนจาก Character Set ที่แคบกว่าเป็น <code>AL32UTF8</code> หลังมีข้อมูลแล้วมีความเสี่ยงและซับซ้อน ควรเลือก <code>AL32UTF8</code> ตั้งแต่ตอนสร้าง DB ด้วย DBCA</li>
+      <li><strong>กับดัก "DBCA ทำได้แค่สร้าง Database อย่างเดียว":</strong> ผิด! DBCA ใช้ได้ทั้งสร้าง/ลบ Database, สร้าง/โคลน/ถอด PDB, ตั้งค่า Database Options และสร้าง Template จาก Database ที่มีอยู่</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">DBA Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: สร้างฐานข้อมูลบน Server 20 เครื่องแบบไร้หน้าจอ GUI</span><br>
+  ทีม DevOps ต้องสร้างฐานข้อมูลมาตรฐานเดียวกัน (CDB + 1 PDB, Character Set <code>AL32UTF8</code>, ใช้ ASM และ ASMM) บน Linux Server จำนวน 20 เครื่องที่ไม่มี X11/GUI — ควรใช้ DBCA อย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  ใช้ <strong>DBCA Silent Mode</strong> ร่วมกับ <strong>Response File (<code>dbca.rsp</code>)</strong> และ Template <strong>General Purpose or Transaction Processing</strong> เพื่อให้สร้างเสร็จเร็วและได้มาตรฐานเดียวกันทุกเครื่องโดยอัตโนมัติ</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ความต่างระหว่าง General Purpose/OLTP Template กับ Custom Database Template ใน DBCA คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>General Purpose/OLTP</strong> มี Preconfigured Datafiles ทำให้สร้างเสร็จเร็วมาก ส่วน <strong>Custom Database</strong> ไม่มี Preconfigured Datafiles จึงใช้เวลานานกว่าแต่ปรับแต่งได้ละเอียดกว่า</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากต้องรัน DBCA แบบอัตโนมัติบนเครื่องที่ไม่มี GUI ต้องใช้โหมดใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Silent Mode</strong> (<code>dbca -silent</code> ร่วมกับ Response File หรือ CLI flags)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. Character Set ใดที่ Oracle แนะนำเป็นมาตรฐานเพื่อรองรับภาษาไทยและทุกภาษา?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>AL32UTF8</code></strong> (Unicode UTF-8)</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/creating-and-configuring-an-oracle-database.html" target="_blank" rel="noopener">Oracle Database Administrator's Guide — Creating and Configuring a Database Using DBCA</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/managing-memory.html" target="_blank" rel="noopener">Managing Memory (AMM vs ASMM)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-accessing-database.html"><small>ก่อนหน้า</small>← D3 · Accessing Database</a>
+    <a href="d5-startup-shutdown.html" style="text-align:right"><small>ถัดไป</small>D5 · Startup &amp; Shutdown →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

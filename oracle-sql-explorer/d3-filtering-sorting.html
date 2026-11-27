@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3 · Filtering &amp; Sorting | Oracle SQL Explorer</title>
+<meta name="description" content="Oracle SQL Explorer Domain 3: WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE/ESCAPE, IS NULL, Logical Operators (NOT/AND/OR) &amp; Precedence, ORDER BY (NULLS FIRST/LAST) และ Row Limiting (FETCH FIRST / WITH TIES / OFFSET)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro</a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions</a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1" aria-current="page"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting</a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Functions &amp; Conversion</a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-3-1">3.1 WHERE, BETWEEN, IN, LIKE &amp; IS NULL</a></li>
+      <li><a href="#obj-3-2">3.2 Logical Operators &amp; Precedence</a></li>
+      <li><a href="#obj-3-3">3.3 ORDER BY &amp; Row Limiting (FETCH)</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d3">Domain 3</span> Filtering &amp; Sorting</nav>
+<article class="article">
+
+  <h1>Domain 3: Filtering &amp; Sorting Data <span class="badge badge-d3">D3 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 30–40 นาที · Objectives 3.1 – 3.3 · การคัดกรองแถวด้วย <code>WHERE</code>, การเปรียบเทียบช่วงและรูปแบบข้อความ (<code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>ESCAPE</code>), การตรวจ <code>NULL</code>, ลำดับความสำคัญ <code>NOT &gt; AND &gt; OR</code>, การเรียงลำดับด้วย <code>ORDER BY</code> และ Row Limiting (<code>FETCH FIRST</code>)</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน SQL)</h2>
+  <p>ตารางในระบบจริงมีข้อมูลหลายล้านแถว การดึงข้อมูลทั้งตารางโดยไม่กรอง (<code>WHERE</code>) และไม่จำกัดจำนวนแถว (<code>FETCH FIRST</code>) ทำให้ระบบช้าและได้ข้อมูลที่ไม่ตรงเป้าหมาย นอกจากนี้ข้อสอบ Oracle SQL ชอบทดสอบความละเอียดเรื่อง <strong>Operator Precedence</strong> (เช่น ลืมใส่วงเล็บครอบ <code>OR</code> เมื่อใช้ร่วมกับ <code>AND</code>) และพฤติกรรมของ <code>NULL</code> ใน <code>NOT IN</code> กับ <code>ORDER BY</code> ซึ่งเป็นจุดที่พลาดได้ง่ายมาก</p>
+  <div class="callout callout-tip"><span class="callout-title">จำกฎทองของ WHERE</span><br>
+  <strong><code>WHERE</code> คืนเฉพาะแถวที่เงื่อนไขประเมินเป็น <code>TRUE</code> เท่านั้น!</strong> แถวที่ได้ผลลัพธ์เป็น <code>FALSE</code> หรือ <code>UNKNOWN</code> (เกิดจากค่า <code>NULL</code>) จะถูกคัดออกทั้งหมด</div>
+
+  <h2 id="obj-3-1" data-objective="3.1">3.1 WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE &amp; IS NULL</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.1"> ทำเครื่องหมายว่าอ่าน objective 3.1 (WHERE Clause, Comparison, BETWEEN, IN, LIKE/ESCAPE &amp; IS NULL) จบแล้ว
+  </label>
+
+  <h3>Comparison Operators (ตัวดำเนินการเปรียบเทียบ)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ตัวดำเนินการ</th><th>ความหมาย</th><th>ตัวอย่าง &amp; ข้อควรระวัง</th></tr></thead>
+    <tbody>
+      <tr><td><code>=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td><td>เท่ากับ, มากกว่า, น้อยกว่า</td><td><code>WHERE salary &gt;= 10000</code> · String/Date ต้องครอบด้วย <code>'...'</code> และ String เป็น Case-Sensitive</td></tr>
+      <tr><td><code>&lt;&gt;</code>, <code>!=</code>, <code>^=</code></td><td>ไม่เท่ากับ (Not equal)</td><td>ใน Oracle ใช้ได้ทั้ง 3 แบบ โดย <code>&lt;&gt;</code> เป็นมาตรฐาน ANSI SQL</td></tr>
+      <tr><td><code>BETWEEN a AND b</code></td><td>อยู่ในช่วง <code>a</code> ถึง <code>b</code></td><td><strong>Inclusive (รวมทั้งค่าขอบ <code>a</code> และ <code>b</code>)!</strong> เทียบเท่า <code>col &gt;= a AND col &lt;= b</code> · ค่าล่าง <code>a</code> ต้องมาก่อนค่าบน <code>b</code> เสมอ</td></tr>
+      <tr><td><code>IN (v1, v2, ...)</code></td><td>ตรงกับค่าใดค่าหนึ่งในรายการ</td><td>เทียบเท่า <code>col = v1 OR col = v2 ...</code> · <strong>ระวัง <code>NOT IN</code> ที่มี <code>NULL</code> ในรายการ</strong> (จะคืน 0 แถวเสมอ!)</td></tr>
+      <tr><td><code>LIKE 'pattern'</code></td><td>ค้นหารูปแบบข้อความ (Wildcard)</td><td><code>%</code> = 0 ตัวอักษรขึ้นไป · <code>_</code> = <strong>1 ตัวอักษรพอดี</strong> · ใช้ <code>ESCAPE '\'</code> เพื่อค้นหาตัว <code>%</code> หรือ <code>_</code> จริง ๆ เช่น <code>WHERE job_id LIKE 'SA\_%' ESCAPE '\'</code></td></tr>
+      <tr><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td>ตรวจสอบค่าว่าง (NULL)</td><td><strong>ห้ามใช้ <code>= NULL</code> หรือ <code>&lt;&gt; NULL</code></strong> เพราะจะได้ <code>UNKNOWN</code> เสมอ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-3-2" data-objective="3.2">3.2 Logical Operators (NOT, AND, OR) &amp; Precedence Traps</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.2"> ทำเครื่องหมายว่าอ่าน objective 3.2 (Logical Operators NOT/AND/OR &amp; Precedence Rules) จบแล้ว
+  </label>
+
+  <h3>ลำดับความสำคัญของตัวดำเนินการทั้งหมด (Full Precedence Rules)</h3>
+  <p>เมื่อใน <code>WHERE</code> มีหลายเงื่อนไขผสมกัน Oracle จะประมวลผลตามลำดับจากสูงไปต่ำดังนี้:</p>
+  <ol>
+    <li><strong>Arithmetic Operators</strong> (<code>*</code>, <code>/</code> แล้วค่อย <code>+</code>, <code>-</code>)</li>
+    <li><strong>Concatenation Operator</strong> (<code>||</code>)</li>
+    <li><strong>Comparison Conditions</strong> (<code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>IS NULL</code>)</li>
+    <li><strong><code>NOT</code></strong> (สูงกว่า <code>AND</code> และ <code>OR</code>!)</li>
+    <li><strong><code>AND</code></strong> (สูงกว่า <code>OR</code>!)</li>
+    <li><strong><code>OR</code></strong> (ต่ำที่สุด)</li>
+  </ol>
+
+  <div class="callout callout-trap"><span class="callout-title">กับดักสุดคลาสสิก: ลืมใส่วงเล็บกับ AND / OR</span><br>
+  เปรียบเทียบ 2 คำสั่งนี้:<br>
+  <strong>แบบที่ 1 (ไม่มีวงเล็บ):</strong> <code>WHERE job_id = 'SA_REP' OR job_id = 'AD_PRES' AND salary &gt; 15000</code><br>
+  → Oracle ทำ <code>AND</code> ก่อน: หา <code>AD_PRES</code> ที่เงินเดือน &gt; 15,000 <strong>หรือ</strong> <code>SA_REP</code> <em>ทุกคน</em> (แม้เงินเดือน &lt; 15,000 ก็ติดมาด้วย!)<br>
+  <strong>แบบที่ 2 (ใส่วงเล็บ):</strong> <code>WHERE (job_id = 'SA_REP' OR job_id = 'AD_PRES') AND salary &gt; 15000</code><br>
+  → ได้ทั้ง <code>SA_REP</code> และ <code>AD_PRES</code> เฉพาะคนที่เงินเดือน &gt; 15,000 เท่านั้น</div>
+
+  <h2 id="obj-3-3" data-objective="3.3">3.3 ORDER BY &amp; Row Limiting (FETCH FIRST / WITH TIES / OFFSET)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.3"> ทำเครื่องหมายว่าอ่าน objective 3.3 (ORDER BY, NULLS FIRST/LAST &amp; Row Limiting Clause) จบแล้ว
+  </label>
+
+  <h3><code>ORDER BY</code> Clause</h3>
+  <ul>
+    <li>อยู่ท้ายสุดของ <code>SELECT</code> (ก่อน Row Limiting) · ค่าเริ่มต้นคือ <strong><code>ASC</code> (น้อยไปมาก)</strong> · เรียงจากมากไปน้อยระบุ <code>DESC</code></li>
+    <li><strong>เรียงได้ 3 วิธี:</strong> ชื่อคอลัมน์ (<code>ORDER BY salary DESC</code>), <strong>Column Alias</strong> (<code>ORDER BY annual_sal</code>), หรือ <strong>Positional Number</strong> (<code>ORDER BY 2 DESC, 1 ASC</code> อ้างอิงลำดับคอลัมน์ใน <code>SELECT</code>)</li>
+    <li><strong>พฤติกรรมของ <code>NULL</code> ใน Oracle <code>ORDER BY</code>:</strong> ใน Oracle ค่า <code>NULL</code> ถูกมองว่ามีค่า <strong>ใหญ่ที่สุด (Highest Value)</strong> ดังนั้น:
+      <ul>
+        <li><code>ORDER BY commission_pct ASC</code> → ค่า <code>NULL</code> อยู่ <strong>ล่างสุด</strong> (Default = <code>NULLS LAST</code>)</li>
+        <li><code>ORDER BY commission_pct DESC</code> → ค่า <code>NULL</code> อยู่ <strong>บนสุด</strong> (Default = <code>NULLS FIRST</code>)</li>
+        <li>ต้องการควบคุมเองให้ระบุ <code>NULLS FIRST</code> หรือ <code>NULLS LAST</code> ต่อท้าย (เช่น <code>ORDER BY commission_pct DESC NULLS LAST</code>)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Row Limiting Clause (Oracle 12c ขึ้นไป)</h3>
+  <p>ใช้จำกัดจำนวนแถวหลังเรียงลำดับเสร็จแล้ว (แทนการใช้ <code>ROWNUM</code> แบบเก่าใน Subquery):</p>
+<pre><code>[OFFSET m {ROW | ROWS}]
+FETCH {FIRST | NEXT} [n | p PERCENT] {ROW | ROWS} {ONLY | WITH TIES}</code></pre>
+  <ul>
+    <li><strong><code>FETCH FIRST 5 ROWS ONLY</code>:</strong> ดึงมาแค่ 5 แถวแรกพอดี</li>
+    <li><strong><code>FETCH FIRST 5 ROWS WITH TIES</code>:</strong> ดึง 5 แถวแรก <em>และแถวที่เหลือที่มีค่าคอลัมน์ที่ใช้ <code>ORDER BY</code> เท่ากับแถวที่ 5</em> (ต้องใช้คู่กับ <code>ORDER BY</code>)</li>
+    <li><strong><code>OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY</code>:</strong> ข้าม 5 แถวแรก แล้วดึงอีก 5 แถวถัดไป (เหมาะกับ Pagination)</li>
+  </ul>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 3 (Oracle SQL Explorer)</span>
+    <ul>
+      <li>"Which query finds employees whose <code>job_id</code> starts with <code>SA_</code>?" → ต้องใช้ <strong><code>LIKE 'SA\_%' ESCAPE '\'</code></strong> (ถ้าไม่ใส่ <code>ESCAPE</code> ตัว <code>_</code> จะหมายถึงตัวอักษรอะไรก็ได้ 1 ตัว!)</li>
+      <li>"What happens when you run <code>WHERE employee_id NOT IN (100, 101, NULL)</code>?" → คืนค่า <strong>0 rows</strong> เพราะเทียบเท่า <code>id &lt;&gt; 100 AND id &lt;&gt; 101 AND id &lt;&gt; NULL</code> (ซึ่งส่วนท้ายเป็น <code>UNKNOWN</code>)</li>
+      <li>"How do you sort <code>commission_pct</code> descending while keeping <strong>NULLs at the bottom</strong>?" → <code>ORDER BY commission_pct DESC NULLS LAST</code></li>
+      <li>"Top 3 salaries <strong>including any employees tied</strong> for 3rd place?" → <code>ORDER BY salary DESC FETCH FIRST 3 ROWS WITH TIES</code></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>BETWEEN 5000 AND 2000</code>":</strong> <strong>คืน 0 แถว!</strong> เพราะ Oracle แปลเป็น <code>col &gt;= 5000 AND col &lt;= 2000</code> ซึ่งไม่มีตัวเลขใดเป็นจริงได้ ต้องเรียงค่าน้อยขึ้นก่อนเสมอ</li>
+      <li><strong>กับดัก "<code>= NULL</code>":</strong> <code>WHERE commission_pct = NULL</code> ไม่เกิด Syntax Error แต่ <strong>คืน 0 แถวเสมอ</strong> ต้องใช้ <code>IS NULL</code></li>
+      <li><strong>กับดัก "<code>WITH TIES</code> ไม่มี <code>ORDER BY</code>":</strong> หากใช้ <code>WITH TIES</code> โดยไม่มี <code>ORDER BY</code> จะทำงานไม่ตรงเจตนา (หรือได้ผลลัพธ์ไม่แน่นอนตามลำดับ) ในทางปฏิบัติต้องคู่กับ <code>ORDER BY</code> เสมอ</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">SQL Scenarios (ตัวอย่างคำสั่งใช้งานจริงบน HR Schema)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: คัดกรองและจัดอันดับพนักงานบน HR Schema</span>
+<pre><code>-- 1. พนักงานที่ไม่มีค่าคอมมิชชัน และอยู่แผนก 50 หรือ 80 ที่มีเงินเดือน 5,000–10,000
+SELECT employee_id, last_name, department_id, salary
+FROM   employees
+WHERE  commission_pct IS NULL
+AND    (department_id = 50 OR department_id = 80)
+AND    salary BETWEEN 5000 AND 10000
+ORDER BY salary DESC, last_name ASC;
+
+-- 2. ค้นหา JOB_ID ที่มีตัวอักษร '_' อยู่จริง (เช่น IT_PROG)
+SELECT job_id, job_title
+FROM   jobs
+WHERE  job_id LIKE 'IT\_%' ESCAPE '\';
+
+-- 3. หาพนักงานเงินเดือนสูงสุด 3 อันดับแรก (รวมคนที่เงินเดือนเท่ากับอันดับ 3)
+SELECT last_name, salary
+FROM   employees
+ORDER BY salary DESC
+FETCH FIRST 3 ROWS WITH TIES;</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. เหตุใด <code>WHERE manager_id NOT IN (100, 102, NULL)</code> จึงไม่คืนข้อมูลเลยแม้แต่แถวเดียว?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะ <code>NOT IN (100, 102, NULL)</code> เทียบเท่า <code>manager_id &lt;&gt; 100 AND manager_id &lt;&gt; 102 AND manager_id &lt;&gt; NULL</code> เงื่อนไขสุดท้ายได้ <code>UNKNOWN</code> เสมอ ทำให้ผลรวมของ <code>AND</code> ไม่เป็น <code>TRUE</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. <code>WHERE last_name LIKE '_a%'</code> หมายถึงชื่อแบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ชื่อที่มีความยาวอย่างน้อย 2 ตัวอักษร และ <strong>ตัวอักษรที่ 2 เป็นตัว <code>a</code> พิมพ์เล็ก</strong> (<code>_</code> แทน 1 ตัวอักษรแรก, <code>%</code> แทน 0 ตัวขึ้นไปด้านหลัง)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หากสั่ง <code>ORDER BY commission_pct DESC</code> ใน Oracle ค่า <code>NULL</code> จะอยู่ตำแหน่งใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>อยู่บนสุด (แถวแรก ๆ)</strong> เพราะ Oracle นับว่า <code>NULL</code> มีค่าสูงสุด (ต้องเติม <code>NULLS LAST</code> หากอยากให้ลงไปอยู่ล่างสุด)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ลำดับความสำคัญระหว่าง <code>NOT</code>, <code>AND</code>, <code>OR</code> เรียงจากสูงไปต่ำอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>NOT</code> สูงสุด → ตามด้วย <code>AND</code> → และ <code>OR</code> ต่ำสุด</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Conditions.html" target="_blank" rel="noopener">Oracle SQL Language Reference — SQL Conditions (BETWEEN, IN, LIKE, IS NULL)</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Logical-Conditions.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Logical Conditions</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/SELECT.html" target="_blank" rel="noopener">Oracle SQL Language Reference — ORDER BY &amp; Row Limiting Clause</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2-basic-select-expressions.html"><small>ก่อนหน้า</small>← D2 · Basic SELECT &amp; Expressions</a>
+    <a href="d4-functions-conversion.html" style="text-align:right"><small>ถัดไป</small>D4 · Functions &amp; Conversion →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

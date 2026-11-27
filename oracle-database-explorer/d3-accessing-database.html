@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3 · Accessing an Oracle Database | Oracle Database Explorer</title>
+<meta name="description" content="Oracle Database Explorer Domain 3: Oracle Net Services (Listener, listener.ora, tnsnames.ora, sqlnet.ora, Easy Connect, Dedicated vs Shared Server), Database Tools (SQL*Plus, SQLcl, SQL Developer, EM Express/Cloud Control) และ User Authentication, Privileges, Roles, SYSDBA/Password File">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment</a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture</a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1" aria-current="page"><span class="obj-dot"></span>D3 · Accessing Database</a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Creating DB with DBCA</a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-3-1">3.1 Oracle Net Services</a></li>
+      <li><a href="#diagram-net">แผนภาพ: Oracle Net Flow</a></li>
+      <li><a href="#obj-3-2">3.2 DB Connection &amp; Tools</a></li>
+      <li><a href="#obj-3-3">3.3 Users, Privileges &amp; SYSDBA</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">DBA Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d3">Domain 3</span> Accessing an Oracle Database</nav>
+<article class="article">
+
+  <h1>Domain 3: Accessing an Oracle Database <span class="badge badge-d3">D3 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 3.1 – 3.3 (น้ำหนัก 20% ของข้อสอบ) · เรียนรู้กลไกการเชื่อมต่อผ่าน Oracle Net Services, ความต่างของ Dedicated vs Shared Server, เครื่องมือบริหารจัดการฐานข้อมูล และการควบคุมสิทธิ์ด้วย Users, Roles และ SYSDBA</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญ)</h2>
+  <p>การสร้างฐานข้อมูลได้ยังไม่ถือว่าใช้งานได้จริงจนกว่า Client และแอปพลิเคชันจะสามารถเชื่อมต่อเข้ามาได้อย่างปลอดภัยและมีประสิทธิภาพ ใน Domain 3 เราจะเจาะลึกว่า <strong>Oracle Net Listener</strong> รับคำขอจาก Client บน Port <code>1521</code> แล้วส่งต่อไปยัง <strong>Server Process</strong> ได้อย่างไร ต้องตั้งค่าไฟล์อะไรบ้าง (<code>listener.ora</code>, <code>tnsnames.ora</code>, <code>sqlnet.ora</code>) ใช้เครื่องมือไหนในการบริหารจัดการ และควบคุมสิทธิ์การเข้าถึงอย่างไร</p>
+
+  <h2 id="obj-3-1">3.1 Oracle Net Services &amp; Connection Architecture</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.1"> ทำเครื่องหมายว่าอ่าน objective 3.1 (Oracle Net Services: Listener, Config Files, Easy Connect, Dedicated vs Shared Server) จบแล้ว
+  </label>
+
+  <h3>1) Oracle Net Listener และไฟล์คอนฟิกสำคัญ (อยู่ใน <code>$ORACLE_HOME/network/admin</code>)</h3>
+  <ul>
+    <li><strong>Oracle Net Listener (<code>tnslsnr</code>):</strong> กระบวนการฝั่ง Server ที่คอยฟังคำขอเชื่อมต่อ (ค่าเริ่มต้น Port <strong>1521</strong>) เมื่อ Client ขอเชื่อมเข้ามาด้วย Service Name, Listener จะตรวจสอบบริการที่ <code>LREG</code> ลงทะเบียนไว้ (Dynamic Registration) หรือที่ระบุในไฟล์ตั้งค่า แล้วส่งต่อการเชื่อมต่อไปยัง Server Process</li>
+    <li><strong><code>listener.ora</code> (ฝั่ง Server):</strong> กำหนดชื่อ Listener, Protocol (TCP), Host, Port (1521) และ Static Service Registration (จำเป็นสำหรับต่อเข้า <code>NOMOUNT</code>/<code>MOUNT</code> จากระยะไกล)</li>
+    <li><strong><code>tnsnames.ora</code> (ฝั่ง Client):</strong> เก็บ <strong>Net Service Name (TNS Alias)</strong> เช่น <code>ORCLPDB1 = (DESCRIPTION=(ADDRESS=...)(CONNECT_DATA=(SERVICE_NAME=orclpdb1)))</code> เพื่อให้ผู้ใช้เชื่อมด้วยชื่อสั้นๆ แทนการจำ Host/Port</li>
+    <li><strong><code>sqlnet.ora</code> (ฝั่ง Client &amp; Server):</strong> กำหนดพฤติกรรมเครือข่าย เช่น ลำดับวิธีการแปลงชื่อ (<code>NAMES.DIRECTORY_PATH=(TNSNAMES, EZCONNECT)</code>), Default Domain, Encryption/Checksum และ Idle Timeout</li>
+  </ul>
+
+  <h3>2) วิธีระบุเป้าหมายการเชื่อมต่อ (Naming Methods)</h3>
+  <pre><code># 1) Easy Connect (ไม่ต้องใช้ tnsnames.ora — สะดวกมาก!)
+sqlplus hr/password@dbhost.example.com:1521/orclpdb1
+
+# 2) Local Naming (อ้างอิง Alias จากไฟล์ tnsnames.ora)
+sqlplus hr/password@ORCLPDB1
+
+# 3) ตรวจสอบสถานะ Listener และ Service ที่ลงทะเบียนด้วย lsnrctl
+lsnrctl status
+lsnrctl start</code></pre>
+
+  <h3>3) Dedicated Server vs Shared Server Architecture</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติ</th><th>Dedicated Server (ค่าเริ่มต้น)</th><th>Shared Server</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ความสัมพันธ์ Process</strong></td><td><strong>1 Client Connection = 1 Dedicated Server Process</strong></td><td>หลาย Client Connections แชร์ <strong>Dispatcher</strong> และ <strong>Shared Server Processes</strong> ร่วมกัน</td></tr>
+      <tr><td><strong>ตำแหน่งของ UGA</strong></td><td>อยู่ใน <strong>PGA</strong></td><td>อยู่ใน <strong>SGA (Large Pool)</strong> เพื่อให้ Shared Server ตัวไหนก็หยิบไปทำงานต่อได้</td></tr>
+      <tr><td><strong>เหมาะกับงานแบบใด</strong></td><td>งานที่ Query หนัก ทำงานต่อเนื่อง Batch/Data Warehouse หรือการเชื่อมต่อไม่เกินขีดจำกัด RAM</td><td>ระบบที่มีผู้ใช้งานเชื่อมต่อค้างไว้พร้อมกันมหาศาล (เช่น Web/App Pool เก่าๆ) แต่ละคน Idle บ่อย เพื่อประหยัด RAM</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="diagram-net">แผนภาพ: Oracle Net Connection Flow (Client → Listener → Dedicated Server)</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพขั้นตอนการเชื่อมต่อ Oracle Net จาก Client ผ่าน Listener ไปยัง Dedicated Server Process">
+    <svg viewBox="0 0 720 270" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Client Box -->
+      <rect x="20" y="34" width="175" height="110" rx="10" fill="#0369A1" fill-opacity="0.12" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="107" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">1. Client Machine</text>
+      <text x="107" y="76" text-anchor="middle" font-size="9.5" fill="currentColor">SQL*Plus / SQLcl / App</text>
+      <rect x="34" y="90" width="147" height="42" rx="6" fill="#FFFFFF" fill-opacity="0.7" stroke="#0369A1"/>
+      <text x="107" y="108" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#18181B">Resolve Connect String</text>
+      <text x="107" y="122" text-anchor="middle" font-size="8" fill="#3F3F46">tnsnames.ora or Easy Connect</text>
+
+      <!-- Step 1 Arrow to Listener -->
+      <line x1="195" y1="68" x2="275" y2="68" stroke="#C74634" stroke-width="2"/>
+      <text x="235" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#C74634">TCP :1521</text>
+      <text x="235" y="82" text-anchor="middle" font-size="8" fill="currentColor">Connect Request</text>
+
+      <!-- Listener Box -->
+      <rect x="275" y="34" width="165" height="110" rx="10" fill="#A16207" fill-opacity="0.14" stroke="#A16207" stroke-width="1.6"/>
+      <text x="357" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2. Oracle Net Listener</text>
+      <text x="357" y="76" text-anchor="middle" font-size="9" fill="currentColor">listener.ora · Port 1521</text>
+      <rect x="289" y="90" width="137" height="42" rx="6" fill="#FFFFFF" fill-opacity="0.7" stroke="#A16207"/>
+      <text x="357" y="108" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#18181B">Check Service Registry</text>
+      <text x="357" y="122" text-anchor="middle" font-size="8" fill="#3F3F46">(Registered by LREG)</text>
+
+      <!-- Step 2 Arrow Spawn Server Process -->
+      <line x1="440" y1="68" x2="515" y2="68" stroke="#0D766E" stroke-width="2"/>
+      <text x="477" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0D766E">Spawn /</text>
+      <text x="477" y="82" text-anchor="middle" font-size="8" fill="#0D766E">Handoff</text>
+
+      <!-- Dedicated Server Process Box -->
+      <rect x="515" y="34" width="185" height="110" rx="10" fill="#0D766E" fill-opacity="0.14" stroke="#0D766E" stroke-width="1.6"/>
+      <text x="607" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">3. Dedicated Server</text>
+      <text x="607" y="76" text-anchor="middle" font-size="9" fill="currentColor">Server Process + PGA</text>
+      <rect x="529" y="90" width="157" height="42" rx="6" fill="#FFFFFF" fill-opacity="0.7" stroke="#0D766E"/>
+      <text x="607" y="108" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#18181B">Execute SQL &amp; Access SGA</text>
+      <text x="607" y="122" text-anchor="middle" font-size="8" fill="#3F3F46">Direct Client ↔ Server Session</text>
+
+      <!-- Direct Data Flow after Handoff -->
+      <path d="M 107 144 L 107 188 L 607 188 L 607 144" fill="none" stroke="#0D766E" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <text x="357" y="206" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0D766E">4. หลัง Handoff: Client คุยกับ Dedicated Server Process โดยตรง (Listener ไม่เป็นคอขวด)</text>
+
+      <!-- LREG note -->
+      <rect x="20" y="224" width="680" height="32" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+      <text x="360" y="244" text-anchor="middle" font-size="9" fill="currentColor">หมายเหตุ: แม้ Listener จะหยุดทำงานภายหลัง Session ที่เชื่อมต่อสำเร็จแล้วก็ยังคงทำงานต่อไปได้</text>
+    </svg>
+    <figcaption>ขั้นตอนการเชื่อมต่อ Oracle Net: Listener รับคำขอที่ Port 1521 แล้วส่งต่อ (Spawn/Handoff) ให้ Dedicated Server Process คุยกับ Client โดยตรง</figcaption>
+  </figure>
+
+  <h2 id="obj-3-2">3.2 Database Connection &amp; Management Tools</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.2"> ทำเครื่องหมายว่าอ่าน objective 3.2 (SQL*Plus, SQLcl, Oracle SQL Developer, EM Database Express vs EM Cloud Control) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ</th><th>ประเภท</th><th>จุดเด่นและการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>SQL*Plus</code></strong></td><td>Command-Line (CLI) พื้นฐาน</td><td>ติดตั้งมาพร้อม Oracle Database/Client ทุกเครื่อง รันคำสั่ง SQL, PL/SQL, Script (<code>@script.sql</code>), <code>STARTUP</code> / <code>SHUTDOWN</code> ได้ครบ (ไม่ต้องใช้ GUI)</td></tr>
+      <tr><td><strong><code>SQLcl</code></strong><br><small>(SQL Developer Command Line)</small></td><td>Modern CLI (Java-based)</td><td>CLI ยุคใหม่แทนที่/เสริม SQL*Plus: มี Tab Auto-completion, Color Syntax, ประวัติคำสั่ง, Export JSON/CSV (<code>SET SQLFORMAT csv/json</code>) และคำสั่ง Liquibase</td></tr>
+      <tr><td><strong>Oracle SQL Developer</strong></td><td>GUI Desktop / Web IDE</td><td>เครื่องมือฟรีแบบกราฟิกสำหรับ Developer &amp; DBA: เขียน SQL/PLSQL, ดู Schema Browser, Data Modeler, Tuning Advisor และย้ายข้อมูล</td></tr>
+      <tr><td><strong>EM Database Express</strong><br><small>(Oracle Enterprise Manager DB Express)</small></td><td>Web-based (Single DB)</td><td>ติดตั้งมากับตัว Database เลย (Lightweight, ไม่ต้องลง Agent แยก) ใช้ดูภาพรวม Performance Hub และจัดการทรัพยากรเบื้องต้นของ<strong>ฐานข้อมูลเดียว</strong></td></tr>
+      <tr><td><strong>EM Cloud Control</strong><br><small>(Enterprise Manager Cloud Control)</small></td><td>Enterprise Web Platform (Fleet)</td><td>ระบบบริหารจัดการแบบรวมศูนย์สำหรับ<strong>ฐานข้อมูลและ Middleware จำนวนมาก (Enterprise Fleet)</strong> ทั้ง On-Premises และ Cloud พร้อม Alerting, Patching และ Compliance</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-3-3">3.3 Users, Schemas, Privileges, Roles &amp; SYSDBA</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.3"> ทำเครื่องหมายว่าอ่าน objective 3.3 (User Authentication, Schemas, System/Object Privileges, Roles, SYSDBA/SYSOPER &amp; Password File) จบแล้ว
+  </label>
+
+  <h3>1) User vs Schema</h3>
+  <ul>
+    <li><strong>User:</strong> บัญชีสำหรับยืนยันตัวตนเข้าสู่ฐานข้อมูล (Authentication) กำหนด Password, Default Tablespace และ Quota</li>
+    <li><strong>Schema:</strong> ชุดของ Database Objects (Tables, Views, Indexes, Procedures) ที่เป็นของ User คนนั้นๆ — <em>ใน Oracle ชื่อ Schema จะตรงกับชื่อ User เสมอ (1:1)</em></li>
+  </ul>
+
+  <h3>2) System Privileges vs Object Privileges &amp; Roles</h3>
+  <ul>
+    <li><strong>System Privileges:</strong> สิทธิ์ในการทำคำสั่งระดับระบบหรือสร้าง Object เช่น <code>CREATE SESSION</code> (ต้องมีสิทธิ์นี้จึงจะ Login ได้!), <code>CREATE TABLE</code>, <code>CREATE ANY TABLE</code>, <code>ALTER SYSTEM</code></li>
+    <li><strong>Object Privileges:</strong> สิทธิ์ในการกระทำต่อ Object เฉพาะตัวของ User อื่น เช่น <code>SELECT ON hr.employees</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>EXECUTE ON pkg_name</code></li>
+    <li><strong>Roles:</strong> กลุ่มของ Privileges (และ Role อื่นๆ) เพื่อให้ง่ายต่อการแจกจ่ายสิทธิ์ เช่น <code>CONNECT</code>, <code>RESOURCE</code>, <code>DBA</code> (หรือ Custom Role เช่น <code>APP_READONLY</code>)</li>
+  </ul>
+
+  <h3>3) Administrative Privileges: <code>SYSDBA</code> vs <code>SYSOPER</code> และ Password File</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>สิทธิ์ผู้ดูแล</th><th>สิ่งที่ทำได้</th><th>Schema ที่เข้าไปอยู่</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>SYSDBA</code></strong></td><td>สิทธิ์สูงสุด: สร้าง/ลบฐานข้อมูล, <code>STARTUP</code>/<code>SHUTDOWN</code>, Backup/Recovery, ดูข้อมูลทุกตารางในระบบ</td><td>ล็อกอินเป็น User <strong><code>SYS</code></strong></td></tr>
+      <tr><td><strong><code>SYSOPER</code></strong></td><td>สิทธิ์ปฏิบัติการ: <code>STARTUP</code>/<code>SHUTDOWN</code>, Mount, Backup/Recovery, <code>ALTER DATABASE</code> แต่<strong>ไม่สามารถดูข้อมูลตารางของ User</strong> หรือสร้าง/ลบ DB</td><td>ล็อกอินเป็น User <strong><code>PUBLIC</code></strong></td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Password File (<code>orapw&lt;SID&gt;</code>):</strong> ใช้สำหรับยืนยันตัวตนของ <code>SYSDBA</code> / <code>SYSOPER</code> เมื่อเชื่อมต่อผ่านเครือข่ายระยะไกล หรือเมื่อฐานข้อมูลยังไม่ <code>OPEN</code> (เพราะขณะ <code>NOMOUNT</code>/<code>MOUNT</code> ตัว Data Dictionary ยังไม่เปิดอ่านไม่ได้) ส่วนการล็อกอินบนเครื่อง Server เองแบบ <code>sqlplus / as sysdba</code> ใช้ <strong>OS Authentication</strong> (กลุ่ม <code>dba</code> บน Linux)</p>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 3</span>
+    <ul>
+      <li>"Connect to an Oracle Database without configuring <code>tnsnames.ora</code>" → <strong>Easy Connect</strong> (<code>host:port/service_name</code>)</li>
+      <li>"Client-side file mapping short net service aliases to host/port/service" → <strong><code>tnsnames.ora</code></strong></li>
+      <li>"Thousands of concurrent connections that are mostly idle; minimize server memory" → <strong>Shared Server</strong> (Dispatcher + Shared Server Processes + UGA in SGA)</li>
+      <li>"Modern CLI with tab completion, command history, and JSON/CSV formatting" → <strong><code>SQLcl</code></strong></li>
+      <li>"Manage a single database via lightweight built-in web UI vs managing an entire fleet" → <strong>EM Database Express</strong> (1 DB) vs <strong>EM Cloud Control</strong> (Fleet)</li>
+      <li>"Privilege required just to log in to an Oracle Database" → <strong><code>CREATE SESSION</code></strong></li>
+      <li>"Start/stop and recover a database without permission to view user table data" → <strong><code>SYSOPER</code></strong></li>
+      <li>"Authenticate SYSDBA remotely while the database is SHUTDOWN or NOMOUNT" → <strong>Password File</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "หยุด Listener แล้ว Session ที่กำลังรัน SQL อยู่จะหลุดทันที":</strong> ผิด! Listener ใช้เฉพาะตอน<em>เริ่มต้นเชื่อมต่อ (Handshake)</em> หลังจาก Handoff ให้ Server Process แล้ว Session เดิมยังทำงานต่อได้แม้ Listener หยุด</li>
+      <li><strong>กับดัก "<code>CREATE USER john IDENTIFIED BY pwd;</code> แล้ว john จะล็อกอินได้เลย":</strong> ผิด! User ใหม่ไม่มีสิทธิ์อะไรเลย ต้อง <code>GRANT CREATE SESSION TO john;</code> ก่อนจึงจะ Login ได้</li>
+      <li><strong>กับดัก "<code>SYSOPER</code> สามารถ <code>SELECT</code> ข้อมูลในตารางของ <code>HR</code> ได้":</strong> ผิด! <code>SYSOPER</code> ทำได้แค่ Startup/Shutdown/Backup/Recover เท่านั้น ห้ามเข้าถึง User Data</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">DBA Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: แก้ปัญหา Client เชื่อมต่อจากระยะไกลไม่ได้</span><br>
+  Developer รัน <code>sqlplus app_user/pwd@10.0.1.25:1521/salespdb</code> จากเครื่อง Laptop แล้วเจอ Error <code>ORA-12541: TNS:no listener</code> ขณะที่ DBA ล็อกอินบน Server ด้วย <code>sqlplus / as sysdba</code> ได้ตามปกติ — สาเหตุคืออะไรและแก้ยังไง?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) <code>sqlplus / as sysdba</code> เป็นการเชื่อมต่อแบบ Local (OS Authentication / Bequeath) ไม่ได้ผ่าน Network Listener<br>
+  2) Error <code>ORA-12541: TNS:no listener</code> แปลว่าฝั่ง Server ยังไม่ได้เปิด <strong>Oracle Net Listener</strong> (หรือ Firewall บล็อก Port 1521) — ให้รัน <code>lsnrctl status</code> และ <code>lsnrctl start</code> บน Server แล้วรอ <code>LREG</code> ลงทะเบียน Service (หรือตรวจ <code>listener.ora</code>)</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ไฟล์คอนฟิกใดของ Oracle Net อยู่ฝั่ง Server และไฟล์ใดอยู่ฝั่ง Client?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>listener.ora</code></strong> อยู่ฝั่ง Server, <strong><code>tnsnames.ora</code></strong> อยู่ฝั่ง Client, และ <strong><code>sqlnet.ora</code></strong> ใช้ได้ทั้งฝั่ง Client และ Server</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ในสถาปัตยกรรม Dedicated Server กับ Shared Server ตัว UGA (User Global Area) ถูกเก็บไว้ที่ใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">Dedicated Server เก็บ UGA ใน <strong>PGA</strong>; Shared Server เก็บ UGA ใน <strong>SGA (Large Pool)</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ความแตกต่างระหว่าง System Privilege กับ Object Privilege คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>System Privilege</strong> เป็นสิทธิ์ระดับระบบ/การสร้าง Object (เช่น <code>CREATE SESSION</code>, <code>CREATE TABLE</code>) ส่วน <strong>Object Privilege</strong> เป็นสิทธิ์เฉพาะ Object ใด Object หนึ่ง (เช่น <code>SELECT ON hr.employees</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เหตุใดจึงต้องมี Password File ทั้งที่มี User SYS อยู่ในฐานข้อมูลแล้ว?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพื่อยืนยันตัวตน <code>SYSDBA</code>/<code>SYSOPER</code> จากระยะไกลในขณะที่ฐานข้อมูลยังไม่ <code>OPEN</code> (เช่น <code>SHUTDOWN</code>, <code>NOMOUNT</code>, <code>MOUNT</code>) ซึ่ง Data Dictionary ยังไม่สามารถอ่านได้</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/getting-started-with-oracle-net-services.html" target="_blank" rel="noopener">Oracle Database Net Services Administrator's Guide</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqpug/SQL-Plus-User-s-Guide-and-Reference.html" target="_blank" rel="noopener">SQL*Plus User's Guide</a> · <a href="https://docs.oracle.com/en/database/oracle/sql-developer-command-line/" target="_blank" rel="noopener">Oracle SQLcl Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/getting-started-with-database-administration.html" target="_blank" rel="noopener">Database Administrator's Guide — Authentication &amp; Privileges</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2-database-architecture.html"><small>ก่อนหน้า</small>← D2 · Database Architecture</a>
+    <a href="d4-creating-db-dbca.html" style="text-align:right"><small>ถัดไป</small>D4 · Creating DB with DBCA →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

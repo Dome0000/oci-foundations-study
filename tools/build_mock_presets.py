@@ -35,6 +35,16 @@ COURSES = [
         "bank_dir": ROOT_DIR / "oci-multicloud-foundations" / "mock_exam" / "question-bank",
         "update_index": True,
     },
+    {
+        "name": "sql-explorer",
+        "bank_dir": ROOT_DIR / "oracle-sql-explorer" / "mock_exam" / "question-bank",
+        "update_index": True,
+    },
+    {
+        "name": "db-explorer",
+        "bank_dir": ROOT_DIR / "oracle-database-explorer" / "mock_exam" / "question-bank",
+        "update_index": True,
+    },
 ]
 
 
@@ -276,7 +286,7 @@ def process_course(course: dict[str, Any], check_only: bool) -> list[str]:
     if not bank_dir.is_dir():
         return [f"Missing question-bank directory: {bank_dir}"]
 
-    set_files = sorted(bank_dir.glob("oci-*-set-*.json"))
+    set_files = sorted(bank_dir.glob("*-set-*.json"))
     if not set_files:
         return [f"No set JSON files found in {bank_dir}"]
 

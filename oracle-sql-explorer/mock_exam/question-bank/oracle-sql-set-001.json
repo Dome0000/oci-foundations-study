@@ -1,0 +1,926 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "SQL-EXPLORER",
+    "title": "Oracle SQL Explorer",
+    "syllabus_version": "SQL-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "oracle-sql-set-001",
+    "title": "Oracle SQL Explorer Mock Exam - Set 001 (20 ข้อ)",
+    "created_at": "2026-11-27T00:00:00Z",
+    "question_count": 20,
+    "time_limit_minutes": 30,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: Relational Database & SQL Fundamentals",
+        "question_count": 3
+      },
+      {
+        "domain": "D2: Basic SELECT & Expressions",
+        "question_count": 5
+      },
+      {
+        "domain": "D3: Filtering & Sorting Data",
+        "question_count": 4
+      },
+      {
+        "domain": "D4: Single-Row Functions & Conversion",
+        "question_count": 4
+      },
+      {
+        "domain": "D5: Joins, Aggregation & DML",
+        "question_count": 4
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "SQL-S1-001",
+      "domain": "D1: Relational Database & SQL Fundamentals",
+      "subtopics": [
+        "SQL Categories",
+        "TCL"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดต่อไปนี้จัดอยู่ในกลุ่ม Transaction Control Language (TCL) ใน Oracle SQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "INSERT และ UPDATE"
+        },
+        {
+          "id": "B",
+          "text": "COMMIT และ ROLLBACK"
+        },
+        {
+          "id": "C",
+          "text": "CREATE และ ALTER"
+        },
+        {
+          "id": "D",
+          "text": "GRANT และ REVOKE"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "COMMIT, ROLLBACK และ SAVEPOINT เป็นคำสั่งกลุ่ม TCL ใช้ควบคุมการยืนยันหรือยกเลิกการเปลี่ยนแปลงข้อมูลจาก DML\n- A เป็น DML\n- C เป็น DDL\n- D เป็น DCL",
+      "tags": [
+        "tcl",
+        "sql-categories"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-002",
+      "domain": "D1: Relational Database & SQL Fundamentals",
+      "subtopics": [
+        "Constraints",
+        "Primary Key"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดเป็นคุณสมบัติที่ถูกต้องของ Primary Key Constraint ในตาราง Oracle RDBMS? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "บังคับให้ค่าในคอลัมน์ห้ามซ้ำกัน (Unique)"
+        },
+        {
+          "id": "B",
+          "text": "อนุญาตให้มีค่า NULL ได้ไม่เกิน 1 แถวต่อตาราง"
+        },
+        {
+          "id": "C",
+          "text": "ห้ามมีค่า NULL (NOT NULL) โดยอัตโนมัติ"
+        },
+        {
+          "id": "D",
+          "text": "หนึ่งตารางสามารถมี Primary Key ได้หลายชุด"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "Primary Key รวมคุณสมบัติ UNIQUE และ NOT NULL เข้าด้วยกัน และหนึ่งตารางมีได้เพียง 1 Primary Key เท่านั้น (แม้จะประกอบจากหลายคอลัมน์แบบ Composite PK ก็ตาม)\n- B ผิด เพราะ Primary Key ห้ามเป็น NULL เด็ดขาด\n- D ผิด เพราะตารางหนึ่งมี Primary Key ได้เพียงอันเดียว",
+      "tags": [
+        "primary-key",
+        "constraints"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-003",
+      "domain": "D1: Relational Database & SQL Fundamentals",
+      "subtopics": [
+        "Oracle Data Types",
+        "VARCHAR2 vs CHAR"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "หากกำหนดคอลัมน์เป็น CHAR(10) แล้วบันทึกข้อความ 'IT' (2 ตัวอักษร) ลงไป Oracle จะจัดเก็บข้อมูลอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "จัดเก็บความยาว 2 ตัวอักษรโดยไม่เติมช่องว่าง"
+        },
+        {
+          "id": "B",
+          "text": "เติมช่องว่าง (Blank-padded) ต่อท้ายให้ครบ 10 ตัวอักษร"
+        },
+        {
+          "id": "C",
+          "text": "เกิด Error เพราะข้อความสั้นกว่า 10 ตัวอักษร"
+        },
+        {
+          "id": "D",
+          "text": "แปลงเป็น VARCHAR2(2) โดยอัตโนมัติ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "CHAR(n) เป็น Fixed-length character string จึงเติมช่องว่างต่อท้ายให้ครบความยาว n เสมอ ส่วน VARCHAR2(n) จะเก็บตามความยาวจริง (Variable-length)",
+      "tags": [
+        "data-types",
+        "char",
+        "varchar2"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-004",
+      "domain": "D2: Basic SELECT & Expressions",
+      "subtopics": [
+        "NULL Propagation",
+        "Arithmetic"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "พนักงานคนหนึ่งมี SALARY = 50000 และ COMMISSION_PCT = NULL ผลลัพธ์ของนิพจน์ SALARY * (1 + COMMISSION_PCT) คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "50000"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "NULL"
+        },
+        {
+          "id": "D",
+          "text": "เกิดข้อผิดพลาด ORA-01722"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ใน Oracle SQL การคำนวณทางคณิตศาสตร์ใดๆ ที่มีค่า NULL ร่วมอยู่ด้วย จะได้ผลลัพธ์เป็น NULL เสมอ (NULL propagation) ต้องใช้ NVL(COMMISSION_PCT, 0) ช่วยหากต้องการให้คิดเป็น 0",
+      "tags": [
+        "null",
+        "arithmetic"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-005",
+      "domain": "D2: Basic SELECT & Expressions",
+      "subtopics": [
+        "Operator Precedence"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ผลลัพธ์ของคำสั่ง SELECT 10 + 2 * 5 - 4 / 2 FROM DUAL; คือเท่าใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "58"
+        },
+        {
+          "id": "B",
+          "text": "28"
+        },
+        {
+          "id": "C",
+          "text": "18"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ลำดับความสำคัญของตัวดำเนินการคณิตศาสตร์คือ คูณ/หาร (*, /) ก่อน บวก/ลบ (+, -) จากซ้ายไปขวา ดังนั้น 2*5=10, 4/2=2 แล้วจึงคำนวณ 10 + 10 - 2 = 18",
+      "tags": [
+        "precedence",
+        "dual"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-006",
+      "domain": "D2: Basic SELECT & Expressions",
+      "subtopics": [
+        "Column Aliases"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "เมื่อใดที่จำเป็นต้องครอบ Column Alias ด้วยเครื่องหมาย Double Quotes (\"...\") ในคำสั่ง SELECT?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เมื่อตั้งชื่อ Alias เป็นตัวพิมพ์ใหญ่ทั้งหมด"
+        },
+        {
+          "id": "B",
+          "text": "เมื่อ Alias มีช่องว่าง อักขระพิเศษ หรือต้องการรักษาตัวพิมพ์เล็ก-ใหญ่ตามที่เขียน"
+        },
+        {
+          "id": "C",
+          "text": "เมื่อใช้คำสั่ง AS นำหน้า Alias"
+        },
+        {
+          "id": "D",
+          "text": "เมื่อ Alias เป็นชื่อภาษาอังกฤษคำเดียว"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "โดยปกติ Oracle จะแปลง Alias เป็นตัวพิมพ์ใหญ่ทั้งหมด หากต้องการเว้นวรรค ใช้อักขระพิเศษ หรือรักษารูปแบบตัวพิมพ์เล็ก-ใหญ่ (Case-sensitive) ต้องครอบด้วย \"...\"",
+      "tags": [
+        "alias",
+        "double-quotes"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-007",
+      "domain": "D2: Basic SELECT & Expressions",
+      "subtopics": [
+        "Alternative Quote Operator",
+        "Literals"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดใช้ Alternative Quote Operator (q'[]') ได้ถูกต้องเพื่อแสดงข้อความ Oracle's SQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT q'[Oracle's SQL]' FROM DUAL;"
+        },
+        {
+          "id": "B",
+          "text": "SELECT q'(Oracle's SQL)' FROM DUAL;"
+        },
+        {
+          "id": "C",
+          "text": "SELECT 'Oracle's SQL' FROM DUAL;"
+        },
+        {
+          "id": "D",
+          "text": "ถูกทั้งข้อ A และ B"
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "Alternative Quote Operator รองรับตัวคั่นหลายรูปแบบ เช่น q'[...]', q'(...)', q'{...}', q'!...!' เพื่อเลี่ยงการซ้อน Single Quote ('') ภายในสตริง ดังนั้นทั้ง A และ B ถูกต้อง ส่วน C ผิด syntax",
+      "tags": [
+        "quote-operator",
+        "literals"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-008",
+      "domain": "D2: Basic SELECT & Expressions",
+      "subtopics": [
+        "Logical Execution Order"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "ลำดับการประมวลผลเชิงตรรกะ (Logical Execution Order) ของคำสั่ง SELECT ข้อใดถูกต้อง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY"
+        },
+        {
+          "id": "B",
+          "text": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
+        },
+        {
+          "id": "C",
+          "text": "FROM -> SELECT -> WHERE -> ORDER BY -> GROUP BY -> HAVING"
+        },
+        {
+          "id": "D",
+          "text": "WHERE -> FROM -> SELECT -> GROUP BY -> HAVING -> ORDER BY"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Oracle ประมวลผลเริ่มจาก FROM (ระบุตาราง) -> WHERE (กรองแถว) -> GROUP BY (จัดกลุ่ม) -> HAVING (กรองกลุ่ม) -> SELECT (เลือกคอลัมน์/สร้าง Alias) -> ORDER BY (เรียงลำดับ)",
+      "tags": [
+        "execution-order",
+        "select"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-009",
+      "domain": "D3: Filtering & Sorting Data",
+      "subtopics": [
+        "BETWEEN",
+        "Range"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "เงื่อนไข WHERE salary BETWEEN 5000 AND 10000 มีความหมายตรงกับข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "salary > 5000 AND salary < 10000"
+        },
+        {
+          "id": "B",
+          "text": "salary >= 5000 AND salary <= 10000"
+        },
+        {
+          "id": "C",
+          "text": "salary >= 5000 OR salary <= 10000"
+        },
+        {
+          "id": "D",
+          "text": "salary > 5000 OR salary < 10000"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "BETWEEN a AND b เป็นช่วงแบบ Inclusive คือรวมทั้งค่าขอบล่าง (5000) และขอบบน (10000) ด้วย",
+      "tags": [
+        "between",
+        "where"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-010",
+      "domain": "D3: Filtering & Sorting Data",
+      "subtopics": [
+        "LIKE",
+        "ESCAPE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการค้นหา JOB_ID ที่มีเครื่องหมาย Underscore (_) ตามด้วยตัวอักษร 'M' เช่น 'IT_MGR' ควรเขียน WHERE อย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE job_id LIKE '%_M%'"
+        },
+        {
+          "id": "B",
+          "text": "WHERE job_id LIKE '%\\_M%' ESCAPE '\\'"
+        },
+        {
+          "id": "C",
+          "text": "WHERE job_id = '%_M%'"
+        },
+        {
+          "id": "D",
+          "text": "WHERE job_id IN ('%_M%')"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ใน LIKE เครื่องหมาย _ แทนตัวอักษรใดๆ 1 ตัว หากต้องการค้นหาเครื่องหมาย _ จริงๆ ต้องใช้ ESCAPE clause เช่น ESCAPE '\\' เพื่อบอกให้ \\_ เป็นตัวอักษรขีดล่างปกติ",
+      "tags": [
+        "like",
+        "escape",
+        "wildcards"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-011",
+      "domain": "D3: Filtering & Sorting Data",
+      "subtopics": [
+        "Logical Precedence"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ในคำสั่ง WHERE department_id = 50 OR department_id = 80 AND salary > 10000 ข้อใดอธิบายการกรองข้อมูลได้ถูกต้อง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เลือกพนักงานแผนก 50 หรือ 80 ที่เงินเดือน > 10000 ทั้งคู่"
+        },
+        {
+          "id": "B",
+          "text": "เลือกพนักงานแผนก 50 ทุกคน (ไม่สนเงินเดือน) รวมกับพนักงานแผนก 80 ที่เงินเดือน > 10000"
+        },
+        {
+          "id": "C",
+          "text": "เลือกพนักงานแผนก 50 ที่เงินเดือน > 10000 รวมกับพนักงานแผนก 80 ทุกคน"
+        },
+        {
+          "id": "D",
+          "text": "เกิด Syntax Error เพราะไม่ใส่วงเล็บ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "AND มีลำดับความสำคัญสูงกว่า OR เสมอ จึงถูกจับกลุ่มเป็น department_id = 50 OR (department_id = 80 AND salary > 10000)",
+      "tags": [
+        "and-or-precedence",
+        "where"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-012",
+      "domain": "D3: Filtering & Sorting Data",
+      "subtopics": [
+        "ORDER BY",
+        "FETCH FIRST"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดถูกต้องเกี่ยวกับการเรียงลำดับและการจำกัดแถวใน Oracle SQL? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "ค่าเริ่มต้นของ ORDER BY ... ASC ใน Oracle จะวางค่า NULL ไว้ท้ายสุด (NULLS LAST)"
+        },
+        {
+          "id": "B",
+          "text": "FETCH FIRST 5 ROWS WITH TIES สามารถใช้ได้โดยไม่ต้องมี ORDER BY"
+        },
+        {
+          "id": "C",
+          "text": "สามารถใช้ Column Alias ที่ประกาศใน SELECT มาอ้างอิงใน ORDER BY ได้"
+        },
+        {
+          "id": "D",
+          "text": "OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY จะดึงแถวที่ 1 ถึง 5"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "ใน Oracle ค่า NULL ถือว่ามีค่ามากที่สุดในการเรียง ASC จึงอยู่ท้ายสุด (NULLS LAST) และ ORDER BY สามารถอ้าง Column Alias ได้เพราะรันหลัง SELECT\n- B ผิด เพราะ WITH TIES ต้องใช้คู่กับ ORDER BY\n- D ผิด เพราะ OFFSET 5 จะข้าม 5 แถวแรกแล้วดึงแถวที่ 6–10",
+      "tags": [
+        "order-by",
+        "fetch-first",
+        "nulls"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-013",
+      "domain": "D4: Single-Row Functions & Conversion",
+      "subtopics": [
+        "Character Functions",
+        "SUBSTR",
+        "INSTR"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ผลลัพธ์ของ SELECT SUBSTR('Oracle-SQL-2026', 8, 3) FROM DUAL; คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ora"
+        },
+        {
+          "id": "B",
+          "text": "SQL"
+        },
+        {
+          "id": "C",
+          "text": "-SQ"
+        },
+        {
+          "id": "D",
+          "text": "202"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SUBSTR(str, start_pos, length) ใน Oracle เริ่มนับตำแหน่งแรกที่ 1 ดังนั้นตำแหน่งที่ 8 คือ 'S' และดึงมา 3 ตัวอักษรจะได้ 'SQL'",
+      "tags": [
+        "substr",
+        "character-functions"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-014",
+      "domain": "D4: Single-Row Functions & Conversion",
+      "subtopics": [
+        "Number Functions",
+        "ROUND",
+        "TRUNC"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ผลลัพธ์ของ SELECT ROUND(45.926, -1), TRUNC(45.926, 1) FROM DUAL; คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "46 และ 45.9"
+        },
+        {
+          "id": "B",
+          "text": "50 และ 45.9"
+        },
+        {
+          "id": "C",
+          "text": "45.9 และ 46"
+        },
+        {
+          "id": "D",
+          "text": "50 และ 46.0"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ROUND(45.926, -1) ปัดเศษที่หลักสิบ (ด้านซ้ายของจุดทศนิยม 1 หลัก) ได้ 50 ส่วน TRUNC(45.926, 1) ตัดทศนิยมให้เหลือ 1 ตำแหน่งโดยไม่ปัดขึ้น ได้ 45.9",
+      "tags": [
+        "round",
+        "trunc"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-015",
+      "domain": "D4: Single-Row Functions & Conversion",
+      "subtopics": [
+        "NULL Functions",
+        "NVL2",
+        "COALESCE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ฟังก์ชัน NVL2(expr1, expr2, expr3) จะคืนค่าใดเมื่อ expr1 ไม่เป็น NULL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "คืนค่า expr1"
+        },
+        {
+          "id": "B",
+          "text": "คืนค่า expr2"
+        },
+        {
+          "id": "C",
+          "text": "คืนค่า expr3"
+        },
+        {
+          "id": "D",
+          "text": "คืนค่า NULL"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "NVL2(expr1, expr2, expr3): ถ้า expr1 NOT NULL จะคืนค่า expr2 แต่ถ้า expr1 IS NULL จะคืนค่า expr3",
+      "tags": [
+        "nvl2",
+        "null-functions"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-016",
+      "domain": "D4: Single-Row Functions & Conversion",
+      "subtopics": [
+        "Conversion",
+        "TO_CHAR"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน TO_CHAR(salary, 'FM$999,999.00') ตัวอักษร FM ทำหน้าที่อะไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "บังคับให้แสดงสกุลเงินดอลลาร์เสมอ"
+        },
+        {
+          "id": "B",
+          "text": "ตัดช่องว่างนำหน้า (Leading spaces) และเลขศูนย์นำหน้าส่วนเกินออก"
+        },
+        {
+          "id": "C",
+          "text": "ปัดเศษทศนิยมขึ้นเสมอ"
+        },
+        {
+          "id": "D",
+          "text": "แปลงข้อความเป็นตัวพิมพ์ใหญ่"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "FM (Fill Mode) ใช้ลบช่องว่างนำหน้า (Padding spaces) หรือเลข 0 นำหน้าที่เกิดจาก Format Model ของ TO_CHAR",
+      "tags": [
+        "to-char",
+        "fm-modifier"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-017",
+      "domain": "D5: Joins, Aggregation & DML",
+      "subtopics": [
+        "Outer Join"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการแสดงรายชื่อพนักงานทุกคน พร้อมชื่อแผนก (DEPARTMENT_NAME) โดยต้องแสดงพนักงานที่ยังไม่มีแผนก (DEPARTMENT_ID เป็น NULL) ด้วย ควรใช้ Join แบบใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "EMPLOYEES e INNER JOIN DEPARTMENTS d ON e.department_id = d.department_id"
+        },
+        {
+          "id": "B",
+          "text": "EMPLOYEES e LEFT OUTER JOIN DEPARTMENTS d ON e.department_id = d.department_id"
+        },
+        {
+          "id": "C",
+          "text": "EMPLOYEES e RIGHT OUTER JOIN DEPARTMENTS d ON e.department_id = d.department_id"
+        },
+        {
+          "id": "D",
+          "text": "EMPLOYEES e CROSS JOIN DEPARTMENTS d"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "LEFT OUTER JOIN จะเก็บแถวทั้งหมดจากตารางด้านซ้าย (EMPLOYEES) ไว้ แม้ว่าไม่มีแถวที่ตรงกันในตารางด้านขวา (DEPARTMENTS) ก็ตาม",
+      "tags": [
+        "left-outer-join",
+        "joins"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-018",
+      "domain": "D5: Joins, Aggregation & DML",
+      "subtopics": [
+        "Aggregate Functions",
+        "COUNT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ตาราง EMPLOYEES มีทั้งหมด 107 แถว แต่มีเพียง 35 แถวที่คอลัมน์ COMMISSION_PCT ไม่เป็น NULL ผลลัพธ์ของ COUNT(*), COUNT(commission_pct) คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "107 และ 107"
+        },
+        {
+          "id": "B",
+          "text": "35 และ 35"
+        },
+        {
+          "id": "C",
+          "text": "107 และ 35"
+        },
+        {
+          "id": "D",
+          "text": "107 และ 72"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "COUNT(*) นับทุกแถวในตารางรวมแถวที่มีค่า NULL ด้วย (107) ส่วน COUNT(column) จะนับเฉพาะแถวที่คอลัมน์นั้นไม่เป็น NULL เท่านั้น (35)",
+      "tags": [
+        "count",
+        "aggregate",
+        "null"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-019",
+      "domain": "D5: Joins, Aggregation & DML",
+      "subtopics": [
+        "WHERE vs HAVING"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ข้อใดคือความแตกต่างที่ถูกต้องระหว่าง WHERE และ HAVING?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE กรองกลุ่มข้อมูลหลัง GROUP BY ส่วน HAVING กรองแถวก่อน GROUP BY"
+        },
+        {
+          "id": "B",
+          "text": "WHERE กรองแถวก่อนจัดกลุ่มและใช้ Aggregate function ไม่ได้ ส่วน HAVING กรองกลุ่มหลัง GROUP BY และใช้ Aggregate function ได้"
+        },
+        {
+          "id": "C",
+          "text": "WHERE และ HAVING ใช้แทนกันได้ทุกกรณี"
+        },
+        {
+          "id": "D",
+          "text": "HAVING ใช้ได้เฉพาะกับคำสั่ง DELETE เท่านั้น"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "WHERE ทำงานระดับแถวก่อนการจัดกลุ่ม (ห้ามใช้ SUM/AVG/COUNT โดยตรง) ส่วน HAVING ทำงานระดับกลุ่มหลัง GROUP BY เพื่อกรองผลลัพธ์ของ Aggregate functions",
+      "tags": [
+        "where",
+        "having",
+        "group-by"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    },
+    {
+      "id": "SQL-S1-020",
+      "domain": "D5: Joins, Aggregation & DML",
+      "subtopics": [
+        "DML",
+        "UPDATE"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "หากรันคำสั่ง UPDATE employees SET salary = 9000; โดยลืมใส่ WHERE clause จะเกิดอะไรขึ้น?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Oracle จะปฏิเสธคำสั่งด้วย Error"
+        },
+        {
+          "id": "B",
+          "text": "อัปเดตเฉพาะแถวแรกของตาราง"
+        },
+        {
+          "id": "C",
+          "text": "อัปเดตคอลัมน์ salary ของพนักงานทุกคนในตารางเป็น 9000"
+        },
+        {
+          "id": "D",
+          "text": "ลบข้อมูลพนักงานที่เหลือทิ้ง"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "คำสั่ง UPDATE หรือ DELETE ที่ไม่มี WHERE clause จะมีผลกับทุกแถวในตารางทันที (แต่ยังสามารถ ROLLBACK ได้หากยังไม่ COMMIT)",
+      "tags": [
+        "update",
+        "dml",
+        "where"
+      ],
+      "references": [
+        {
+          "title": "Oracle SQL Language Reference",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/"
+        }
+      ]
+    }
+  ]
+}

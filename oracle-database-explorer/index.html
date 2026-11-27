@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Database Explorer — DB-EXPLORER | เตรียมสอบภาษาไทย</title>
+<meta name="description" content="คู่มือเตรียมสอบ Oracle Database Explorer (DB-EXPLORER) ภาษาไทย: Converged Database &amp; Multitenant (CDB/PDB), Deployment Options, SGA/PGA &amp; Background Processes, Physical/Logical Storage, Oracle Net &amp; Tools, DBCA และ Instance Startup/Shutdown">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol>
+      <li><a href="index.html" aria-current="page">ภาพรวมหลักสูตร</a></li>
+    </ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment <small>(20%)</small></a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture <small>(25%)</small></a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Accessing Database <small>(20%)</small></a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Creating DB with DBCA <small>(15%)</small></a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown <small>(20%)</small></a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ 20 ข้อ / 30 นาที</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards (Leitner)</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet (พิมพ์ได้)</a></li>
+      <li><a href="glossary.html">Glossary A–Z</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">Hub</a> › Oracle Database Explorer (DB-EXPLORER)</nav>
+
+    <div class="banner-warn" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;margin-top:.1rem"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>Oracle University Explorer Badge Verification</strong> — แบบประเมิน <strong>Oracle Database Explorer</strong> (ประมาณ <strong>20 ข้อ · 30 นาที · เกณฑ์ผ่าน 80%</strong>) เป็นหลักสูตรปูพื้นฐาน Database Administration บน Oracle University ฟรีพร้อมรับ Explorer Badge เนื้อหาบนหน้านี้เรียบเรียงใหม่จากเอกสารสาธารณะทางการบน <code>docs.oracle.com</code> กรุณาตรวจสอบรายละเอียดล่าสุดบน Oracle University ก่อนทำแบบทดสอบจริง ดูรายละเอียดใน <a href="SOURCES.md">SOURCES.md</a> และ <a href="NOTES.md">NOTES.md</a></span>
+    </div>
+
+    <h1>Oracle Database Explorer <br>(DB-EXPLORER · Database Administration Foundations)</h1>
+    <p>คู่มือเตรียมสอบและปูพื้นฐานการบริหารจัดการฐานข้อมูล Oracle ภาษาไทย — ครอบคลุมตั้งแต่แนวคิด <strong>Converged Database</strong> และสถาปัตยกรรม <strong>Multitenant (CDB/PDB)</strong> ทางเลือกการติดตั้งบนคลาวด์และ On-Premises โครงสร้างหน่วยความจำ <strong>SGA / PGA</strong> และ <strong>Background Processes</strong> ระบบจัดเก็บข้อมูล Physical &amp; Logical การเชื่อมต่อผ่าน <strong>Oracle Net Services</strong> การสร้างฐานข้อมูลด้วย <strong>DBCA</strong> ไปจนถึงลำดับ <strong>Startup / Shutdown</strong> และ <strong>Instance Recovery</strong></p>
+
+    <div class="stat-row" aria-label="ข้อมูลแบบประเมิน">
+      <div class="stat"><b>~20</b><span>ข้อ (Explorer Assessment)</span></div>
+      <div class="stat"><b>30<span style="font-size:.6em"> นาที</span></b><span>เวลาทำแบบทดสอบ</span></div>
+      <div class="stat"><b>80%</b><span>เกณฑ์ผ่านรับ Badge</span></div>
+      <div class="stat"><b>5</b><span>โดเมนหลัก (13 Objectives)</span></div>
+    </div>
+
+    <section id="readiness-dashboard" class="readiness-grid" aria-label="สรุปความพร้อมสอบ"></section>
+
+    <h2 id="domains">โครงสร้างหลักสูตรและน้ำหนักตามโดเมน</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>โดเมน</th><th>หัวข้อหลัก (Objectives)</th><th>น้ำหนักโดยประมาณ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-d1">D1</span> <a href="d1-db-overview-deployment.html">Oracle Database Overview</a></td>
+            <td><a href="d1-db-overview-deployment.html#obj-1-1">1.1 Converged DB, Multi-Model &amp; Multitenant (CDB/PDB)</a> · <a href="d1-db-overview-deployment.html#obj-1-2">1.2 Deployment Options (On-Prem, OCI, Autonomous, Exadata, Multicloud)</a></td>
+            <td>20% (~4 ข้อ)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-d2">D2</span> <a href="d2-database-architecture.html">Database Architecture</a></td>
+            <td><a href="d2-database-architecture.html#obj-2-1">2.1 Instance Memory (SGA &amp; PGA)</a> · <a href="d2-database-architecture.html#obj-2-2">2.2 Background Processes (PMON, SMON, DBWn, LGWR, CKPT, ARCn, MMON, LREG)</a> · <a href="d2-database-architecture.html#obj-2-3">2.3 Physical &amp; Logical Storage Hierarchy</a></td>
+            <td>25% (~5 ข้อ)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-d3">D3</span> <a href="d3-accessing-database.html">Accessing an Oracle Database</a></td>
+            <td><a href="d3-accessing-database.html#obj-3-1">3.1 Oracle Net Services, Listener &amp; Easy Connect</a> · <a href="d3-accessing-database.html#obj-3-2">3.2 Connection &amp; Management Tools (SQL*Plus, SQLcl, SQL Developer, EM)</a> · <a href="d3-accessing-database.html#obj-3-3">3.3 Users, Schemas, Privileges, Roles &amp; SYSDBA/Password File</a></td>
+            <td>20% (~4 ข้อ)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-d4">D4</span> <a href="d4-creating-db-dbca.html">Creating DB Using DBCA</a></td>
+            <td><a href="d4-creating-db-dbca.html#obj-4-1">4.1 DBCA Modes (GUI/Silent) &amp; Templates</a> · <a href="d4-creating-db-dbca.html#obj-4-2">4.2 DBCA Configuration Checklist (SID, CDB, AL32UTF8, ASMM/AMM, ASM/OMF)</a></td>
+            <td>15% (~3 ข้อ)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-d5">D5</span> <a href="d5-startup-shutdown.html">Startup &amp; Shutdown</a></td>
+            <td><a href="d5-startup-shutdown.html#obj-5-1">5.1 Startup Stages (SHUTDOWN → NOMOUNT → MOUNT → OPEN)</a> · <a href="d5-startup-shutdown.html#obj-5-2">5.2 Shutdown Modes (NORMAL, TRANSACTIONAL, IMMEDIATE, ABORT)</a> · <a href="d5-startup-shutdown.html#obj-5-3">5.3 Alert Log, ADR &amp; Instance Recovery</a></td>
+            <td>20% (~4 ข้อ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="progress">ความคืบหน้าของคุณ <span style="font-size:.55em;color:var(--muted);font-weight:400">(เก็บในเครื่องนี้เท่านั้น)</span></h2>
+    <p style="margin:.2rem 0 .6rem;font-size:.9rem;color:var(--muted)">ติ๊กเมื่ออ่านและเข้าใจแต่ละ objective อย่างถ่องแท้ — ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์ (localStorage)</p>
+
+    <div class="table-wrap" aria-label="ความคืบหน้าตามโดเมน">
+      <table>
+        <thead><tr><th>โดเมน</th><th>แถบความคืบหน้า</th><th>ติ๊ก objectives (13 หัวข้อ)</th></tr></thead>
+        <tbody>
+          <tr data-progress-block>
+            <td><span class="badge badge-d1">D1</span></td>
+            <td><div class="domain-strip strip-d1" aria-hidden="true"><span data-progress-for="1" data-total="2"></span></div><small data-progress-label>0/2 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.1"> 1.1 Converged Database, Multi-Model &amp; Multitenant (CDB/PDB)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="1.2"> 1.2 Deployment Options (On-Premises, OCI, Exadata, Autonomous, Multicloud)</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d2">D2</span></td>
+            <td><div class="domain-strip strip-d2" aria-hidden="true"><span data-progress-for="2" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.1"> 2.1 Instance Memory Structures (SGA &amp; PGA)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.2"> 2.2 Background Processes (PMON, SMON, DBWn, LGWR, CKPT, ARCn, MMON, LREG)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="2.3"> 2.3 Physical &amp; Logical Storage Hierarchy (Datafiles, Control, Redo, Tablespaces)</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d3">D3</span></td>
+            <td><div class="domain-strip strip-d3" aria-hidden="true"><span data-progress-for="3" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.1"> 3.1 Oracle Net Services (Listener, tnsnames.ora, Easy Connect, Dedicated vs Shared)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.2"> 3.2 Connection &amp; Management Tools (SQL*Plus, SQLcl, SQL Developer, EM)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="3.3"> 3.3 Users, Schemas, Privileges, Roles, SYSDBA/SYSOPER &amp; Password File</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d4">D4</span></td>
+            <td><div class="domain-strip strip-d4" aria-hidden="true"><span data-progress-for="4" data-total="2"></span></div><small data-progress-label>0/2 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.1"> 4.1 DBCA Modes (GUI vs Silent Response File) &amp; Database Templates</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="4.2"> 4.2 DBCA Configuration Checklist (Global DB Name, CDB, AL32UTF8, ASMM/AMM, ASM/OMF)</label>
+            </td>
+          </tr>
+          <tr data-progress-block>
+            <td><span class="badge badge-d5">D5</span></td>
+            <td><div class="domain-strip strip-d5" aria-hidden="true"><span data-progress-for="5" data-total="3"></span></div><small data-progress-label>0/3 objectives</small></td>
+            <td>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.1"> 5.1 Instance Startup Stages (SHUTDOWN → NOMOUNT → MOUNT → OPEN)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.2"> 5.2 Shutdown Modes (NORMAL, TRANSACTIONAL, IMMEDIATE, ABORT)</label>
+              <label class="objective-check"><input type="checkbox" data-objective-id="5.3"> 5.3 Alert Log, ADR &amp; Instance Recovery by SMON</label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="no-print" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1.5rem">
+      <button class="btn btn-sm" id="export-progress" type="button">ส่งออกความคืบหน้า (JSON)</button>
+      <button class="btn btn-sm" id="import-progress-trigger" type="button">นำเข้าความคืบหน้า</button>
+      <input type="file" id="import-progress-file" accept="application/json,.json" hidden>
+      <button class="btn btn-sm" id="reset-progress" type="button">รีเซ็ตความคืบหน้า</button>
+      <span style="align-self:center;font-size:.85rem;color:var(--muted)">จบแล้ว <b data-progress-total>0</b>/13 objectives</span>
+    </div>
+
+    <h2 id="study-plan">แผนเตรียมสอบ Oracle Database Explorer (7 วัน)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ช่วงเวลา</th><th>โฟกัสหลัก</th><th>เป้าหมายเชิงปฏิบัติ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>วันที่ 1–2</b><br><small>D1 + D2 (Overview &amp; Architecture)</small></td>
+            <td>Multitenant, SGA/PGA, Processes &amp; Storage</td>
+            <td>อ่าน <a href="d1-db-overview-deployment.html">D1</a> เข้าใจ Converged DB, CDB/PDB และ Deployment Options · อ่าน <a href="d2-database-architecture.html">D2</a> แยก SGA vs PGA, หน้าที่ Background Processes ทั้ง 8 ตัว และ Physical vs Logical Storage · ทำ Quiz D1 &amp; D2 ≥ 85%</td>
+          </tr>
+          <tr>
+            <td><b>วันที่ 3–4</b><br><small>D3 + D4 (Access &amp; DBCA)</small></td>
+            <td>Oracle Net, Tools, Privileges &amp; DBCA</td>
+            <td>อ่าน <a href="d3-accessing-database.html">D3</a> (Listener, <code>tnsnames.ora</code>, Easy Connect, Dedicated vs Shared, SQL*Plus/SQLcl, SYSDBA) และ <a href="d4-creating-db-dbca.html">D4</a> (DBCA GUI vs Silent, Templates, AL32UTF8, ASMM vs AMM, ASM/OMF) · ทบทวน Flashcards 30 ใบ/วัน</td>
+          </tr>
+          <tr>
+            <td><b>วันที่ 5–7</b><br><small>D5 + Exam Simulation (เกณฑ์ 80%)</small></td>
+            <td>Startup/Shutdown, ADR &amp; Full Mock</td>
+            <td>อ่าน <a href="d5-startup-shutdown.html">D5</a> จำให้แม่นว่าแต่ละ Stage อ่านไฟล์อะไร และ Shutdown 4 โหมดต่างกันอย่างไร · ทบทวน <a href="cheatsheet.html">Cheatsheet</a> · ทำ <a href="exam.html">จำลองสอบ 20 ข้อ</a> และ <a href="mock_exam/index.html">Mock Exam Sets 001 &amp; 002</a> ให้ได้ ≥ 85–90% ก่อนสอบจริง</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="shortcuts">ทางลัดทุกส่วนของหลักสูตร</h2>
+    <div class="card-grid">
+      <a class="card" href="d1-db-overview-deployment.html"><span class="badge badge-d1">D1 · 20%</span><h3>DB Overview &amp; Deployment</h3><p>Converged Database · Multi-Model · CDB/PDB · On-Prem vs OCI vs Autonomous vs Multicloud</p></a>
+      <a class="card" href="d2-database-architecture.html"><span class="badge badge-d2">D2 · 25%</span><h3>Database Architecture</h3><p>SGA / PGA · PMON/SMON/DBWn/LGWR/CKPT · Datafiles/Control/Redo · Logical Hierarchy</p></a>
+      <a class="card" href="d3-accessing-database.html"><span class="badge badge-d3">D3 · 20%</span><h3>Accessing Database</h3><p>Oracle Net Listener · Easy Connect · SQL*Plus/SQLcl/SQL Dev/EM · Users, Roles &amp; SYSDBA</p></a>
+      <a class="card" href="d4-creating-db-dbca.html"><span class="badge badge-d4">D4 · 15%</span><h3>Creating DB with DBCA</h3><p>GUI vs Silent Response File · Templates · SID/Global Name · AL32UTF8 · ASMM/AMM · ASM/OMF</p></a>
+      <a class="card" href="d5-startup-shutdown.html"><span class="badge badge-d5">D5 · 20%</span><h3>Startup &amp; Shutdown</h3><p>NOMOUNT/MOUNT/OPEN · NORMAL/TRANSACTIONAL/IMMEDIATE/ABORT · ADR &amp; SMON Recovery</p></a>
+      <a class="card" href="quiz.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ฝึก 120 ข้อ</span><h3>Quiz Mode</h3><p>กรองตามโดเมน D1–D5 / objective / ระดับความยาก · เฉลยละเอียดไทย-อังกฤษ · ทบทวนข้อที่ผิด</p></a>
+      <a class="card" href="exam.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำลอง 20 ข้อ</span><h3>Exam Simulation</h3><p>Official 20 ข้อ 30 นาที (เกณฑ์ 80%) + Extended 40 ข้อ 60 นาที · บันทึกอัตโนมัติ · Filter ข้อปักธง</p></a>
+      <a class="card" href="mock_exam/index.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">Mock JSON</span><h3>Mock Exam Simulator</h3><p>ชุดข้อสอบจำลอง Set 001 (20 ข้อ) &amp; Set 002 (40 ข้อ) โหลดคลิกเดียวหรือนำเข้า JSON เองได้</p></a>
+      <a class="card" href="flashcards.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">จำ 150 ใบ</span><h3>Flashcards (Leitner)</h3><p>พลิกการ์ดทบทวนคีย์เวิร์ด Oracle DBA ครบ 5 โดเมน + ระบบ Leitner 5 กล่อง</p></a>
+      <a class="card" href="cheatsheet.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ก่อนสอบ</span><h3>Cheatsheet</h3><p>สรุป 2 คอลัมน์พิมพ์ A4: SGA/PGA, Background Processes, Storage, Startup &amp; Shutdown Matrix</p></a>
+      <a class="card" href="glossary.html"><span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)">ศัพท์ A–Z</span><h3>Glossary A–Z</h3><p>คลังคำศัพท์ Oracle Database &amp; DBA กว่า 100 คำ พร้อมคำอธิบายภาษาไทยและค้นหาทันที</p></a>
+    </div>
+  </article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation ชื่อบริการและเครื่องหมายการค้าทั้งหมดเป็นของเจ้าของแต่ละราย · เนื้อหาเรียบเรียงใหม่จากเอกสารสาธารณะบน docs.oracle.com (ดู <a href="SOURCES.md">SOURCES.md</a>)</p>
+  <p>กด <kbd class="kbd">/</kbd> หรือ <kbd class="kbd">Ctrl+K</kbd> เพื่อค้นหา · กด <kbd class="kbd">?</kbd> ดูคีย์ลัดทั้งหมด · ข้อมูลความคืบหน้าเก็บในเบราว์เซอร์ของคุณเท่านั้น (localStorage)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

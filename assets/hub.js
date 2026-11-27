@@ -23,7 +23,15 @@
     'oci-arch-progress-v1',
     'oci-arch-leitner-v1',
     'oci-arch-wrong-ids',
-    'oci-arch-exam-session-v1'
+    'oci-arch-exam-session-v1',
+    'oci-sql-progress-v1',
+    'oci-sql-leitner-v1',
+    'oci-sql-wrong-ids',
+    'oci-sql-exam-session-v1',
+    'oci-db-progress-v1',
+    'oci-db-leitner-v1',
+    'oci-db-wrong-ids',
+    'oci-db-exam-session-v1'
   ];
 
   var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
@@ -205,6 +213,22 @@
     if (pctEl) pctEl.textContent = pct + '%';
   }
 
+  function renderCourseCard(prefix, progressKey, leitnerKey, totalObj, passPct) {
+    var stats = readCourseStats(progressKey, leitnerKey, totalObj, passPct);
+    var objText = document.getElementById(prefix + '-obj-text');
+    if (objText) objText.textContent = stats.objDone + '/' + stats.totalObjectives;
+    updateProgressRing(prefix + '-obj-bar', prefix + '-obj-pct', stats.objPct);
+    var quizAcc = document.getElementById(prefix + '-quiz-acc');
+    if (quizAcc) quizAcc.textContent = stats.quizAcc;
+    var fcMastered = document.getElementById(prefix + '-fc-mastered');
+    if (fcMastered) fcMastered.textContent = stats.fcMastered + ' ใบ';
+    var examEl = document.getElementById(prefix + '-exam-latest');
+    if (examEl) {
+      examEl.textContent = stats.examText;
+      examEl.className = stats.examPass === true ? 'pass' : (stats.examPass === false ? 'fail' : '');
+    }
+  }
+
   function renderHub() {
     var streak = parseJSON(storeGet(STREAK_KEY), { lastDate: '', count: 0 }) || { lastDate: '', count: 0 };
     var streakEl = document.getElementById('hub-streak');
@@ -215,32 +239,11 @@
       if (streak.lastDate) streakEl.title = 'อัปเดตล่าสุด: ' + streak.lastDate;
     }
 
-    var fnd = readCourseStats('oci-study-progress-v1', 'oci-study-leitner-v1', 10, 65);
-    document.getElementById('fnd-obj-text').textContent = fnd.objDone + '/' + fnd.totalObjectives;
-    updateProgressRing('fnd-obj-bar', 'fnd-obj-pct', fnd.objPct);
-    document.getElementById('fnd-quiz-acc').textContent = fnd.quizAcc;
-    document.getElementById('fnd-fc-mastered').textContent = fnd.fcMastered + ' ใบ';
-    var fndExam = document.getElementById('fnd-exam-latest');
-    fndExam.textContent = fnd.examText;
-    fndExam.className = fnd.examPass === true ? 'pass' : (fnd.examPass === false ? 'fail' : '');
-
-    var mc = readCourseStats('oci-mc-progress-v1', 'oci-mc-leitner-v1', 15, 65);
-    document.getElementById('mc-obj-text').textContent = mc.objDone + '/' + mc.totalObjectives;
-    updateProgressRing('mc-obj-bar', 'mc-obj-pct', mc.objPct);
-    document.getElementById('mc-quiz-acc').textContent = mc.quizAcc;
-    document.getElementById('mc-fc-mastered').textContent = mc.fcMastered + ' ใบ';
-    var mcExam = document.getElementById('mc-exam-latest');
-    mcExam.textContent = mc.examText;
-    mcExam.className = mc.examPass === true ? 'pass' : (mc.examPass === false ? 'fail' : '');
-
-    var arch = readCourseStats('oci-arch-progress-v1', 'oci-arch-leitner-v1', 16, 68);
-    document.getElementById('arch-obj-text').textContent = arch.objDone + '/' + arch.totalObjectives;
-    updateProgressRing('arch-obj-bar', 'arch-obj-pct', arch.objPct);
-    document.getElementById('arch-quiz-acc').textContent = arch.quizAcc;
-    document.getElementById('arch-fc-mastered').textContent = arch.fcMastered + ' ใบ';
-    var archExam = document.getElementById('arch-exam-latest');
-    archExam.textContent = arch.examText;
-    archExam.className = arch.examPass === true ? 'pass' : (arch.examPass === false ? 'fail' : '');
+    renderCourseCard('fnd', 'oci-study-progress-v1', 'oci-study-leitner-v1', 10, 65);
+    renderCourseCard('mc', 'oci-mc-progress-v1', 'oci-mc-leitner-v1', 15, 65);
+    renderCourseCard('arch', 'oci-arch-progress-v1', 'oci-arch-leitner-v1', 16, 68);
+    renderCourseCard('sql', 'oci-sql-progress-v1', 'oci-sql-leitner-v1', 13, 80);
+    renderCourseCard('db', 'oci-db-progress-v1', 'oci-db-leitner-v1', 13, 80);
 
     var note = document.getElementById('hub-storage-note');
     if (note) {
@@ -259,7 +262,7 @@
     });
     return JSON.stringify({
       app: 'oci-study-hub',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       keys: data
     }, null, 2);
@@ -317,6 +320,26 @@
         }
       };
       reader.readAsText(file);
+    });
+  }
+
+  /* ---------- hub category filter ---------- */
+  var filterBar = document.querySelector('[data-hub-filter]');
+  if (filterBar) {
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      var target = btn.getAttribute('data-filter') || 'all';
+      filterBar.querySelectorAll('[data-filter]').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-hub-section]').forEach(function (sec) {
+        var group = sec.getAttribute('data-hub-section');
+        if (target === 'all' || group === target) sec.removeAttribute('hidden');
+        else sec.setAttribute('hidden', '');
+      });
     });
   }
 

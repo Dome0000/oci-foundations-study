@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5 · Starting Up &amp; Shutting Down a Database Instance | Oracle Database Explorer</title>
+<meta name="description" content="Oracle Database Explorer Domain 5: Instance Startup Stages (SHUTDOWN, NOMOUNT, MOUNT, OPEN), ALTER DATABASE transitions, Shutdown Modes (NORMAL, TRANSACTIONAL, IMMEDIATE, ABORT), Alert Log, ADR และ Instance Recovery โดย SMON">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment</a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture</a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Accessing Database</a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Creating DB with DBCA</a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 Startup Stages</a></li>
+      <li><a href="#diagram-state">แผนภาพ: Startup &amp; Shutdown</a></li>
+      <li><a href="#obj-5-2">5.2 Shutdown Modes</a></li>
+      <li><a href="#obj-5-3">5.3 Alert Log, ADR &amp; Recovery</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">DBA Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> Starting Up &amp; Shutting Down</nav>
+<article class="article">
+
+  <h1>Domain 5: Starting Up &amp; Shutting Down a Database Instance <span class="badge badge-d5">D5 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 5.1 – 5.3 (น้ำหนัก 20% ของข้อสอบ) · เจาะลึกลำดับขั้นการเปิดฐานข้อมูล (NOMOUNT → MOUNT → OPEN), การเปรียบเทียบโหมดปิดฐานข้อมูลทั้ง 4 แบบ, Alert Log / ADR และกลไก Instance Recovery</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญ)</h2>
+  <p>DBA ไม่ได้แค่เปิด-ปิดฐานข้อมูลด้วย <code>STARTUP</code> และ <code>SHUTDOWN IMMEDIATE</code> เท่านั้น แต่ต้องรู้ว่าแต่ละ Stage อ่านไฟล์อะไรบ้าง เพื่อใช้ในงานบำรุงรักษา เช่น การเปลี่ยนโหมด <code>ARCHIVELOG</code> (ต้องทำที่ <code>MOUNT</code>), การกู้คืน Control File (ต้องทำที่ <code>NOMOUNT</code>) หรือการตัดสินใจเลือกโหมด <code>SHUTDOWN</code> ที่ไม่ทำให้ข้อมูลเสียหายแต่ก็ไม่รอนานเกินไป</p>
+
+  <h2 id="obj-5-1">5.1 Instance Startup Stages &amp; Transitions</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน objective 5.1 (Startup Stages: SHUTDOWN → NOMOUNT → MOUNT → OPEN &amp; ALTER DATABASE) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stage</th><th>คำสั่ง</th><th>ไฟล์ที่ถูกอ่าน/เปิด</th><th>สิ่งที่เกิดขึ้นและงาน DBA ที่ทำได้ในขั้นนี้</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. <code>SHUTDOWN</code></strong></td><td><code>SHUTDOWN ...</code></td><td>ไม่มี</td><td>Instance ปิดสนิท ไม่มี SGA และ Background Processes</td></tr>
+      <tr><td><strong>2. <code>NOMOUNT</code></strong></td><td><code>STARTUP NOMOUNT</code></td><td><strong><code>SPFILE</code> / <code>PFILE</code></strong><br><small>(ลำดับค้นหา: <code>spfile&lt;SID&gt;.ora</code> → <code>spfile.ora</code> → <code>init&lt;SID&gt;.ora</code>)</small></td><td>สร้าง <strong>SGA</strong> และเปิด <strong>Background Processes</strong> (Instance เริ่มทำงานแล้ว แต่ยังไม่เชื่อมกับ Database) · ใช้สำหรับ <code>CREATE DATABASE</code> หรือ Recreate Control File</td></tr>
+      <tr><td><strong>3. <code>MOUNT</code></strong></td><td><code>STARTUP MOUNT</code><br><small>หรือ <code>ALTER DATABASE MOUNT;</code></small></td><td><strong>Control Files</strong></td><td>อ่าน Control File เพื่อตรวจชื่อและตำแหน่ง Datafiles/Redo Logs (ยังไม่เปิด Datafiles) · ใช้สำหรับเปิด/ปิด <code>ARCHIVELOG</code>, Rename Datafiles, หรือทำ Full Recovery</td></tr>
+      <tr><td><strong>4. <code>OPEN</code></strong></td><td><code>STARTUP</code><br><small>หรือ <code>ALTER DATABASE OPEN;</code></small></td><td><strong>Datafiles &amp; Online Redo Log Files</strong></td><td>ตรวจสอบความสอดคล้องของ Checkpoint (SCN); หากจำเป็น <code>SMON</code> ทำ Instance Recovery · จากนั้นผู้ใช้ทั่วไปจึงล็อกอินเข้าใช้งานได้ (ใน CDB สามารถสั่ง <code>ALTER PLUGGABLE DATABASE ALL OPEN;</code>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code># คำสั่งเปิดฐานข้อมูลทีละขั้นและเปิด PDB ทั้งหมด
+SQL&gt; STARTUP NOMOUNT;
+SQL&gt; ALTER DATABASE MOUNT;
+SQL&gt; ALTER DATABASE OPEN;
+SQL&gt; ALTER PLUGGABLE DATABASE ALL OPEN;</code></pre>
+
+  <h2 id="diagram-state">แผนภาพ: Startup &amp; Shutdown State Machine</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพ State Machine แสดงลำดับขั้นตอน Startup (SHUTDOWN, NOMOUNT, MOUNT, OPEN) และไฟล์ที่ถูกอ่านในแต่ละขั้น">
+    <svg viewBox="0 0 720 245" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="20" y="30" width="135" height="92" rx="10" fill="#71717A" fill-opacity="0.14" stroke="#71717A" stroke-width="1.6"/>
+      <text x="87" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">SHUTDOWN</text>
+      <text x="87" y="75" text-anchor="middle" font-size="8.5" fill="currentColor">Instance Stopped</text>
+      <text x="87" y="92" text-anchor="middle" font-size="8" fill="currentColor">No SGA / Processes</text>
+
+      <line x1="155" y1="76" x2="195" y2="76" stroke="#A16207" stroke-width="2.2"/>
+      <text x="175" y="64" text-anchor="middle" font-size="8" font-weight="bold" fill="#A16207">1</text>
+
+      <rect x="195" y="30" width="150" height="92" rx="10" fill="#A16207" fill-opacity="0.14" stroke="#A16207" stroke-width="1.6"/>
+      <text x="270" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">NOMOUNT</text>
+      <text x="270" y="75" text-anchor="middle" font-size="8.5" fill="currentColor">Reads: SPFILE / PFILE</text>
+      <text x="270" y="92" text-anchor="middle" font-size="8" fill="currentColor">Allocates SGA + Processes</text>
+
+      <line x1="345" y1="76" x2="385" y2="76" stroke="#35599C" stroke-width="2.2"/>
+      <text x="365" y="64" text-anchor="middle" font-size="8" font-weight="bold" fill="#35599C">2</text>
+
+      <rect x="385" y="30" width="145" height="92" rx="10" fill="#35599C" fill-opacity="0.14" stroke="#35599C" stroke-width="1.6"/>
+      <text x="457" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MOUNT</text>
+      <text x="457" y="75" text-anchor="middle" font-size="8.5" fill="currentColor">Opens: Control Files</text>
+      <text x="457" y="92" text-anchor="middle" font-size="8" fill="currentColor">ARCHIVELOG / Recovery</text>
+
+      <line x1="530" y1="76" x2="570" y2="76" stroke="#0D766E" stroke-width="2.2"/>
+      <text x="550" y="64" text-anchor="middle" font-size="8" font-weight="bold" fill="#0D766E">3</text>
+
+      <rect x="570" y="30" width="130" height="92" rx="10" fill="#0D766E" fill-opacity="0.14" stroke="#0D766E" stroke-width="1.6"/>
+      <text x="635" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">OPEN</text>
+      <text x="635" y="75" text-anchor="middle" font-size="8.5" fill="currentColor">Opens: Datafiles &amp; Redo</text>
+      <text x="635" y="92" text-anchor="middle" font-size="8" fill="currentColor">Users Can Access DB</text>
+
+      <!-- Shutdown path below -->
+      <path d="M 635 122 L 635 168 L 87 168 L 87 122" fill="none" stroke="#C74634" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="360" y="186" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#C74634">SHUTDOWN [NORMAL | TRANSACTIONAL | IMMEDIATE | ABORT]</text>
+      <text x="360" y="206" text-anchor="middle" font-size="8.5" fill="currentColor">Consistent (Clean): NORMAL / TRANSACTIONAL / IMMEDIATE  |  Inconsistent (ต้อง Instance Recovery): ABORT</text>
+    </svg>
+    <figcaption>ลำดับขั้น Startup (NOMOUNT → MOUNT → OPEN) และทิศทางการ Shutdown</figcaption>
+  </figure>
+
+  <h2 id="obj-5-2">5.2 Shutdown Modes Comparison Matrix</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน objective 5.2 (Shutdown Modes: NORMAL, TRANSACTIONAL, IMMEDIATE, ABORT) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>พฤติกรรม</th><th><code>NORMAL</code> (ค่าเริ่มต้น)</th><th><code>TRANSACTIONAL</code></th><th><code>IMMEDIATE</code></th><th><code>ABORT</code></th></tr></thead>
+    <tbody>
+      <tr><td><strong>รับ Connection ใหม่?</strong></td><td>ไม่รับ</td><td>ไม่รับ</td><td>ไม่รับ</td><td>ไม่รับ</td></tr>
+      <tr><td><strong>รอ User ที่ต่ออยู่ Disconnect?</strong></td><td><strong>รอทุกคน</strong> (นานมากได้)</td><td>ไม่รอ (รอแค่จบ Tx)</td><td><strong>ไม่รอ</strong> (ตัดทันที)</td><td><strong>ไม่รอ</strong> (ตัดทันที)</td></tr>
+      <tr><td><strong>รอ Active Transactions?</strong></td><td>รอจนจบ</td><td><strong>รอจน Commit/Rollback</strong></td><td><strong>ไม่รอ</strong> (Rollback ทันที)</td><td><strong>ไม่รอ</strong> (ไม่ Rollback)</td></tr>
+      <tr><td><strong>ทำ Checkpoint &amp; Close Files?</strong></td><td>ทำ (Consistent)</td><td>ทำ (Consistent)</td><td>ทำ (Consistent)</td><td><strong>ไม่ทำ!</strong> (Inconsistent)</td></tr>
+      <tr><td><strong>ต้อง Instance Recovery ตอนเปิด?</strong></td><td>ไม่ต้อง</td><td>ไม่ต้อง</td><td>ไม่ต้อง</td><td><strong>ต้อง! (โดย SMON)</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout callout-tip"><span class="callout-title">แนวทางปฏิบัติของ DBA</span><br>
+  • <strong><code>SHUTDOWN IMMEDIATE</code></strong> เป็นโหมดมาตรฐานที่ใช้บ่อยที่สุดในงานประจำวัน เพราะปิดได้เร็ว ปลอดภัย (Consistent) และ Rollback งานที่ค้างให้อย่างเรียบร้อย<br>
+  • <strong><code>SHUTDOWN ABORT</code></strong> ใช้เฉพาะยามฉุกเฉินเมื่อโหมดอื่นค้าง (เทียบเท่าการดึงปลั๊กไฟ) ข้อมูลที่ Commit แล้วไม่หาย แต่ตอนเปิดใหม่ <code>SMON</code> ต้องทำ Instance Recovery</div>
+
+  <h2 id="obj-5-3">5.3 Alert Log, ADR &amp; Instance Recovery</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.3"> ทำเครื่องหมายว่าอ่าน objective 5.3 (Alert Log, ADR &amp; Instance Recovery by SMON) จบแล้ว
+  </label>
+
+  <ul>
+    <li><strong>Alert Log (<code>alert_&lt;SID&gt;.log</code>):</strong> บันทึกเหตุการณ์สำคัญทั้งหมดตามลำดับเวลา เช่น การ Startup/Shutdown, คำสั่ง <code>ALTER SYSTEM/DATABASE</code>, Log Switches, Errors (<code>ORA-600</code>, Tablespace เต็ม) — เป็นไฟล์แรกที่ DBA ต้องเปิดตรวจเมื่อเกิดปัญหา</li>
+    <li><strong>ADR (Automatic Diagnostic Repository):</strong> โครงสร้างโฟลเดอร์มาตรฐาน (กำหนดโดย <code>DIAGNOSTIC_DEST</code>) ที่รวม Alert Log, Trace Files (<code>.trc</code>), Dump Files และ Incident Packages ไว้ที่เดียว จัดการผ่านเครื่องมือ <strong><code>ADRCI</code></strong></li>
+    <li><strong>Instance Recovery (ทำอัตโนมัติโดย <code>SMON</code> หลัง Crash หรือ <code>SHUTDOWN ABORT</code>):</strong>
+      <ol>
+        <li><strong>Cache Recovery (Roll Forward):</strong> อ่าน Online Redo Log Files เพื่อนำการเปลี่ยนแปลงทั้งหมดหลัง Checkpoint ล่าสุดกลับมาใส่ใน Buffer Cache (รวมทั้ง Transaction ที่ Commit แล้วและยังไม่ Commit) — จากนั้นฐานข้อมูลจะ <code>OPEN</code> ให้ใช้งานได้</li>
+        <li><strong>Transaction Recovery (Roll Back):</strong> ใช้ข้อมูล <strong>Undo</strong> เพื่อย้อนกลับ (Rollback) เฉพาะ Transaction ที่ยังไม่ Commit ในตอนที่ระบบล่ม</li>
+      </ol>
+    </li>
+  </ul>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 5</span>
+    <ul>
+      <li>"Reads SPFILE/PFILE, allocates SGA, starts background processes, does NOT read control file" → <strong><code>NOMOUNT</code></strong></li>
+      <li>"Opens control files to enable ARCHIVELOG mode or rename datafiles" → <strong><code>MOUNT</code></strong></li>
+      <li>"Default shutdown mode if no option is specified" → <strong><code>SHUTDOWN NORMAL</code></strong></li>
+      <li>"Wait for active transactions to finish, then disconnect sessions and close cleanly" → <strong><code>SHUTDOWN TRANSACTIONAL</code></strong></li>
+      <li>"Fastest clean/consistent shutdown without waiting for users; rolls back active transactions" → <strong><code>SHUTDOWN IMMEDIATE</code></strong></li>
+      <li>"Immediate halt requiring automatic Instance Recovery on next startup" → <strong><code>SHUTDOWN ABORT</code></strong></li>
+      <li>"Two phases of Instance Recovery performed by SMON" → <strong>1) Roll Forward (Redo)</strong> + <strong>2) Roll Back (Undo)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>SHUTDOWN</code> เฉยๆ คือ <code>SHUTDOWN IMMEDIATE</code>":</strong> ผิด! ค่าเริ่มต้นของ <code>SHUTDOWN</code> (ถ้าไม่ระบุ Option) คือ <strong><code>NORMAL</code></strong></li>
+      <li><strong>กับดัก "<code>SHUTDOWN ABORT</code> ทำให้ข้อมูลที่ Commit แล้วหาย":</strong> ผิด! ข้อมูลที่ Commit แล้วถูก <code>LGWR</code> เขียนลง Online Redo Log แล้ว และจะถูกกู้คืนในขั้น Roll Forward ของ Instance Recovery</li>
+      <li><strong>กับดัก "ตอน <code>STARTUP NOMOUNT</code> ฐานข้อมูลเปิด Control File แล้ว":</strong> ผิด! Control File ถูกเปิดในขั้น <strong><code>MOUNT</code></strong> เท่านั้น</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">DBA Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: เปิดโหมด ARCHIVELOG และแก้ปัญหา Shutdown ค้าง</span><br>
+  DBA ต้องการเปิดโหมด <code>ARCHIVELOG</code> จึงสั่ง <code>SHUTDOWN</code> แต่รอนานกว่า 20 นาทีก็ยังไม่ปิดเพราะมี User ลืมเปิดหน้าจอ SQL*Plus ทิ้งไว้ — ต้องทำอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) การสั่ง <code>SHUTDOWN</code> เฉยๆ จะใช้โหมด <code>NORMAL</code> ซึ่งรอให้ User ทุกคน Disconnect เอง<br>
+  2) ควรใช้ <strong><code>SHUTDOWN IMMEDIATE</code></strong> เพื่อปิดอย่างสะอาด (Consistent) ทันที จากนั้นสั่ง <strong><code>STARTUP MOUNT</code></strong> → <code>ALTER DATABASE ARCHIVELOG;</code> → <code>ALTER DATABASE OPEN;</code></div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ในการ Startup ฐานข้อมูล ขั้นตอนใดที่อ่าน SPFILE/PFILE และขั้นตอนใดที่เปิด Control File?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>NOMOUNT</code></strong> อ่าน <code>SPFILE</code>/<code>PFILE</code> เพื่อสร้าง SGA และ Background Processes ส่วน <strong><code>MOUNT</code></strong> เปิด <strong>Control Files</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. โหมด Shutdown ใดบ้างที่ปิดฐานข้อมูลแบบ Consistent (ไม่ต้อง Instance Recovery)?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>NORMAL</code></strong>, <strong><code>TRANSACTIONAL</code></strong> และ <strong><code>IMMEDIATE</code></strong> (มีเพียง <code>ABORT</code> เท่านั้นที่ Inconsistent)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. Instance Recovery ของ SMON มี 2 ขั้นตอนอะไรบ้าง และใช้ไฟล์/โครงสร้างใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">1) <strong>Roll Forward (Cache Recovery)</strong> ใช้ <strong>Online Redo Logs</strong> · 2) <strong>Roll Back (Transaction Recovery)</strong> ใช้ <strong>Undo</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/starting-up-and-shutting-down.html" target="_blank" rel="noopener">Oracle Database Administrator's Guide — Starting Up and Shutting Down</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/admin/diagnosing-and-resolving-problems.html" target="_blank" rel="noopener">Managing Diagnostic Data (ADR &amp; Alert Log)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-creating-db-dbca.html"><small>ก่อนหน้า</small>← D4 · Creating DB with DBCA</a>
+    <a href="cheatsheet.html" style="text-align:right"><small>ถัดไป</small>Cheatsheet สรุปก่อนสอบ →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

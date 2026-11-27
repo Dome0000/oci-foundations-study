@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · Oracle Database Overview &amp; Deployment | Oracle Database Explorer</title>
+<meta name="description" content="Oracle Database Explorer Domain 1: Converged Database Concept, Multi-Model (Relational, JSON, Graph, Spatial, Vector), Multitenant Architecture (CDB, CDB$ROOT, PDB$SEED, PDB) และ Deployment Options บน On-Premises, OCI, Autonomous, Exadata และ Multicloud">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">DB</span><span class="brand-name">Database Explorer<small>DB-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">DB Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-db-overview-deployment.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · DB Overview &amp; Deployment</a></li>
+      <li><a href="d2-database-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Database Architecture</a></li>
+      <li><a href="d3-accessing-database.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Accessing Database</a></li>
+      <li><a href="d4-creating-db-dbca.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Creating DB with DBCA</a></li>
+      <li><a href="d5-startup-shutdown.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Startup &amp; Shutdown</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 Converged DB &amp; Multitenant</a></li>
+      <li><a href="#obj-1-2">1.2 Deployment Options</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">DBA Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> Oracle Database Overview</nav>
+<article class="article">
+
+  <h1>Domain 1: Oracle Database Overview &amp; Deployment <span class="badge badge-d1">D1 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 1.1 – 1.2 (น้ำหนัก 20% ของข้อสอบ) · ปูพื้นฐานแนวคิด Converged Database, สถาปัตยกรรม Multitenant (CDB/PDB) และทางเลือกในการติดตั้งฐานข้อมูลตั้งแต่ On-Premises จนถึง OCI และ Multicloud</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญสำหรับ DBA)</h2>
+  <p>ก่อนลงมือสร้างหรือดูแลฐานข้อมูล DBA และสถาปนิกต้องเข้าใจก่อนว่า <strong>Oracle Database</strong> ไม่ได้เป็นแค่ฐานข้อมูลเชิงสัมพันธ์ (Relational Database) แบบดั้งเดิมอีกต่อไป แต่ถูกออกแบบเป็น <strong>Converged Database</strong> (ฐานข้อมูลแบบหลอมรวม) ที่รองรับข้อมูลหลายรูปแบบในเอนจินเดียว พร้อมสถาปัตยกรรม <strong>Multitenant</strong> ที่ช่วยรวมฐานข้อมูลหลายตัวไว้ภายใต้ Instance เดียวเพื่อประหยัดทรัพยากร และสามารถรันได้ทุกที่ตั้งแต่เครื่อง On-Premises ไปจนถึง OCI Autonomous Database และ Hyperscaler Multicloud</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาแบบเข้าใจง่าย (CDB vs PDB)</span><br>
+  ให้นึกภาพ <strong>CDB (Container Database)</strong> เป็น "อาคารอพาร์ตเมนต์" ที่มีระบบไฟฟ้า ประปา และลิฟต์ส่วนกลาง (Memory &amp; Background Processes) ใช้ร่วมกัน · ส่วน <strong>PDB (Pluggable Database)</strong> คือ "ห้องชุดแต่ละห้อง" ที่มีกุญแจแยก ข้อมูลแยก ผู้เช่าแยก (Isolation) และสามารถย้าย "ห้องชุด" ไปเสียบ (Plug) กับอาคารหลังอื่นได้ทันทีโดยไม่ต้องรื้อระบบแอปพลิเคชัน</div>
+
+  <h2 id="obj-1-1">1.1 Converged Database Concept, Multi-Model &amp; Multitenant Architecture</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (Converged DB, Multi-Model &amp; Multitenant Architecture) จบแล้ว
+  </label>
+
+  <h3>1) Converged Database &amp; Multi-Model Support</h3>
+  <p><strong>Converged Database</strong> คือฐานข้อมูลเอนจินเดียวที่รองรับโครงสร้างข้อมูลและ Workload หลากหลายรูปแบบพร้อมกัน ลดความซับซ้อนของการต้องดูแลฐานข้อมูลเฉพาะทางแยกหลายตัว (Best-of-Breed Silos) และลดปัญหาการซิงค์ข้อมูลข้ามระบบ:</p>
+  <ul>
+    <li><strong>Relational (ข้อมูลเชิงสัมพันธ์):</strong> ตาราง (Tables), Primary/Foreign Keys, ACID Transactions, OLTP และ Data Warehousing ด้วย SQL มาตรฐาน</li>
+    <li><strong>JSON (Document Store):</strong> จัดเก็บ ค้นหา และสร้าง Index บนเอกสาร JSON ได้โดยตรง รวมถึง <em>JSON Relational Duality</em> ที่มองข้อมูลเดียวกันได้ทั้งแบบตาราง Relational และเอกสาร JSON</li>
+    <li><strong>Graph (ข้อมูลความสัมพันธ์เชิงกราฟ):</strong> วิเคราะห์ความเชื่อมโยงซับซ้อน (เช่น Fraud Detection, Social Network, Supply Chain) ผ่าน Property Graph และ SQL/PGQ</li>
+    <li><strong>Spatial (ข้อมูลเชิงพื้นที่/แผนที่):</strong> จัดเก็บและคำนวณพิกัดภูมิศาสตร์ ระยะทาง เส้นทาง และ Polygon สำหรับระบบ GIS และ Logistics</li>
+    <li><strong>AI Vector Search (Vector Data):</strong> จัดเก็บ Embeddings จาก AI/LLM เพื่อทำ Semantic Search และ RAG (Retrieval-Augmented Generation) ร่วมกับข้อมูลธุรกิจใน Transaction เดียวกัน</li>
+  </ul>
+
+  <h3>2) Multitenant Architecture (สถาปัตยกรรม CDB และ PDB)</h3>
+  <p>ตั้งแต่ Oracle Database 12c เป็นต้นมา Oracle นำสถาปัตยกรรม <strong>Multitenant</strong> มาใช้ (และตั้งแต่ Oracle Database 21c/23ai เป็นต้นไป <strong>Non-CDB ถูกยกเลิก</strong> บังคับใช้ Multitenant CDB เสมอ) ภายใน 1 <strong>CDB (Container Database)</strong> ประกอบด้วย Container สำคัญดังนี้:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>องค์ประกอบ</th><th>บทบาทหน้าที่</th><th>หมายเหตุสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>CDB$ROOT</code></strong><br><small>(Root Container)</small></td><td>เก็บ Metadata ส่วนกลางของระบบ Data Dictionary ของ Oracle, Common Users (ชื่อขึ้นต้นด้วย <code>C##</code>) และ Common Roles</td><td><strong>ไม่ควรเก็บข้อมูลธุรกิจ (User Data)</strong> ใน <code>CDB$ROOT</code></td></tr>
+      <tr><td><strong><code>PDB$SEED</code></strong><br><small>(Seed PDB)</small></td><td>แม่แบบอ่านอย่างเดียว (Read-Only Template) ที่ใช้สำหรับโคลนสร้าง PDB ใหม่ได้อย่างรวดเร็วภายในไม่กี่วินาที</td><td>ไม่สามารถแก้ไขข้อมูลใน <code>PDB$SEED</code> ได้โดยตรง</td></tr>
+      <tr><td><strong><code>PDB</code></strong><br><small>(Pluggable Database)</small></td><td>ฐานข้อมูลเสมือนสำหรับแอปพลิเคชันจริง มี Tablespaces, Datafiles, Local Users และ Data Dictionary ของตัวเอง</td><td>ในมุมแอปพลิเคชัน PDB 1 ตัวทำงานเหมือน Non-CDB แบบเดิมทุกประการ</td></tr>
+      <tr><td><strong>Application Container</strong><br><small>(ทางเลือก)</small></td><td>Container เสริมสำหรับแชร์ Application Metadata/Code ร่วมกันระหว่างหลาย PDB (เช่น SaaS Multi-tenant)</td><td>ใช้ลดความซ้ำซ้อนเมื่อมีหลาย PDB ที่รัน Schema เดียวกัน</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>ประโยชน์หลักของ Multitenant (CDB/PDB)</h3>
+  <ul>
+    <li><strong>Consolidation &amp; Resource Efficiency:</strong> รวมหลายฐานข้อมูลมาไว้ใน CDB เดียว แชร์ Memory (SGA) และ Background Processes ร่วมกัน ลด Overhead ของ RAM และ CPU ลงอย่างมาก</li>
+    <li><strong>Data &amp; Security Isolation:</strong> แต่ละ PDB แยกข้อมูลและสิทธิ์ผู้ใช้ (Local Users) ออกจากกันอย่างสมบูรณ์ ผู้ใช้ใน PDB1 ไม่สามารถเข้าถึงข้อมูลใน PDB2 ได้</li>
+    <li><strong>Rapid Provisioning &amp; Cloning:</strong> สร้าง PDB ใหม่จาก <code>PDB$SEED</code> หรือโคลนจาก PDB อื่น (Thin Clone / Hot Clone) ได้ในไม่กี่วินาที</li>
+    <li><strong>Portability (Unplug &amp; Plug):</strong> ถอด (Unplug) PDB จาก CDB เครื่องหนึ่งไปเสียบ (Plug) เข้า CDB อีกเครื่อง (เช่น ย้ายจาก On-Premises ขึ้น Cloud หรืออัปเกรดเวอร์ชัน) ได้สะดวก</li>
+    <li><strong>Unified Management &amp; Patching:</strong> DBA สามารถ Backup, Patch หรือทำ Data Guard ทั้ง CDB ในคำสั่งเดียว ครอบคลุมทุก PDB ภายใน</li>
+  </ul>
+
+  <h2 id="obj-1-2">1.2 Oracle Database Deployment Options</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (Deployment Options: On-Premises, OCI, Exadata, Autonomous, Cloud@Customer, Multicloud) จบแล้ว
+  </label>
+
+  <p>Oracle Database รองรับโมเดลการติดตั้งที่หลากหลายเพื่อให้ตรงกับข้อกำหนดด้านการควบคุม (Control), ประสิทธิภาพ (Performance), ต้นทุน และถิ่นที่อยู่ของข้อมูล (Data Residency):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Deployment Option</th><th>ผู้ดูแล Infrastructure / OS / DB</th><th>จุดเด่นและกรณีใช้งาน (Use Cases)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>On-Premises</strong><br><small>(Self-Managed / Exadata On-Prem)</small></td><td>ลูกค้าดูแลทั้งหมด (Hardware, OS, Patch, Backup, Tuning)</td><td>ควบคุมทุกชั้นได้ 100%, ใช้งานกับ Hardware เดิมขององค์กร หรือต้องการ Data Residency ภายในองค์กรเต็มรูปแบบ</td></tr>
+      <tr><td><strong>OCI Base Database Service</strong></td><td>OCI ดูแล Hardware/VM · ลูกค้าดูแล OS &amp; DB (<strong>Co-Managed</strong>)</td><td>ฐานข้อมูลบน VM (Standard/Enterprise Edition) ปรับขนาด CPU/Storage ได้ ยืดหยุ่น เหมาะกับ Dev/Test และ Mid-tier Production</td></tr>
+      <tr><td><strong>Exadata Database Service</strong><br><small>(Dedicated / Exascale)</small></td><td>OCI ดูแล Exadata Hardware &amp; Storage · ลูกค้าเข้า OS/SYSDBA ได้ (<strong>Co-Managed</strong>)</td><td>ประสิทธิภาพสูงสุดด้วย <strong>Smart Scan</strong>, Flash Cache, RDMA (RoCE) และ <strong>Oracle RAC</strong> สำหรับ Mission-Critical OLTP/DW</td></tr>
+      <tr><td><strong>Autonomous Database</strong><br><small>(ATP / ADW / JSON)</small></td><td>Oracle ดูแลอัตโนมัติทั้งหมด (<strong>Fully Managed</strong> — ห้ามเข้า OS)</td><td>Self-Driving, Self-Securing, Self-Repairing · Patching/Backup/Scaling อัตโนมัติ แบ่งเป็น <strong>ATP</strong> (OLTP/Mixed) และ <strong>ADW</strong> (Analytics/BI)</td></tr>
+      <tr><td><strong>Exadata Cloud@Customer (ExaCC)</strong></td><td>Oracle ส่ง Rack Exadata มาวางใน Data Center ของลูกค้า + จัดการ Control Plane จาก OCI</td><td>ต้องการ <strong>Cloud Automation</strong> และระบบ Subscription แต่ข้อมูลห้ามออกนอก Data Center ขององค์กร (Data Sovereignty / Low Latency)</td></tr>
+      <tr><td><strong>Oracle Multicloud</strong><br><small>(@Azure / @AWS / @Google Cloud)</small></td><td>OCI วาง Exadata/Autonomous Hardware ใน Data Center ของ Hyperscaler (<strong>Colocated</strong>)</td><td>แอปพลิเคชันรันบน Azure/AWS/GCP แล้วต้องการเชื่อม Oracle DB ด้วย Latency &lt; 2 ms และ Zero Local Egress</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout callout-tip"><span class="callout-title">จำง่ายๆ: Co-Managed vs Fully Managed</span><br>
+  • <strong>Co-Managed</strong> (<code>Base DB</code>, <code>Exadata DB Service</code>): ลูกค้ายังมีสิทธิ์ SSH เข้า OS และล็อกอินเป็น <code>SYSDBA</code> เพื่อปรับแต่งระบบได้เอง<br>
+  • <strong>Fully Managed</strong> (<code>Autonomous Database</code> — ATP/ADW): Oracle ดูแล Patch, Backup, Indexing และ Tuning อัตโนมัติทั้งหมด ลูกค้า<strong>ไม่สามารถ SSH เข้า OS</strong> ได้</div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 1</span>
+    <ul>
+      <li>"Single database engine supporting Relational, JSON, Graph, Spatial, and Vector workloads" → <strong>Converged Database</strong></li>
+      <li>"Read-only template inside a CDB used to create new PDBs quickly" → <strong><code>PDB$SEED</code></strong></li>
+      <li>"Stores Oracle-supplied metadata and Common Users (<code>C##</code>) across the container" → <strong><code>CDB$ROOT</code></strong></li>
+      <li>"Fully managed, self-driving, self-securing database for OLTP vs Analytics" → <strong>Autonomous Database</strong> (<strong>ATP</strong> สำหรับ Transaction Processing / <strong>ADW</strong> สำหรับ Data Warehouse)</li>
+      <li>"Need Exadata Cloud automation but data must physically stay inside the customer's own data center" → <strong>Exadata Cloud@Customer (ExaCC)</strong></li>
+      <li>"Run applications in Azure/AWS/GCP with sub-2ms latency to Oracle Exadata/Autonomous" → <strong>Oracle Multicloud (Oracle Database@Azure / @AWS / @Google Cloud)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "PDB แชร์ข้อมูลกับ PDB อื่นใน CDB เดียวกันโดยอัตโนมัติ":</strong> ผิด! แม้ PDB จะแชร์ Memory/Processes ของ CDB ร่วมกัน แต่ข้อมูลและ Local Users <strong>แยกขาดจากกัน (Isolated)</strong></li>
+      <li><strong>กับดัก "เก็บตารางธุรกิจของ User ลงใน <code>CDB$ROOT</code> หรือแก้ไข <code>PDB$SEED</code>":</strong> ผิด! ข้อมูลธุรกิจต้องอยู่ใน <strong>PDB</strong> เท่านั้น ส่วน <code>PDB$SEED</code> เป็น Read-Only</li>
+      <li><strong>กับดัก "Autonomous Database ให้สิทธิ์ SSH เข้าไปแก้ไฟล์ระบบ OS ได้":</strong> ผิด! Autonomous Database เป็น <strong>Fully Managed</strong> ปิดการเข้าถึงระดับ OS</li>
+      <li><strong>กับดัก "Exadata Cloud@Customer คือการย้ายข้อมูลไปเก็บใน OCI Public Region":</strong> ผิด! ฮาร์ดแวร์และข้อมูลอยู่ <strong>ภายใน Data Center ของลูกค้า</strong> มีเพียง Control Plane metadata ที่คุยกับ OCI</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">DBA Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: เลือกสถาปัตยกรรมและ Deployment ให้เหมาะกับองค์กร</span><br>
+  ธนาคารแห่งหนึ่งมีฐานข้อมูลย่อย 15 ระบบ (เดิมเป็น Non-CDB แยก 15 เครื่อง ทำให้เปลือง RAM/CPU) และมีข้อกำหนดทางกฎหมายว่าข้อมูลลูกค้าห้ามออกนอกห้อง Server ของธนาคาร แต่ทีมบริหารอยากได้ระบบ Cloud Automation ของ Exadata — ควรแนะนำอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) รวมฐานข้อมูลทั้ง 15 ระบบให้เป็น <strong>15 PDBs ภายใน CDB เดียวกัน</strong> (Multitenant Architecture) เพื่อประหยัด RAM/CPU และ Patch พร้อมกันได้ โดยยังคง Data Isolation ระหว่างระบบ<br>
+  2) เลือกใช้ <strong>Exadata Cloud@Customer (ExaCC)</strong> เพื่อให้ได้ประสิทธิภาพ Exadata และ Cloud Automation โดยที่ข้อมูลทั้งหมดยังอยู่ภายใน Data Center ของธนาคาร 100%</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. เหตุใด Oracle Database จึงถูกเรียกว่า Converged Database?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะรองรับข้อมูลหลายรูปแบบ (<strong>Multi-Model</strong>) เช่น Relational, JSON, Graph, Spatial และ AI Vector Search รวมถึง Workload ทั้ง OLTP และ Analytics ภายใน<strong>เอนจินฐานข้อมูลเดียว</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ใน CDB หนึ่งตัว Container ใดทำหน้าที่เป็นแม่แบบ Read-Only สำหรับสร้าง PDB ใหม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>PDB$SEED</code></strong> (ส่วน <code>CDB$ROOT</code> เก็บ Metadata ส่วนกลางและ Common Users <code>C##</code> และ <code>PDB</code> เก็บข้อมูลแอปพลิเคชันจริง)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ความแตกต่างระหว่าง Co-Managed (Base DB / Exadata DB Service) กับ Fully Managed (Autonomous Database) คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Co-Managed</strong> ให้ลูกค้าเข้า OS (SSH) และปรับแต่งระดับ <code>SYSDBA</code> ได้เอง ส่วน <strong>Fully Managed (Autonomous)</strong> Oracle ดูแล Patch, Backup, Scaling และ Tuning อัตโนมัติทั้งหมดโดยไม่อนุญาตให้เข้าถึง OS</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อไหร่ควรเลือก Exadata Cloud@Customer (ExaCC) แทน OCI Public Region?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เมื่อมีข้อกำหนดด้าน <strong>Data Residency / Data Sovereignty</strong> หรือต้องการ Latency ต่ำติดกับระบบ On-Premises โดยไม่สามารถนำข้อมูลไปวางใน OCI Public Region ได้</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/introduction-to-oracle-database.html" target="_blank" rel="noopener">Oracle Database Concepts — Introduction &amp; Converged Database</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/overview-of-the-multitenant-architecture.html" target="_blank" rel="noopener">Overview of the Multitenant Architecture (CDB &amp; PDB)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Database/Concepts/databaseoverview.htm" target="_blank" rel="noopener">OCI Database Services Overview (Base DB, Exadata, Autonomous, ExaCC)</a></li>
+    <li><a href="https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html" target="_blank" rel="noopener">Oracle Autonomous Database Documentation</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมหลักสูตร</a>
+    <a href="d2-database-architecture.html" style="text-align:right"><small>ถัดไป</small>D2 · Database Architecture →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

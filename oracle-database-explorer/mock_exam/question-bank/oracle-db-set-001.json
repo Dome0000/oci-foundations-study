@@ -1,0 +1,930 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "DB-EXPLORER",
+    "title": "Oracle Database Explorer",
+    "syllabus_version": "DB-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "oracle-db-set-001",
+    "title": "Oracle Database Explorer Mock Exam - Set 001 (20 ข้อ)",
+    "created_at": "2026-11-27T00:00:00Z",
+    "question_count": 20,
+    "time_limit_minutes": 30,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: Oracle Database Overview & Deployment",
+        "question_count": 4
+      },
+      {
+        "domain": "D2: Oracle Database Architecture",
+        "question_count": 5
+      },
+      {
+        "domain": "D3: Accessing an Oracle Database",
+        "question_count": 4
+      },
+      {
+        "domain": "D4: Creating an Oracle Database Using DBCA",
+        "question_count": 3
+      },
+      {
+        "domain": "D5: Database Startup & Shutdown",
+        "question_count": 4
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "DB-S1-001",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Converged Database"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "แนวคิด Converged Database ของ Oracle Database หมายถึงข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ฐานข้อมูลที่รองรับเฉพาะตาราง Relational แบบดั้งเดิมเท่านั้น"
+        },
+        {
+          "id": "B",
+          "text": "ฐานข้อมูลเดียวที่รองรับหลายโมเดลข้อมูลและหลาย Workload (Relational, JSON, Graph, Spatial, AI Vector) ในเอนจินเดียว"
+        },
+        {
+          "id": "C",
+          "text": "การรวมหลายฐานข้อมูล NoSQL แยกเครื่องมาเชื่อมต่อผ่าน REST API"
+        },
+        {
+          "id": "D",
+          "text": "ระบบไฟล์ที่ใช้เก็บข้อมูล Backup บนคลาวด์"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Oracle Converged Database คือฐานข้อมูลเอนจินเดียวที่รองรับข้อมูลหลายรูปแบบ (Multi-model) และหลาย Workload (OLTP, Analytics, AI Vector) ช่วยลดความซับซ้อนในการดูแลหลายระบบแยกกัน",
+      "tags": [
+        "converged-database",
+        "multi-model"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-002",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Multitenant",
+        "CDB",
+        "PDB"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในสถาปัตยกรรม Oracle Multitenant องค์ประกอบใดทำหน้าที่เป็นแม่แบบ (Template) สำหรับสร้าง Pluggable Database (PDB) ใหม่ได้อย่างรวดเร็ว?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CDB$ROOT"
+        },
+        {
+          "id": "B",
+          "text": "PDB$SEED"
+        },
+        {
+          "id": "C",
+          "text": "SYSTEM Tablespace"
+        },
+        {
+          "id": "D",
+          "text": "SYSAUX"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "PDB$SEED เป็น Read-only template PDB ที่มีอยู่ในทุก CDB ใช้สำหรับโคลนเพื่อสร้าง PDB ใหม่ได้ภายในไม่กี่วินาที ส่วน CDB$ROOT เก็บ Metadata กลางของทั้ง CDB",
+      "tags": [
+        "multitenant",
+        "pdb-seed",
+        "cdb"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-003",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Deployment Options",
+        "Autonomous Database"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "องค์กรต้องการบริการฐานข้อมูลบน OCI ที่ลดภาระงาน DBA เช่น การ Patch, Backup และ Tuning โดยอัตโนมัติ (Self-Driving, Self-Securing, Self-Repairing) สำหรับงาน Data Warehouse ควรเลือกบริการใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Base Database Service"
+        },
+        {
+          "id": "B",
+          "text": "Oracle Autonomous AI Data Warehouse (ADW)"
+        },
+        {
+          "id": "C",
+          "text": "Oracle Database บน Compute VM"
+        },
+        {
+          "id": "D",
+          "text": "Exadata Cloud@Customer (Manual)"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Autonomous Database (ADW สำหรับ Analytics / ATP สำหรับ Transaction Processing) เป็นบริการ Fully Managed ที่ทำงานอัตโนมัติทั้ง Provisioning, Patching, Tuning และ Backup",
+      "tags": [
+        "autonomous-database",
+        "adw",
+        "oci"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-004",
+      "domain": "D1: Oracle Database Overview & Deployment",
+      "subtopics": [
+        "Deployment Options",
+        "Multicloud"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดคือจุดเด่นของบริการ Oracle Multicloud (เช่น Oracle Database@Azure, @AWS, @Google Cloud)? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "ฮาร์ดแวร์ Oracle Exadata/Autonomous ถูกวางแบบ Colocated ภายใน Data Center ของ Hyperscaler เพื่อความหน่วงต่ำ"
+        },
+        {
+          "id": "B",
+          "text": "ลูกค้าต้องย้ายแอปพลิเคชันทั้งหมดออกจาก Azure/AWS มาไว้บน OCI ก่อนจึงจะใช้งานได้"
+        },
+        {
+          "id": "C",
+          "text": "สามารถใช้งานร่วมกับบริการ AI และ Compute ของ Hyperscaler ได้โดยไม่ต้องเขียนแอปพลิเคชันใหม่"
+        },
+        {
+          "id": "D",
+          "text": "ตัดการใช้งาน OCI Control Plane ออกทั้งหมด"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "Oracle Database@CSP ติดตั้งฮาร์ดแวร์ Oracle ใน Data Center ของ Azure/AWS/GCP โดยตรง ทำให้แอปพลิเคชันบน Hyperscaler เชื่อมต่อด้วยความหน่วงต่ำระดับ Sub-millisecond และใช้บริการ AI/Analytics ของ CSP ได้ทันที",
+      "tags": [
+        "multicloud",
+        "deployment"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-005",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "SGA",
+        "Database Buffer Cache"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "องค์ประกอบใดใน System Global Area (SGA) ที่ทำหน้าที่เก็บสำเนาของ Data Blocks ที่ถูกอ่านมาจาก Datafiles เพื่อให้ Server Processes เข้าถึงได้เร็วขึ้น?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Redo Log Buffer"
+        },
+        {
+          "id": "B",
+          "text": "Database Buffer Cache"
+        },
+        {
+          "id": "C",
+          "text": "Library Cache"
+        },
+        {
+          "id": "D",
+          "text": "Large Pool"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Database Buffer Cache เก็บสำเนาของ Data Blocks ที่อ่านจากดิสก์และบล็อกที่ถูกแก้ไข (Dirty Buffers) ก่อนเขียนลงดิสก์โดย DBWn",
+      "tags": [
+        "sga",
+        "buffer-cache"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-006",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "PGA"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ข้อมูลใดต่อไปนี้ถูกจัดเก็บอยู่ใน Program Global Area (PGA) แทนที่จะอยู่ใน SGA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Dictionary Cache"
+        },
+        {
+          "id": "B",
+          "text": "Redo Log Buffer"
+        },
+        {
+          "id": "C",
+          "text": "Private SQL Area, Sort Area และ Session Memory ของแต่ละ Server Process"
+        },
+        {
+          "id": "D",
+          "text": "Shared SQL Area (Execution Plans ที่แชร์กัน)"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "PGA เป็นหน่วยความจำส่วนตัวของแต่ละ Server Process (ไม่แชร์กับ Session อื่น) ใช้เก็บ Sort/Hash Area, Private SQL Area และสถานะของ Session",
+      "tags": [
+        "pga",
+        "memory"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-007",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Background Processes",
+        "LGWR",
+        "DBWn"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อผู้ใช้สั่ง COMMIT เพื่อยืนยัน Transaction Background Process ใดเป็นผู้รับผิดชอบเขียน Redo Entries จาก Redo Log Buffer ลงสู่ Online Redo Log Files ทันที?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DBWn (Database Writer)"
+        },
+        {
+          "id": "B",
+          "text": "LGWR (Log Writer)"
+        },
+        {
+          "id": "C",
+          "text": "CKPT (Checkpoint)"
+        },
+        {
+          "id": "D",
+          "text": "SMON (System Monitor)"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "LGWR เขียน Redo Entries ลง Online Redo Log Files ทันทีเมื่อเกิด COMMIT (Write-Ahead Logging) เพื่อให้มั่นใจว่าข้อมูลไม่สูญหายแม้ยังไม่เขียน Dirty Buffers ลง Datafiles",
+      "tags": [
+        "lgwr",
+        "background-processes",
+        "commit"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-008",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Physical Storage",
+        "Control File"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ไฟล์ใดในระดับ Physical Storage ที่เก็บข้อมูลโครงสร้างฐานข้อมูล ชื่อและตำแหน่งของ Datafiles และ Online Redo Log Files รวมถึงสถานะ Checkpoint ล่าสุด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SPFILE"
+        },
+        {
+          "id": "B",
+          "text": "Control File"
+        },
+        {
+          "id": "C",
+          "text": "Password File"
+        },
+        {
+          "id": "D",
+          "text": "Alert Log"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Control File เป็นไฟล์ไบนารีขนาดเล็กแต่สำคัญยิ่ง เก็บโครงสร้างทางกายภาพทั้งหมดของฐานข้อมูล ตำแหน่ง Datafiles/Redo Logs และ SCN/Checkpoint ล่าสุด",
+      "tags": [
+        "control-file",
+        "physical-storage"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-009",
+      "domain": "D2: Oracle Database Architecture",
+      "subtopics": [
+        "Logical Storage Hierarchy"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ลำดับชั้นการจัดเก็บข้อมูลเชิงตรรกะ (Logical Storage Hierarchy) จากใหญ่ไปเล็กข้อใดถูกต้อง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Database -> Segment -> Tablespace -> Extent -> Data Block"
+        },
+        {
+          "id": "B",
+          "text": "Database -> Tablespace -> Segment -> Extent -> Data Block"
+        },
+        {
+          "id": "C",
+          "text": "Tablespace -> Database -> Extent -> Segment -> Data Block"
+        },
+        {
+          "id": "D",
+          "text": "Database -> Tablespace -> Extent -> Segment -> Data Block"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "1 Database ประกอบด้วยหลาย Tablespaces -> ภายในมี Segments (เช่น Table/Index) -> แต่ละ Segment ประกอบด้วย Extents -> และแต่ละ Extent ประกอบด้วย Data Blocks ที่ต่อเนื่องกัน",
+      "tags": [
+        "logical-storage",
+        "tablespace",
+        "data-block"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-010",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Oracle Net",
+        "Listener"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ไฟล์คอนฟิกใดที่อยู่ฝั่ง Database Server เพื่อกำหนดพอร์ต (เช่น 1521) และโปรโตคอลที่ Oracle Net Listener ใช้รอรับการเชื่อมต่อจาก Client?",
+      "options": [
+        {
+          "id": "A",
+          "text": "tnsnames.ora"
+        },
+        {
+          "id": "B",
+          "text": "listener.ora"
+        },
+        {
+          "id": "C",
+          "text": "init.ora"
+        },
+        {
+          "id": "D",
+          "text": "oratab"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "listener.ora เป็นไฟล์คอนฟิกฝั่ง Server สำหรับ Oracle Net Listener ส่วน tnsnames.ora อยู่ฝั่ง Client (หรือเครื่องที่ต้องการเรียกออก) เพื่อแปลง Net Service Name เป็นที่อยู่ Server",
+      "tags": [
+        "listener",
+        "listener-ora",
+        "oracle-net"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-011",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Easy Connect"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "หากต้องการเชื่อมต่อฐานข้อมูลผ่าน Easy Connect โดยไม่ต้องพึ่งไฟล์ tnsnames.ora รูปแบบใดถูกต้อง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "sqlplus hr/hr@192.168.1.10:1521/orclpdb1"
+        },
+        {
+          "id": "B",
+          "text": "sqlplus hr/hr@orclpdb1:1521"
+        },
+        {
+          "id": "C",
+          "text": "sqlplus hr/hr@listener.ora/orclpdb1"
+        },
+        {
+          "id": "D",
+          "text": "sqlplus hr/hr@192.168.1.10/1521"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "รูปแบบมาตรฐานของ Easy Connect คือ [//]host[:port][/service_name] เช่น 192.168.1.10:1521/orclpdb1",
+      "tags": [
+        "easy-connect",
+        "sqlplus"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-012",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Tools",
+        "EM Express",
+        "SQLcl"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดถูกต้องเกี่ยวกับเครื่องมือเชื่อมต่อและจัดการ Oracle Database? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "SQL*Plus เป็นเครื่องมือ CLI มาตรฐานที่มีมาพร้อมกับ Oracle Database Client/Server"
+        },
+        {
+          "id": "B",
+          "text": "SQLcl เป็นเครื่องมือ CLI สมัยใหม่ที่รองรับ Command History, Tab Completion และส่งออก JSON/CSV ได้ง่าย"
+        },
+        {
+          "id": "C",
+          "text": "Oracle Enterprise Manager (EM) Database Express ต้องติดตั้ง Agent แยกบนทุกเครื่อง Client"
+        },
+        {
+          "id": "D",
+          "text": "SQL Developer ไม่สามารถรันคำสั่ง SQL แบบ GUI ได้"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "SQL*Plus เป็น CLI ดั้งเดิม ส่วน SQLcl เป็น CLI ยุคใหม่บน Java ที่มี Auto-complete และ Format output หลากหลาย\n- C ผิด เพราะ EM Database Express ฝังตัวอยู่ใน DB (ไม่ใช้ Agent แยกแบบ EM Cloud Control)\n- D ผิด เพราะ SQL Developer เป็น GUI IDE สำหรับรัน SQL และจัดการ DB",
+      "tags": [
+        "sqlplus",
+        "sqlcl",
+        "tools"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-013",
+      "domain": "D3: Accessing an Oracle Database",
+      "subtopics": [
+        "Privileges",
+        "SYSDBA"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "สิทธิ์ระดับผู้ดูแลระบบใดที่อนุญาตให้สามารถสั่ง STARTUP, SHUTDOWN และกู้คืนฐานข้อมูลได้แม้ฐานข้อมูลยังไม่เปิด (OPEN)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CONNECT Role"
+        },
+        {
+          "id": "B",
+          "text": "RESOURCE Role"
+        },
+        {
+          "id": "C",
+          "text": "SYSDBA"
+        },
+        {
+          "id": "D",
+          "text": "SELECT ANY TABLE"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "SYSDBA (และ SYSOPER) เป็น Administrative Privileges ที่ตรวจสอบสิทธิ์ผ่าน OS Authentication หรือ Password File ทำให้เข้าจัดการ Instance ได้ตั้งแต่ก่อนเปิดฐานข้อมูล",
+      "tags": [
+        "sysdba",
+        "privileges"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-014",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Templates"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "เมื่อใช้ DBCA (Database Configuration Assistant) สร้างฐานข้อมูลใหม่สำหรับระบบงานขายหน้าร้านที่มีธุรกรรมสั้นๆ จำนวนมาก ควรเลือก Template ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Warehouse"
+        },
+        {
+          "id": "B",
+          "text": "General Purpose or Transaction Processing (OLTP)"
+        },
+        {
+          "id": "C",
+          "text": "Custom Database (No Datafiles)"
+        },
+        {
+          "id": "D",
+          "text": "Read-Only Archive"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Template 'General Purpose or Transaction Processing' ถูกปรับแต่งค่าเบื้องต้นและมาพร้อม Pre-configured Datafiles (Seed) ที่เหมาะกับงาน OLTP และสร้างได้รวดเร็ว",
+      "tags": [
+        "dbca",
+        "templates",
+        "oltp"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-015",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Character Set"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "หากต้องการสร้างฐานข้อมูลที่รองรับการจัดเก็บภาษาไทย ภาษาอังกฤษ และอีโมจิในระดับสากลได้ครบถ้วน ควรเลือก Database Character Set ใดใน DBCA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WE8MSWIN1252"
+        },
+        {
+          "id": "B",
+          "text": "US7ASCII"
+        },
+        {
+          "id": "C",
+          "text": "AL32UTF8 (Unicode UTF-8)"
+        },
+        {
+          "id": "D",
+          "text": "TH8TISASCII"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "AL32UTF8 เป็น Unicode (UTF-8) มาตรฐานที่ Oracle แนะนำเป็นค่าเริ่มต้น รองรับทุกภาษารวมถึงภาษาไทยและอักขระพิเศษ/อีโมจิ",
+      "tags": [
+        "dbca",
+        "al32utf8",
+        "character-set"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-016",
+      "domain": "D4: Creating an Oracle Database Using DBCA",
+      "subtopics": [
+        "DBCA",
+        "Silent Mode"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "การรัน DBCA แบบอัตโนมัติ (Non-interactive) เพื่อสร้างฐานข้อมูลบนเซิร์ฟเวอร์ที่ไม่มีหน้าจอ GUI ทำได้ด้วยวิธีใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "รัน dbca -silent พร้อมระบุพารามิเตอร์หรือ Response File (-responseFile)"
+        },
+        {
+          "id": "B",
+          "text": "แก้ไขไฟล์ tnsnames.ora แล้วรีสตาร์ท Listener"
+        },
+        {
+          "id": "C",
+          "text": "รันคำสั่ง CREATE DATABASE ผ่านเว็บเบราว์เซอร์เท่านั้น"
+        },
+        {
+          "id": "D",
+          "text": "DBCA ไม่รองรับการทำงานแบบ Command Line"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "DBCA รองรับโหมด Silent (-silent) โดยส่งค่าผ่าน Command-line flags หรือ Response File (.rsp) เหมาะสำหรับการทำ Automation และ Script",
+      "tags": [
+        "dbca",
+        "silent-mode"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-017",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup Stages",
+        "NOMOUNT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "เมื่อสั่ง STARTUP NOMOUNT Oracle Database จะดำเนินการใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เปิด Datafiles ทั้งหมดให้ผู้ใช้ Query ได้"
+        },
+        {
+          "id": "B",
+          "text": "อ่าน SPFILE/PFILE เพื่อจัดสรรหน่วยความจำ SGA และสตาร์ท Background Processes (ยังไม่เปิด Control File)"
+        },
+        {
+          "id": "C",
+          "text": "เปิด Control File เพื่อตรวจสอบตำแหน่ง Datafiles"
+        },
+        {
+          "id": "D",
+          "text": "ทำการ Crash Recovery อัตโนมัติ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ในขั้น NOMOUNT มีเพียง Oracle Instance (SGA + Background Processes) ที่ทำงานโดยอ้างอิงจาก SPFILE/PFILE ยังไม่ได้อ่าน Control File จึงมักใช้ตอนสร้าง Database ใหม่หรือกู้คืน Control File",
+      "tags": [
+        "startup",
+        "nomount"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-018",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Startup Stages",
+        "MOUNT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการเปลี่ยนโหมดฐานข้อมูลเป็น ARCHIVELOG MODE หรือกู้คืน Datafile ระดับระบบ ควรนำฐานข้อมูลมาอยู่ที่สถานะใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN"
+        },
+        {
+          "id": "B",
+          "text": "NOMOUNT"
+        },
+        {
+          "id": "C",
+          "text": "MOUNT"
+        },
+        {
+          "id": "D",
+          "text": "RESTRICTED SESSION"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ขั้น MOUNT จะเปิดและอ่าน Control File ทำให้ Instance รู้จักโครงสร้าง Datafiles/Redo Logs แต่ยังไม่เปิด Datafiles จึงเหมาะกับการเปลี่ยน ARCHIVELOG MODE หรือทำ Media Recovery",
+      "tags": [
+        "mount",
+        "startup"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-019",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Shutdown Modes",
+        "IMMEDIATE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการปิดฐานข้อมูลอย่างรวดเร็วเพื่อบำรุงรักษาระบบ โดยให้ตัดการเชื่อมต่อผู้ใช้ทันที Rollback ธุรกรรมที่ยังไม่ Commit ทำ Checkpoint และปิดไฟล์อย่างสะอาด (ไม่ต้องทำ Instance Recovery รอบหน้า) ควรใช้คำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHUTDOWN NORMAL"
+        },
+        {
+          "id": "B",
+          "text": "SHUTDOWN TRANSACTIONAL"
+        },
+        {
+          "id": "C",
+          "text": "SHUTDOWN IMMEDIATE"
+        },
+        {
+          "id": "D",
+          "text": "SHUTDOWN ABORT"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "SHUTDOWN IMMEDIATE ไม่รอผู้ใช้ Disconnect แต่จะ Rollback Uncommitted Transactions, ทำ Checkpoint และปิดไฟล์ทั้งหมดอย่างถูกต้อง จึงไม่ต้องทำ Instance Recovery เมื่อเปิดใหม่",
+      "tags": [
+        "shutdown-immediate",
+        "shutdown"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    },
+    {
+      "id": "DB-S1-020",
+      "domain": "D5: Database Startup & Shutdown",
+      "subtopics": [
+        "Shutdown Modes",
+        "ABORT"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "ผลกระทบของการสั่ง SHUTDOWN ABORT คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "รอให้ผู้ใช้ทุกคน Log out เองก่อนปิด"
+        },
+        {
+          "id": "B",
+          "text": "ปิด Instance ทันทีโดยไม่ทำ Checkpoint และไม่ Rollback ทำให้การเปิดครั้งถัดไป SMON ต้องทำ Instance Recovery"
+        },
+        {
+          "id": "C",
+          "text": "ลบข้อมูลทั้งหมดใน Redo Log Files"
+        },
+        {
+          "id": "D",
+          "text": "Rollback ทุก Transaction ที่ยังไม่ Commit ให้เสร็จก่อนปิดเสมอ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SHUTDOWN ABORT เปรียบเหมือนการดึงปลั๊กไฟ ไม่ทำ Checkpoint และไม่ Rollback ก่อนปิด ดังนั้นเมื่อสั่ง STARTUP ครั้งถัดไป SMON จะทำ Crash/Instance Recovery จาก Online Redo Logs โดยอัตโนมัติ",
+      "tags": [
+        "shutdown-abort",
+        "instance-recovery"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Concepts",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2 · Basic SELECT &amp; Expressions | Oracle SQL Explorer</title>
+<meta name="description" content="Oracle SQL Explorer Domain 2: โครงสร้างคำสั่ง SELECT, Projection &amp; Selection, DESCRIBE, Arithmetic Expressions, Operator Precedence, NULL Propagation, Column Aliases, Concatenation (||), q'[]', DISTINCT และ Logical Execution Order">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro</a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1" aria-current="page"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions</a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting</a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Functions &amp; Conversion</a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-1">2.1 Basic SELECT &amp; DESCRIBE</a></li>
+      <li><a href="#obj-2-2">2.2 Arithmetic &amp; NULL Traps</a></li>
+      <li><a href="#obj-2-3">2.3 Aliases, ||, q'[]' &amp; DISTINCT</a></li>
+      <li><a href="#diagram-exec-order">แผนภาพ: Writing vs Execution Order</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> Basic SELECT &amp; Expressions</nav>
+<article class="article">
+
+  <h1>Domain 2: Basic SELECT Statement &amp; Expressions <span class="badge badge-d2">D2 · 25%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 2.1 – 2.3 · โดเมนที่น้ำหนักมากที่สุดในข้อสอบ (25%) — ครอบคลุม <code>SELECT</code>, Projection/Selection, <code>DESCRIBE</code>, นิพจน์คณิตศาสตร์, กับดัก <code>NULL</code>, Column Aliases, <code>||</code>, <code>q'[]'</code>, <code>DISTINCT</code> และลำดับการทำงานของ Query</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน SQL)</h2>
+  <p>เกือบทุกคำถามในข้อสอบ Oracle SQL Explorer เริ่มต้นด้วยคำสั่ง <code>SELECT</code> แต่จุดที่ทำให้ผู้เข้าสอบเสียคะแนนมากที่สุดไม่ใช่ไวยากรณ์พื้นฐาน หากแต่เป็น <strong>รายละเอียดเฉพาะตัวของ Oracle SQL</strong> เช่น เมื่อคำนวณเงินเดือนรวมค่าคอมมิชชัน <code>salary + salary * commission_pct</code> ทำไมพนักงานส่วนใหญ่ถึงได้ผลลัพธ์เป็น <code>NULL</code>? หรือทำไม Alias ที่ตั้งไว้ใน <code>SELECT</code> จึงใช้ใน <code>WHERE</code> ไม่ได้ แต่ใช้ใน <code>ORDER BY</code> ได้? การเข้าใจกลไกเหล่านี้จะช่วยให้คุณอ่าน Query ขาดตั้งแต่บรรทัดแรก</p>
+  <div class="callout callout-tip"><span class="callout-title">จำง่าย: Projection vs Selection vs Join</span><br>
+  <strong>Projection</strong> = เลือก <em>คอลัมน์</em> (แนวตั้ง, กำหนดใน <code>SELECT</code>) · <strong>Selection</strong> = กรอง <em>แถว</em> (แนวนอน, กำหนดใน <code>WHERE</code>) · <strong>Join</strong> = รวมข้อมูลจากหลายตารางเข้าด้วยกัน</div>
+
+  <h2 id="obj-2-1" data-objective="2.1">2.1 Basic SELECT Statement, Capabilities &amp; DESCRIBE</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.1"> ทำเครื่องหมายว่าอ่าน objective 2.1 (Basic SELECT Statement, Projection/Selection/Join &amp; DESCRIBE) จบแล้ว
+  </label>
+
+  <h3>ไวยากรณ์พื้นฐานและกฎการเขียน SQL</h3>
+  <p>คำสั่ง <code>SELECT</code> อย่างน้อยที่สุดต้องมี 2 ส่วนหลัก คือ <code>SELECT</code> (ระบุคอลัมน์หรือนิพจน์) และ <code>FROM</code> (ระบุตาราง):</p>
+<pre><code>SELECT * | {[DISTINCT] column | expression [alias], ...}
+FROM   table;</code></pre>
+  <ul>
+    <li><strong>Case-Insensitive Keywords:</strong> คำสั่ง SQL (<code>SELECT</code>, <code>FROM</code>) ไม่แยกตัวพิมพ์เล็ก-ใหญ่ แต่ข้อความในเครื่องหมายคำพูดเดี่ยว <code>'IT_PROG'</code> เป็น <strong>Case-Sensitive</strong>!</li>
+    <li><strong><code>SELECT *</code>:</strong> ดึงทุกคอลัมน์ตามลำดับที่สร้างไว้ในตาราง (เหมาะกับการสำรวจข้อมูลเบื้องต้น แต่ไม่แนะนำในโค้ด Production)</li>
+    <li><strong><code>DESCRIBE</code> (ย่อ <code>DESC</code>):</strong> คำสั่งของ SQL*Plus / SQL Developer (ไม่ใช่ SQL มาตรฐาน) ใช้แสดงชื่อคอลัมน์, <code>NULL?</code> (ติด NOT NULL หรือไม่) และ Data Type ของตาราง เช่น <code>DESC employees;</code></li>
+    <li><strong>Statement Terminator:</strong> ใช้เครื่องหมาย <code>;</code> ปิดท้ายคำสั่ง SQL (สามารถเขียนแยกหลายบรรทัดและเว้นวรรคเพื่อให้อ่านง่ายได้)</li>
+  </ul>
+
+  <h2 id="obj-2-2" data-objective="2.2">2.2 Arithmetic Expressions, Operator Precedence &amp; NULL Propagation</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.2"> ทำเครื่องหมายว่าอ่าน objective 2.2 (Arithmetic Expressions, Operator Precedence &amp; NULL Propagation Traps) จบแล้ว
+  </label>
+
+  <h3>ตัวดำเนินการคณิตศาสตร์ (+ - * /) และ Precedence</h3>
+  <p>สามารถใช้นิพจน์คณิตศาสตร์กับคอลัมน์ชนิดตัวเลข (<code>NUMBER</code>) และวันที่ (<code>DATE + n</code> หรือ <code>DATE - n</code> บวกลบเป็นจำนวนวัน, <code>DATE - DATE</code> ได้จำนวนวัน) โดยลำดับความสำคัญ (Operator Precedence) คือ:</p>
+  <ol>
+    <li><strong>วงเล็บ <code>( )</code></strong> — สำคัญสูงสุด (Override ลำดับอื่นทั้งหมด)</li>
+    <li><strong>คูณ <code>*</code> และ หาร <code>/</code></strong> — ทำจากซ้ายไปขวา</li>
+    <li><strong>บวก <code>+</code> และ ลบ <code>-</code></strong> — ทำจากซ้ายไปขวา</li>
+  </ol>
+<pre><code>-- ต่างกันชัดเจนเมื่อมี/ไม่มีวงเล็บ:
+SELECT last_name, salary, 12 * salary + 100 AS bonus_a, 12 * (salary + 100) AS bonus_b
+FROM   employees;</code></pre>
+
+  <h3>ความหมายของ NULL และ NULL Propagation Trap</h3>
+  <p><code>NULL</code> หมายถึงค่าที่ <strong>ไม่ทราบ (Unknown)</strong>, <strong>ไม่มีการกำหนด (Unassigned)</strong> หรือ <strong>ไม่เกี่ยวข้อง (Inapplicable)</strong> — <strong>NULL ไม่ใช่เลข 0 และไม่ใช่ช่องว่าง <code>' '</code></strong></p>
+  <div class="callout callout-trap"><span class="callout-title">กฎเหล็ก: Arithmetic NULL Propagation</span><br>
+  นิพจน์คณิตศาสตร์ใด ๆ ที่มี <code>NULL</code> เข้ามาร่วมคำนวณ <strong>ผลลัพธ์จะเป็น <code>NULL</code> เสมอ!</strong><br>
+  ตัวอย่าง: ในตาราง <code>EMPLOYEES</code> พนักงานส่วนใหญ่ (ที่ไม่ใช่ Sales) มี <code>COMMISSION_PCT IS NULL</code> ดังนั้น:<br>
+  <code>SELECT last_name, salary + (salary * commission_pct) FROM employees;</code><br>
+  จะได้ผลลัพธ์เป็น <code>NULL</code> สำหรับพนักงานทุกคนที่ไม่มีค่าคอมมิชชัน! (วิธีแก้คือใช้ <code>NVL(commission_pct, 0)</code> ใน Domain 4)</div>
+
+  <h2 id="obj-2-3" data-objective="2.3">2.3 Column Aliases, Concatenation (||), Literal Strings, q'[]' &amp; DISTINCT</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.3"> ทำเครื่องหมายว่าอ่าน objective 2.3 (Column Aliases, Concatenation, q'[]' &amp; DISTINCT) จบแล้ว
+  </label>
+
+  <h3>Column Aliases (การตั้งชื่อหัวคอลัมน์ใหม่)</h3>
+  <ul>
+    <li>เขียนต่อท้ายชื่อคอลัมน์หรือนิพจน์ได้ 3 แบบ: มี <code>AS</code> (<code>salary * 12 AS annual_sal</code>), ไม่มี <code>AS</code> (<code>salary * 12 annual_sal</code>), หรือครอบด้วยเครื่องหมายคำพูดคู่ <code>"..."</code></li>
+    <li><strong>Default Casing:</strong> หากไม่ครอบ <code>"..."</code> Oracle จะแปลงชื่อ Alias เป็น <strong>ตัวพิมพ์ใหญ่ทั้งหมด (UPPERCASE)</strong> เช่น <code>annual_sal</code> → <code>ANNUAL_SAL</code></li>
+    <li><strong>ต้องใช้ <code>"..."</code> (Double Quotes) เมื่อใด?</strong> เมื่อ Alias มี <em>ช่องว่าง</em>, <em>อักขระพิเศษ</em>, <em>ขึ้นต้นด้วยตัวเลข</em>, หรือ <em>ต้องการคงตัวพิมพ์เล็ก-ใหญ่ (Mixed Case)</em> เช่น <code>AS "Annual Salary ($)"</code></li>
+  </ul>
+
+  <h3>Concatenation Operator (<code>||</code>), Literal Strings &amp; Alternative Quote <code>q'[]'</code></h3>
+  <ul>
+    <li><strong><code>||</code> (Double Pipe):</strong> ใช้ต่อข้อความหรือคอลัมน์เข้าด้วยกัน (ต่างจาก SQL Server ที่ใช้ <code>+</code> หรือ MySQL ที่ใช้ฟังก์ชัน <code>CONCAT()</code> รับได้หลายตัว แต่ใน Oracle <code>CONCAT(a,b)</code> รับได้แค่ 2 argument เท่านั้น จึงนิยมใช้ <code>||</code> มากกว่า)</li>
+    <li><strong>การต่อข้อความกับ <code>NULL</code>:</strong> ใน Oracle <code>'Hello ' || NULL</code> จะได้ <code>'Hello '</code> (<strong>ไม่กลายเป็น NULL</strong> ต่างจากคณิตศาสตร์!)</li>
+    <li><strong>Literal Character Strings:</strong> ข้อความคงที่ต้องครอบด้วย Single Quotes <code>'...'</code> เสมอ เช่น <code>last_name || ' earns ' || salary</code></li>
+    <li><strong>Alternative Quote Operator <code>q'[...]'</code>:</strong> ใช้เมื่อข้อความมีเครื่องหมาย Single Quote <code>'</code> อยู่ข้างใน จะได้ไม่ต้องพิมพ์ <code>''</code> ซ้ำสองครั้ง โดยตัวคั่น (Delimiter) ใช้ได้ทั้ง <code>[]</code>, <code>{}</code>, <code>()</code>, <code>&lt;&gt;</code> หรือตัวอักษรเดี่ยวที่ไม่อยู่ในข้อความ เช่น <code>q'!Department's Manager!'</code>:
+<pre><code>SELECT department_name || q'[ Department's Manager Id: ]' || manager_id AS "Dept Info"
+FROM   departments;</code></pre>
+    </li>
+  </ul>
+
+  <h3><code>DISTINCT</code> (หรือ <code>UNIQUE</code>)</h3>
+  <p>ใส่หลัง <code>SELECT</code> ทันทีเพื่อตัดแถวที่ซ้ำกันออกจากผลลัพธ์ โดย <code>DISTINCT</code> <strong>ครอบคลุมทุกคอลัมน์ที่ตามหลังใน SELECT list</strong> (เช่น <code>SELECT DISTINCT department_id, job_id</code> จะตัดคู่ <code>(department_id, job_id)</code> ที่ซ้ำกันทั้งคู่) และใน <code>SELECT DISTINCT</code> ค่า <code>NULL</code> หลายแถวจะถูกยุบเหลือ <code>NULL</code> เพียง 1 แถว</p>
+
+  <h2 id="diagram-exec-order">แผนภาพ: SQL Writing Order vs Logical Execution Order</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพเปรียบเทียบลำดับการเขียนคำสั่ง SQL SELECT กับลำดับการประมวลผลจริงของ Oracle SQL Engine">
+    <svg viewBox="0 0 740 310" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Left: Writing Order -->
+      <rect x="16" y="14" width="320" height="280" rx="10" fill="var(--d3)" fill-opacity="0.08" stroke="var(--d3)" stroke-width="1.6"/>
+      <text x="176" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">1. Writing Order (ลำดับที่เราเขียนโค้ด)</text>
+      <rect x="36" y="54" width="280" height="28" rx="6" fill="var(--d2)" fill-opacity="0.16" stroke="var(--d2)"/>
+      <text x="50" y="72" font-size="10.5" font-weight="bold" fill="currentColor">1. SELECT [DISTINCT] cols, alias</text>
+      <rect x="36" y="88" width="280" height="28" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)"/>
+      <text x="50" y="106" font-size="10.5" font-weight="bold" fill="currentColor">2. FROM table_name [JOIN ...]</text>
+      <rect x="36" y="122" width="280" height="28" rx="6" fill="var(--d4)" fill-opacity="0.16" stroke="var(--d4)"/>
+      <text x="50" y="140" font-size="10.5" font-weight="bold" fill="currentColor">3. WHERE row_condition</text>
+      <rect x="36" y="156" width="280" height="28" rx="6" fill="var(--d5)" fill-opacity="0.14" stroke="var(--d5)"/>
+      <text x="50" y="174" font-size="10.5" font-weight="bold" fill="currentColor">4. GROUP BY grouping_cols</text>
+      <rect x="36" y="190" width="280" height="28" rx="6" fill="var(--d5)" fill-opacity="0.14" stroke="var(--d5)"/>
+      <text x="50" y="208" font-size="10.5" font-weight="bold" fill="currentColor">5. HAVING group_condition</text>
+      <rect x="36" y="224" width="280" height="28" rx="6" fill="var(--d3)" fill-opacity="0.16" stroke="var(--d3)"/>
+      <text x="50" y="242" font-size="10.5" font-weight="bold" fill="currentColor">6. ORDER BY col | alias [ASC|DESC]</text>
+      <rect x="36" y="258" width="280" height="28" rx="6" fill="var(--d3)" fill-opacity="0.16" stroke="var(--d3)"/>
+      <text x="50" y="276" font-size="10.5" font-weight="bold" fill="currentColor">7. OFFSET / FETCH FIRST n ROWS</text>
+
+      <!-- Right: Logical Execution Order -->
+      <rect x="380" y="14" width="344" height="280" rx="10" fill="var(--d2)" fill-opacity="0.08" stroke="var(--d2)" stroke-width="1.6"/>
+      <text x="552" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">2. Logical Execution Order (ลำดับที่ Oracle ประมวลผล)</text>
+      <rect x="400" y="54" width="304" height="28" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)"/>
+      <text x="414" y="72" font-size="10.5" font-weight="bold" fill="currentColor">Step 1: FROM / JOIN (ดึงตารางและจับคู่)</text>
+      <rect x="400" y="88" width="304" height="28" rx="6" fill="var(--d4)" fill-opacity="0.16" stroke="var(--d4)"/>
+      <text x="414" y="106" font-size="10.5" font-weight="bold" fill="currentColor">Step 2: WHERE (กรองแถว — ยังไม่รู้จัก Alias!)</text>
+      <rect x="400" y="122" width="304" height="28" rx="6" fill="var(--d5)" fill-opacity="0.14" stroke="var(--d5)"/>
+      <text x="414" y="140" font-size="10.5" font-weight="bold" fill="currentColor">Step 3: GROUP BY (จัดกลุ่มแถว)</text>
+      <rect x="400" y="156" width="304" height="28" rx="6" fill="var(--d5)" fill-opacity="0.14" stroke="var(--d5)"/>
+      <text x="414" y="174" font-size="10.5" font-weight="bold" fill="currentColor">Step 4: HAVING (กรองกลุ่ม)</text>
+      <rect x="400" y="190" width="304" height="28" rx="6" fill="var(--d2)" fill-opacity="0.18" stroke="var(--d2)"/>
+      <text x="414" y="208" font-size="10.5" font-weight="bold" fill="currentColor">Step 5: SELECT / DISTINCT (คำนวณ &amp; ตั้ง Alias!)</text>
+      <rect x="400" y="224" width="304" height="28" rx="6" fill="var(--d3)" fill-opacity="0.16" stroke="var(--d3)"/>
+      <text x="414" y="242" font-size="10.5" font-weight="bold" fill="currentColor">Step 6: ORDER BY (เรียงลำดับ — ใช้ Alias ได้!)</text>
+      <rect x="400" y="258" width="304" height="28" rx="6" fill="var(--d3)" fill-opacity="0.16" stroke="var(--d3)"/>
+      <text x="414" y="276" font-size="10.5" font-weight="bold" fill="currentColor">Step 7: OFFSET / FETCH (ตัดจำนวนแถวท้ายสุด)</text>
+
+      <!-- Arrow between boxes -->
+      <line x1="342" y1="154" x2="374" y2="154" stroke="currentColor" stroke-width="2"/>
+      <polygon points="374,149 382,154 374,159" fill="currentColor"/>
+    </svg>
+    <figcaption>เหตุผลที่ Column Alias ใน SELECT ใช้ใน WHERE ไม่ได้ แต่ใช้ใน ORDER BY ได้: เพราะ Oracle ประมวลผล WHERE (Step 2) ก่อน SELECT (Step 5) และ ORDER BY (Step 6) ทำงานหลัง SELECT</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 2 (น้ำหนัก 25% — สูงสุดในข้อสอบ!)</span>
+    <ul>
+      <li>"Which query executes <strong>without error</strong>?" → เช็กเรื่อง <code>"..."</code> (Double quotes สำหรับ Alias ที่มีช่องว่าง/ตัวพิมพ์เล็ก), <code>'...'</code> (Single quotes สำหรับ String literal), และ <code>q'[...]'</code></li>
+      <li>"Why does <code>salary * commission_pct</code> return <strong>NULL</strong> for most rows?" → <strong>NULL propagation in arithmetic</strong> (ค่าใด ๆ กระทำทางคณิตศาสตร์กับ <code>NULL</code> ได้ <code>NULL</code>)</li>
+      <li>"What is the result of <code>first_name || NULL || last_name</code>?" → ต่อได้ปกติเสมือน <code>NULL</code> เป็นสตริงว่าง (<strong>ไม่ทำให้ทั้งสตริงเป็น NULL</strong>)</li>
+      <li>"Where can a <strong>column alias</strong> defined in the <code>SELECT</code> clause be referenced?" → <strong><code>ORDER BY</code> เท่านั้น</strong> (ใช้ใน <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code> ไม่ได้ใน Oracle SQL)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>SELECT DISTINCT dept_id, DISTINCT job_id</code>":</strong> <strong>Error!</strong> คำว่า <code>DISTINCT</code> ใส่ได้ครั้งเดียวหลัง <code>SELECT</code> เท่านั้น</li>
+      <li><strong>กับดัก "ใช้ Single Quotes กับ Alias":</strong> <code>SELECT salary AS 'Annual'</code> → <strong>ORA-00923 Error!</strong> Alias ต้องไม่มีเครื่องหมายคำพูด หรือใช้ Double Quotes <code>"Annual"</code> เท่านั้น</li>
+      <li><strong>กับดัก "<code>SELECT 'It's Oracle'</code>":</strong> <strong>ORA-01756 Error!</strong> เพราะ <code>'</code> ตรงกลางปิดสตริงก่อนเวลา ต้องเขียนเป็น <code>'It''s Oracle'</code> หรือ <code>q'[It's Oracle]'</code></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">SQL Scenarios (ตัวอย่างคำสั่งใช้งานจริงบน HR Schema)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: สร้างรายงานเงินเดือนและตำแหน่งพนักงาน</span>
+<pre><code>-- 1. แสดงชื่อเต็ม, ตำแหน่ง และคำนวณรายได้ต่อปี (ระวัง Precedence)
+SELECT first_name || ' ' || last_name AS "Employee Name",
+       q'[Job Code: ]' || job_id      AS job_info,
+       12 * (salary + 100)            AS annual_with_bonus
+FROM   employees;
+
+-- 2. แสดงคู่ (department_id, job_id) ที่ไม่ซ้ำกัน
+SELECT DISTINCT department_id, job_id
+FROM   employees;</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. คำสั่ง <code>SELECT last_name, salary * 12 AS ann_sal FROM employees WHERE ann_sal &gt; 100000;</code> ทำงานได้หรือไม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Error (ORA-00904: "ANN_SAL": invalid identifier)</strong> เพราะ <code>WHERE</code> ถูกประมวลผลก่อน <code>SELECT</code> จึงยังไม่รู้จัก Alias <code>ann_sal</code> ต้องเขียนเป็น <code>WHERE salary * 12 &gt; 100000</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ผลลัพธ์ของ <code>SELECT 'Oracle ' || NULL || 'SQL' FROM DUAL;</code> คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ได้ <code>'Oracle SQL'</code> เพราะตัวดำเนินการต่อข้อความ <code>||</code> ใน Oracle มอง <code>NULL</code> เหมือนข้อความว่าง (ไม่เหมือน <code>+</code>/<code>*</code> ที่ทำให้เป็น <code>NULL</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ข้อใดถูกต้องในการตั้ง Column Alias ที่มีช่องว่างว่า <code>Monthly Salary</code>?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>SELECT salary AS "Monthly Salary" FROM employees;</code> (ต้องใช้ Double Quotes <code>"..."</code> ห้ามใช้ Single Quotes <code>'...'</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ลำดับการประมวลผลจริงของ <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code> ข้อใดมาก่อน-หลัง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>FROM</code> → <code>WHERE</code> → <code>SELECT</code> → <code>ORDER BY</code></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/SELECT.html" target="_blank" rel="noopener">Oracle SQL Language Reference — SELECT Statement</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Nulls.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Nulls in Expressions</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Literals.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Text Literals &amp; q'[]'</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d1-sql-rdbms-intro.html"><small>ก่อนหน้า</small>← D1 · SQL &amp; RDBMS Intro</a>
+    <a href="d3-filtering-sorting.html" style="text-align:right"><small>ถัดไป</small>D3 · Filtering &amp; Sorting →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -45,6 +45,10 @@
   --btn-mc-hover: #5B3A91;
   --btn-arch-bg: #C74634;
   --btn-arch-hover: #A83524;
+  --btn-sql-bg: #0369A1;
+  --btn-sql-hover: #025582;
+  --btn-db-bg: #35599C;
+  --btn-db-hover: #28457D;
 
   --radius: 14px;
   --radius-m: 10px;
@@ -134,6 +138,10 @@ html[data-theme="dark"] {
     --btn-mc-hover: #7D57B8;
     --btn-arch-bg: #C74634;
     --btn-arch-hover: #D65340;
+    --btn-sql-bg: #0369A1;
+    --btn-sql-hover: #0284C7;
+    --btn-db-bg: #35599C;
+    --btn-db-hover: #476EB5;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45), 0 20px 44px -16px rgba(0, 0, 0, 0.65);
@@ -450,6 +458,26 @@ html[data-theme="dark"] .hub-hero {
   border-color: var(--btn-mc-hover);
   color: #FFFFFF;
 }
+.btn-sql {
+  background: var(--btn-sql-bg);
+  border-color: var(--btn-sql-bg);
+  color: #FFFFFF;
+}
+.btn-sql:hover {
+  background: var(--btn-sql-hover);
+  border-color: var(--btn-sql-hover);
+  color: #FFFFFF;
+}
+.btn-db {
+  background: var(--btn-db-bg);
+  border-color: var(--btn-db-bg);
+  color: #FFFFFF;
+}
+.btn-db:hover {
+  background: var(--btn-db-hover);
+  border-color: var(--btn-db-hover);
+  color: #FFFFFF;
+}
 .btn-sm { font-size: .82rem; padding: .4rem .85rem; }
 
 .badge {
@@ -488,12 +516,67 @@ html[data-theme="dark"] .hub-hero {
   color: var(--muted);
 }
 
-/* ---------- 3-column track cards ---------- */
+/* ---------- category filter bar ---------- */
+.hub-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .28rem;
+  margin-bottom: 1.35rem;
+}
+.hub-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: .38rem .92rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.hub-filter-btn:hover { color: var(--ink); }
+.hub-filter-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-section-block { margin-bottom: 1.75rem; }
+.hub-section-block[hidden] { display: none; }
+.hub-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin-bottom: .85rem;
+}
+.hub-group-head h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hub-group-head span {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* ---------- 3-column & 2-column track cards ---------- */
 .courses-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-bottom: 1.5rem;
+}
+.courses-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .course-card {
   position: relative;
@@ -524,6 +607,8 @@ html[data-theme="dark"] .hub-hero {
 .course-card[data-course="foundations"]::before { background: var(--d1); }
 .course-card[data-course="multicloud"]::before { background: var(--d5); }
 .course-card[data-course="architect"]::before { background: var(--accent); }
+.course-card[data-course="sql"]::before { background: var(--d6); }
+.course-card[data-course="db"]::before { background: var(--d3); }
 
 .course-top {
   display: flex;
@@ -554,6 +639,16 @@ html[data-theme="dark"] .hub-hero {
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.emblem-sql {
+  background: var(--d6-soft);
+  color: var(--d6);
+  border: 1px solid color-mix(in srgb, var(--d6) 24%, transparent);
+}
+.emblem-db {
+  background: var(--d3-soft);
+  color: var(--d3);
+  border: 1px solid color-mix(in srgb, var(--d3) 24%, transparent);
 }
 .course-meta {
   display: flex;
@@ -621,6 +716,8 @@ html[data-theme="dark"] .hub-hero {
 .ring-fnd { stroke: var(--d1); }
 .ring-mc { stroke: var(--d5); }
 .ring-arch { stroke: var(--accent); }
+.ring-sql { stroke: var(--d6); }
+.ring-db { stroke: var(--d3); }
 
 .ring-pct {
   position: absolute;
@@ -886,6 +983,14 @@ html[data-theme="dark"] .hub-hero {
 .step-1 .step-num { background: var(--d1-soft); color: var(--d1); }
 .step-2 .step-num { background: var(--d5-soft); color: var(--d5); }
 .step-3 .step-num { background: var(--accent-soft); color: var(--accent-strong); }
+.step-4 .step-num { background: var(--d6-soft); color: var(--d6); }
+.step-5 .step-num { background: var(--d3-soft); color: var(--d3); }
+.path-explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-bottom: 1.25rem;
+}
 .step-body {
   flex: 1;
   min-width: 0;
@@ -971,7 +1076,7 @@ tr:last-child td { border-bottom: none; }
   .metric-item:nth-child(2) { border-bottom: 1px solid var(--border); }
 }
 @media (max-width: 739px) {
-  .courses-grid { grid-template-columns: 1fr; }
+  .courses-grid, .courses-grid-2, .path-explorer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .hub-container { padding: 1rem .85rem 2.5rem; }

@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-11-27T00:00:00Z",
+  "total_sets": 2,
+  "total_questions": 60,
+  "sets": [
+    {
+      "id": "oracle-sql-set-001",
+      "filename": "oracle-sql-set-001.json",
+      "title": "Oracle SQL Explorer Mock Exam - Set 001 (20 ข้อ)",
+      "created_at": "2026-11-27T00:00:00Z",
+      "question_count": 20,
+      "time_limit_minutes": 30,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: Relational Database & SQL Fundamentals": 3,
+        "D2: Basic SELECT & Expressions": 5,
+        "D3: Filtering & Sorting Data": 4,
+        "D4: Single-Row Functions & Conversion": 4,
+        "D5: Joins, Aggregation & DML": 4
+      },
+      "types": {
+        "single": 18,
+        "multiple": 2
+      },
+      "difficulties": {
+        "easy": 5,
+        "medium": 13,
+        "hard": 2
+      },
+      "scenario_count": 5
+    },
+    {
+      "id": "oracle-sql-set-002",
+      "filename": "oracle-sql-set-002.json",
+      "title": "Oracle SQL Explorer Mock Exam - Set 002 (40 ข้อ)",
+      "created_at": "2026-11-27T00:00:00Z",
+      "question_count": 40,
+      "time_limit_minutes": 60,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: Relational Database & SQL Fundamentals": 6,
+        "D2: Basic SELECT & Expressions": 10,
+        "D3: Filtering & Sorting Data": 8,
+        "D4: Single-Row Functions & Conversion": 8,
+        "D5: Joins, Aggregation & DML": 8
+      },
+      "types": {
+        "single": 36,
+        "multiple": 4
+      },
+      "difficulties": {
+        "easy": 15,
+        "medium": 23,
+        "hard": 2
+      },
+      "scenario_count": 10
+    }
+  ]
+}

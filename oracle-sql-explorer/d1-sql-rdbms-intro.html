@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · SQL &amp; RDBMS Intro | Oracle SQL Explorer</title>
+<meta name="description" content="Oracle SQL Explorer Domain 1: แนวคิด RDBMS, Table/Row/Column, Primary Key, Foreign Key, Constraints, หมวดคำสั่ง SQL (DQL, DML, DDL, DCL, TCL), โครงสร้างตาราง Oracle HR Schema และ Oracle Data Types">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">SQL</span><span class="brand-name">Oracle SQL Explorer<small>SQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">SQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-sql-rdbms-intro.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · SQL &amp; RDBMS Intro</a></li>
+      <li><a href="d2-basic-select-expressions.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Basic SELECT &amp; Expressions</a></li>
+      <li><a href="d3-filtering-sorting.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Filtering &amp; Sorting</a></li>
+      <li><a href="d4-functions-conversion.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Functions &amp; Conversion</a></li>
+      <li><a href="d5-joins-aggregation-dml.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Joins, Aggregation &amp; DML</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 RDBMS, PK/FK &amp; SQL Categories</a></li>
+      <li><a href="#obj-1-2">1.2 HR Schema &amp; Oracle Data Types</a></li>
+      <li><a href="#diagram-hr-erd">แผนภาพ: HR Schema ERD</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> SQL &amp; RDBMS Intro</nav>
+<article class="article">
+
+  <h1>Domain 1: SQL &amp; RDBMS Introduction <span class="badge badge-d1">D1 · 15%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 25–35 นาที · Objectives 1.1 – 1.2 · ปูพื้นฐานแนวคิดฐานข้อมูลเชิงสัมพันธ์ (RDBMS), กฎความถูกต้องของข้อมูล (Constraints), หมวดคำสั่ง SQL 5 กลุ่ม, โครงสร้างตาราง HR Schema และชนิดข้อมูลของ Oracle Database</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน SQL)</h2>
+  <p>ก่อนจะเขียนคำสั่ง <code>SELECT</code> หรือ <code>JOIN</code> ได้แม่นยำ นักพัฒนาและผู้ดูแลฐานข้อมูลต้องเข้าใจก่อนว่าข้อมูลถูกจัดเก็บและเชื่อมโยงกันอย่างไรใน <strong>Relational Database Management System (RDBMS)</strong> การรู้จักความหมายของ Primary Key, Foreign Key และชนิดข้อมูล (Data Types) ของ Oracle ช่วยให้เราหลีกเลี่ยงบั๊กยอดฮิต เช่น การเปรียบเทียบวันที่กับข้อความผิดรูปแบบ การเชื่อมตารางผิดคอลัมน์ หรือการสับสนระหว่างคำสั่งที่ <code>COMMIT</code> อัตโนมัติ (DDL) กับคำสั่งที่ <code>ROLLBACK</code> ได้ (DML)</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาแบบเข้าใจง่าย (Spreadsheet vs RDBMS)</span><br>
+  ลองนึกภาพ <strong>RDBMS</strong> เหมือนตู้เอกสารดิจิทัลที่มีแฟ้มหลายเล่ม (<strong>Tables</strong>) แทนที่จะจดชื่อแผนกและที่อยู่ซ้ำ ๆ ลงในใบประวัติพนักงานทุกคน (เหมือน Excel แผ่นเดียว) เราแยกแฟ้ม <code>EMPLOYEES</code> และแฟ้ม <code>DEPARTMENTS</code> ออกจากกัน แล้วใช้รหัสแผนก (<code>DEPARTMENT_ID</code>) เป็นตัวอ้างอิงข้ามแฟ้ม วิธีนี้ช่วยลดข้อมูลซ้ำซ้อน (Redundancy) และป้องกันข้อมูลขัดแย้งกัน (Inconsistency) เมื่อมีการย้ายที่อยู่แผนก</div>
+
+  <h2 id="obj-1-1" data-objective="1.1">1.1 RDBMS Concepts, PK/FK/Constraints &amp; SQL Statement Categories</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (RDBMS Concepts, Primary/Foreign Key, Constraints &amp; SQL Categories) จบแล้ว
+  </label>
+
+  <h3>โครงสร้างพื้นฐานของ RDBMS (Tables, Rows, Columns)</h3>
+  <ul>
+    <li><strong>Table (Relation):</strong> ตารางเก็บข้อมูลของเอนทิตีหนึ่ง ๆ เช่น <code>EMPLOYEES</code> ประกอบด้วยแถวและคอลัมน์</li>
+    <li><strong>Row (Tuple / Record):</strong> แถวแนวนอน 1 แถว แทนข้อมูลของ 1 รายการ (เช่น พนักงาน 1 คน)</li>
+    <li><strong>Column (Attribute / Field):</strong> คอลัมน์แนวตั้ง แทนคุณสมบัติหนึ่งของข้อมูล (เช่น <code>FIRST_NAME</code>, <code>SALARY</code>) โดยทุกค่าในคอลัมน์เดียวกันต้องเป็น Data Type เดียวกัน</li>
+    <li><strong>Field / Cell:</strong> จุดตัดระหว่าง Row และ Column ที่เก็บค่าข้อมูลเดี่ยว (Atomic Value) หรือ <code>NULL</code> (ไม่มีค่า/ไม่ทราบค่า)</li>
+  </ul>
+
+  <h3>Keys และ Constraints (กฎบังคับความถูกต้องของข้อมูล)</h3>
+  <p>Oracle Database ใช้ <strong>Integrity Constraints</strong> เพื่อรักษาความถูกต้อง (Data Integrity) ของข้อมูลในระดับตาราง:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constraint</th><th>หน้าที่และความหมาย</th><th>ข้อกำหนดสำคัญใน Oracle SQL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>PRIMARY KEY (PK)</strong></td><td>ระบุตัวตนของแต่ละแถวให้ไม่ซ้ำกัน (Entity Integrity)</td><td>ค่าต้อง <strong>ห้ามซ้ำ (Unique)</strong> และ <strong>ห้ามเป็น NULL (NOT NULL)</strong> · 1 ตารางมีได้เพียง <strong>1 PK</strong> (แต่อาจประกอบด้วยหลายคอลัมน์แบบ Composite PK)</td></tr>
+      <tr><td><strong>FOREIGN KEY (FK)</strong></td><td>เชื่อมโยงความสัมพันธ์ระหว่างตารางลูก (Child) กับตารางแม่ (Parent) (Referential Integrity)</td><td>ค่าใน FK ต้องตรงกับค่า PK/UNIQUE ในตารางแม่ หรือเป็น <code>NULL</code> ได้ (ถ้าไม่ติด <code>NOT NULL</code>) · ห้ามลบแถวแม่ถ้ายังมีแถวลูกอ้างอิงอยู่ (เว้นแต่ตั้ง <code>ON DELETE CASCADE</code> / <code>SET NULL</code>)</td></tr>
+      <tr><td><strong>UNIQUE</strong></td><td>ป้องกันค่าซ้ำในคอลัมน์ (เช่น <code>EMAIL</code>)</td><td>ห้ามซ้ำ แต่ใน Oracle <strong>ยอมรับ NULL ได้หลายแถว</strong> (เพราะ <code>NULL != NULL</code>) · 1 ตารางมีได้หลาย UNIQUE constraints</td></tr>
+      <tr><td><strong>NOT NULL</strong></td><td>บังคับว่าคอลัมน์นั้นต้องมีค่าเสมอ</td><td>กำหนดได้เฉพาะระดับคอลัมน์ (Column-level) เช่น <code>LAST_NAME NOT NULL</code></td></tr>
+      <tr><td><strong>CHECK</strong></td><td>ตรวจสอบเงื่อนไขทางตรรกะก่อนบันทึก</td><td>เช่น <code>CHECK (salary &gt; 0)</code> · เงื่อนไขต้องประเมินเป็น <code>TRUE</code> หรือ <code>UNKNOWN</code> (ค่า <code>NULL</code> ผ่าน CHECK ได้!)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>SQL Statement Categories (หมวดคำสั่ง SQL 5 กลุ่ม)</h3>
+  <p><strong>SQL (Structured Query Language)</strong> เป็นภาษาเชิงประกาศ (Declarative Language — บอกว่าต้องการผลลัพธ์อะไร ไม่ต้องบอกขั้นตอนวนลูป) แบ่งออกเป็น 5 หมวดหลักที่ข้อสอบมักถามความแตกต่าง:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>หมวดคำสั่ง</th><th>ชื่อเต็ม</th><th>คำสั่งหลัก</th><th>พฤติกรรม Transaction (Auto-Commit?)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DQL</strong></td><td>Data Query Language</td><td><code>SELECT</code></td><td>อ่านข้อมูลอย่างเดียว ไม่เปลี่ยนแปลงข้อมูลและไม่เริ่ม Transaction</td></tr>
+      <tr><td><strong>DML</strong></td><td>Data Manipulation Language</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code></td><td>เปลี่ยนแปลงแถวข้อมูล <strong>ไม่ Auto-Commit</strong> (สามารถ <code>ROLLBACK</code> ได้จนกว่าจะ <code>COMMIT</code>)</td></tr>
+      <tr><td><strong>DDL</strong></td><td>Data Definition Language</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code></td><td>สร้าง/แก้โครงสร้าง Object · ใน Oracle จะทำ <strong>Auto-Commit (Implicit Commit)</strong> ทั้งก่อนและหลังคำสั่ง!</td></tr>
+      <tr><td><strong>TCL</strong></td><td>Transaction Control Language</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>ควบคุมขอบเขต Transaction ของคำสั่ง DML (ยืนยัน ย้อนกลับ หรือปักจุดย้อนกลับ)</td></tr>
+      <tr><td><strong>DCL</strong></td><td>Data Control Language</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>จัดการสิทธิ์การเข้าถึง (Privileges &amp; Roles) · มีผลทันที (Auto-Commit)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-1-2" data-objective="1.2">1.2 Oracle Sample HR Schema &amp; Oracle Data Types</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (Oracle Sample HR Schema &amp; Oracle Data Types) จบแล้ว
+  </label>
+
+  <h3>โครงสร้างตาราง Oracle Sample HR Schema</h3>
+  <p>ตัวอย่างคำสั่ง SQL ในหลักสูตรและข้อสอบ Oracle SQL Explorer มักอ้างอิงชุดตารางมาตรฐาน <strong>HR (Human Resources) Schema</strong> ซึ่งประกอบด้วย 6 ตารางหลัก (และตารางประวัติ <code>JOB_HISTORY</code>):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ชื่อตาราง</th><th>คอลัมน์สำคัญ (PK / FK / Attributes)</th><th>บทบาทความสัมพันธ์</th></tr></thead>
+    <tbody>
+      <tr><td><strong>REGIONS</strong></td><td><code>REGION_ID</code> (PK), <code>REGION_NAME</code></td><td>ภูมิภาคระดับบนสุด (เช่น Americas, Europe, Asia)</td></tr>
+      <tr><td><strong>COUNTRIES</strong></td><td><code>COUNTRY_ID</code> (PK), <code>COUNTRY_NAME</code>, <code>REGION_ID</code> (FK → REGIONS)</td><td>ประเทศต่าง ๆ อ้างอิงภูมิภาค</td></tr>
+      <tr><td><strong>LOCATIONS</strong></td><td><code>LOCATION_ID</code> (PK), <code>STREET_ADDRESS</code>, <code>CITY</code>, <code>COUNTRY_ID</code> (FK → COUNTRIES)</td><td>ที่ตั้งสำนักงานแต่ละสาขา</td></tr>
+      <tr><td><strong>DEPARTMENTS</strong></td><td><code>DEPARTMENT_ID</code> (PK), <code>DEPARTMENT_NAME</code>, <code>MANAGER_ID</code> (FK → EMPLOYEES), <code>LOCATION_ID</code> (FK → LOCATIONS)</td><td>แผนกในองค์กร (บางแผนกอาจมี <code>MANAGER_ID</code> เป็น <code>NULL</code>)</td></tr>
+      <tr><td><strong>JOBS</strong></td><td><code>JOB_ID</code> (PK), <code>JOB_TITLE</code>, <code>MIN_SALARY</code>, <code>MAX_SALARY</code></td><td>ตำแหน่งงานและช่วงเงินเดือนมาตรฐาน</td></tr>
+      <tr><td><strong>EMPLOYEES</strong></td><td><code>EMPLOYEE_ID</code> (PK), <code>FIRST_NAME</code>, <code>LAST_NAME</code>, <code>EMAIL</code>, <code>HIRE_DATE</code>, <code>JOB_ID</code> (FK), <code>SALARY</code>, <code>COMMISSION_PCT</code>, <code>MANAGER_ID</code> (Self-FK → EMPLOYEES), <code>DEPARTMENT_ID</code> (FK)</td><td>ตารางหลักเก็บข้อมูลพนักงาน (มี 107 แถวในชุดข้อมูลมาตรฐาน · <code>COMMISSION_PCT</code> และ <code>DEPARTMENT_ID</code> เป็น <code>NULL</code> ได้)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="diagram-hr-erd">แผนภาพ: Oracle HR Schema Entity-Relationship Diagram (ERD)</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพ ERD ของ Oracle HR Schema แสดงความสัมพันธ์ PK และ FK ระหว่าง REGIONS, COUNTRIES, LOCATIONS, DEPARTMENTS, JOBS และ EMPLOYEES">
+    <svg viewBox="0 0 740 390" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- REGIONS -->
+      <rect x="20" y="24" width="175" height="78" rx="8" fill="var(--d1)" fill-opacity="0.12" stroke="var(--d1)" stroke-width="1.6"/>
+      <text x="107" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">REGIONS</text>
+      <line x1="20" y1="53" x2="195" y2="53" stroke="var(--d1)" stroke-opacity="0.5"/>
+      <text x="32" y="70" font-size="9.5" font-weight="bold" fill="currentColor">PK  REGION_ID</text>
+      <text x="32" y="86" font-size="9.5" fill="currentColor" opacity="0.85">    REGION_NAME</text>
+
+      <!-- COUNTRIES -->
+      <rect x="20" y="142" width="175" height="92" rx="8" fill="var(--d3)" fill-opacity="0.12" stroke="var(--d3)" stroke-width="1.6"/>
+      <text x="107" y="163" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">COUNTRIES</text>
+      <line x1="20" y1="171" x2="195" y2="171" stroke="var(--d3)" stroke-opacity="0.5"/>
+      <text x="32" y="188" font-size="9.5" font-weight="bold" fill="currentColor">PK  COUNTRY_ID</text>
+      <text x="32" y="204" font-size="9.5" fill="currentColor" opacity="0.85">    COUNTRY_NAME</text>
+      <text x="32" y="220" font-size="9.5" fill="var(--d1)" font-weight="bold">FK  REGION_ID</text>
+
+      <!-- LOCATIONS -->
+      <rect x="20" y="274" width="175" height="96" rx="8" fill="var(--d4)" fill-opacity="0.12" stroke="var(--d4)" stroke-width="1.6"/>
+      <text x="107" y="295" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">LOCATIONS</text>
+      <line x1="20" y1="303" x2="195" y2="303" stroke="var(--d4)" stroke-opacity="0.5"/>
+      <text x="32" y="320" font-size="9.5" font-weight="bold" fill="currentColor">PK  LOCATION_ID</text>
+      <text x="32" y="336" font-size="9.5" fill="currentColor" opacity="0.85">    CITY, STREET_ADDRESS</text>
+      <text x="32" y="352" font-size="9.5" fill="var(--d3)" font-weight="bold">FK  COUNTRY_ID</text>
+
+      <!-- DEPARTMENTS -->
+      <rect x="265" y="224" width="190" height="112" rx="8" fill="var(--d5)" fill-opacity="0.12" stroke="var(--d5)" stroke-width="1.6"/>
+      <text x="360" y="245" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">DEPARTMENTS</text>
+      <line x1="265" y1="253" x2="455" y2="253" stroke="var(--d5)" stroke-opacity="0.5"/>
+      <text x="277" y="270" font-size="9.5" font-weight="bold" fill="currentColor">PK  DEPARTMENT_ID</text>
+      <text x="277" y="286" font-size="9.5" fill="currentColor" opacity="0.85">    DEPARTMENT_NAME</text>
+      <text x="277" y="302" font-size="9.5" fill="var(--d2)" font-weight="bold">FK  MANAGER_ID</text>
+      <text x="277" y="318" font-size="9.5" fill="var(--d4)" font-weight="bold">FK  LOCATION_ID</text>
+
+      <!-- JOBS -->
+      <rect x="265" y="24" width="190" height="106" rx="8" fill="var(--d1)" fill-opacity="0.12" stroke="var(--d1)" stroke-width="1.6"/>
+      <text x="360" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">JOBS</text>
+      <line x1="265" y1="53" x2="455" y2="53" stroke="var(--d1)" stroke-opacity="0.5"/>
+      <text x="277" y="70" font-size="9.5" font-weight="bold" fill="currentColor">PK  JOB_ID</text>
+      <text x="277" y="86" font-size="9.5" fill="currentColor" opacity="0.85">    JOB_TITLE</text>
+      <text x="277" y="102" font-size="9.5" fill="currentColor" opacity="0.85">    MIN_SALARY, MAX_SALARY</text>
+
+      <!-- EMPLOYEES -->
+      <rect x="515" y="44" width="205" height="234" rx="8" fill="var(--d2)" fill-opacity="0.13" stroke="var(--d2)" stroke-width="1.8"/>
+      <text x="617" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">EMPLOYEES</text>
+      <line x1="515" y1="73" x2="720" y2="73" stroke="var(--d2)" stroke-opacity="0.5"/>
+      <text x="527" y="92" font-size="9.5" font-weight="bold" fill="currentColor">PK  EMPLOYEE_ID</text>
+      <text x="527" y="110" font-size="9.5" fill="currentColor" opacity="0.88">    FIRST_NAME, LAST_NAME</text>
+      <text x="527" y="126" font-size="9.5" fill="currentColor" opacity="0.88">    EMAIL, PHONE_NUMBER</text>
+      <text x="527" y="142" font-size="9.5" fill="currentColor" opacity="0.88">    HIRE_DATE</text>
+      <text x="527" y="158" font-size="9.5" fill="currentColor" opacity="0.88">    SALARY, COMMISSION_PCT</text>
+      <text x="527" y="182" font-size="9.5" fill="var(--d1)" font-weight="bold">FK  JOB_ID → JOBS</text>
+      <text x="527" y="200" font-size="9.5" fill="var(--d5)" font-weight="bold">FK  DEPARTMENT_ID → DEPTS</text>
+      <text x="527" y="218" font-size="9.5" fill="var(--d2)" font-weight="bold">FK  MANAGER_ID (Self-Join)</text>
+      <text x="527" y="244" font-size="8.5" fill="currentColor" opacity="0.75">* COMMISSION_PCT &amp; DEPARTMENT_ID</text>
+      <text x="527" y="257" font-size="8.5" fill="currentColor" opacity="0.75">  สามารถเป็น NULL ได้</text>
+
+      <!-- Relationship Lines -->
+      <!-- REGIONS -> COUNTRIES -->
+      <line x1="107" y1="102" x2="107" y2="142" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65"/>
+      <text x="114" y="126" font-size="8.5" fill="currentColor">1 : N</text>
+
+      <!-- COUNTRIES -> LOCATIONS -->
+      <line x1="107" y1="234" x2="107" y2="274" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65"/>
+      <text x="114" y="258" font-size="8.5" fill="currentColor">1 : N</text>
+
+      <!-- LOCATIONS -> DEPARTMENTS -->
+      <path d="M 195 322 L 230 322 L 230 280 L 265 280" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65"/>
+      <text x="205" y="314" font-size="8.5" fill="currentColor">1 : N</text>
+
+      <!-- JOBS -> EMPLOYEES -->
+      <line x1="455" y1="77" x2="515" y2="77" stroke="var(--d1)" stroke-width="1.6"/>
+      <text x="470" y="70" font-size="8.5" fill="currentColor">1 : N</text>
+
+      <!-- DEPARTMENTS <-> EMPLOYEES -->
+      <path d="M 455 268 L 485 268 L 485 200 L 515 200" fill="none" stroke="var(--d5)" stroke-width="1.6"/>
+      <text x="460" y="282" font-size="8.5" fill="currentColor">1 : N</text>
+
+      <!-- Self-Join Loop on EMPLOYEES -->
+      <path d="M 617 278 L 617 314 L 732 314 L 732 160 L 720 160" fill="none" stroke="var(--d2)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="624" y="330" font-size="8.5" font-weight="bold" fill="var(--d2)">Self-Referencing FK (MANAGER_ID → EMPLOYEE_ID)</text>
+    </svg>
+    <figcaption>แผนภาพ HR Schema ERD: ตารางทั้ง 6 เชื่อมโยงกันด้วย Primary Key (PK) และ Foreign Key (FK) โดย EMPLOYEES มี Self-Referencing FK (MANAGER_ID) ชี้กลับมาที่ EMPLOYEE_ID ของหัวหน้า</figcaption>
+  </figure>
+
+  <h3>Oracle Data Types (ชนิดข้อมูลหลักที่ต้องรู้จัก)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Data Type</th><th>ความหมายและขนาด</th><th>ข้อควรจำในการสอบ Oracle SQL</th></tr></thead>
+    <tbody>
+      <tr><td><code>VARCHAR2(n)</code></td><td>ข้อความความยาวผันแปร (Variable-length) สูงสุด 4,000 bytes (หรือ 32,767 bytes เมื่อเปิด Extended)</td><td>เก็บเท่าที่ใช้จริง ไม่เติมช่องว่าง · <strong>ต้องระบุความยาว <code>n</code></strong> เสมอตอนสร้างตาราง · ค่า <code>''</code> (Empty string) ถูก Oracle เก็บเป็น <code>NULL</code></td></tr>
+      <tr><td><code>CHAR(n)</code></td><td>ข้อความความยาวคงที่ (Fixed-length) สูงสุด 2,000 bytes (Default = 1)</td><td>เติมช่องว่าง (Space-padded) ด้านขวาให้ครบ <code>n</code> ตัวอักษร · เหมาะกับรหัสความยาวคงที่ เช่น <code>COUNTRY_ID CHAR(2)</code></td></tr>
+      <tr><td><code>NUMBER(p, s)</code></td><td>ตัวเลขทั้งจำนวนเต็มและทศนิยม (Precision <code>p</code> = 1..38, Scale <code>s</code> = -84..127)</td><td><code>NUMBER(8,2)</code> เก็บได้สูงสุด 6 หลักหน้าจุด + 2 หลักหลังจุด (เช่น <code>999999.99</code>) · <code>NUMBER</code> แบบไม่ระบุ <code>(p,s)</code> เป็น Floating-point</td></tr>
+      <tr><td><code>DATE</code></td><td>วันที่และเวลา (Century, Year, Month, Day, Hour, Minute, Second)</td><td>ใช้พื้นที่คงที่ <strong>7 bytes</strong> · <strong>จำให้แม่น: Oracle <code>DATE</code> เก็บเวลา (ชั่วโมง:นาที:วินาที) ด้วยเสมอ!</strong> Default Format แสดงผลขึ้นกับ <code>NLS_DATE_FORMAT</code> (มักเป็น <code>DD-MON-RR</code>)</td></tr>
+      <tr><td><code>TIMESTAMP(p)</code></td><td>วันที่และเวลาแบบละเอียดถึงเศษส่วนวินาที (Fractional seconds <code>p</code> = 0..9, Default = 6)</td><td>แม่นยำกว่า <code>DATE</code> · มีรุ่นย่อย <code>TIMESTAMP WITH TIME ZONE</code> และ <code>TIMESTAMP WITH LOCAL TIME ZONE</code></td></tr>
+      <tr><td><code>CLOB</code> / <code>BLOB</code></td><td>Character / Binary Large Object</td><td>เก็บข้อความขนาดใหญ่ (<code>CLOB</code>) หรือไฟล์ไบนารี เช่น รูปภาพ/PDF (<code>BLOB</code>) ได้ระดับหลาย GB–TB</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 1 (Oracle SQL Explorer)</span>
+    <ul>
+      <li>"Which constraint allows <strong>multiple NULL values</strong> while enforcing uniqueness for non-null values?" → <strong>UNIQUE</strong> (ต่างจาก <code>PRIMARY KEY</code> ที่ห้าม NULL)</li>
+      <li>"Which SQL category performs an <strong>implicit COMMIT</strong> before and after execution?" → <strong>DDL</strong> (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>)</li>
+      <li>"Which command removes all rows from a table and <strong>cannot be rolled back</strong>?" → <strong>TRUNCATE TABLE</strong> (DDL) ต่างจาก <code>DELETE</code> (DML ที่ <code>ROLLBACK</code> ได้)</li>
+      <li>"Which Oracle data type stores <strong>both date and time</strong> down to the second in 7 bytes?" → <strong>DATE</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "VARCHAR2 vs CHAR":</strong> ถ้าเก็บ <code>'IT'</code> ใน <code>CHAR(5)</code> Oracle จะเติมช่องว่างต่อท้ายเป็น <code>'IT   '</code> (5 ตัวอักษร) ส่วน <code>VARCHAR2(5)</code> เก็บแค่ 2 ตัวอักษร</li>
+      <li><strong>กับดัก "DATE ไม่มีเวลา":</strong> หลายคนสับสนจากภาษาอื่นคิดว่า <code>DATE</code> มีแค่วันที่ — ใน Oracle <code>DATE</code> เก็บทั้งวันที่และ <code>HH24:MI:SS</code> เสมอ</li>
+      <li><strong>กับดัก "DELETE vs TRUNCATE":</strong> <code>DELETE FROM employees;</code> เป็น DML สามารถ <code>ROLLBACK</code> ได้ แต่ <code>TRUNCATE TABLE employees;</code> เป็น DDL ทำ Auto-Commit ทันทีและ <code>ROLLBACK</code> ไม่ได้</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">SQL Scenarios (ตัวอย่างคำสั่งใช้งานจริงบน HR Schema)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: ตรวจสอบโครงสร้างและข้อมูลพื้นฐาน HR Schema</span>
+<pre><code>-- ดูโครงสร้างคอลัมน์และ Data Type ของตาราง EMPLOYEES (SQL*Plus / SQL Developer)
+DESCRIBE employees;
+
+-- ตัวอย่าง DDL สร้างตารางพร้อม PK, FK, UNIQUE และ CHECK
+CREATE TABLE emp_demo (
+  emp_id    NUMBER(6)     CONSTRAINT emp_demo_pk PRIMARY KEY,
+  email     VARCHAR2(50)  CONSTRAINT emp_demo_email_uk UNIQUE NOT NULL,
+  hire_date DATE          DEFAULT SYSDATE NOT NULL,
+  salary    NUMBER(8,2)   CONSTRAINT emp_demo_sal_ck CHECK (salary &gt; 0),
+  dept_id   NUMBER(4)     CONSTRAINT emp_demo_dept_fk REFERENCES departments(department_id)
+);</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Primary Key กับ Unique Constraint ใน Oracle ต่างกันอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>PRIMARY KEY</strong> ห้ามซ้ำและห้ามเป็น <code>NULL</code> (1 ตารางมีได้ 1 PK) ส่วน <strong>UNIQUE</strong> ห้ามซ้ำเฉพาะค่าที่ไม่ใช่ <code>NULL</code> แต่ยอมให้มี <code>NULL</code> ได้หลายแถว และ 1 ตารางมีได้หลาย UNIQUE constraints</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. คำสั่ง <code>CREATE TABLE</code>, <code>INSERT</code>, <code>COMMIT</code> และ <code>GRANT</code> จัดอยู่ในหมวดคำสั่งใดบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>CREATE TABLE</code> = <strong>DDL</strong> · <code>INSERT</code> = <strong>DML</strong> · <code>COMMIT</code> = <strong>TCL</strong> · <code>GRANT</code> = <strong>DCL</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หากต้องการเก็บเงินเดือนสูงสุด 999,999.99 ควรประกาศคอลัมน์ <code>NUMBER(p,s)</code> เป็นแบบใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>NUMBER(8, 2)</code> เพราะมีตัวเลขทั้งหมด 8 หลัก (Precision = 8) และทศนิยม 2 ตำแหน่ง (Scale = 2) เหลือหน้าจุดได้ 6 หลัก</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ในตาราง <code>EMPLOYEES</code> คอลัมน์ <code>MANAGER_ID</code> เป็น Foreign Key ชี้ไปที่ตารางใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ชี้กลับมาที่คอลัมน์ <code>EMPLOYEE_ID</code> ในตาราง <code>EMPLOYEES</code> เอง (Self-Referencing Foreign Key)</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/tables-and-table-clusters.html" target="_blank" rel="noopener">Oracle Database Concepts — Tables &amp; Constraints</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/comsc/human-resources-schema.html" target="_blank" rel="noopener">Oracle Sample Schemas — HR Schema</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Data-Types.html" target="_blank" rel="noopener">Oracle SQL Language Reference — Data Types</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมหลักสูตร SQL Explorer</a>
+    <a href="d2-basic-select-expressions.html" style="text-align:right"><small>ถัดไป</small>D2 · Basic SELECT &amp; Expressions →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง SQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'sql-explorer', code:'SQL-EXPLORER', name:'Oracle SQL Explorer', progressKey:'oci-sql-progress-v1', leitnerKey:'oci-sql-leitner-v1', wrongIdsKey:'oci-sql-wrong-ids', examSessionKey:'oci-sql-exam-session-v1', exportFilename:'oci-sql-progress.json', totalObjectives:13, passPct:80, domains:{'1':{name:'D1 · SQL & RDBMS Intro',page:'d1-sql-rdbms-intro.html',totalObj:2},'2':{name:'D2 · Basic SELECT & Expressions',page:'d2-basic-select-expressions.html',totalObj:3},'3':{name:'D3 · Filtering & Sorting',page:'d3-filtering-sorting.html',totalObj:3},'4':{name:'D4 · Functions & Conversion',page:'d4-functions-conversion.html',totalObj:3},'5':{name:'D5 · Joins, Aggregation & DML',page:'d5-joins-aggregation-dml.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
