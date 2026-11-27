@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3 · Onboarding, Governance &amp; Billing | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations (1Z0-1144-26) Domain 3: Onboarding Workflows (@Azure/@AWS/@GCP), Multicloud Link, Tenancy Linking, Cross-Cloud RBAC/IAM &amp; OCI Compartments/Policies, Private Offers vs Public Offers, Azure MACC / AWS EDP / GCP Commit, Oracle Universal Credits, BYOL vs License Included &amp; Joint Collaborative Support">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1" aria-current="page"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-3-1">3.1 Onboarding Workflows</a></li>
+      <li><a href="#obj-3-2">3.2 Cross-Cloud Roles &amp; Governance</a></li>
+      <li><a href="#obj-3-3">3.3 Marketplace, Billing &amp; Support</a></li>
+      <li><a href="#diagram-onboarding">แผนภาพ: Onboarding &amp; Billing Flow</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d3">Domain 3</span> Onboarding &amp; Billing</nav>
+<article class="article">
+
+  <h1>Domain 3: Onboarding Foundations, Governance &amp; Billing <span class="badge badge-d3">D3 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 55–70 นาที · Objectives 3.1 – 3.3 (น้ำหนักสูง 20% ของข้อสอบ) · ครอบคลุมลำดับการ Onboarding บน Azure/AWS/GCP, Tenancy &amp; Multicloud Link, การแบ่งสิทธิ์ Cross-Cloud RBAC/IAM, Marketplace Private vs Public Offers, Commit Draw-Down และ Joint Collaborative Support</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน Multicloud)</h2>
+  <p>ก่อนที่จะ Provision ฐานข้อมูลแรกใน Multicloud ได้ องค์กรต้องผ่านด่าน <strong>Onboarding, Governance และ Commercial Setup</strong> ที่เชื่อม 2 ระบบนิเวศเข้าด้วยกัน: ฝั่ง Hyperscaler (Azure Subscription / AWS Account / GCP Project) และฝั่ง Oracle Cloud Infrastructure (OCI Tenancy) หากลืมขอ Capacity/Quota ล่วงหน้า, ผูก Tenancy ผิด, แยกสิทธิ์ Infrastructure Admin กับ DBA ไม่ชัดเจน หรือกดซื้อ Public Offer แทนที่จะรับ Private Offer (ทำให้ไม่ตรงเงื่อนไขส่วนลดหรือ Commit Draw-down) โครงการจะติดขัดตั้งแต่ Day 0 Domain 3 จึงมีน้ำหนักถึง <strong>20% ของข้อสอบ</strong></p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Onboarding &amp; Billing Analogy)</span><br>
+  <strong>Onboarding &amp; Multicloud Link</strong> เหมือนการทำ <em>"ใบอนุญาตเปิดสาขาร่วม (Joint Venture)"</em> ระหว่าง 2 บริษัท: ต้องเช็กพื้นที่ (Regional Availability &amp; Capacity/Quota), เซ็นสัญญาใบสั่งซื้อพิเศษ (Private Offer), ออกบัตรพนักงานเชื่อม 2 ตึก (Identity Federation + Cross-Cloud RBAC/IAM), แล้วตกลงว่าค่าใช้จ่ายทั้งหมดออกในบิลกลางใบเดียว (CSP Unified Invoice) และเมื่อระบบขัดข้อง ฝ่ายช่างทั้งสองบริษัทมีสายตรงคุยกันเอง (Joint Collaborative Support)</div>
+
+  <h2 id="obj-3-1">3.1 Onboarding Workflows for @Azure, @AWS &amp; @Google Cloud</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.1"> ทำเครื่องหมายว่าอ่าน objective 3.1 (Prerequisites, Regional Availability, Quota/Capacity, Account/Subscription/Project Linking &amp; Multicloud Link) จบแล้ว
+  </label>
+
+  <h3>ลำดับขั้นการ Onboarding มาตรฐาน (5 ขั้นตอนหลัก)</h3>
+  <ol>
+    <li><strong>ตรวจสอบ Prerequisites &amp; Regional Availability (ข้อกำหนดเบื้องต้นและ Region ที่รองรับ):</strong>
+      <ul>
+        <li>ไม่ใช่ทุก Region ของ Azure/AWS/GCP จะมีฮาร์ดแวร์ Oracle AI Database@CSP ติดตั้งอยู่ ต้องตรวจสอบว่า Region เป้าหมายเปิดให้บริการแล้ว และดูการจับคู่กับ <strong>Parent OCI Region</strong> รวมถึง Availability Zone Mapping (Physical AZ mapping เพื่อวางแอปให้อยู่โซนเดียวกัน)</li>
+        <li>เตรียมบัญชีผู้ดูแลที่มีสิทธิ์ระดับสูงทั้งฝั่ง CSP (เพื่อสมัคร Marketplace และสร้าง Network) และฝั่ง OCI (หากเชื่อมกับ OCI Tenancy เดิม ต้องเป็น Tenancy Administrator)</li>
+      </ul>
+    </li>
+    <li><strong>Quota &amp; Capacity Request (การขอโควตาและกำลังเครื่องล่วงหน้า):</strong>
+      <ul>
+        <li>ก่อน Provision โดยเฉพาะ <strong>Exadata Infrastructure</strong> ต้องยื่นขอ <strong>Service Limits / Quota &amp; Capacity Reservation</strong> ทั้งฝั่ง CSP (เช่น Azure Resource Provider &amp; Quota request, AWS Service Quotas / Capacity, GCP Quotas) และฝั่ง OCI Tenancy Limits เพื่อจอง Rack/X9M/X10M/X11M หรือ Exascale capacity</li>
+      </ul>
+    </li>
+    <li><strong>Marketplace Subscription / Accept Offer (การจัดซื้อผ่าน CSP Marketplace):</strong>
+      <ul>
+        <li>สำหรับ <strong>@Azure</strong>: ค้นหา <em>Oracle Database@Azure</em> ใน Azure Marketplace (หรือรับ Private Offer) แล้วกด Subscribe + Register Resource Provider <code>Oracle.Database</code></li>
+        <li>สำหรับ <strong>@AWS</strong>: รับ Private Offer หรือ Public Offer ใน AWS Marketplace แล้วเปิดใช้งานบริการ <code>Oracle Database@AWS</code> และสร้าง Multicloud Link</li>
+        <li>สำหรับ <strong>@Google Cloud</strong>: เปิดใช้งาน Oracle Database@Google Cloud ผ่าน Google Cloud Marketplace (เชื่อม Cloud Billing Account กับ Project เป้าหมาย)</li>
+      </ul>
+    </li>
+    <li><strong>Account / Subscription / Project Linking &amp; Multicloud Link (การผูกบัญชีและ Tenancy):</strong>
+      <ul>
+        <li>ระหว่าง Onboarding Wizard ระบบให้เลือกได้ <strong>2 ทาง</strong>:
+          <ol>
+            <li><strong>Link to an Existing OCI Tenancy (เชื่อมเข้า OCI Tenancy เดิม):</strong> เหมาะกับองค์กรที่ใช้ OCI อยู่แล้ว ต้องการรวม Compartments, Vault, Object Storage Backups และ Billing/Usage View ไว้ภายใต้ Tenancy เดียว (ทำได้ภายใต้เงื่อนไข Home/Parent Region ที่รองรับ)</li>
+            <li><strong>Create a New OCI Tenancy (สร้าง OCI Tenancy ใหม่):</strong> เหมาะกับองค์กรที่เริ่มใช้ OCI ครั้งแรกผ่าน CSP Marketplace โดยจะสร้าง Tenancy และผูกให้โดยอัตโนมัติ</li>
+          </ol>
+        </li>
+        <li>การเชื่อมนี้สร้าง <strong>Multicloud Link (ความสัมพันธ์แบบผูกติดระหว่าง CSP Account/Subscription/Project กับ OCI Tenancy &amp; Parent Region)</strong> เพื่อส่งคำสั่ง Control Plane, Identity และ Metering อย่างปลอดภัย</li>
+      </ul>
+    </li>
+    <li><strong>Network &amp; Identity Readiness:</strong> ตั้งค่า Identity Federation (Entra ID / IAM Identity Center / Cloud Identity) สร้าง Compartments และเตรียม Delegated Subnet (Azure) หรือ ODB Network + Peering (AWS/GCP) ก่อนสร้าง DB Infrastructure</li>
+  </ol>
+
+  <h3>เปรียบเทียบขั้นตอน Onboarding ทั้ง 3 Hyperscalers</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ขั้นตอน Onboarding</th><th>Oracle AI Database@Azure</th><th>Oracle AI Database@AWS</th><th>Oracle AI Database@Google Cloud</th></tr></thead>
+    <tbody>
+      <tr><td><strong>หน่วยบัญชีฝั่ง CSP ที่นำมา Link</strong></td><td><strong>Azure Subscription</strong> (1 Resource Group / Subscription ผูกกับ OCI Tenancy)</td><td><strong>AWS Account</strong> (ผ่าน AWS Console / Marketplace)</td><td><strong>Google Cloud Project</strong> + Cloud Billing Account</td></tr>
+      <tr><td><strong>การเตรียม Resource Provider / API</strong></td><td>Register <code>Oracle.Database</code> Resource Provider บน Subscription</td><td>Enable Oracle Database@AWS service + IAM service-linked / ODB permissions</td><td>Enable <code>oracledatabase.googleapis.com</code> API บน GCP Project</td></tr>
+      <tr><td><strong>ช่องทางสั่ง Onboarding</strong></td><td>Azure Marketplace → Oracle Database@Azure Onboarding Blade</td><td>AWS Marketplace / AWS Management Console → Oracle Database@AWS</td><td>Google Cloud Marketplace → Oracle Database@Google Cloud Entitlement</td></tr>
+      <tr><td><strong>การเชื่อม OCI Tenancy</strong></td><td>สร้างใหม่ หรือ Link Existing OCI Tenancy (Multicloud Link)</td><td>สร้างใหม่ หรือ Link Existing OCI Tenancy (Multicloud Link)</td><td>สร้างใหม่ หรือ Link Existing OCI Tenancy (Multicloud Link)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-3-2">3.2 Cross-Cloud Roles, Permissions &amp; Governance</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.2"> ทำเครื่องหมายว่าอ่าน objective 3.2 (Cross-Cloud Roles, Permissions &amp; Governance: CSP RBAC/IAM vs OCI Compartments, Groups &amp; Policies) จบแล้ว
+  </label>
+
+  <h3>หลักการแบ่งแยกหน้าที่ (Separation of Duties: Infra Creation vs DB Admin)</h3>
+  <p>การบริหาร Multicloud ที่ปลอดภัยต้องไม่ให้สิทธิ์ Superuser ทุกคน แต่แยกหน้าที่ชัดเจนระหว่าง <strong>ฝั่ง CSP (Cloud Platform / Network / Marketplace Procurement)</strong> และ <strong>ฝั่ง OCI (Database Infrastructure &amp; DBA Operations)</strong> รวมถึงแยกระหว่างทีมที่ <em>สร้างโครงสร้างพื้นฐาน (Infrastructure Creation)</em> กับทีมที่ <em>ดูแลข้อมูลภายใน (DB Admin)</em>:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>บทบาท (Role)</th><th>สิทธิ์ฝั่ง CSP (Azure RBAC / AWS IAM / GCP IAM)</th><th>สิทธิ์ฝั่ง OCI (Compartments, Groups &amp; Policies)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Billing / Procurement Admin</strong></td><td>• Azure: <code>Billing Administrator</code> / Subscription Owner รับ Private Offer<br>• AWS: <code>AWSMarketplaceManageSubscriptions</code><br>• GCP: <code>Billing Account Administrator</code></td><td>สิทธิ์ <code>inspect</code> / ดู Usage Reports ใน Cost Management Compartment (ไม่ต้องจัดการ DB)</td></tr>
+      <tr><td><strong>CSP Network Admin</strong></td><td>• Azure: <code>Network Contributor</code> (สร้าง VNet &amp; Delegated Subnet <code>Oracle.Database/networkAttachments</code>, NSGs)<br>• AWS: สร้าง <code>ODB Network</code>, <code>ODB Peering</code>, VPC/TGW<br>• GCP: <code>roles/compute.networkAdmin</code> + ODB Network</td><td>ไม่จำเป็นต้องมีสิทธิ์แก้ไข Database ใน OCI (หรือให้เพียง <code>read</code> เพื่อเช็ก Network Attachment)</td></tr>
+      <tr><td><strong>Cloud / Exadata Infra Admin</strong></td><td>สิทธิ์สร้าง/ลบ Cloud Exadata Infrastructure, VM Cluster / Autonomous VM Cluster ใน CSP Portal (เช่น Azure Contributor / <code>odb:*</code> / <code>roles/oracledatabase.admin</code>)</td><td>จัดโครงสร้าง <strong>OCI Compartments</strong> (เช่น <code>Prod-Multicloud</code>) + IAM Policy ให้กลุ่ม <code>MC-InfraAdmins</code>: <code>manage cloud-exadata-infrastructures</code>, <code>manage cloud-vm-clusters</code></td></tr>
+      <tr><td><strong>Database Administrator (DBA)</strong></td><td>สิทธิ์ระดับ Viewer หรือสิทธิ์เฉพาะ DB resource (ห้ามลบ VNet/VPC หรือแก้ Billing)</td><td>IAM Policy ให้กลุ่ม <code>MC-DBAs</code>: <code>manage autonomous-database-family</code> / <code>manage database-family</code> ใน Compartment เฉพาะ — จัดการ PDB, Patch, Backup, Data Guard, Tuning โดยลบ Exadata Infra ไม่ได้</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code># ตัวอย่างการวาง OCI Compartment &amp; Least-Privilege IAM Policies สำหรับ Multicloud
+# สมมติสร้าง Compartment: Root -> Multicloud -> Prod_DB
+Allow group MC_InfraAdmins to manage cloud-exadata-infrastructures in compartment Multicloud:Prod_DB
+Allow group MC_InfraAdmins to manage cloud-vm-clusters in compartment Multicloud:Prod_DB
+
+# กลุ่ม DBA จัดการได้เฉพาะ Database/PDB/Backups แต่ลบ Exadata Rack/Cluster หรือแก้ Network ไม่ได้!
+Allow group MC_DBAs to manage databases in compartment Multicloud:Prod_DB
+Allow group MC_DBAs to manage autonomous-database-family in compartment Multicloud:Prod_DB
+Allow group MC_DBAs to read cloud-vm-clusters in compartment Multicloud:Prod_DB</code></pre>
+
+  <div class="callout callout-tip"><span class="callout-title">ทำไมต้องสร้าง Compartment เฉพาะสำหรับ Multicloud?</span><br>
+  เมื่อ Link เข้ากับ OCI Tenancy เดิม การแยก Compartment เช่น <code>Multicloud-Prod</code> และ <code>Multicloud-NonProd</code> ช่วยให้: 1) เขียน IAM Policy แยกกลุ่ม DBA กับ Cloud Infra Admin ได้อย่างแม่นยำ, 2) ใช้ <strong>Compartment Quotas</strong> และ <strong>Budgets</strong> คุมงบฝั่ง OCI ได้ตรงจุด, และ 3) ผูกกับ Security Zones / Cloud Guard แยกจากระบบทดสอบ</div>
+
+  <h2 id="obj-3-3">3.3 Marketplace Purchasing, Billing Models &amp; Collaborative Support</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.3"> ทำเครื่องหมายว่าอ่าน objective 3.3 (Private vs Public Offers, CSP Invoice Draw-down, Universal Credits, BYOL vs LI &amp; Joint Collaborative Support) จบแล้ว
+  </label>
+
+  <h3>Public Offers vs Private Offers (การซื้อผ่าน Marketplace)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อ</th><th>Public Offer (PAYG Marketplace)</th><th>Private Offer (Enterprise Negotiated)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>รูปแบบราคา</strong></td><td><strong>Pay-As-You-Go (PAYG)</strong> ตามราคามาตรฐาน (List Price) หน้า Marketplace</td><td><strong>Negotiated Pricing (ราคาเจรจาเฉพาะองค์กร)</strong> มีส่วนลดพิเศษตาม Committed Spend / Term</td></tr>
+      <tr><td><strong>ขั้นตอนการซื้อ</strong></td><td>กด Subscribe/Deploy ได้ทันทีบน Azure / AWS / GCP Marketplace ไม่ต้องรอเจรจาสัญญา</td><td>ทีมขาย Oracle (หรือ Channel Partner เช่น AWS CPPO / Azure Multiparty Private Offer) ส่ง Offer ID ให้ลูกค้ากด <strong>Accept Private Offer</strong> ก่อนใช้งาน</td></tr>
+      <tr><td><strong>เหมาะกับใคร</strong></td><td>PoC, ทดสอบระบบ, โครงการขนาดเล็กที่ต้องการความเร็วและไม่ผูกมัดระยะยาว</td><td>Workload Production ระดับองค์กร (Exadata/Autonomous ระยะยาว), องค์กรที่ต้องการส่วนลด Volume และข้อตกลงเฉพาะ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>CSP Unified Invoice, Commit Draw-Down &amp; Oracle Universal Credits</h3>
+  <ul>
+    <li><strong>CSP Unified Invoice &amp; Commit Draw-Down (รวมบิลเดียวและตัดยอดสัญญาคลาวด์):</strong> เมื่อจัดซื้อ Oracle AI Database@CSP ผ่าน Marketplace ของ Hyperscaler ค่าบริการจะถูกเรียกเก็บใน <strong>ใบแจ้งหนี้ของ CSP (CSP Invoice)</strong> โดยตรง และยอดใช้จ่ายจะถูกนำไปหักลบ (Draw-down) กับ <strong>Cloud Consumption Commitment</strong> ที่องค์กรทำไว้กับคลาวด์นั้นๆ:
+      <ul>
+        <li><strong>Microsoft Azure:</strong> หักยอด <strong>MACC (Microsoft Azure Consumption Commitment)</strong> (โดยทั่วไปนับเป็น 100% หรือตามข้อตกลงของ MACC)</li>
+        <li><strong>AWS:</strong> หักยอด <strong>AWS EDP (Enterprise Discount Program)</strong> / Private Pricing Agreement (PPA)</li>
+        <li><strong>Google Cloud:</strong> หักยอด <strong>GCP Commit / Committed Spend Agreement</strong></li>
+      </ul>
+    </li>
+    <li><strong>Oracle Universal Credits (UCC) &amp; Multicloud Universal Credits (MUC):</strong>
+      <ul>
+        <li><strong>Oracle Universal Credits (UCC)</strong> คือเครดิตล่วงหน้าของ Oracle สำหรับใช้จ่ายบริการบน OCI Public Cloud และ Dedicated Region</li>
+        <li><strong>Multicloud Universal Credits (MUC)</strong> ขยายโมเดลเครดิตให้องค์กรสามารถซื้อพูลเครดิตของ Oracle เพื่อนำไป Deploy และใช้บริการ Oracle Database ข้ามได้ทั้ง OCI, Azure, AWS และ Google Cloud ภายใต้ความยืดหยุ่นของ Oracle Contract เดียวกัน</li>
+        <li><em>จุดสังเกตในข้อสอบ:</em> หากโจทย์เน้น "<strong>Use existing Azure MACC / AWS EDP / GCP Commit and receive a single CSP invoice</strong>" → คำตอบคือ <strong>Marketplace Offer (Private/Public Offer) ผ่าน CSP Marketplace</strong>; หากโจทย์เน้น "<strong>Single flexible pool of Oracle credits usable across OCI and multiple hyperscalers</strong>" → คำตอบคือ <strong>Multicloud Universal Credits (MUC)</strong></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>BYOL (Bring Your Own License) vs License Included (LI)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติ</th><th>BYOL (Bring Your Own License)</th><th>License Included (LI)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ลิขสิทธิ์ฐานข้อมูล</strong></td><td>ลูกค้านำ <strong>Oracle Database Enterprise Edition</strong> (+ Options เช่น RAC, Partitioning, Diagnostics) ที่มีอยู่เดิมและยัง Active Support มาใช้บน Multicloud</td><td><strong>รวมลิขสิทธิ์ Oracle Database</strong> (พร้อมฟีเจอร์ที่กำหนด เช่น RAC, Multitenant, Data Guard บน Exadata/ADB) ไว้ในค่าบริการคลาวด์เรียบร้อยแล้ว</td></tr>
+      <tr><td><strong>โครงสร้างราคา</strong></td><td>จ่ายค่า Cloud Infrastructure / Service ในเรต <strong>BYOL ที่ถูกกว่า</strong> (เพราะไม่คิดค่า License ฐานข้อมูลซ้ำ)</td><td>จ่ายเรตรวมทั้งหมดแบบรายชั่วโมง/วินาที (ECPU/OCPU) สูงกว่า BYOL แต่ไม่ต้องซื้อ Perpetual License เพิ่ม</td></tr>
+      <tr><td><strong>เหมาะกับใคร</strong></td><td>องค์กรที่มี License เดิมเหลือหรือย้าย Workload จาก On-Premises (ลดต้นทุนรวมได้มาก)</td><td>ระบบใหม่ (Greenfield), การ Burst/Scale ชั่วคราว หรือองค์กรที่ไม่ต้องการบริหาร Perpetual Licenses เอง</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Joint Collaborative Support (การสนับสนุนร่วมกันระหว่าง Oracle + CSP)</h3>
+  <p>เมื่อระบบทำงานข้ามสองผู้ให้บริการ คำถามแรกขององค์กรคือ <em>"ถ้าเกิดปัญหา ใครจะเป็นคนแก้ หรือจะโยนกันไปมา (Finger-pointing)?"</em> Oracle และ Hyperscalers (Microsoft, AWS, Google Cloud) จึงสร้างโมเดล <strong>Joint Collaborative Support (การสนับสนุนทางเทคนิคร่วมกัน)</strong>:</p>
+  <ul>
+    <li><strong>Integrated Support Workflow:</strong> ลูกค้าสามารถเปิด Support Request จากพอร์ทัลของ CSP หรือ My Oracle Support (MOS) / OCI Console ได้ตามลักษณะปัญหา โดยมีระบบเชื่อมโยงข้อมูล Ticket และ Escalation ระหว่างทีม Support Engineer ของ Oracle กับทีม Support ของ Azure / AWS / Google Cloud โดยตรง</li>
+    <li><strong>Clear Responsibility + Joint Triage:</strong> หากปัญหาเกี่ยวกับ CSP Network/VM/IAM หรือ Database Infrastructure/Engine ทั้งสองทีมจะร่วมกันวิเคราะห์ (Joint Troubleshooting) ไม่ให้ลูกค้าต้องเป็นคนกลางคอยเปิด 2 Ticket แยกกันเอง</li>
+  </ul>
+
+  <h2 id="diagram-onboarding">แผนภาพ: Multicloud Onboarding &amp; Marketplace Private Offer Billing Flow</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพขั้นตอน Multicloud Onboarding ตั้งแต่ Marketplace Private Offer, Tenancy Linking, Provisioning จนถึง CSP Unified Billing และ Joint Collaborative Support">
+    <svg viewBox="0 0 720 385" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Row 1: Step 1 -> Step 2 -> Step 3 -->
+      <rect x="16" y="16" width="210" height="106" rx="10" fill="#6D48A8" fill-opacity="0.12" stroke="#6D48A8" stroke-width="1.6"/>
+      <text x="121" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">1. Prereqs &amp; Offer</text>
+      <text x="121" y="56" text-anchor="middle" font-size="9.5" fill="currentColor">• เช็ก Regional Availability</text>
+      <text x="121" y="72" text-anchor="middle" font-size="9.5" fill="currentColor">• ขอ Quota / Capacity (CSP+OCI)</text>
+      <text x="121" y="88" text-anchor="middle" font-size="9.5" fill="currentColor">• Accept Private Offer หรือ</text>
+      <text x="121" y="103" text-anchor="middle" font-size="9.5" fill="currentColor">  Subscribe Public Offer (PAYG)</text>
+
+      <line x1="226" y1="69" x2="254" y2="69" stroke="currentColor" stroke-width="1.8"/>
+
+      <rect x="254" y="16" width="212" height="106" rx="10" fill="#0369A1" fill-opacity="0.12" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="360" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2. Onboarding &amp; Linking</text>
+      <text x="360" y="56" text-anchor="middle" font-size="9.5" fill="currentColor">• Register RP / Enable API</text>
+      <text x="360" y="72" text-anchor="middle" font-size="9.5" fill="currentColor">• Link Azure Sub / AWS Acct /</text>
+      <text x="360" y="88" text-anchor="middle" font-size="9.5" fill="currentColor">  GCP Project → OCI Tenancy</text>
+      <text x="360" y="103" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369A1">(New or Existing + Multicloud Link)</text>
+
+      <line x1="466" y1="69" x2="494" y2="69" stroke="currentColor" stroke-width="1.8"/>
+
+      <rect x="494" y="16" width="210" height="106" rx="10" fill="#0D766E" fill-opacity="0.12" stroke="#0D766E" stroke-width="1.6"/>
+      <text x="599" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">3. Governance &amp; Provision</text>
+      <text x="599" y="56" text-anchor="middle" font-size="9.5" fill="currentColor">• แยก RBAC/IAM vs OCI Policy</text>
+      <text x="599" y="72" text-anchor="middle" font-size="9.5" fill="currentColor">• Network Admin ≠ DBA</text>
+      <text x="599" y="88" text-anchor="middle" font-size="9.5" fill="currentColor">• สร้าง Delegated/ODB Subnet</text>
+      <text x="599" y="103" text-anchor="middle" font-size="9.5" fill="currentColor">• Deploy Exadata / ADB (BYOL/LI)</text>
+
+      <!-- Arrow down to Billing & Support -->
+      <line x1="599" y1="122" x2="599" y2="150" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="180" y1="150" x2="599" y2="150" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="180" y1="150" x2="180" y2="168" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="540" y1="150" x2="540" y2="168" stroke="currentColor" stroke-width="1.6"/>
+
+      <!-- Bottom Left: Billing & Commit Draw-down -->
+      <rect x="16" y="168" width="334" height="162" rx="10" fill="#A16207" fill-opacity="0.11" stroke="#A16207" stroke-width="1.6"/>
+      <text x="183" y="190" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">4. Consolidated Billing &amp; Licensing</text>
+      <rect x="32" y="202" width="302" height="48" rx="6" fill="#A16207" fill-opacity="0.12" stroke="#A16207"/>
+      <text x="183" y="221" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CSP Unified Invoice + Commit Draw-Down</text>
+      <text x="183" y="238" text-anchor="middle" font-size="9" fill="currentColor">Azure MACC · AWS EDP/PPA · Google Cloud Commit</text>
+      <text x="183" y="269" text-anchor="middle" font-size="9.5" fill="currentColor">• เลือก License: BYOL (ใช้ License เดิม) หรือ License Included</text>
+      <text x="183" y="286" text-anchor="middle" font-size="9.5" fill="currentColor">• Commercial Flexibility: Private Offer / Public PAYG /</text>
+      <text x="183" y="302" text-anchor="middle" font-size="9.5" fill="currentColor">  Multicloud Universal Credits (MUC)</text>
+      <text x="183" y="319" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#A16207">1 Invoice ที่ทีม FinOps ขององค์กรคุ้นเคย</text>
+
+      <!-- Bottom Right: Joint Collaborative Support -->
+      <rect x="370" y="168" width="334" height="162" rx="10" fill="#C74634" fill-opacity="0.11" stroke="#C74634" stroke-width="1.6"/>
+      <text x="537" y="190" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">5. Joint Collaborative Support</text>
+      <rect x="386" y="202" width="142" height="54" rx="6" fill="#0369A1" fill-opacity="0.14" stroke="#0369A1"/>
+      <text x="457" y="224" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CSP Support</text>
+      <text x="457" y="241" text-anchor="middle" font-size="8.5" fill="currentColor">Azure / AWS / GCP</text>
+
+      <line x1="528" y1="229" x2="546" y2="229" stroke="#C74634" stroke-width="2"/>
+
+      <rect x="546" y="202" width="142" height="54" rx="6" fill="#C74634" fill-opacity="0.16" stroke="#C74634"/>
+      <text x="617" y="224" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Oracle Support</text>
+      <text x="617" y="241" text-anchor="middle" font-size="8.5" fill="currentColor">MOS / OCI Console</text>
+
+      <text x="537" y="276" text-anchor="middle" font-size="9.5" fill="currentColor">• Shared Ticket Escalation ระหว่าง Oracle กับ CSP</text>
+      <text x="537" y="293" text-anchor="middle" font-size="9.5" fill="currentColor">• No Finger-Pointing (ร่วมวิเคราะห์ปัญหา Network + DB)</text>
+      <text x="537" y="315" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#C74634">ลด MTTR สำหรับระบบ Mission-Critical ข้ามคลาวด์</text>
+
+      <!-- Footer -->
+      <rect x="16" y="344" width="688" height="28" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+      <text x="360" y="362" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Checklist ก่อน Deploy จริง: Check Region &amp; Quota → Accept Private Offer → Link Tenancy → Separate RBAC/IAM Roles</text>
+    </svg>
+    <figcaption>วงจร Onboarding ตั้งแต่ขอ Quota/Private Offer, เชื่อม CSP Account กับ OCI Tenancy, แบ่งสิทธิ์ Governance, รวมบิลหัก Commit จนถึง Joint Support</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 3</span>
+    <ul>
+      <li>"First step before provisioning Exadata infrastructure in a multicloud region" → ตรวจสอบ <strong>Regional Availability</strong> และส่ง <strong>Quota / Capacity Request</strong> ก่อนเสมอ</li>
+      <li>"Organization already uses OCI and wants to manage multicloud DBs under the same governance structure" → เลือก <strong>Link to an Existing OCI Tenancy</strong> (สร้าง Multicloud Link)</li>
+      <li>"Enterprise wants <strong>custom discounted pricing</strong> and commitment terms via Azure/AWS/GCP Marketplace" → <strong>Private Offer</strong> (ไม่ใช่ Public PAYG Offer)</li>
+      <li>"Customer wants Oracle Database spending to <strong>draw down existing Azure / AWS / GCP spend commitments</strong> on one CSP bill" → ซื้อผ่าน <strong>CSP Marketplace</strong> เพื่อหักยอด <strong>Azure MACC / AWS EDP / GCP Commit</strong></li>
+      <li>"Customer already owns active Oracle EE + RAC licenses on-premises and wants to lower cloud hourly cost" → เลือก <strong>BYOL (Bring Your Own License)</strong></li>
+      <li>"Separate duties so Network engineers manage VNets/ODB Networks, Infra admins manage Exadata, and DBAs only manage databases" → ผสม <strong>CSP RBAC/IAM</strong> (ฝั่ง Network/Marketplace) + <strong>OCI Compartments &amp; IAM Policies</strong> (แยก Infra vs DB groups)</li>
+      <li>"Who handles an outage involving both CSP networking and Oracle Database?" → <strong>Joint Collaborative Support</strong> (Oracle + CSP ประสานงานแก้ปัญหาร่วมกัน)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "กด Public Offer แล้วจะได้ส่วนลด Private Offer หรือหักเงื่อนไขพิเศษอัตโนมัติ":</strong> ผิด! หากต้องการราคาเจรจาเฉพาะองค์กร (Negotiated Pricing) ต้องให้ Oracle/Partner ออก <strong>Private Offer</strong> และลูกค้าต้องกด Accept Private Offer นั้นก่อน Provision</li>
+      <li><strong>กับดัก "Onboarding ต้องสร้าง OCI Tenancy ใหม่เสมอ":</strong> ไม่จำเป็น! คุณสามารถเลือก <strong>Link to an Existing OCI Tenancy</strong> เพื่อใช้ Compartments, Identity Domains, Vault และ Budgets เดิมที่มีอยู่ได้ (หรือสร้างใหม่ถ้ายังไม่มี Tenancy)</li>
+      <li><strong>กับดัก "BYOL ใช้ได้โดยไม่มี Active Support":</strong> ผิด! การทำ BYOL ต้องนำ Oracle Database License ที่มี <strong>Active Software Update License &amp; Support</strong> เท่านั้น และต้องแมตช์จำนวน OCPU/ECPU ตามเกณฑ์ License Mobility</li>
+      <li><strong>กับดัก "ให้สิทธิ์ Owner/Administrator เดียวทำทุกอย่างทั้ง Network, Billing, Exadata และ DBA":</strong> ขัดหลัก Least Privilege &amp; Separation of Duties ในข้อสอบ Governance ต้องแยกหน้าที่ระหว่าง Procurement/Network (CSP), Infra Admin และ DBA (OCI Compartment Policies)</li>
+      <li><strong>กับดัก "ถ้ามีปัญหาต้องเปิด Case แยกเองทั้ง 2 บริษัทแล้วรอประสานงานเอง":</strong> ผิด! โมเดลของ Oracle AI Database@CSP มี <strong>Joint Collaborative Support</strong> ที่ทีม Support ของ Oracle และ CSP เชื่อม Ticket และร่วม Troubleshoot ด้วยกัน</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: เจรจา Private Offer + BYOL + Link Existing OCI Tenancy บน AWS</span><br>
+  บริษัทค้าปลีกขนาดใหญ่มี <strong>OCI Tenancy</strong> ใช้งานอยู่แล้วใน Region <code>us-ashburn-1</code> (เก็บ Backups และ Data Science) และมีสัญญา <strong>AWS EDP (Enterprise Discount Program)</strong> เหลืองบผูกมัดอยู่อีก $1.2M รวมทั้งมี Oracle Database EE + RAC Licenses (BYOL) ที่ยังไม่หมดสัญญา Support ปัจจุบันบริษัทต้องการ Deploy <strong>Oracle AI Database@AWS (Exadata)</strong> พร้อมส่วนลดองค์กร — ควรดำเนินการ Onboarding และ Billing อย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) ตรวจสอบ Regional Availability ของ <code>Oracle AI Database@AWS</code> และยื่นขอ <strong>Service Quotas / Exadata Capacity</strong>.<br>
+  2) ขอรับ <strong>AWS Marketplace Private Offer</strong> (ไม่ใช้ Public Offer) และกด Accept เพื่อให้นำยอดค่าใช้จ่ายมา <strong>Draw down AWS EDP</strong> ผ่าน AWS Unified Invoice.<br>
+  3) ในขั้น Account Linking เลือก <strong>Link to an Existing OCI Tenancy</strong> (สร้าง Multicloud Link เข้า Tenancy เดิม) เพื่อบริหาร Backup/IAM ต่อเนื่องใน Compartment ที่แยกไว้ และเลือก License Model แบบ <strong>BYOL</strong> เพื่อลดค่าใช้จ่ายรายชั่วโมง</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: แยกสิทธิ์ทีม Network, Infra และ DBA ข้ามคลาวด์บน Google Cloud</span><br>
+  องค์กรกำลังทำ Onboarding <strong>Oracle AI Database@Google Cloud</strong> และมีนโยบาย Audit เข้มงวด: (A) ทีม Network บน GCP ห้ามสร้างหรือลบ DB, (B) ทีม OCI Infra สร้าง Exadata &amp; VM Cluster ได้แต่ห้ามลบ PDB/ข้อมูลลูกค้า, (C) ทีม DBA สร้าง/Clone/Patch PDB ได้แต่ห้ามปรับแก้ Shared VPC หรือลบ Exadata Infrastructure — ต้องตั้ง Governance อย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  • ฝั่ง GCP IAM: ให้ทีม Network ถือ <code>roles/compute.networkAdmin</code> บน Shared VPC / ODB Network; ให้ทีม Infra ถือ <code>roles/oracledatabase.admin</code> เฉพาะการ Provision และให้ DBA ถือสิทธิ์ Viewer บน GCP console.<br>
+  • ฝั่ง OCI IAM: แยก Compartment <code>Multicloud-Prod</code> แล้วเขียน Policy ให้กลุ่ม <code>InfraAdmins</code> จัดการ <code>cloud-exadata-infrastructures</code> และ <code>cloud-vm-clusters</code> ส่วนกลุ่ม <code>DBAs</code> จัดการเฉพาะ <code>databases</code> / <code>pluggable-databases</code> / <code>backups</code> เท่านั้น</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ก่อนเริ่มสร้าง Exadata Infrastructure บน Oracle AI Database@CSP ต้องตรวจสอบและดำเนินการขั้นตอนเตรียมการใดบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องเช็ก <strong>Regional Availability</strong> (และการจับคู่ Parent OCI Region), ขอ <strong>Quota / Capacity Reservation</strong> ทั้งฝั่ง CSP และ OCI, ลงทะเบียน Resource Provider / API, และเชื่อมบัญชี (CSP Subscription/Account/Project) เข้ากับ OCI Tenancy (Multicloud Link)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ระหว่างการทำ Onboarding หากองค์กรมี OCI Tenancy อยู่แล้ว ควรเลือกสร้าง Tenancy ใหม่หรือ Link เข้ากับ Tenancy เดิม?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">สามารถเลือก <strong>Link to an Existing OCI Tenancy</strong> เพื่อให้บริหาร IAM, Compartments, Security, Backup และ Observability รวมศูนย์ใน Tenancy เดิมได้ (หรือสร้างใหม่หากยังไม่เคยมี OCI Tenancy มาก่อน)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ข้อแตกต่างสำคัญระหว่าง Public Offer กับ Private Offer บน Hyperscaler Marketplace คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Public Offer</strong> ใช้ราคา PAYG มาตรฐาน (List Price) และกด Subscribe ได้ทันที ส่วน <strong>Private Offer</strong> เป็นข้อเสนอเจรจาเฉพาะองค์กรที่มีส่วนลด, เงื่อนไข Term/Commit และ SKU เฉพาะเจาะจง ต้องกด Accept Private Offer ใน Marketplace ก่อนใช้งาน</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ค่าใช้จ่ายจากการใช้ Oracle AI Database@Azure / @AWS / @Google Cloud ช่วยลดภาระผูกมัดสัญญาคลาวด์เดิมของ CSP ได้อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ค่าบริการจะออกใน <strong>CSP Unified Invoice</strong> ของคลาวด์นั้นๆ และนับยอดไปหักลบ (Draw-down) กับ <strong>Microsoft Azure MACC</strong>, <strong>AWS EDP/PPA</strong> หรือ <strong>Google Cloud Commit</strong> ตามเงื่อนไข Marketplace</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. Joint Collaborative Support ช่วยลดความเสี่ยงในการแก้ปัญหา Multicloud อย่างไร และเลือกใช้ BYOL vs License Included เมื่อใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Joint Collaborative Support</strong> เชื่อมระบบ Support Ticket และ Escalation ระหว่าง Oracle กับ Azure/AWS/GCP โดยตรงเพื่อแก้ไขปัญหาร่วมกัน (No Finger-pointing) · ส่วน <strong>BYOL</strong> ใช้เมื่อมี Oracle License เดิมที่มี Active Support เพื่อประหยัดค่า Cloud รายชั่วโมง ขณะที่ <strong>License Included</strong> เหมาะกับระบบใหม่หรือขยายชั่วคราวโดยรวมค่า License ไว้ในบิลคลาวด์แล้ว</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-azure/oaa-onboarding.htm" target="_blank" rel="noopener">Onboarding Oracle Database@Azure (Prerequisites, Linking &amp; Marketplace)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-aws/get-started.htm" target="_blank" rel="noopener">Getting Started &amp; Onboarding Oracle Database@AWS</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-gcp/get-started.htm" target="_blank" rel="noopener">Getting Started &amp; Onboarding Oracle Database@Google Cloud</a></li>
+    <li><a href="https://www.oracle.com/cloud/multicloud/" target="_blank" rel="noopener">Multicloud Universal Credits, Marketplace Private Offers &amp; Collaborative Support</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2-multicloud-architecture.html"><small>ก่อนหน้า</small>← D2 · Multicloud Architecture</a>
+    <a href="d4-database-lifecycle.html" style="text-align:right"><small>ถัดไป</small>D4 · DB Services &amp; Lifecycle →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเงื่อนไข Private Offer, Commit Draw-down และ Role Permissions ล่าสุดกับเอกสารทางการก่อนสอบ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

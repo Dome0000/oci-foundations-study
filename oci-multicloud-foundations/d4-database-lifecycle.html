@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 · Database Services &amp; Lifecycle Management | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations Domain 4: เปรียบเทียบ Autonomous AI Database, Exadata Database Service (Dedicated & Exascale), Base Database Service ข้าม @Azure/@AWS/@GCP, Provisioning, SCAN/Private Endpoints/Wallets, ECPU Scaling, Patching และ Native CSP Observability">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 Multicloud Database Portfolio</a></li>
+      <li><a href="#obj-4-2">4.2 Provisioning, Connectivity &amp; Lifecycle</a></li>
+      <li><a href="#obj-4-3">4.3 Native CSP &amp; OCI Observability</a></li>
+      <li><a href="#diagram-d4">แผนภาพ: DB Selection &amp; Telemetry</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> Database Services &amp; Lifecycle Management</nav>
+<article class="article">
+
+  <h1>Domain 4: Database Services &amp; Lifecycle Management <span class="badge badge-d4">D4 · 20%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~20% (~8 ข้อ) · ครอบคลุม Objectives 4.1, 4.2, 4.3 — เน้นการเลือกบริการฐานข้อมูลที่เหมาะสมในสภาพแวดล้อม Multicloud, ขั้นตอนการ Provisioning และเชื่อมต่อผ่าน Private Network, การสเกล ECPU/OCPU, การแพตช์ และระบบเฝ้าติดตามผลข้ามคลาวด์</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญในงาน Multicloud</h2>
+  <p>เมื่อบริษัทวาง Application บน Microsoft Azure, AWS หรือ Google Cloud แล้วต้องการนำฐานข้อมูล Oracle มาวางข้างกัน (Colocated) เพื่อลด Latency และรองรับ AI/Analytics คำถามสำคัญที่สุดคือ <strong>"ควรเลือกฐานข้อมูลรุ่นไหน ดูแลแค่ไหน เชื่อมต่อจาก App Subnet อย่างไร และดู Metrics/Logs จากคอนโซลฝั่งไหน"</strong> ข้อสอบ 1Z0-1144-26 ให้น้ำหนักโดเมนนี้สูงถึง 20% โดยเน้นแยกความต่างระหว่าง Autonomous AI Database, Exadata Database Service (ทั้ง Dedicated และ Exascale) และ Base Database Service รวมถึงเวิร์กโฟลว์การปฏิบัติการจริง (Lifecycle &amp; Observability)</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม (Multicloud Analogy)</span><br>
+  <strong>Autonomous AI Database (Serverless)</strong> = รถยนต์ไร้คนขับระดับหรูที่จอดพร้อมขับทันที กดเลือกโหมดใช้งาน (ATP/ADW) แล้วระบบขับ ปรับเกียร์ (Auto-scale) และซ่อมบำรุง (Auto-patch) เองทั้งหมด · <strong>Exadata Database Service on Exascale</strong> = รถแข่ง Formula ที่แบ่งให้เช่าใช้เป็นชั่วโมง/ยูนิตได้ ไม่ต้องซื้อทั้งทีมรถ (ลดต้นทุนเริ่มต้น แต่ยังคงความแรง Smart Scan ครบ) · <strong>Exadata Dedicated / Base DB</strong> = รถที่องค์กรถือพวงมาลัยและปรับจูนเครื่องยนต์ (OS / SYSDBA / Init params) ได้เองโดยมีโครงสร้างพื้นฐานคอยรองรับ</div>
+
+  <h2 id="obj-4-1">4.1 Multicloud Database Portfolio — Autonomous AI Database, Exadata &amp; Base DB</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน Objective 4.1 (Database Selection Matrix ข้าม @Azure/@AWS/@GCP) จบแล้ว
+  </label>
+
+  <h3>1) Oracle Autonomous AI Database (Serverless vs Dedicated)</h3>
+  <ul>
+    <li><strong>Self-Driving · Self-Securing · Self-Repairing</strong>: จัดการตัวเองอัตโนมัติทั้งหมด (Auto-provisioning, Auto-indexing, Auto-patching, Always-on TDE encryption) โดย <strong>ไม่อนุญาตให้เข้าถึง OS (SSH) หรือปรับแต่ง Infrastructure ชั้นล่าง</strong></li>
+    <li><strong>Workload Types &amp; AI Capabilities</strong>:
+      <ul>
+        <li><strong>ATP (Autonomous Transaction Processing)</strong>: งาน OLTP, Microservices, Mixed workload และแอปองค์กรทั่วไป</li>
+        <li><strong>ADW (Autonomous Data Warehouse)</strong>: งาน BI, Analytics, Columnar storage และ Lakehouse</li>
+        <li><strong>AI Vector Search &amp; Select AI</strong>: ฝังอยู่บน Oracle AI Database (23ai/26ai) เพื่อทำ RAG (Retrieval-Augmented Generation) ค้นหา Vector Similarity ร่วมกับข้อมูล Relational ในคำสั่ง SQL เดียว และเชื่อมเข้ากับ Azure OpenAI, Amazon Bedrock หรือ Google Vertex AI</li>
+      </ul>
+    </li>
+    <li><strong>Serverless vs Dedicated Exadata Infrastructure</strong>:
+      <ul>
+        <li><strong>Serverless</strong>: แชร์ Exadata pool กับผู้เช่ารายอื่นบนการแยกข้อมูลระดับ Logical, <strong>Auto-scale Compute/Storage ได้สูงสุด 3x</strong> อัตโนมัติ, สร้างใช้งานได้ในไม่กี่นาที เหมาะกับทีมที่ต้องการความเร็วและลด OpEx</li>
+        <li><strong>Dedicated Infrastructure</strong>: ได้ Physical Exadata Rack/Cluster เฉพาะองค์กร, <strong>กำหนดรอบ Maintenance Scheduling เองได้</strong> (เช่น เลื่อนรอบแพตช์ตามระเบียบ Compliance), แยก Container Database (CDB) ตามแผนกและระดับ Isolation สูงสุด</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2) Oracle Exadata Database Service (Dedicated vs Exascale)</h3>
+  <ul>
+    <li><strong>Co-Managed Control (เข้าถึง OS &amp; SYSDBA ได้)</strong>: องค์กรควบคุม VM Cluster, OS, Grid Infrastructure, SYSDBA, init parameters และการกำหนดรอบ Patch ขณะที่ Oracle ดูแล Physical Exadata Hardware, Storage Servers และ RDMA Fabric</li>
+    <li><strong>Exadata Technical Superpowers</strong>:
+      <ul>
+        <li><strong>Smart Scan (Offloading)</strong>: ดันการกรองข้อมูล (Predicate/Column Filtering) ลงไปทำที่ Exadata Storage Servers ลดปริมาณข้อมูลที่ส่งกลับ Compute</li>
+        <li><strong>Oracle RAC (Real Application Clusters)</strong>: รันหลาย VM Nodes พร้อมกันแบบ Active-Active บน Shared ASM Storage</li>
+        <li><strong>RDMA over Converged Ethernet (RoCE)</strong> &amp; Persistent Memory: สื่อสารระดับ Sub-millisecond ระหว่าง Compute และ Storage</li>
+      </ul>
+    </li>
+    <li><strong>Dedicated Infrastructure (ExaDB-D) vs Exascale Infrastructure (ExaDB-XS)</strong>:
+      <ul>
+        <li><strong>Dedicated (ExaDB-D)</strong>: จองทั้ง Exadata Infrastructure (Quarter/Base/Expansion servers) เหมาะกับงาน Consolidation ขนาดใหญ่, Mission-critical OLTP/DWH ที่มีโหลดสูงสม่ำเสมอ</li>
+        <li><strong>Exascale (ExaDB-XS)</strong>: สถาปัตยกรรม Hyper-elastic ที่แยก Pool ของ Compute และ Intelligent Exadata Storage ออกจากกัน → <strong>ลดต้นทุนเริ่มต้นและขนาดขั้นต่ำลงอย่างมาก</strong> จ่ายเฉพาะ ECPU และ Storage ที่ใช้จริง, รองรับ <strong>Exascale Thin Clones</strong> ทันที และยังคงได้ Smart Scan + RAC</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3) Oracle Base Database Service (VM DB)</h3>
+  <ul>
+    <li><strong>Co-Managed VM Architecture</strong>: รัน Oracle AI Database (รองรับ <strong>Standard Edition 2</strong> และ <strong>Enterprise Edition</strong>) บน OCI Virtual Machine Compute ที่วาง Colocated ใน Data Center ของ Hyperscaler (รองรับสูงสุด 2-node RAC สำหรับ Enterprise Edition Extreme Performance)</li>
+    <li><strong>เหมาะกับใคร</strong>: Workload ขนาดเล็กถึงกลาง หรือ Lift-and-Shift แอป Legacy ที่ต้องการเข้าถึง OS/SYSDBA และใช้ Oracle License เดิม (BYOL) โดย <strong>ไม่จำเป็นต้องใช้พลังระดับ Exadata</strong></li>
+  </ul>
+
+  <h3>4) ตารางเปรียบเทียบบริการฐานข้อมูลข้าม @Azure, @AWS และ @Google Cloud</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>บริการฐานข้อมูล</th><th>รูปแบบการบริหารจัดการ</th><th>จุดเด่นสำคัญ</th><th>การรองรับบน Multicloud (@Azure / @AWS / @GCP)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Autonomous AI Database (Serverless)</b></td><td>Fully Managed (ไม่มี OS/SSH)</td><td>Auto-scale 3x, Auto-patching, Zero-touch, AI Vector Search, Private Endpoint</td><td>รองรับครบทั้ง <strong>@Azure, @AWS, @Google Cloud</strong></td></tr>
+      <tr><td><b>Autonomous AI Database (Dedicated)</b></td><td>Fully Managed + Dedicated Hardware</td><td>Physical isolation, ควบคุม Maintenance Window, Custom Autonomous Data Guard</td><td>รองรับบน <strong>@Azure</strong> (และขยายตาม Region ทางการของ @AWS/@GCP)</td></tr>
+      <tr><td><b>Exadata Database Service (Dedicated)</b></td><td>Co-Managed (เข้า OS / SYSDBA ได้)</td><td>Dedicated Rack/System, Smart Scan, RoCE, Multi-node RAC, Max IOPS/Throughput</td><td>รองรับครบทั้ง <strong>@Azure, @AWS, @Google Cloud</strong></td></tr>
+      <tr><td><b>Exadata Database Service on Exascale</b></td><td>Co-Managed (Hyper-elastic Pool)</td><td><strong>Entry cost ต่ำลงมาก</strong>, จ่ายตาม ECPU + Storage, Smart Scan + Thin Clones ทันที</td><td>รองรับครบทั้ง <strong>@Azure, @AWS, @Google Cloud</strong></td></tr>
+      <tr><td><b>Base Database Service (VM DB)</b></td><td>Co-Managed บน VM (SE2 / EE)</td><td>คุ้มค่าสำหรับ Mid-tier / Dev-Test / Legacy Lift-and-Shift ที่ต้องการ OS/SYSDBA</td><td>รองรับครบทั้ง <strong>@Azure, @AWS, @Google Cloud</strong> (ตรวจความพร้อมราย Region)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-2">4.2 Provisioning, Connectivity, Scaling, Patching, Clones &amp; Upgrades</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน Objective 4.2 (Provisioning Workflow, Connectivity &amp; Lifecycle Operations) จบแล้ว
+  </label>
+
+  <h3>1) ลำดับขั้น Provisioning Workflow</h3>
+  <ul>
+    <li><strong>Exadata Database Service (Dedicated) — 3 ชั้นตามลำดับ</strong>:
+      <ol>
+        <li><strong>Exadata Infrastructure</strong>: สร้าง/เลือก Physical Infrastructure (จำนวน Database Servers + Storage Servers) ใน Hyperscaler Region &amp; Availability Zone เดียวกับแอป</li>
+        <li><strong>VM Cluster / Cloud VM Cluster</strong>: กำหนด <strong>Client Subnet</strong> (Delegated Subnet บน Azure หรือ ODB Client Subnet บน AWS/GCP) และ <strong>Backup Subnet</strong>, ระบุ ECPU/OCPU, Memory, Hostname Prefix, SSH Public Key และ Grid Infrastructure</li>
+        <li><strong>Database Homes &amp; CDB/PDBs</strong>: สร้าง Container Database (CDB) พร้อม Pluggable Databases (PDBs) ภายใน VM Cluster</li>
+      </ol>
+    </li>
+    <li><strong>Exadata on Exascale — ข้ามขั้น Physical Infra</strong>: สร้าง <strong>Exadata Storage Vault + Exascale VM Cluster</strong> ผูกกับ Client/Backup Subnet ได้ทันที → แล้วสร้าง CDB/PDB</li>
+    <li><strong>Autonomous AI Database (Serverless) — Direct 1-Step</strong>: ระบุ Display Name, Workload (ATP/ADW), ECPU, Storage, Network Access (<strong>Private Endpoint</strong> ใน VNet/VPC ของ Hyperscaler) แล้วสร้าง DB พร้อมใช้งานในหลักนาที</li>
+  </ul>
+
+  <h3>2) Connectivity: Private IP, SCAN, Private Endpoints &amp; Wallets (mTLS vs TLS)</h3>
+  <ul>
+    <li><strong>Private IP Only by Default</strong>: การเชื่อมต่อระหว่าง App Tier (Azure AKS/VMs, AWS EC2/EKS, GCP GKE/GCE) ไปยังฐานข้อมูลวิ่งผ่านเครือข่ายส่วนตัว (Private Backbone) ภายใน Region เดียวกัน โดยมี Latency ต่ำระดับ <strong>&lt; 2 ms</strong> และ <strong>ไม่มีค่า Data Egress ข้ามคลาวด์</strong></li>
+    <li><strong>SCAN (Single Client Access Name) — Exadata &amp; Base DB RAC</strong>: แทนที่แอปจะต้องจำ IP ของ Node 1, Node 2 แยกกัน แอปเชื่อมต่อผ่าน <strong>SCAN Hostname/IPs (3 SCAN IPs)</strong> ที่กระจาย Connection และ Failover ระหว่าง RAC Nodes ให้อัตโนมัติ (ใช้ Port <code>1521</code> หรือ TCPS <code>2484</code>)</li>
+    <li><strong>Autonomous Database — Private Endpoints + mTLS vs TLS</strong>:
+      <ul>
+        <li><strong>mTLS (Mutual TLS)</strong>: แอปต้องใช้ <strong>Client Wallet</strong> (<code>cwallet.sso</code> / <code>ewallet.p12</code> + <code>tnsnames.ora</code>) ยืนยันตัวตนทั้งฝั่ง Client และ Server — ปลอดภัยสูงสุด</li>
+        <li><strong>TLS (One-way TLS / Walletless)</strong>: เมื่อเปิด <strong>Private Endpoint</strong> (หรือระบุ IP ACL) สามารถเลือกเชื่อมต่อแบบ TLS ปกติได้โดย <strong>ไม่ต้องดาวน์โหลด Wallet</strong> ช่วยให้ JDBC / Python <code>oracledb</code> / .NET เชื่อมต่อได้สะดวกขึ้น</li>
+      </ul>
+    </li>
+  </ul>
+  <pre><code># ตัวอย่าง Connection String สำหรับ Multicloud Private Connectivity
+# 1. Exadata / Base DB RAC ผ่าน SCAN Listener (Port 1521 / 2484)
+jdbc:oracle:thin:@//exadb-scan.client.odb.oraclevcn.com:1521/salespdb.sub123.vcn.oraclevcn.com
+
+# 2. Autonomous AI Database ผ่าน Private Endpoint แบบ TLS (ไม่ต้องใช้ Wallet)
+jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)
+  (address=(protocol=tcps)(port=1522)(host=adb-priv.adb.region.oraclecloud.com))
+  (connect_data=(service_name=prod_atp_high.adb.oraclecloud.com))
+  (security=(ssl_server_dn_match=yes)))</code></pre>
+
+  <h3>3) Scaling (ECPU/OCPU), Patching, Clones &amp; Upgrades</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>การปฏิบัติการ (Lifecycle Op)</th><th>Autonomous AI Database</th><th>Exadata / Base Database Service</th></tr></thead>
+    <tbody>
+      <tr><td><b>Compute &amp; Storage Scaling</b></td><td>ใช้หน่วย <strong>ECPU</strong> · เปิด <strong>Auto-Scaling ได้สูงสุด 3x</strong> (จ่ายตามการใช้งานจริงรายชั่วโมง) และเพิ่ม Storage ออนไลน์โดยไม่สะดุด</td><td>ปรับ ECPU/OCPU บน VM Cluster ออนไลน์ได้ทันทีแบบไม่ต้อง Restart (Up/Down); ขยาย Storage ใน VM/Storage Vault ออนไลน์</td></tr>
+      <tr><td><b>Patching</b></td><td><strong>อัตโนมัติทั้งหมด (Zero-touch)</strong> ไม่มี Downtime (Serverless); Dedicated กำหนด Patch Window เองได้</td><td><strong>Cloud-Automated Rolling Patch</strong> (Customer กดสั่ง/ตั้งเวลาแพตช์ Infrastructure, OS/GI และ DB Home จาก Console/CLI)</td></tr>
+      <tr><td><b>Clones</b></td><td><strong>Full Clone</strong>, <strong>Refreshable Clone</strong> (ซิงก์ Read-only จากต้นทางต่อเนื่อง), และ Metadata Clone</td><td><strong>Thin / Snapshot Clones</strong> (บน Exascale / Sparse Diskgroups) ประหยัดพื้นที่และสร้าง Dev/Test ในไม่กี่นาที</td></tr>
+      <tr><td><b>Major Upgrades</b></td><td>อัปเกรด Patch/Release อัตโนมัติ (เลือกอัปเกรด Major Version เช่น 19c → 23ai/26ai ผ่าน Console ได้ในคลิกเดียว)</td><td>เลือก In-Place Upgrade หรือ Out-of-Place (สร้าง DB Home ใหม่ด้วย AutoUpgrade / Cloud Tooling)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-3">4.3 Native CSP &amp; OCI Observability — เฝ้าติดตามและวิเคราะห์ประสิทธิภาพ</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.3"> ทำเครื่องหมายว่าอ่าน Objective 4.3 (Native CSP Observability &amp; OCI Database Management) จบแล้ว
+  </label>
+
+  <p>จุดเด่นของ Oracle Multicloud คือ <strong>ทีมปฏิบัติการไม่จำเป็นต้องเปลี่ยนเครื่องมือมอนิเตอร์เดิม</strong> — Metrics, Logs และ Lifecycle Events ของฐานข้อมูลถูกส่งเข้าเครื่องมือ Telemetry ประจำคลาวด์ของ Hyperscaler โดยอัตโนมัติ ควบคู่กับเครื่องมือเจาะลึก SQL ระดับ DBA ของ OCI:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>แพลตฟอร์ม</th><th>บริการ Telemetry พื้นฐาน (Native CSP)</th><th>สิ่งที่ส่งเข้ามาโดยอัตโนมัติ</th><th>การผสานกับ OCI Observability</th></tr></thead>
+    <tbody>
+      <tr><td><b>Oracle Database@Azure</b></td><td><strong>Azure Monitor</strong>, <strong>Log Analytics</strong> &amp; <strong>Azure Event Grid</strong></td><td>CPU/Memory/Storage utilization, IOPS, Session counts, Backup/Patch events และ Alert Logs</td><td>คลิกลิงก์ <strong>Go to OCI</strong> (SSO ผ่าน Microsoft Entra ID) เพื่อเปิด <strong>OCI Database Management</strong>, Performance Hub, AWR &amp; ASH</td></tr>
+      <tr><td><b>Oracle Database@AWS</b></td><td><strong>Amazon CloudWatch</strong> (Metrics &amp; Logs), <strong>AWS CloudTrail</strong> &amp; <strong>Amazon EventBridge</strong></td><td>Database &amp; VM Cluster metrics ใน CloudWatch Namespace, API audit logs และ EventBridge triggers สำหรับ Auto-remediation</td><td>ดู Deep SQL tuning, Wait events และ Capacity forecast ใน <strong>OCI Monitoring / Ops Insights</strong> ผ่าน Federated SSO</td></tr>
+      <tr><td><b>Oracle Database@Google Cloud</b></td><td><strong>Google Cloud Monitoring</strong> &amp; <strong>Google Cloud Logging</strong></td><td>Resource metrics, Database health indicators, Infrastructure logs และ Cloud Alerting policies</td><td>เชื่อมเข้าสู่ <strong>OCI Database Management</strong> และ <strong>Performance Hub</strong> สำหรับวิเคราะห์ SQL execution plans เชิงลึก</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure id="diagram-d4" class="diagram" role="img" aria-label="แผนภาพการเลือกฐานข้อมูล Multicloud และเส้นทางส่งข้อมูล Observability ไปยัง CSP และ OCI">
+    <svg viewBox="0 0 720 350" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="330" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Multicloud Database Selection &amp; Dual Observability Pipeline</text>
+
+      <!-- Top Row: 3 DB Tiers -->
+      <rect x="28" y="50" width="212" height="114" rx="8" fill="var(--d4-soft)" stroke="var(--d4)" stroke-width="1.4"/>
+      <text x="134" y="72" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Autonomous AI Database</text>
+      <text x="134" y="90" text-anchor="middle" font-size="9.5" fill="currentColor">Serverless / Dedicated</text>
+      <text x="134" y="106" text-anchor="middle" font-size="9.5" fill="currentColor">Auto-scale 3x · Auto-patch</text>
+      <text x="134" y="122" text-anchor="middle" font-size="9.5" fill="currentColor">Private Endpoint + TLS/mTLS</text>
+      <text x="134" y="146" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d4)">Zero-Touch / AI Vector Search</text>
+
+      <rect x="254" y="50" width="212" height="114" rx="8" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="1.4"/>
+      <text x="360" y="72" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Exadata Database Service</text>
+      <text x="360" y="90" text-anchor="middle" font-size="9.5" fill="currentColor">Dedicated (ExaDB-D) &amp; Exascale</text>
+      <text x="360" y="106" text-anchor="middle" font-size="9.5" fill="currentColor">Smart Scan · RoCE · RAC</text>
+      <text x="360" y="122" text-anchor="middle" font-size="9.5" fill="currentColor">SCAN IP · Thin Clones (XS)</text>
+      <text x="360" y="146" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d2)">Mission-Critical &amp; Co-Managed</text>
+
+      <rect x="480" y="50" width="212" height="114" rx="8" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="586" y="72" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Base Database Service</text>
+      <text x="586" y="90" text-anchor="middle" font-size="9.5" fill="currentColor">VM DB (SE2 / EE)</text>
+      <text x="586" y="106" text-anchor="middle" font-size="9.5" fill="currentColor">OS / SYSDBA Access</text>
+      <text x="586" y="122" text-anchor="middle" font-size="9.5" fill="currentColor">Client Subnet Private IP</text>
+      <text x="586" y="146" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d3)">Mid-Tier &amp; Lift-and-Shift</text>
+
+      <!-- Arrows down -->
+      <line x1="134" y1="164" x2="134" y2="196" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="360" y1="164" x2="360" y2="196" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="586" y1="164" x2="586" y2="196" stroke="currentColor" stroke-width="1.4"/>
+
+      <!-- Middle Telemetry Bus -->
+      <rect x="28" y="196" width="664" height="32" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="216" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Unified Multicloud Telemetry Stream (Metrics · Alert Logs · Lifecycle Events)</text>
+
+      <!-- Split Arrows to Native CSP vs OCI -->
+      <line x1="200" y1="228" x2="200" y2="252" stroke="var(--d1)" stroke-width="1.6"/>
+      <line x1="520" y1="228" x2="520" y2="252" stroke="var(--d5)" stroke-width="1.6"/>
+
+      <!-- Bottom Left: Native CSP Observability -->
+      <rect x="28" y="252" width="322" height="72" rx="8" fill="var(--surface)" stroke="var(--d1)" stroke-width="1.4"/>
+      <text x="189" y="272" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d1)">Native Hyperscaler Observability</text>
+      <text x="189" y="290" text-anchor="middle" font-size="9.5" fill="currentColor">@Azure: Azure Monitor · Log Analytics · Event Grid</text>
+      <text x="189" y="305" text-anchor="middle" font-size="9.5" fill="currentColor">@AWS: CloudWatch · CloudTrail · EventBridge</text>
+      <text x="189" y="319" text-anchor="middle" font-size="9.5" fill="currentColor">@GCP: Cloud Monitoring · Cloud Logging</text>
+
+      <!-- Bottom Right: OCI Deep DB Observability -->
+      <rect x="370" y="252" width="322" height="72" rx="8" fill="var(--surface)" stroke="var(--d5)" stroke-width="1.4"/>
+      <text x="531" y="272" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d5)">OCI Deep Database Diagnostics</text>
+      <text x="531" y="290" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Database Management · Performance Hub</text>
+      <text x="531" y="305" text-anchor="middle" font-size="9.5" fill="currentColor">AWR · ASH · SQL Tuning Advisor</text>
+      <text x="531" y="319" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Monitoring · Ops Insights (Capacity Forecast)</text>
+    </svg>
+    <figcaption>ผู้ดูแลแอปใช้เครื่องมือมอนิเตอร์ของ Azure / AWS / GCP ตามปกติ ขณะที่ทีม DBA เจาะลึก AWR/ASH และ Performance Hub บน OCI ได้ผ่าน SSO</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถาม</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>ต้องการใช้พลัง Exadata (Smart Scan, RAC) แต่มีงบเริ่มต้นจำกัด ไม่อยากจอง Physical Rack เต็มชุด</strong> → <strong>Exadata Database Service on Exascale Infrastructure (ExaDB-XS)</strong></li>
+      <li><strong>ต้องการลดงาน DBA ทั้งหมด Auto-scaling 3x และ Auto-patching โดยไม่ต้องเข้าถึง OS</strong> → <strong>Autonomous AI Database (Serverless)</strong></li>
+      <li><strong>ต้องการเข้าถึง OS (SSH), SYSDBA, แก้ Init parameters และได้กำหนด Patch Window เองบนแอป Legacy ที่ไม่ต้องการ Exadata</strong> → <strong>Base Database Service</strong> (หรือ Exadata DB Service หากต้องการสเกลระดับสูงสุด)</li>
+      <li><strong>แอปใน AWS / Azure / GCP จะเชื่อมกับ Autonomous DB Private Endpoint โดยไม่อยากแจกจ่าย Client Wallet</strong> → ใช้ <strong>One-way TLS (Walletless)</strong> ร่วมกับ Private Endpoint</li>
+      <li><strong>โหลดแอปบน 2-node/Multi-node Exadata RAC ต้องการให้ Connection สลับ Node อัตโนมัติโดยไม่ Hardcode IP เครื่องเดียว</strong> → เชื่อมต่อผ่าน <strong>SCAN (Single Client Access Name)</strong></li>
+      <li><strong>ทีม Ops บน AWS ต้องการดู DB Metrics และสั่ง Lambda ทำงานอัตโนมัติเมื่อแพตช์เสร็จหรือเกิดความผิดปกติ</strong> → <strong>Amazon CloudWatch + Amazon EventBridge</strong> (บน Azure ใช้ Azure Monitor + Event Grid)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"Autonomous AI Database Serverless ต้องสร้าง Exadata Infrastructure และ VM Cluster ก่อนเหมือน Exadata DB Service"</strong> — ผิด! <strong>Autonomous DB Serverless สร้างตรงได้เลยในขั้นตอนเดียว</strong> (ต่างจาก Exadata Dedicated ที่ต้องสร้าง Exadata Infra → VM Cluster → CDB/PDB)</li>
+      <li><strong>"Exadata Database Service on Exascale ไม่มี Smart Scan เพราะเป็น Storage แบบ Pool"</strong> — ผิด! Exascale ยังคงสถาปัตยกรรม <strong>Exadata Smart Scan และ RDMA</strong> ครบถ้วน เพียงแต่แยก Resource Pool ทำให้เริ่มต้นเล็กและยืดหยุ่นกว่า</li>
+      <li><strong>"บน Oracle Database@Azure / @AWS ต้องส่ง Metrics ไปดูใน OCI Console เท่านั้น ดูใน CloudWatch หรือ Azure Monitor ไม่ได้"</strong> — ผิด! Multicloud ส่ง Telemetry เข้าสู่ <strong>Azure Monitor, Amazon CloudWatch และ Google Cloud Monitoring โดยตรงแบบ Native</strong></li>
+      <li><strong>"Autonomous Database อนุญาตให้ SSH เข้าไปปรับแต่ง Linux kernel parameters ของ DB Host ได้"</strong> — ผิด! Autonomous DB ทั้ง Serverless และ Dedicated <strong>ห้ามเข้าถึง OS/SSH</strong> (ถ้าต้องเข้า OS ให้เลือก Exadata DB Service หรือ Base DB Service)</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios — โจทย์สถานการณ์จำลอง</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: E-Commerce Scale on AWS with Cost-Effective Exadata Power</span><br>
+  บริษัทอีคอมเมิร์ซรัน Microservices บน Amazon EKS ใน <code>us-east-1</code> ต้องการย้ายฐานข้อมูล Oracle 19c ขนาด 4 TB ที่ต้องใช้ Oracle RAC และ Exadata Smart Scan แต่ไม่ต้องการจ่ายเงินซื้อทั้ง Dedicated Exadata Rack และต้องการสร้าง Thin Clones สำหรับทีม QA ทุกคืน ควรเลือกบริการและเครือข่ายแบบใด?<br>
+  <strong>วิธีวิเคราะห์:</strong> เลือก <strong>Oracle Exadata Database Service on Exascale Infrastructure (ExaDB-XS)</strong> บน <strong>Oracle Database@AWS</strong> (เชื่อมต่อผ่าน <strong>ODB Network</strong> Client Subnet ใน AWS VPC ด้วย <strong>SCAN</strong>) เพราะให้ทั้ง Smart Scan, RAC, Exascale Thin Clones ทันที และเริ่มต้นขนาดเล็กจ่ายตาม ECPU + Storage ได้โดยไม่ต้องจอง Physical Exadata Rack เต็มชุด</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Generative AI RAG App on Azure OpenAI + Walletless Security</span><br>
+  ทีมพัฒนาสร้างแอป RAG ด้วย Azure OpenAI Service และ AKS ต้องการฐานข้อมูลที่เก็บทั้งข้อมูลลูกค้าและ Vector Embeddings ในที่เดียวโดยไม่ต้องดูแลการแพตช์หรือ Tune SQL พร้อมเชื่อมต่อจาก Python <code>oracledb</code> ภายใน Azure VNet อย่างปลอดภัยโดยไม่ต้องส่งไฟล์ Wallet เข้า Container Image ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong> เลือก <strong>Oracle Autonomous AI Database (Serverless - ATP)</strong> บน <strong>Oracle Database@Azure</strong> ใช้ฟีเจอร์ <strong>AI Vector Search</strong> ในฐานข้อมูลเดียว (ไม่ต้องตั้ง Vector DB แยก) และเปิดใช้งาน <strong>Private Endpoint</strong> ภายใน Delegated Subnet ของ Azure VNet พร้อมกำหนดการเชื่อมต่อแบบ <strong>One-way TLS (Walletless)</strong> เพื่อตัดความยุ่งยากในการบริหารจัดการ Wallet ใน Container</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ลำดับชั้นการสร้าง (Provisioning Hierarchy) ของ Exadata Database Service Dedicated ต่างจาก Autonomous DB Serverless อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Exadata Dedicated</strong> ต้องสร้างเป็น 3 ขั้นคือ (1) Exadata Infrastructure → (2) VM Cluster (ผูก Client/Backup Subnets) → (3) CDB/PDB ส่วน <strong>Autonomous DB Serverless</strong> สร้างตัว Database ได้โดยตรงในขั้นเดียวไม่ต้องสร้าง Infra/VM Cluster</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. จุดเด่นสำคัญของ Exadata Database Service on Exascale Infrastructure (ExaDB-XS) เมื่อเทียบกับ Exadata Dedicated คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ลดต้นทุนเริ่มต้นและขนาดขั้นต่ำลงมากด้วย Hyper-elastic resource pool (จ่ายตาม ECPU + Storage ที่ใช้จริง), สร้าง Thin Clones ได้ทันที และยังคงได้ความสามารถ Smart Scan, RDMA และ RAC ครบถ้วน</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. เงื่อนไขใดที่ทำให้แอปพลิเคชันเชื่อมต่อ Autonomous AI Database แบบ TLS โดยไม่ต้องใช้ Client Wallet (Walletless) ได้?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องกำหนด <strong>Private Endpoint</strong> ภายใน VCN/VNet/VPC หรือใช้ IP Access Control List (ACL) ที่ปลอดภัย จึงจะเปิดใช้โหมด One-way TLS แบบไม่ต้องพก Wallet ได้ (ต่างจาก mTLS ที่บังคับใช้ Wallet เสมอ)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. บน Oracle Database@AWS และ Oracle Database@Google Cloud ใช้บริการอะไรสำหรับเฝ้าติดตาม Metrics และ Events แบบ Native?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">บน <strong>@AWS</strong> ใช้ Amazon CloudWatch, AWS CloudTrail และ Amazon EventBridge ส่วนบน <strong>@Google Cloud</strong> ใช้ Google Cloud Monitoring และ Google Cloud Logging (และยังคงคลิกไปดู AWR/ASH ใน OCI Database Management ได้)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หากทีมงานต้องการสิทธิ์เข้า SSH บน DB Server และแก้ไข Init parameters ของแอป Legacy ควรตัดตัวเลือกใดออก?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ตัด <strong>Autonomous AI Database</strong> (ทั้ง Serverless และ Dedicated) ออกทันที เพราะไม่อนุญาตให้เข้าถึง OS/SSH; ให้เลือก <strong>Base Database Service</strong> หรือ <strong>Exadata Database Service</strong> แบบ Co-managed แทน</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-azure/home.htm" target="_blank" rel="noopener">Oracle Database@Azure Documentation</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/database-at-aws/home.htm" target="_blank" rel="noopener">Oracle Database@AWS Documentation</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/database-at-gcp/home.htm" target="_blank" rel="noopener">Oracle Database@Google Cloud Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html" target="_blank" rel="noopener">Oracle Autonomous AI Database Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/exadata/index.html" target="_blank" rel="noopener">Exadata Database Service (Dedicated &amp; Exascale)</a> · <a href="https://docs.oracle.com/en-us/iaas/dbcs/doc/overview-base-database-service.html" target="_blank" rel="noopener">Base Database Service</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/database-management/home.htm" target="_blank" rel="noopener">OCI Database Management</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm" target="_blank" rel="noopener">OCI Monitoring</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-onboarding-billing.html"><small>ก่อนหน้า</small>← D3 · Onboarding &amp; Billing</a>
+    <a href="d5-resilience-ha.html" style="text-align:right"><small>ถัดไป</small>D5 · Data Resilience &amp; HA →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

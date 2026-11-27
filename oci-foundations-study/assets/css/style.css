@@ -1,7 +1,7 @@
 /* ============================================================
    OCI Certification Study — shared design system
    Warm Editorial Refined (Ivory Paper + Obsidian Charcoal)
-   D1..D5 · Responsive 360/768/1280 · Print · Zero Dependencies
+   D1..D6 · Responsive 360/768/1280 · Print · Zero Dependencies
    ============================================================ */
 
 :root {
@@ -23,7 +23,7 @@
   --accent-btn: #C74634;
   --accent-btn-hover: #A83524;
 
-  /* domain colors (D1..D5) */
+  /* domain colors (D1..D6) */
   --d1: #0D766E;
   --d1-soft: #E6F4F2;
   --d2: #C74634;
@@ -34,6 +34,8 @@
   --d4-soft: #FEF7E6;
   --d5: #6D48A8;
   --d5-soft: #F3EEFA;
+  --d6: #0369A1;
+  --d6-soft: #E0F2FE;
 
   /* semantic */
   --ok: #15803D;
@@ -84,6 +86,8 @@ html[data-theme="dark"] {
   --d4-soft: rgba(250, 204, 21, 0.14);
   --d5: #C084FC;
   --d5-soft: rgba(192, 132, 252, 0.14);
+  --d6: #38BDF8;
+  --d6-soft: rgba(56, 189, 248, 0.14);
 
   --ok: #4ADE80;
   --ok-soft: rgba(74, 222, 128, 0.14);
@@ -125,6 +129,8 @@ html[data-theme="dark"] {
     --d4-soft: rgba(250, 204, 21, 0.14);
     --d5: #C084FC;
     --d5-soft: rgba(192, 132, 252, 0.14);
+    --d6: #38BDF8;
+    --d6-soft: rgba(56, 189, 248, 0.14);
 
     --ok: #4ADE80;
     --ok-soft: rgba(74, 222, 128, 0.14);
@@ -567,6 +573,7 @@ a { color: var(--accent-strong); }
 .badge-d3 { background: var(--d3-soft); color: var(--d3); }
 .badge-d4 { background: var(--d4-soft); color: var(--d4); }
 .badge-d5 { background: var(--d5-soft); color: var(--d5); }
+.badge-d6 { background: var(--d6-soft); color: var(--d6); }
 
 .domain-strip {
   height: 6px;
@@ -580,6 +587,7 @@ a { color: var(--accent-strong); }
 .strip-d3 > span { background: var(--d3); }
 .strip-d4 > span { background: var(--d4); }
 .strip-d5 > span { background: var(--d5); }
+.strip-d6 > span { background: var(--d6); }
 
 /* ---------- callouts ---------- */
 .callout {
@@ -1454,7 +1462,7 @@ tr:last-child td { border-bottom: none; }
   .search-btn kbd { display: none; }
   .prevnext a { max-width: 50%; }
   .topbar { flex-wrap: wrap; padding: .42rem .75rem; }
-  .course-switcher { order: 10; width: 100%; justify-content: center; margin-top: .15rem; }
+  .course-switcher { order: 10; width: 100%; justify-content: center; flex-wrap: wrap; margin-top: .15rem; }
   .quiz-stage, .exam-result-hero { padding: 1rem; }
   .quiz-shortcut-hint { margin-left: 0; width: 100%; }
 }

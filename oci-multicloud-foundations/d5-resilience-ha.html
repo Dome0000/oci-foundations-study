@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5 · Data Resilience &amp; High Availability | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations Domain 5: Backup & Restore, PITR, Oracle Database Autonomous Recovery Service (Real-Time Redo Transport, Incremental-forever, Ransomware Immutability), Oracle MAA Tiers (Bronze/Silver/Gold/Platinum), RAC, Active Data Guard และ Cross-Region/Cross-Cloud DR">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 Backup &amp; Autonomous Recovery Service</a></li>
+      <li><a href="#obj-5-2">5.2 Oracle MAA Tiers, RAC &amp; Data Guard DR</a></li>
+      <li><a href="#diagram-d5">แผนภาพ: MAA Tiers &amp; DR Topology</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> Data Resilience &amp; High Availability</nav>
+<article class="article">
+
+  <h1>Domain 5: Data Resilience &amp; High Availability <span class="badge badge-d5">D5 · 15%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~15% (~6 ข้อ) · ครอบคลุม Objectives 5.1 และ 5.2 — เน้นกลยุทธ์ Backup/Recovery, Oracle Database Autonomous Recovery Service, การออกแบบความพร้อมใช้งานสูงตามมาตรฐาน MAA (Bronze / Silver / Gold / Platinum) และ Cross-Region / Cross-Cloud DR</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญในงาน Multicloud</h2>
+  <p>การวางฐานข้อมูลสำคัญไว้บน Azure, AWS หรือ Google Cloud ไม่ได้แปลว่าปัญหา Hardware ล่ม, ภัยพิบัติระดับ Region หรือการโจมตีด้วย Ransomware จะหมดไป สิ่งที่ข้อสอบ 1Z0-1144-26 วัดผลคือความเข้าใจเชิงสถาปัตยกรรมว่า <strong>จะปกป้องข้อมูลให้สูญเสียน้อยที่สุด (RPO — Recovery Point Objective) และกู้คืนระบบให้เร็วที่สุด (RTO — Recovery Time Objective)</strong> โดยรู้จักเลือกใช้ <strong>Autonomous Recovery Service</strong> แทน Object Storage ธรรมดาเมื่อต้องการ Zero Data Loss และจับคู่ระดับ <strong>Oracle MAA</strong> (Bronze, Silver, Gold, Platinum) ให้ตรงตาม SLA ของธุรกิจ</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม (Resilience Analogy)</span><br>
+  <strong>Object Storage Backup</strong> = การอัดเทปสำรองส่งไปเก็บโกดังทุกคืน (ถ้าเกิดไฟไหม้บ่าย 3 ข้อมูลหลังเที่ยงคืนอาจหาย) · <strong>Autonomous Recovery Service</strong> = กล่องดำเครื่องบินที่บันทึกทุกคำสั่งแบบ Real-Time Redo ต่อเนื่องตลอดวินาที ทำให้ย้อนเวลา (PITR) ได้แทบไม่เสียข้อมูลแม้เสี้ยววินาที · <strong>Oracle MAA</strong> = แผนรับมือตั้งแต่ระดับมีอะไหล่สำรอง (Bronze) → เครื่องยนต์คู่ (Silver/RAC) → โรงงานสำรองต่างเมือง (Gold/Data Guard) → สองโรงงานทำงานพร้อมกันไม่มีวันหยุด (Platinum/GoldenGate)</div>
+
+  <h2 id="obj-5-1">5.1 Backup, PITR &amp; Oracle Database Autonomous Recovery Service</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน Objective 5.1 (Backup, PITR &amp; Autonomous Recovery Service) จบแล้ว
+  </label>
+
+  <h3>1) กลไก Backup, PITR และ Long-Term Retention บน Multicloud</h3>
+  <ul>
+    <li><strong>Automated Incremental Backups</strong>: ระบบทำ Full Backup เริ่มต้น (Level 0) ตามด้วย Incremental Backup รายวัน (Level 1) และสำรอง Archive Redo Logs ต่อเนื่อง</li>
+    <li><strong>PITR (Point-in-Time Recovery)</strong>: กู้คืนฐานข้อมูลย้อนกลับไปยังวินาทีหรือ SCN (System Change Number) ก่อนเกิดเหตุลบตารางผิดพลาดหรือข้อมูลเสียหาย</li>
+    <li><strong>Long-Term Retention (LTR)</strong>: ตั้งนโยบายเก็บ Backup ระยะยาว (90 วัน จนถึงหลายปี เช่น 10 ปี) เพื่อรองรับกฎเกณฑ์ Audit/Compliance โดยไม่ต้องดูแล Script เอง</li>
+    <li><strong>Backup Subnet Isolation</strong>: ในสถาปัตยกรรม Multicloud (@Azure/@AWS/@GCP) ทราฟฟิกการสำรองข้อมูลจะวิ่งแยกผ่าน <strong>Backup Subnet</strong> โดยเฉพาะ เพื่อไม่ให้แย่งแบนด์วิดท์ของแอปพลิเคชันบน Client Subnet</li>
+  </ul>
+
+  <h3>2) Oracle Database Autonomous Recovery Service (พลังของ ZDLRA บนคลาวด์)</h3>
+  <p><strong>Oracle Database Autonomous Recovery Service</strong> คือบริการ Managed Backup ที่พัฒนาจากสถาปัตยกรรม <strong>Zero Data Loss Recovery Appliance (ZDLRA)</strong> เพื่อรองรับทั้ง Autonomous, Exadata และ Base DB ข้าม Multicloud โดยมีจุดเด่นเหนือกว่า Object Storage ทั่วไป 4 ประการ:</p>
+  <ul>
+    <li><strong>Real-Time Redo Transport (Sub-Second RPO)</strong>: ส่ง Redo Stream จากหน่วยความจำของ Primary DB ไปยัง Recovery Service แบบต่อเนื่องทันทีที่ Commit → <strong>ลดการสูญเสียข้อมูลเหลือต่ำกว่า 1 วินาที (Near-Zero Data Loss)</strong> แม้เหตุเกิดระหว่างรอบ Scheduled Backup</li>
+    <li><strong>Incremental-Forever + Backup Offload</strong>: ส่งเฉพาะ Block ที่เปลี่ยนแปลงครั้งเดียวหลังทำ Initial Full → Recovery Service สังเคราะห์ Virtual Full Backup ให้เองฝั่งปลายทาง ทำให้ <strong>ลดภาระ CPU/I/O บนเครื่อง Production และลดแบนด์วิดท์เครือข่าย</strong></li>
+    <li><strong>Automated End-to-End Validation</strong>: ตรวจสอบความสมบูรณ์ของ Block และความสามารถในการกู้คืนทุกชุด Backup อัตโนมัติโดยไม่กระทบระบบ Production</li>
+    <li><strong>Ransomware Protection &amp; Retention Lock</strong>: เปิด <strong>Immutable Backup Retention Lock</strong> ป้องกันทั้งแฮกเกอร์และ Admin ที่ถูกขโมยสิทธิ์ไม่ให้ลบหรือแก้ Backup ก่อนครบกำหนดอายุ</li>
+  </ul>
+
+  <h3>3) ตารางเปรียบเทียบ Autonomous Recovery Service vs Object Storage Backup</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เกณฑ์เปรียบเทียบ</th><th>Oracle Database Autonomous Recovery Service</th><th>Object Storage Backup (OCI / Native CSP)</th></tr></thead>
+    <tbody>
+      <tr><td><b>RPO (ข้อมูลที่อาจสูญเสีย)</b></td><td><strong>&lt; 1 วินาที (Sub-second / Real-Time Redo)</strong></td><td>15 นาที – หลายชั่วโมง (ตามรอบ Archive log &amp; Incremental)</td></tr>
+      <tr><td><b>กลยุทธ์การจัดเก็บ</b></td><td><strong>Incremental-Forever</strong> (สังเคราะห์ Virtual Full อัตโนมัติ)</td><td>Full (Level 0) รายสัปดาห์ + Incremental (Level 1) รายวัน</td></tr>
+      <tr><td><b>ภาระบน Production DB</b></td><td>ต่ำมาก (Offload validation และสังเคราะห์ Backup ไปยัง Appliance)</td><td>สูงกว่าในวันที่รัน Full Backup และต้องตรวจ Restore เอง</td></tr>
+      <tr><td><b>Ransomware Protection</b></td><td>มี <strong>Policy-based Backup Retention Lock</strong> (Immutable โดยพื้นฐาน)</td><td>ต้องตั้งค่า WORM Retention Rule เพิ่มเติม</td></tr>
+      <tr><td><b>Cost &amp; Suitability</b></td><td>คุ้มค่าสูงสุดสำหรับ Production / Mission-Critical DB ที่ต้องการ Zero Data Loss</td><td>ประหยัดที่สุด เหมาะกับ Dev/Test, Tier-3 หรือ Long-term Archive</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-5-2">5.2 Oracle MAA Tiers, RAC, Data Guard &amp; Cross-Region / Cross-Cloud DR</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน Objective 5.2 (MAA Tiers, RAC, Data Guard &amp; Cross-Cloud DR) จบแล้ว
+  </label>
+
+  <h3>1) Oracle Maximum Availability Architecture (MAA) 4 ระดับ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>MAA Tier</th><th>สถาปัตยกรรมหลัก</th><th>ปกป้องความล้มเหลวระดับใด</th><th>RPO / RTO โดยประมาณ</th></tr></thead>
+    <tbody>
+      <tr><td><b>Bronze</b></td><td>Single-Instance DB + Automated Backups (Recovery Service / Object Storage)</td><td>Data corruption / Accidental delete (ต้อง Restore จาก Backup)</td><td>RPO: &lt;1 วิ (Recovery Service) หรือชั่วโมง · RTO: ชั่วโมง</td></tr>
+      <tr><td><b>Silver</b></td><td><strong>Oracle RAC (Multi-Node)</strong> หรือ Local Standby + Autonomous Recovery Service</td><td><strong>Server / Compute Node failure</strong> และ Rolling Patching แบบ Zero Downtime</td><td><strong>RPO = 0</strong> · RTO: วินาที (RAC Connection Failover)</td></tr>
+      <tr><td><b>Gold</b></td><td>Silver (RAC) + <strong>Cross-Region / Cross-AZ Data Guard หรือ Active Data Guard</strong></td><td><strong>ทั้ง Availability Zone หรือทั้ง Region ล่ม (Disaster Recovery)</strong></td><td>RPO: 0 (Sync ใน Region) / วินาที (Async ข้าม Region) · RTO: วินาที–นาที</td></tr>
+      <tr><td><b>Platinum</b></td><td>Gold + <strong>Oracle GoldenGate (Active-Active Multi-Region)</strong> + Application Continuity</td><td><strong>Zero Downtime</strong> ทั้ง Unplanned Outage และ Planned Major Upgrades/Migrations</td><td><strong>RPO = 0 / Sub-second</strong> · <strong>RTO ≈ 0 (Continuous Availability)</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2) RAC vs Data Guard vs Active Data Guard — แยกให้ขาดในห้องสอบ</h3>
+  <ul>
+    <li><strong>Oracle RAC (Real Application Clusters)</strong>: หลาย VM/Database Nodes อ่านเขียนข้อมูลชุดเดียวกันบน Shared ASM Storage พร้อมกัน (Active-Active ระดับ Node) ป้องกันเครื่องพัง 1 เครื่อง <em>แต่ไม่ป้องกันความเสียหายระดับทั้ง Data Center / Region</em></li>
+    <li><strong>Data Guard (Physical Standby)</strong>: สร้าง Standby DB อีกก้อนที่รับ Redo Logs มา Apply ต่อเนื่องในสถานะ <em>Mounted</em> — <strong>เปิดอ่านรายงานไม่ได้</strong> ต้องทำ Switchover หรือ Failover ให้เป็น Primary ก่อน</li>
+    <li><strong>Active Data Guard (ADG)</strong>: Standby DB เปิดให้แอปเข้ามา <strong>Read-Only Queries (Offload Reporting/Analytics) ได้พร้อมกันขณะ Apply Redo Logs</strong> และมีระบบ Automatic Block Repair (ซ่อม Block เสียหายให้อัตโนมัติ)</li>
+    <li><strong>SYNC vs ASYNC Redo Transport</strong>:
+      <ul>
+        <li><strong>SYNC (Maximum Availability)</strong>: Primary รอ Standby ยืนยันว่าเขียน Redo ลงดิสก์แล้วจึง Commit → <strong>RPO = 0</strong> ใช้เมื่อ Latency ต่ำ (&lt; 5 ms เช่น Intra-Region / ข้าม Availability Zones ในเขตเดียวกัน)</li>
+        <li><strong>ASYNC (Maximum Performance)</strong>: Primary Commit ทันทีแล้วส่ง Redo ตามหลัง → ไม่หน่วงแอปพลิเคชัน เหมาะกับ <strong>Cross-Region และ Cross-Cloud DR</strong> (RPO ต่ำมากระดับวินาที)</li>
+      </ul>
+    </li>
+    <li><strong>Switchover vs Failover</strong>: <strong>Switchover</strong> คือการสลับบทบาท Primary ↔ Standby แบบวางแผนล่วงหน้า (<em>Planned, Zero Data Loss, ย้อนกลับได้</em>) · <strong>Failover</strong> คือการโปรโมต Standby เป็น Primary แบบฉุกเฉินเมื่อ Primary ล่มกะทันหัน (<em>Unplanned</em> อาจสูญเสียธุรกรรมค้างท่อในโหมด Async)</li>
+  </ul>
+
+  <h3>3) Cross-Region DR vs Cross-Cloud DR</h3>
+  <ul>
+    <li><strong>Cross-Region DR (ภายใน Hyperscaler เดียวกัน)</strong>: เช่น <code>Oracle Database@Azure East US</code> → <code>Oracle Database@Azure West US</code> เชื่อม Data Guard ผ่าน Azure Global VNet Peering (หรือ @AWS Inter-Region VPC Peering / @GCP Global VPC) เพื่อให้แอปและ DB ย้ายไป DR Region ของ CSP เดียวกันได้ครบชุด</li>
+    <li><strong>Cross-Cloud DR (ข้าม Hyperscaler ↔ OCI Region)</strong>: เช่น Primary อยู่ที่ <code>Oracle Database@AWS</code> หรือ <code>@Azure</code> แล้ววาง Standby DB ไว้ที่ <strong>OCI Region</strong> (เชื่อมต่อผ่าน FastConnect + Direct Connect / Azure Interconnect / Cloud Interconnect) — ป้องกันเหตุขัดข้องระดับแพลตฟอร์มของผู้ให้บริการคลาวด์รายเดียว และเพิ่มความยืดหยุ่นทางธุรกิจ (Cloud Exit / Portability)</li>
+  </ul>
+
+  <figure id="diagram-d5" class="diagram" role="img" aria-label="แผนภาพ Oracle MAA Tiers, Autonomous Recovery Service และ Cross-Region / Cross-Cloud Data Guard">
+    <svg viewBox="0 0 720 355" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="335" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">MAA Tiers: Silver (RAC) + Autonomous Recovery Service + Gold/Platinum DR</text>
+
+      <!-- Left: Primary Cloud (Hyperscaler Region A) -->
+      <rect x="24" y="48" width="330" height="218" rx="10" fill="var(--d5-soft)" stroke="var(--d5)" stroke-width="1.4"/>
+      <text x="189" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Primary: Oracle AI DB@CSP (Region A)</text>
+
+      <rect x="40" y="82" width="170" height="82" rx="6" fill="var(--surface)" stroke="var(--d5)"/>
+      <text x="125" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MAA Silver: 2-Node RAC</text>
+      <text x="125" y="118" text-anchor="middle" font-size="9.5" fill="currentColor">Node 1 + Node 2 (Active-Active)</text>
+      <text x="125" y="133" text-anchor="middle" font-size="9.5" fill="currentColor">Shared ASM Storage</text>
+      <text x="125" y="150" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d1)">Node HA: RPO=0, RTO=sec</text>
+
+      <rect x="224" y="82" width="116" height="82" rx="6" fill="var(--surface)" stroke="var(--d1)"/>
+      <text x="282" y="102" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Local Standby</text>
+      <text x="282" y="118" text-anchor="middle" font-size="9" fill="currentColor">AZ-2 (Data Guard)</text>
+      <text x="282" y="133" text-anchor="middle" font-size="9" fill="currentColor">SYNC Redo</text>
+      <text x="282" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--d1)">AZ HA: RPO=0</text>
+
+      <line x1="210" y1="123" x2="224" y2="123" stroke="var(--d1)" stroke-width="1.6"/>
+
+      <!-- Autonomous Recovery Service Box -->
+      <rect x="40" y="182" width="300" height="70" rx="6" fill="var(--surface-2)" stroke="var(--d4)" stroke-width="1.4"/>
+      <text x="190" y="202" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d4)">Autonomous Recovery Service (Backup Subnet)</text>
+      <text x="190" y="218" text-anchor="middle" font-size="9.5" fill="currentColor">Real-Time Redo Transport (&lt;1s RPO) · Incremental-Forever</text>
+      <text x="190" y="234" text-anchor="middle" font-size="9.5" fill="currentColor">Auto Validation + Ransomware Immutable Retention Lock</text>
+      <line x1="125" y1="164" x2="125" y2="182" stroke="var(--d4)" stroke-width="1.6"/>
+
+      <!-- Right: Gold / Platinum DR -->
+      <rect x="386" y="48" width="310" height="218" rx="10" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="541" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">DR Target: CSP Region B หรือ OCI Region</text>
+
+      <rect x="404" y="82" width="274" height="82" rx="6" fill="var(--surface)" stroke="var(--d3)"/>
+      <text x="541" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MAA Gold: Active Data Guard Standby</text>
+      <text x="541" y="118" text-anchor="middle" font-size="9.5" fill="currentColor">ASYNC Redo Apply · Open Read-Only สำหรับ Reports</text>
+      <text x="541" y="133" text-anchor="middle" font-size="9.5" fill="currentColor">Automatic Block Repair · Switchover / Failover</text>
+      <text x="541" y="150" text-anchor="middle" font-size="9.5" font-weight="bold" fill="var(--d3)">Cross-Region / Cross-Cloud DR</text>
+
+      <rect x="404" y="182" width="274" height="70" rx="6" fill="var(--surface)" stroke="var(--d2)" stroke-dasharray="5 3"/>
+      <text x="541" y="202" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d2)">MAA Platinum: GoldenGate Active-Active</text>
+      <text x="541" y="218" text-anchor="middle" font-size="9.5" fill="currentColor">Bi-directional Sync + Application Continuity</text>
+      <text x="541" y="234" text-anchor="middle" font-size="9.5" fill="currentColor">RPO = 0 · RTO ≈ 0 (Zero-Downtime Upgrades)</text>
+
+      <!-- Async Link -->
+      <line x1="354" y1="123" x2="404" y2="123" stroke="var(--d2)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="379" y="114" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--d2)">ASYNC</text>
+
+      <!-- Bottom Legend Bar -->
+      <rect x="24" y="280" width="672" height="48" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="300" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">สรุปลำดับ MAA: Bronze (Single + Backup) → Silver (+RAC/Local HA) → Gold (+Cross-Region ADG) → Platinum (+GoldenGate Active-Active)</text>
+      <text x="360" y="317" text-anchor="middle" font-size="9.5" fill="currentColor">Cross-Cloud DR เชื่อม DB@Azure / @AWS / @GCP ไปยัง OCI Region ผ่าน OCI Interconnect / FastConnect</text>
+    </svg>
+    <figcaption>MAA แบ่งระดับความพร้อมใช้จาก Bronze ถึง Platinum พร้อมเสริม Autonomous Recovery Service เพื่อป้องกัน Ransomware และได้ Sub-second RPO</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถาม</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>ต้องการลดภาระ Backup บนเครื่อง Production, ได้ Sub-second RPO ด้วย Real-Time Redo และป้องกัน Ransomware ลบ Backup</strong> → <strong>Oracle Database Autonomous Recovery Service</strong></li>
+      <li><strong>Backup แบบ Incremental-forever คือคุณสมบัติของบริการใด</strong> → <strong>Autonomous Recovery Service</strong> (ไม่ใช่ Object Storage RMAN แบบเดิมที่ต้องทำ Level 0 ซ้ำทุกสัปดาห์)</li>
+      <li><strong>ต้องการป้องกัน Node failure ในคลัสเตอร์ (RPO = 0, RTO วินาที) ตรงกับ MAA ระดับใด</strong> → <strong>MAA Silver</strong> (ด้วย Oracle RAC หรือ Local Data Guard)</li>
+      <li><strong>ต้องการทนทั้ง Region ล่มและ Offload งาน Read-only Reporting ไปยัง DR DB</strong> → <strong>MAA Gold + Active Data Guard</strong></li>
+      <li><strong>ต้องการ Zero Downtime แม้ในตอนทำ Major Upgrade และ Active-Active 2 ภูมิภาค</strong> → <strong>MAA Platinum</strong> (Oracle GoldenGate + Application Continuity)</li>
+      <li><strong>Switchover vs Failover</strong> → <strong>Switchover</strong> = วางแผนล่วงหน้า ไม่มีข้อมูลหาย (Zero data loss) · <strong>Failover</strong> = ฉุกเฉินเมื่อ Primary พัง</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"Oracle RAC เพียงพอสำหรับป้องกันภัยพิบัติระดับ Region (DR)"</strong> — ผิด! RAC ทำงานบน Shared Storage ใน Availability Zone เดียว (MAA Silver) หาก Region หรือ Storage ล่มทั้งชุด ต้องมี <strong>Data Guard / Active Data Guard</strong> (MAA Gold)</li>
+      <li><strong>"Data Guard ปกติเปิดให้แอปมา Query แบบ Read-Only ระหว่างซิงก์ได้"</strong> — ผิด! Standby ของ Data Guard ปกติอยู่ในโหมด Mounted (อ่านไม่ได้) ต้องใช้ <strong>Active Data Guard</strong> เท่านั้นจึงจะเปิด Read-Only ระหว่าง Apply Redo ได้</li>
+      <li><strong>"ตั้ง Data Guard แบบ SYNC ข้ามคนละทวีป (เช่น สหรัฐ ↔ สิงคโปร์) เพื่อให้ได้ RPO = 0"</strong> — ผิด! Latency ข้ามทวีปจะทำให้ Transaction Commit บน Primary ช้าจนระบบค้าง ต้องใช้ <strong>ASYNC</strong> สำหรับ Cross-Region/Cross-Cloud (และใช้ Real-Time Redo กับ Recovery Service ช่วยลด RPO)</li>
+      <li><strong>"Autonomous Recovery Service รัน Backup ผ่าน Client Subnet เดียวกับ App Traffic"</strong> — ผิด! Multicloud แยกเส้นทางเข้าออกไปยัง <strong>Backup Subnet</strong> โดยเฉพาะเพื่อไม่ให้รบกวนแอป</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios — โจทย์สถานการณ์จำลอง</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Banking Workload with Zero Ransomware Tolerance &amp; Read Offload</span><br>
+  ธนาคารรัน Core Payment บน <strong>Oracle Exadata Database Service@Azure</strong> (East US) โดยมีกฎบังคับ 3 ข้อ: (1) ห้ามข้อมูลสูญหายและห้าม Admin ลบ Backup ได้แม้ถูกยึดบัญชี (2) หาก Node ล่ม 1 ตัวแอปต้องไม่หยุด และ (3) ต้องมี DR Region ที่ West US ซึ่งทีมบัญชีสามารถคิวรีรายงานประจำวันได้โดยไม่กวน Primary ควรจัดระดับ MAA และบริการใด?<br>
+  <strong>วิธีวิเคราะห์:</strong> ออกแบบเป็น <strong>MAA Gold</strong>: (1) ใช้ <strong>Oracle Database Autonomous Recovery Service</strong> พร้อมเปิด <strong>Real-Time Redo Transport</strong> (&lt;1s RPO) และ <strong>Retention Lock</strong> กัน Ransomware (2) เปิดใช้งาน <strong>2-Node Oracle RAC</strong> ป้องกัน Node failure (3) ตั้งค่า <strong>Cross-Region Active Data Guard (ASYNC)</strong> ไปยัง Azure West US เพื่อเปิด Read-Only สำหรับทีมบัญชีและเตรียมทำ Failover</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Multi-Cloud Resilience Beyond a Single Hyperscaler</span><br>
+  บริษัทระดับโลกต้องการลดความเสี่ยงหากผู้ให้บริการคลาวด์รายเดียวเกิดปัญหา Outage ทั้งภูมิภาคหรือติดข้อจำกัดนโยบาย จึงต้องการให้ Primary ทำงานบน <strong>Oracle Database@AWS</strong> แต่เก็บ Standby Database แยกอยู่บน <strong>OCI Region</strong> ใกล้เคียงโดยไม่กระทบ Latency ของแอปพลิเคชัน ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong> ใช้รูปแบบ <strong>Cross-Cloud DR</strong> โดยเชื่อม AWS ODB Network กับ OCI VCN ผ่าน <strong>AWS Direct Connect + OCI FastConnect</strong> และตั้งค่า <strong>Oracle Data Guard / Active Data Guard โหมด ASYNC (Maximum Performance)</strong> เพื่อส่ง Redo Logs ข้ามคลาวด์โดยไม่ทำให้ธุรกรรมฝั่ง AWS ช้าลง</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Autonomous Recovery Service ทำ RPO ต่ำกว่า 1 วินาทีและลดโหลด Production DB ได้อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>Real-Time Redo Transport</strong> ส่ง Redo ต่อเนื่องทันทีที่ Commit และใช้กลยุทธ์ <strong>Incremental-Forever</strong> โดยย้ายภาระการสังเคราะห์ Virtual Full Backup และการตรวจ Integrity Validation ไปทำที่ Recovery Service แทนเครื่อง Production</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. จงเรียงลำดับ MAA 4 ระดับ (Bronze → Platinum) และระบุองค์ประกอบที่เพิ่มขึ้นในแต่ละขั้น</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Bronze</strong> (Single instance + Backup) → <strong>Silver</strong> (+Oracle RAC / Local HA) → <strong>Gold</strong> (+Cross-Region Active Data Guard) → <strong>Platinum</strong> (+Oracle GoldenGate Active-Active &amp; Application Continuity เพื่อ Zero Downtime)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ความแตกต่างระหว่าง Switchover และ Failover ของ Data Guard คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Switchover</strong> คือการสลับบทบาท Primary/Standby แบบวางแผนล่วงหน้า (Planned) โดย <strong>Zero data loss</strong> และสลับกลับได้ ส่วน <strong>Failover</strong> คือการสลับฉุกเฉินเมื่อ Primary ล่มกะทันหัน</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อแอปที่รันบน Azure ต้องการ Offload งาน Read-Only Analytics ไปยังฐานข้อมูลสำรอง ต้องใช้ฟีเจอร์ใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Oracle Active Data Guard</strong> เพราะเปิด Standby DB ในสถานะ Read-Only ขณะกำลัง Apply Redo Logs ไปพร้อมกันได้ (Data Guard ปกติอ่านไม่ได้)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หากต้องการป้องกัน Ransomware ไม่ให้ลบหรือแก้ไขชุด Backup แม้ผู้บุกรุกได้สิทธิ์ Admin มาแล้ว ต้องเปิดความสามารถใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Backup Retention Lock (Immutability)</strong> บน Oracle Database Autonomous Recovery Service (หรือ Locked Retention Rule บน Object Storage)</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/cloud/paas/recovery-service/index.html" target="_blank" rel="noopener">Oracle Database Autonomous Recovery Service Documentation</a></li>
+    <li><a href="https://www.oracle.com/database/technologies/high-availability/maa.html" target="_blank" rel="noopener">Oracle Maximum Availability Architecture (MAA) Reference Blueprints</a></li>
+    <li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sbydb/index.html" target="_blank" rel="noopener">Oracle Data Guard &amp; Active Data Guard Concepts</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-azure/home.htm" target="_blank" rel="noopener">Multicloud High Availability &amp; DR (@Azure / @AWS / @Google Cloud)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-database-lifecycle.html"><small>ก่อนหน้า</small>← D4 · DB Services &amp; Lifecycle</a>
+    <a href="d6-migration-security.html" style="text-align:right"><small>ถัดไป</small>D6 · Migration &amp; Security →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

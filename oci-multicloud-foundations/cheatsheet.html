@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet — อ่านคืนก่อนสอบ 1Z0-1144-26 | OCI Multicloud Study</title>
+<meta name="description" content="สรุป 2 คอลัมน์พิมพ์ A4 ก่อนสอบ Oracle Multicloud Foundations (1Z0-1144-26): เทียบ Azure vs AWS vs GCP, Marketplace Private/Public Offers, Autonomous vs Exadata/Exascale vs Base DB, MAA Bronze–Platinum, Autonomous Recovery Service, ZDM Physical/Logical, 3-Party Security & Signal Words">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cheat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.1rem; }
+  @media (max-width: 768px) { .cheat-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cheat-block { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-s); padding: .5rem .65rem; background: var(--surface); break-inside: avoid; font-size: .85rem; }
+  .cheat-block h3 { margin: .1rem 0 .35rem; font-size: .9rem; border-bottom: 2px solid var(--border-strong); padding-bottom: .15rem; }
+  .cheat-block ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+  .cheat-block li { margin: .16rem 0; }
+  .cheat-block pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: auto; }
+  .cheat-block table { font-size: .77rem; width: 100%; }
+  .cheat-block th, .cheat-block td { overflow-wrap: anywhere; word-break: break-word; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    .cheat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+    .cheat-block { min-width: 0; overflow: visible; font-size: 8pt; padding: .28rem .4rem; border-color: #999; }
+    .cheat-block h3 { font-size: 8.8pt; }
+    .cheat-block table { font-size: 7.4pt; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress no-print" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar no-print">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar no-print" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html" aria-current="page">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb no-print" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › Cheatsheet</nav>
+<article class="article" style="max-width:none">
+
+  <h1>Multicloud Cheatsheet — สรุปก่อนสอบ 1Z0-1144-26 <span class="badge badge-d5">พิมพ์ A4 ได้</span></h1>
+  <div class="no-print" style="margin-bottom:.75rem"><button class="btn btn-primary" onclick="window.print()" type="button">พิมพ์หน้านี้ (Print A4)</button> <span style="font-size:.85rem;color:var(--muted)">กด Ctrl+P แล้วเลือกกระดาษ A4 · Portrait · เปิด "Background graphics" เพื่อให้แถบสีโดเมนติดมาด้วย</span></div>
+
+  <div class="cheat-grid">
+
+    <section class="cheat-block">
+      <h3>1. Snapshot &amp; Hyperscaler Comparison (@Azure vs @AWS vs @GCP)</h3>
+      <ul>
+        <li><strong>Exam</strong>: <strong>40 ข้อ</strong> · <strong>60 นาที</strong> · ผ่าน <strong>65%</strong> · 6 Domains (D1 10% / D2 20% / D3 20% / D4 20% / D5 15% / D6 15%)</li>
+        <li><strong>Colocated Value</strong>: OCI Hardware วางใน Datacenter ของ CSP → Latency <strong>&lt; 2 ms</strong>, <strong>Zero Data Egress</strong> ระหว่าง App กับ Colocated DB, Native CSP Console/API</li>
+      </ul>
+      <table>
+        <thead><tr><th>มิติ</th><th>Oracle DB@Azure</th><th>Oracle DB@AWS</th><th>Oracle DB@Google Cloud</th></tr></thead>
+        <tbody>
+          <tr><td><b>Networking</b></td><td><strong>Delegated Subnet</strong> ใน Azure VNet (<code>Oracle.Database/networkAttachments</code>)</td><td><strong>ODB Network</strong> + ODB Subnets + VPC Peering</td><td><strong>ODB Network</strong> / VPC Network Peering / Private Service Connect</td></tr>
+          <tr><td><b>Cross-Cloud Link</b></td><td>OCI-Azure Interconnect</td><td>FastConnect + Direct Connect</td><td>Cross-Cloud Interconnect</td></tr>
+          <tr><td><b>Identity / RBAC</b></td><td>Microsoft Entra ID + Azure RBAC</td><td>AWS IAM Roles / IAM Identity Center</td><td>Google Cloud IAM Roles</td></tr>
+          <tr><td><b>Observability</b></td><td>Azure Monitor · Log Analytics · Event Grid</td><td>Amazon CloudWatch · CloudTrail · EventBridge</td><td>Cloud Monitoring · Cloud Logging</td></tr>
+          <tr><td><b>CMK Key Vault</b></td><td>Azure Key Vault (AKV)</td><td>AWS KMS</td><td>Google Cloud KMS</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>2. Onboarding, Marketplace Offers &amp; Billing (D3)</h3>
+      <ul>
+        <li><strong>Onboarding Flow</strong>: ตรวจ Regional Availability &amp; Quotas → เชื่อม <strong>Subscription / AWS Account / GCP Project</strong> เข้ากับ OCI Tenancy (ใหม่หรือที่มีอยู่) via <strong>Multicloud Link</strong> → กำหนด Network (Client + Backup Subnet) → Provision DB</li>
+        <li><strong>Separation of Duties</strong>: ทีม CSP Cloud Admin สร้าง Link / Network / IAM Boundary · ทีม OCI/DBA สร้างและดูแล CDB/PDB/Autonomous DB</li>
+        <li><strong>Public Offer vs Private Offer</strong>:
+          <ul>
+            <li><strong>Public Offer</strong>: ราคา PAYG มาตรฐานบน Cloud Marketplace ซื้อคลิกเดียว</li>
+            <li><strong>Private Offer</strong>: <strong>ราคาต่อรองพิเศษ / Committed Spend</strong> ออกบิลรวมใน CSP Invoice</li>
+          </ul>
+        </li>
+        <li><strong>Commitment Draw-down</strong>: ค่า DB หักลดยอดผูกพันคลาวด์เดิมได้: <strong>Azure MACC</strong> · <strong>AWS EDP</strong> · <strong>GCP Commit</strong></li>
+        <li><strong>License &amp; Support</strong>: รองรับทั้ง <strong>BYOL</strong> (Bring Your Own License) และ <strong>License Included</strong> · <strong>Joint Collaborative Support</strong> ประสานงาน Oracle + CSP ในเคสเดียว</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>3. Database Services &amp; Lifecycle Matrix (D4)</h3>
+      <table>
+        <thead><tr><th>บริการ</th><th>Control &amp; Provision Flow</th><th>Key Features &amp; Connectivity</th></tr></thead>
+        <tbody>
+          <tr><td><b>Autonomous AI DB</b><br><small>(Serverless / Dedicated)</small></td><td><strong>Fully Managed</strong> (ห้าม SSH/OS) · Serverless สร้างตรง 1 ขั้น</td><td>Auto-scale <strong>3x</strong> (ECPU), Auto-patch, <strong>AI Vector Search</strong>, Private Endpoint + <strong>mTLS (Wallet)</strong> หรือ <strong>TLS (Walletless)</strong> · Dedicated คุม Patch Window ได้</td></tr>
+          <tr><td><b>Exadata DB Service</b><br><small>(Dedicated &amp; Exascale)</small></td><td><strong>Co-Managed</strong> (เข้า OS/SYSDBA) · Dedicated: Infra → VM Cluster → CDB/PDB</td><td>Smart Scan, RoCE, RAC, <strong>SCAN IP (1521/2484)</strong> · <strong>Exascale (ExaDB-XS)</strong> = แชร์ Pool ลดต้นทุนเริ่มต้น + <strong>Thin Clones</strong> ทันที</td></tr>
+          <tr><td><b>Base Database Service</b></td><td><strong>Co-Managed</strong> บน VM (SE2 / EE)</td><td>Mid-tier / Legacy Lift-and-Shift ที่ต้องการ OS/SYSDBA โดยไม่ใช้ Exadata</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Dual Observability</strong>: Metrics/Logs เข้า Native CSP (Monitor/CloudWatch) อัตโนมัติ + กด SSO เข้า <strong>OCI Database Management / Performance Hub (AWR/ASH)</strong></li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>4. Data Resilience, Autonomous Recovery &amp; MAA Tiers (D5)</h3>
+      <ul>
+        <li><strong>Autonomous Recovery Service (ZDLRA-powered)</strong>: <strong>Real-Time Redo Transport</strong> (RPO &lt; 1 วินาที) · <strong>Incremental-Forever</strong> (Offload ภาระ Production + Virtual Full) · Automated Validation · <strong>Ransomware Retention Lock (Immutable)</strong> · วิ่งผ่าน <strong>Backup Subnet</strong></li>
+      </ul>
+      <table>
+        <thead><tr><th>MAA Tier</th><th>สถาปัตยกรรม</th><th>RPO / RTO &amp; เป้าหมาย</th></tr></thead>
+        <tbody>
+          <tr><td><b>Bronze</b></td><td>Single-Instance + Backup</td><td>RPO &lt;1s (Recovery) หรือชม. · RTO ชม. (Dev/Test)</td></tr>
+          <tr><td><b>Silver</b></td><td><strong>Oracle RAC</strong> / Local DG + Recovery</td><td>RPO=0 · RTO วินาที (กัน Node Failure)</td></tr>
+          <tr><td><b>Gold</b></td><td>Silver + <strong>Cross-Region Active Data Guard</strong></td><td>RPO วินาที (ASYNC) · RTO นาที (กัน Region ล่ม + <strong>Read-Only Offload</strong>)</td></tr>
+          <tr><td><b>Platinum</b></td><td>Gold + <strong>GoldenGate Active-Active</strong></td><td>RPO=0 · RTO≈0 (Zero Downtime Upgrades)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Switchover</strong> = Planned (No data loss) · <strong>Failover</strong> = Emergency · <strong>Cross-Cloud DR</strong> = @CSP ↔ OCI Region ผ่าน Interconnect</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>5. Migration Tools: CPAT, ZDM, DMS &amp; GoldenGate (D6)</h3>
+      <table>
+        <thead><tr><th>เครื่องมือ</th><th>กลไกหลัก</th><th>ใช้เมื่อไหร่</th></tr></thead>
+        <tbody>
+          <tr><td><b>CPAT</b></td><td>Premigration Analyzer</td><td>ตรวจ Compatibility, Feature/Charset ก่อนย้าย (Standalone หรือใน ZDM/DMS)</td></tr>
+          <tr><td><b>ZDM Physical</b></td><td>RMAN + Data Guard</td><td>ขนาดใหญ่ <strong>Same OS Endian &amp; DB Version</strong> → Exadata / Base DB</td></tr>
+          <tr><td><b>ZDM Logical</b></td><td>Data Pump + GoldenGate</td><td>ย้ายเข้า <strong>Autonomous DB Serverless</strong>, ข้าม OS Endian, <strong>ข้ามเวอร์ชัน</strong>, Non-CDB→PDB</td></tr>
+          <tr><td><b>OCI DMS</b></td><td>Managed Service บน OCI</td><td>ไม่อยากตั้ง/ดูแล ZDM Host เอง (รวม CPAT + Data Pump + GoldenGate)</td></tr>
+          <tr><td><b>GoldenGate</b></td><td>Log-based CDC</td><td>ย้ายจาก <strong>Non-Oracle (SQL Server/PostgreSQL)</strong> หรือ Active-Active</td></tr>
+        </tbody>
+      </table>
+      <pre class="no-copy" style="margin:.25rem 0 0;font-size:.71rem">ZDM Rule: Same OS + Exadata/Base = Physical | ADB / Cross-Endian / Upgrade = Logical</pre>
+    </section>
+
+    <section class="cheat-block">
+      <h3>6. 3-Party Shared Security, CMK &amp; Exam Signal Words (D6)</h3>
+      <ul>
+        <li><strong>3-Party Responsibility</strong>: <strong>CSP</strong> = Physical DC + VNet/VPC + CSP IAM · <strong>Oracle</strong> = Exadata Hardware + Hypervisor + Control Plane (+OS/DB Patch บน ADB) · <strong>Customer</strong> = Data, DB Users, NSGs, CMK Lifecycle, Data Safe (+OS/DB Patch บน Exadata/Base DB)</li>
+        <li><strong>TDE &amp; CMK</strong>: TDE เข้ารหัสเสมอ · เลือก CMK บน <strong>OCI Vault / Azure Key Vault / AWS KMS / GCP Cloud KMS</strong></li>
+        <li><strong>Oracle Data Safe</strong>: Security/User Assessment + <strong>Data Discovery &amp; Masking</strong> (ปิด PII ก่อนส่ง Dev/Test) + Activity Auditing + <strong>SQL Firewall</strong></li>
+      </ul>
+      <p style="margin:.3rem 0 0"><strong>Signal Words ด่วน:</strong> "หักยอด MACC/EDP/Commit + ราคาต่อรอง" → <b>Private Offer</b> · "พลัง Exadata งบเริ่มต้นต่ำ + Thin Clone" → <b>Exascale</b> · "ADB ไม่พก Wallet" → <b>Private Endpoint + TLS</b> · "RPO &lt;1s + กัน Ransomware ลบ Backup" → <b>Autonomous Recovery Service</b> · "AI RAG + Vector" → <b>AI Vector Search</b> · "ย้าย Big-Endian เข้า ADB" → <b>ZDM Logical + CPAT</b></p>
+    </section>
+
+  </div>
+</article>
+</main>
+</div>
+
+<footer class="footer no-print">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบขีดจำกัดล่าสุดกับ docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay no-print" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

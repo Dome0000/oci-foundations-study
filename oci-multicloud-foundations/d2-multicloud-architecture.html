@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2 · Multicloud Architecture | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations (1Z0-1144-26) Domain 2: Colocated Architecture (Oracle AI Database@Azure, @AWS, @Google Cloud), Sub-2ms Latency, Zero Local Egress, Delegated Subnets, ODB Network, VPC Peering, OCI Interconnect, Control Plane vs Data Plane, Identity Federation &amp; Unified Telemetry">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1" aria-current="page"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-1">2.1 Colocated Architecture</a></li>
+      <li><a href="#obj-2-2">2.2 Networking &amp; Interconnects</a></li>
+      <li><a href="#obj-2-3">2.3 Control vs Data Plane, IAM &amp; Telemetry</a></li>
+      <li><a href="#diagram-arch">แผนภาพ: Control vs Data Plane</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> Multicloud Architecture</nav>
+<article class="article">
+
+  <h1>Domain 2: Understanding Multicloud Architecture <span class="badge badge-d2">D2 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 55–70 นาที · Objectives 2.1 – 2.3 (น้ำหนักสูง 20% ของข้อสอบ) · เจาะลึกสถาปัตยกรรม Colocated ภายในศูนย์ข้อมูล Azure/AWS/GCP, โครงข่าย Delegated Subnet / ODB Network / Peering / Interconnects, Control Plane vs Data Plane, Federation และ Telemetry</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน Multicloud)</h2>
+  <p>Domain 2 เป็นหัวใจเชิงเทคนิคของ <strong>1Z0-1144-26</strong> (น้ำหนัก 20% หรือประมาณ 8 ข้อจาก 40 ข้อ) คำถามในโดเมนนี้วัดว่าคุณเข้าใจ <strong>"กลไกเบื้องหลัง"</strong> ของ <code>Oracle AI Database@Azure</code>, <code>@AWS</code> และ <code>@Google Cloud</code> หรือไม่ — ทำไมทราฟฟิกฐานข้อมูลจึงวิ่งเร็วระดับต่ำกว่า 2 มิลลิวินาที? ทำไม Network Engineer บน Azure ต้องสร้าง <em>Delegated Subnet</em> ในขณะที่ฝั่ง AWS และ Google Cloud ใช้ <em>ODB Network + Peering</em>? และ Control Plane กับ Data Plane แยกออกจากกันอย่างไรเมื่อต้องทั้งสั่งสร้างผ่านพอร์ทัล CSP และรันข้อมูลภายในศูนย์ข้อมูลเดียวกัน?</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Control Plane vs Data Plane)</span><br>
+  <strong>Control Plane (ระนาบควบคุม)</strong> เปรียบเสมือน "หอบังคับการบิน" ที่ Parent OCI Region ซึ่งรับคำสั่งจากเคาน์เตอร์หน้าบ้านของ Hyperscaler (Azure Portal / AWS Console / GCP Console) เพื่อสั่งสร้าง ขยาย หรืออัปเดตคลัสเตอร์ · ส่วน <strong>Data Plane (ระนาบข้อมูล)</strong> คือ "รันเวย์และทางวิ่งภายในสนามบินเดียวกัน" ที่อยู่ติดกับแอปพลิเคชันของคุณใน Data Center ของ CSP — เครื่องบิน (Query &amp; SQL Packets) วิ่งส่งข้อมูลหากันโดยตรง <strong>ไม่เคยบินย้อนไปที่หอบังคับการ</strong> จึงได้ความหน่วงต่ำกว่า 2 ms และไม่เสียค่า Egress ภายใน Region</div>
+
+  <h2 id="obj-2-1">2.1 Colocated Architecture: Oracle AI Database@Azure, @AWS &amp; @Google Cloud</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.1"> ทำเครื่องหมายว่าอ่าน objective 2.1 (Colocated Architecture of Oracle AI Database@Azure, @AWS &amp; @Google Cloud) จบแล้ว
+  </label>
+
+  <h3>หลักการของ Colocated Architecture (การวางโครงสร้างพื้นฐานร่วมศูนย์ข้อมูล)</h3>
+  <p>ในโมเดล <strong>Oracle AI Database@CSP</strong> (ทั้ง Azure, AWS และ Google Cloud) Oracle นำ Rack ฮาร์ดแวร์มาตรฐานของ OCI (<strong>OCI-managed Exadata Infrastructure</strong> และ Infrastructure สำหรับ Autonomous AI Database / Base DB) ไปติดตั้ง <em>ทางกายภาพภายใน Data Center ของ Hyperscaler (Availability Zone เดียวกัน)</em> โดยทำงานเป็นเสมือน <strong>OCI Child Site (หรือ Remote Hardware Pod)</strong> ที่เชื่อมต่อกลับไปยัง <strong>Parent OCI Region</strong> แบบ Private Backbone ความเร็วสูง</p>
+  <ul>
+    <li><strong>Sub-2ms Network Latency (ความหน่วงต่ำกว่า 2 มิลลิวินาที):</strong> เพราะ App Tier (Azure VMs / AKS, Amazon EC2 / EKS, Google GCE / GKE) และ Oracle Database อยู่ใน <strong>Physical Data Center / Availability Zone เดียวกัน</strong> ทราฟฟิก TCP/1521 (SQL*Net) ไม่ต้องวิ่งออกจากอาคารของ CSP ไปยัง OCI Public Region</li>
+    <li><strong>Zero Data Egress Fees (ไม่คิดค่า Data Transfer ขาออกในระดับ Local):</strong> การรับ-ส่งข้อมูลระหว่าง Colocated Oracle Database กับ Application Subnet ใน VNet/VPC เดียวกันของ CSP <em>ไม่เสียค่า Cloud Data Egress</em> (ระวัง: หากส่งข้อมูลข้าม Availability Zones, ข้าม Region หรือส่ง Backup/Data Guard ออกไปที่ OCI Region/อินเทอร์เน็ต อาจมีค่า Cross-AZ/Cross-Region Transfer ตามนโยบายของ CSP และ OCI)</li>
+    <li><strong>Native CSP APIs, Portal &amp; IaC Integration:</strong> ลูกค้าใช้เครื่องมือที่ทีมใช้อยู่แล้ว เช่น Azure Portal / ARM / Bicep / Terraform, AWS Console / CloudFormation / AWS CLI / Terraform, หรือ Google Cloud Console / gcloud / Terraform เพื่อ Provision, Monitor และจัดการ Quota ได้จากหน้าบ้านของ CSP</li>
+    <li><strong>OCI-Managed Infrastructure &amp; Software Stack:</strong> Oracle ยังคงรับผิดชอบการดูแล Physical Exadata, Smart Storage Servers, RDMA Network Fabric, Firmware และ Automated Cloud Tooling เต็มรูปแบบ — ได้ประสิทธิภาพ Exadata (Smart Scan, Flash Cache, RDMA, RAC) เทียบเท่าบน OCI Public Cloud</li>
+  </ul>
+
+  <h3>การจับคู่บริการที่ Colocated บนแต่ละ Hyperscaler</h3>
+  <ul>
+    <li><strong>Oracle AI Database@Azure:</strong> รองรับ Exadata Database Service (Dedicated &amp; Exascale), Autonomous AI Database (Serverless &amp; Dedicated), Base Database Service และ Zero Data Loss Autonomous Recovery Service</li>
+    <li><strong>Oracle AI Database@AWS:</strong> รองรับ Exadata Database Service (Dedicated &amp; Exascale) และ Autonomous AI Database (พร้อม Zero-ETL/S3/Redshift/Bedrock integration patterns)</li>
+    <li><strong>Oracle AI Database@Google Cloud:</strong> รองรับ Exadata Database Service (Dedicated &amp; Exascale), Autonomous AI Database และ Base Database Service (พร้อม BigQuery / Vertex AI integration)</li>
+  </ul>
+
+  <h2 id="obj-2-2">2.2 Multicloud Networking &amp; Interconnects (Azure vs AWS vs GCP)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.2"> ทำเครื่องหมายว่าอ่าน objective 2.2 (Delegated Subnets, ODB Network + Peering, Private Service Connect, &amp; Interconnects) จบแล้ว
+  </label>
+
+  <h3>1) Networking บน Azure — Delegated Subnets ใน Azure VNet</h3>
+  <ul>
+    <li><strong>Delegated Subnet (<code>Oracle.Database/networkAttachments</code>):</strong> บน Azure คุณสร้าง Subnet ภายใน <strong>Azure VNet</strong> ที่มีอยู่แล้ว แล้วตั้งค่า Subnet Delegation ให้กับ <code>Oracle.Database/networkAttachments</code> เพื่อเปิดทางให้ Oracle วาง Client Network Interfaces (VNICs / SCAN / VIPs) ของ Exadata VM Cluster หรือ Autonomous Private Endpoint ลงใน VNet ของคุณโดยตรง</li>
+    <li><strong>การเชื่อมต่อจาก App Subnet อื่น:</strong> เนื่องจาก DB Client IP อยู่ใน VNet ของคุณเอง แอปใน Subnet อื่นภายใน VNet เดียวกัน หรือใน <strong>Peered VNet / Azure Virtual WAN</strong> สามารถเชื่อมเข้า Oracle Database ด้วย Private IP ได้ทันที พร้อมคุมทราฟฟิกผ่าน <strong>Azure NSGs (Network Security Groups)</strong> และ Azure Route Tables</li>
+    <li><strong>การแยก Backup Traffic:</strong> Backup ที่วิ่งจาก Exadata ไปยัง OCI Object Storage / Autonomous Recovery Service ใช้ท่อ Private Backbone แยกจาก Client Subnet ใน Azure VNet</li>
+  </ul>
+
+  <h3>2) Networking บน AWS — ODB Network + ODB Peering (VPC Peering)</h3>
+  <ul>
+    <li><strong>ODB Network (Oracle Database Network):</strong> บน AWS ทรัพยากรฐานข้อมูลไม่ได้วางลงใน Amazon VPC ตรงๆ แต่สร้างขึ้นภายในโครงข่ายเฉพาะเรียกว่า <strong>ODB Network</strong> ใน Availability Zone เดียวกับ App VPC โดยต้องกำหนด <strong>Client Subnet CIDR</strong> และ <strong>Backup Subnet CIDR</strong> ที่ไม่ซ้อนทับ (Non-overlapping CIDR — ปกติแนะนำขนาด <code>/24</code> ขึ้นไปสำหรับ Client/Backup)</li>
+    <li><strong>ODB Peering (การเชื่อมต่อกับ Amazon VPC):</strong> เชื่อมต่อระหว่าง ODB Network กับ Application Amazon VPC ผ่าน <strong>ODB Peering</strong> (แนวคิดเดียวกับ VPC Peering ความหน่วงต่ำ ไม่มี Single Point of Failure) และหากมีหลาย VPC หรือหลาย Account สามารถเชื่อมผ่าน <strong>AWS Transit Gateway</strong> หรือ <strong>AWS Cloud WAN</strong> ได้</li>
+  </ul>
+
+  <h3>3) Networking บน Google Cloud — ODB Network, VPC Peering &amp; Private Service Connect</h3>
+  <ul>
+    <li><strong>ODB Network &amp; Automated Interconnect/BGP:</strong> บน Google Cloud มีโครงสร้าง <strong>ODB Network</strong> (พร้อม Client &amp; Backup ODB Subnets) เชื่อมกับ <strong>Google Cloud VPC</strong> เบื้องหลังระบบจะจัดการ Redundant Interconnect links และ Cloud Router + BGP ให้โดยอัตโนมัติ เพื่อให้ VPC เรียนรู้เส้นทาง Private IP ของ DB Client Subnet</li>
+    <li><strong>Shared VPC, VPC Network Peering &amp; Private Service Connect (PSC):</strong> รองรับ <strong>Google Cloud Shared VPC</strong> (Host Project ดูแล Network, Service Projects รัน GKE/Compute Engine), <strong>VPC Network Peering / Network Connectivity Center (NCC)</strong> และการใช้ <strong>Private Service Connect (PSC)</strong> สำหรับเข้าถึง Autonomous AI Database Serverless อย่างปลอดภัยแบบ Private Endpoint ข้าม VPC/Projects</li>
+  </ul>
+
+  <h3>4) Standalone Cross-Cloud Interconnect (เชื่อม OCI Public Region ↔ CSP)</h3>
+  <p>หากองค์กรมีบริการ OCI อื่นๆ รันอยู่ใน <strong>OCI Public Region</strong> (เช่น Compute, OKE, GPU, AI Services, หรือ Autonomous DB ใน OCI Region) และต้องการเชื่อมแบบ Private ความเร็วสูงไปยัง CSP ที่ไม่ได้ Colocated:</p>
+  <ul>
+    <li><strong>OCI Interconnect for Microsoft Azure:</strong> จับคู่ <strong>OCI FastConnect</strong> กับ <strong>Azure ExpressRoute</strong> โดยตรงใน Region ที่เป็นพาร์ทเนอร์กัน (High bandwidth, Low latency, ไม่มีค่า Port ซ้ำซ้อนผ่าน Third-party)</li>
+    <li><strong>OCI Interconnect for Google Cloud (Cross-Cloud Interconnect):</strong> จับคู่ <strong>OCI FastConnect</strong> กับ <strong>Google Cloud Partner Interconnect / Cross-Cloud Interconnect</strong></li>
+    <li><strong>OCI ↔ AWS:</strong> เชื่อมต่อ <strong>OCI FastConnect</strong> เข้ากับ <strong>AWS Direct Connect</strong> ผ่าน Colocation Partner / Software-Defined Cloud Interconnect (เช่น Equinix Fabric, Megaport) หรือใช้ Site-to-Site VPN สำหรับทราฟฟิกที่ไม่สูงมาก</li>
+  </ul>
+
+  <h3>Side-by-Side Comparison: Multicloud Networking &amp; Architecture</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติสถาปัตยกรรม</th><th>Oracle AI Database@Azure</th><th>Oracle AI Database@AWS</th><th>Oracle AI Database@Google Cloud</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Colocated Network Construct</strong></td><td><strong>Delegated Subnet</strong> ใน Azure VNet (<code>Oracle.Database/networkAttachments</code>)</td><td><strong>ODB Network</strong> (มี Client Subnet + Backup Subnet แยกเฉพาะ)</td><td><strong>ODB Network</strong> + ODB Subnets (Client / Backup)</td></tr>
+      <tr><td><strong>วิธีเชื่อมสู่ App Tier VPC/VNet</strong></td><td>อยู่ใน Azure VNet เดียวกันโดยตรง + <strong>VNet Peering</strong> / Virtual WAN</td><td><strong>ODB Peering</strong> เข้า Amazon VPC + Transit Gateway / Cloud WAN</td><td><strong>VPC Network Peering</strong>, <strong>Shared VPC</strong>, NCC และ <strong>Private Service Connect (PSC)</strong> (ADB)</td></tr>
+      <tr><td><strong>Routing &amp; Firewall Control</strong></td><td>Azure Route Tables (UDR) + Azure NSGs</td><td>ODB Route/Peering + VPC Route Tables + Security Groups</td><td>Cloud Router (BGP) + Google Cloud VPC Firewall Rules</td></tr>
+      <tr><td><strong>Non-Overlapping CIDR Rule</strong></td><td>Client Delegated Subnet ห้ามซ้อนกับ VNet อื่นและ OCI DR/Backup CIDRs</td><td>Client &amp; Backup CIDRs ใน ODB Network ห้ามซ้อนกับ Peered VPCs</td><td>ODB Subnets ห้ามซ้อนกับ Shared VPC / Peered VPC CIDRs</td></tr>
+      <tr><td><strong>Cross-Cloud Link (จาก OCI Region)</strong></td><td><strong>OCI Interconnect for Azure</strong> (FastConnect ↔ ExpressRoute)</td><td><strong>OCI FastConnect + AWS Direct Connect</strong> (ผ่าน Partner / Equinix / Megaport)</td><td><strong>OCI Interconnect for Google Cloud</strong> (FastConnect ↔ Partner Interconnect)</td></tr>
+      <tr><td><strong>Latency &amp; Local Egress (Colocated)</strong></td><td><strong>&lt; 2 ms</strong> · Zero Egress ใน Region/VNet เดียวกัน</td><td><strong>&lt; 2 ms</strong> · Zero Egress ระหว่าง ODB Network กับ VPC ใน AZ/Region เดียวกัน</td><td><strong>&lt; 2 ms</strong> · Zero Egress ภายใน Region เดียวกัน</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code># แนวทางการวาง Non-Overlapping CIDR สำหรับ Multicloud (ตัวอย่างบน AWS / GCP / Azure)
+Application VPC / VNet CIDR      : 10.10.0.0/16   (App Subnets: 10.10.1.0/24, 10.10.2.0/24)
+Multicloud Client Subnet CIDR    : 10.20.1.0/24   (Delegated Subnet บน Azure หรือ ODB Client Subnet)
+Multicloud Backup Subnet CIDR    : 10.20.2.0/24   (ODB Backup Subnet สำหรับ Exadata Backup / Recovery)
+OCI DR / Standby Region VCN CIDR : 10.30.0.0/16   (สำหรับ Active Data Guard ข้าม Region/คลาวด์)
+# ข้อบังคับเด็ดขาด: ห้าม CIDR ทับซ้อนกันระหว่าง App VPC, Client Subnet, Backup Subnet และ DR VCN!</code></pre>
+
+  <h2 id="obj-2-3">2.3 Control Plane vs Data Plane, Identity Federation &amp; Unified Telemetry</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.3"> ทำเครื่องหมายว่าอ่าน objective 2.3 (Control Plane vs Data Plane, Identity Federation &amp; Unified Telemetry) จบแล้ว
+  </label>
+
+  <h3>Control Plane (ระนาบควบคุม) vs Data Plane (ระนาบข้อมูล)</h3>
+  <p>การแยก <strong>Control Plane</strong> ออกจาก <strong>Data Plane</strong> คือหัวใจที่ทำให้ Oracle Multicloud สามารถจัดการผ่านพอร์ทัลของ Hyperscaler ได้ โดยไม่ทำให้ประสิทธิภาพของทราฟฟิกฐานข้อมูลช้าลง:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>มิติ</th><th>Control Plane (ระนาบควบคุม)</th><th>Data Plane (ระนาบข้อมูล)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ตำแหน่งที่ทำงาน</strong></td><td><strong>Parent OCI Region + CSP Portal/API Bridge (Multicloud Link)</strong></td><td><strong>Local Inside CSP Data Center (Colocated Pod/AZ)</strong></td></tr>
+      <tr><td><strong>หน้าที่หลัก</strong></td><td>Provisioning, Scaling (OCPU/ECPU), Patching, Backup Policy Scheduling, Telemetry Aggregation, Billing Metering</td><td>SQL Queries (Port 1521/2484), OLTP/Analytics I/O, Exadata Smart Scan, RAC Cache Fusion Interconnect, Client Connections</td></tr>
+      <tr><td><strong>เส้นทางการวิ่งของข้อมูล</strong></td><td>API Control calls วิ่งข้าม Secure Control Link ระหว่าง CSP Control Plane ↔ OCI Region</td><td>แอปพลิเคชันคุยกับ DB Node <strong>ตรงๆ ภายในศูนย์ข้อมูล CSP เท่านั้น</strong> ไม่วิ่งย้อนไป Parent OCI Region</td></tr>
+      <tr><td><strong>หากเชื่อมโยงกับ OCI Region ชั่วคราวสะดุด</strong></td><td>อาจสร้าง/ปรับขนาด Infrastructure ใหม่ไม่ได้ชั่วคราว</td><td><strong>Workload ฐานข้อมูลที่กำลังทำงานอยู่ยังรันต่อได้ตามปกติ</strong> ไม่กระทบ SQL Traffic ภายใน CSP</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Identity Federation (การรวมศูนย์ตัวตนข้ามคลาวด์)</h3>
+  <ul>
+    <li><strong>OCI Identity Domains + IdP Federation:</strong> เมื่อเปิดใช้ Oracle AI Database@CSP ระบบจะผูก <strong>OCI Identity Domain</strong> เข้ากับผู้ให้บริการตัวตนขององค์กรหรือของ Hyperscaler ผ่านมาตรฐาน <strong>SAML 2.0 / OpenID Connect (OIDC)</strong> และ <strong>SCIM 2.0</strong>:
+      <ul>
+        <li><strong>@Azure:</strong> ผูกกับ <strong>Microsoft Entra ID</strong> (เดิม Azure AD) — ผู้ใช้ที่ล็อกอิน Azure Portal สามารถกดลิงก์ <em>"Go to OCI"</em> เพื่อเข้าไปจัดการฐานข้อมูลใน OCI Console ได้แบบ Single Sign-On (SSO) โดยไม่ต้องสร้างรหัสผ่านแยก</li>
+        <li><strong>@AWS:</strong> ผูกกับ <strong>AWS IAM / AWS IAM Identity Center</strong> เพื่อทำ Identity Federation และ Role Mapping ระหว่าง AWS Account กับ OCI Tenancy</li>
+        <li><strong>@Google Cloud:</strong> ผูกกับ <strong>Google Cloud IAM / Cloud Identity</strong> เพื่อให้ผู้ดูแลที่ใช้ Google Workspace / Cloud Identity เข้าถึง OCI Tenancy ที่เชื่อมไว้ได้อย่างไร้รอยต่อ</li>
+      </ul>
+    </li>
+    <li><strong>Database Authentication (ระดับแอปและ DBA):</strong> นอกเหนือจาก Console SSO แล้ว Oracle AI Database บน Multicloud ยังรองรับการยืนยันตัวตนเข้าสู่ตัวฐานข้อมูลด้วย <strong>Microsoft Entra ID OAuth2 Tokens</strong> (บน Azure), OCI IAM Tokens หรือ Database Users / Wallet (mTLS / TLS)</li>
+  </ul>
+
+  <h3>Unified Telemetry (ระบบสังเกตการณ์และการแจ้งเตือนแบบรวมศูนย์)</h3>
+  <ul>
+    <li><strong>Dual-Plane Observability:</strong> แม้ฐานข้อมูลจะบริหารโดย OCI แต่ Metrics (CPU, Storage IOPS, Active Sessions, Wait Events), Database Logs และ Lifecycle Events จะถูกส่งออก (Publish) ไปยัง <strong>Native Telemetry ของ CSP</strong> โดยอัตโนมัติ:
+      <ul>
+        <li><strong>Azure:</strong> <strong>Azure Monitor</strong> &amp; <strong>Azure Log Analytics</strong></li>
+        <li><strong>AWS:</strong> <strong>Amazon CloudWatch</strong> (Metrics/Logs) &amp; <strong>Amazon EventBridge</strong></li>
+        <li><strong>Google Cloud:</strong> <strong>Google Cloud Monitoring</strong> &amp; <strong>Google Cloud Logging</strong></li>
+      </ul>
+    </li>
+    <li><strong>OCI Native Telemetry:</strong> ควบคู่กับ <strong>OCI Monitoring, OCI Logging, OCI Events</strong> และ <strong>OCI Database Management / Ops Insights</strong> สำหรับวิเคราะห์เชิงลึก เช่น AWR (Automatic Workload Repository), SQL Tuning และ Capacity Forecasting</li>
+  </ul>
+
+  <h2 id="diagram-arch">แผนภาพ: Colocated Oracle AI Database@CSP — Control Plane vs Data Plane</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพสถาปัตยกรรม Colocated Oracle AI Database@CSP แสดงการแยก Control Plane ระหว่าง Parent OCI Region กับ Data Plane ภายในศูนย์ข้อมูล Hyperscaler">
+    <svg viewBox="0 0 720 395" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Top Row: Control Plane -->
+      <rect x="14" y="12" width="692" height="120" rx="10" fill="#35599C" fill-opacity="0.08" stroke="#35599C" stroke-width="1.8" stroke-dasharray="6 3"/>
+      <text x="360" y="33" text-anchor="middle" font-size="12.5" font-weight="bold" fill="currentColor">CONTROL PLANE (Provisioning · Scaling · Patching · Federation · Billing)</text>
+
+      <!-- CSP Control Plane -->
+      <rect x="32" y="48" width="275" height="68" rx="8" fill="#0369A1" fill-opacity="0.14" stroke="#0369A1" stroke-width="1.5"/>
+      <text x="169" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">CSP Control Plane &amp; Identity</text>
+      <text x="169" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">Azure Portal / AWS Console / GCP Console</text>
+      <text x="169" y="100" text-anchor="middle" font-size="9" fill="currentColor">Entra ID / AWS IAM / Cloud Identity + Telemetry</text>
+
+      <!-- Multicloud Link Arrow -->
+      <line x1="307" y1="82" x2="413" y2="82" stroke="#C74634" stroke-width="2"/>
+      <text x="360" y="74" text-anchor="middle" font-size="9" font-weight="bold" fill="#C74634">Multicloud Link</text>
+      <text x="360" y="96" text-anchor="middle" font-size="8.5" fill="currentColor">(SAML/OIDC · APIs)</text>
+
+      <!-- Parent OCI Region -->
+      <rect x="413" y="48" width="275" height="68" rx="8" fill="#C74634" fill-opacity="0.14" stroke="#C74634" stroke-width="1.5"/>
+      <text x="550" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Parent OCI Region (Control &amp; DR)</text>
+      <text x="550" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Tenancy · Identity Domains · IAM Policies</text>
+      <text x="550" y="100" text-anchor="middle" font-size="9" fill="currentColor">Lifecycle Orchestration · Object Storage / Recovery</text>
+
+      <!-- Vertical Control Arrows down to Data Plane -->
+      <line x1="550" y1="116" x2="550" y2="160" stroke="#C74634" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="558" y="148" font-size="8.5" font-weight="bold" fill="#C74634">Control / Backup Path</text>
+
+      <!-- Bottom Row: Data Plane inside CSP Data Center -->
+      <rect x="14" y="160" width="692" height="222" rx="12" fill="#0D766E" fill-opacity="0.06" stroke="#0D766E" stroke-width="2"/>
+      <text x="360" y="182" text-anchor="middle" font-size="12.5" font-weight="bold" fill="currentColor">DATA PLANE — ภายใน Hyperscaler Data Center / Availability Zone เดียวกัน (Colocated)</text>
+
+      <!-- Customer App VNet / VPC -->
+      <rect x="32" y="198" width="265" height="130" rx="9" fill="#0369A1" fill-opacity="0.12" stroke="#0369A1" stroke-width="1.5"/>
+      <text x="164" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Customer CSP VNet / VPC</text>
+      <text x="164" y="234" text-anchor="middle" font-size="9.5" fill="currentColor">App Subnet (10.10.1.0/24)</text>
+      <rect x="50" y="246" width="229" height="44" rx="6" fill="#0369A1" fill-opacity="0.14" stroke="#0369A1"/>
+      <text x="164" y="265" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Apps &amp; AI Services</text>
+      <text x="164" y="280" text-anchor="middle" font-size="9" fill="currentColor">AKS / EKS / GKE · OpenAI / Bedrock / Vertex</text>
+      <text x="164" y="312" text-anchor="middle" font-size="9" fill="currentColor">Native Metrics: Monitor / CloudWatch / Logging</text>
+
+      <!-- Fast Local Data Path Arrow -->
+      <line x1="297" y1="265" x2="405" y2="265" stroke="#0D766E" stroke-width="2.6"/>
+      <text x="351" y="244" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0D766E">Sub-2ms Data Path</text>
+      <text x="351" y="257" text-anchor="middle" font-size="8.5" fill="#0D766E">Zero Local Egress</text>
+      <text x="351" y="282" text-anchor="middle" font-size="8.5" fill="currentColor">Delegated Subnet (Azure)</text>
+      <text x="351" y="295" text-anchor="middle" font-size="8.5" fill="currentColor">ODB Peering (AWS)</text>
+      <text x="351" y="308" text-anchor="middle" font-size="8.5" fill="currentColor">VPC Peering / PSC (GCP)</text>
+
+      <!-- OCI Child Site / Colocated DB Pod -->
+      <rect x="405" y="198" width="283" height="130" rx="9" fill="#C74634" fill-opacity="0.12" stroke="#C74634" stroke-width="1.6"/>
+      <text x="546" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">OCI-Managed Child Site (Colocated)</text>
+      <text x="546" y="234" text-anchor="middle" font-size="9.5" fill="currentColor">Client &amp; Backup Subnets (10.20.x.0/24)</text>
+      <rect x="423" y="246" width="247" height="44" rx="6" fill="#C74634" fill-opacity="0.16" stroke="#C74634"/>
+      <text x="546" y="265" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Exadata / Autonomous AI DB / Base DB</text>
+      <text x="546" y="280" text-anchor="middle" font-size="9" fill="currentColor">RAC · Smart Scan · RDMA · AI Vector Search</text>
+      <text x="546" y="312" text-anchor="middle" font-size="9" fill="currentColor">SQL Traffic วิ่งภายในศูนย์ข้อมูล CSP 100%</text>
+
+      <!-- Footer bar -->
+      <rect x="32" y="340" width="656" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+      <text x="360" y="359" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">สรุปสถาปัตยกรรม: Control Plane สั่งงานจาก CSP Portal ↔ OCI Region | Data Plane วิ่งตรงในศูนย์ข้อมูลเดียวกัน (&lt; 2ms, 0 Egress)</text>
+    </svg>
+    <figcaption>การแยก Control Plane และ Data Plane ช่วยให้บริหารจัดการผ่านพอร์ทัลของ CSP และ OCI ได้พร้อมกัน ขณะที่ทราฟฟิกฐานข้อมูลวิ่งตรงใน Data Center เดียวกันด้วย Latency &lt; 2 ms</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 2</span>
+    <ul>
+      <li>"Configure networking in <strong>Azure VNet</strong> so Oracle Exadata VM Cluster receives private IPs directly" → <strong>Delegated Subnet</strong> (<code>Oracle.Database/networkAttachments</code>)</li>
+      <li>"Connect <strong>Oracle AI Database@AWS</strong> isolated database network to Amazon EC2/EKS VPC" → <strong>ODB Network</strong> + <strong>ODB Peering</strong> (หรือ Transit Gateway สำหรับหลาย VPC)</li>
+      <li>"Centralized multi-project Google Cloud network needs private access to colocated Oracle Database" → <strong>ODB Network</strong> + <strong>Shared VPC / VPC Peering / Private Service Connect</strong></li>
+      <li>"Database runs in <strong>OCI Public Region</strong> (not colocated) and needs private high-speed link to Azure or GCP" → <strong>OCI Interconnect for Azure</strong> (FastConnect ↔ ExpressRoute) หรือ <strong>OCI Interconnect for Google Cloud</strong> (FastConnect ↔ Partner Interconnect)</li>
+      <li>"Connect <strong>OCI Public Region</strong> to <strong>AWS VPC</strong> privately" → <strong>OCI FastConnect + AWS Direct Connect</strong></li>
+      <li>"Does database SQL traffic pass through the Parent OCI Region in colocated deployments?" → <strong>ไม่!</strong> เฉพาะ <strong>Control Plane</strong> (และ Off-site Backups/DR) ที่เชื่อม Parent OCI Region ส่วน <strong>Data Plane</strong> วิ่ง Local ใน CSP Data Center (&lt; 2 ms, Zero Local Egress)</li>
+      <li>"Enable Single Sign-On between Azure Portal / AWS IAM / GCP Console and OCI Tenancy" → <strong>Identity Federation</strong> ผ่าน <strong>OCI Identity Domains</strong> (Microsoft Entra ID / AWS IAM Identity Center / Google Cloud Identity)</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "Azure ใช้ ODB Network หรือ AWS ใช้ Delegated Subnet":</strong> สลับกันไม่ได้เด็ดขาด! <strong>Azure = Delegated Subnet (<code>Oracle.Database/networkAttachments</code>)</strong> · <strong>AWS = ODB Network + ODB Peering</strong> · <strong>GCP = ODB Network + Shared VPC/VPC Peering/PSC</strong></li>
+      <li><strong>กับดัก "SQL Data Plane วิ่งกลับไปที่ OCI Region":</strong> ผิด! ทราฟฟิกแอป-ฐานข้อมูลวิ่งใน Local Data Center ของ CSP เท่านั้น จึงได้ &lt; 2 ms และ Zero Data Egress ใน Region เดียวกัน</li>
+      <li><strong>กับดัก "Zero Data Egress แปลว่าฟรีหมดทุกอย่างแม้ส่งข้าม Region":</strong> ผิด! Zero Data Egress ใช้กับการสื่อสารระหว่าง Colocated Database กับ App Tier <em>ภายใน Region เดียวกัน</em> หากทำ Cross-Region DR หรือดึงข้อมูลออกนอก Region/อินเทอร์เน็ต อาจมีค่า Cross-Region Network ตามเงื่อนไข CSP/OCI</li>
+      <li><strong>กับดัก "ใช้ CIDR ซ้อนทับกันได้เพราะอยู่คนละคลาวด์":</strong> ผิด! <strong>ห้ามใช้ CIDR ซ้อนทับกัน (Non-Overlapping CIDR)</strong> ทั้งระหว่าง App VNet/VPC, Client Subnet, Backup Subnet และ DR VCN มิฉะนั้น Peering/BGP Routing จะล้มเหลว</li>
+      <li><strong>กับดัก "Oracle Interconnect for Azure ต้องจ่ายค่า Data Transfer เพิ่มเท่าอินเทอร์เน็ต":</strong> จุดเด่นของ OCI Interconnect คือไม่เสียค่า Port ซ้ำซ้อนผ่าน Carrier และออกแบบให้ Bandwidth สูง Latency ต่ำกว่า VPN แต่ถ้าต้องการ Latency ต่ำสุดระดับ <em>Sub-2ms ในตึกเดียวกัน</em> ต้องใช้ Colocated <code>Oracle AI Database@Azure</code></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: ออกแบบเครือข่าย AWS Multi-VPC เข้าถึง Oracle AI Database@AWS</span><br>
+  องค์กรมี 3 Amazon VPCs (Production App VPC <code>10.10.0.0/16</code>, Analytics VPC <code>10.11.0.0/16</code>, Shared Services VPC <code>10.12.0.0/16</code>) ที่ต้องเชื่อมเข้าหา <strong>Exadata Database Service บน Oracle AI Database@AWS</strong> โดยทีม Network ใช้ AWS Transit Gateway เชื่อม VPC ทั้งสามอยู่แล้ว — ต้องออกแบบ ODB Network และ CIDR อย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) สร้าง <strong>ODB Network</strong> ใน Availability Zone เดียวกับ Production App VPC โดยกำหนด <strong>Client Subnet CIDR</strong> (เช่น <code>10.20.1.0/24</code>) และ <strong>Backup Subnet CIDR</strong> (เช่น <code>10.20.2.0/24</code>) ที่ <em>ไม่ซ้อนทับกับ 10.10–10.12</em>.<br>
+  2) เชื่อม ODB Network กับ Production VPC ผ่าน <strong>ODB Peering</strong> เพื่อ Latency ต่ำสุดสำหรับ OLTP หรือเชื่อมผ่าน <strong>AWS Transit Gateway / Cloud WAN</strong> เพื่อกระจายเส้นทางเข้าถึงจากทั้ง 3 VPCs.<br>
+  3) ส่ง Metrics เข้า <strong>Amazon CloudWatch</strong> และ Event Alerts เข้า <strong>Amazon EventBridge</strong></div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: แยกแยะเมื่อไหร่ใช้ Colocated vs Cross-Cloud Interconnect</span><br>
+  ทีมพัฒนาแอปบน Google Kubernetes Engine (GKE) ในภูมิภาค <code>us-east4</code> ต้องเชื่อมต่อกับ 2 แหล่งข้อมูล: (1) ระบบ Order Processing OLTP ที่ต้องการ Latency &lt; 2 ms และอัปโหลด Vector Data ให้ Vertex AI ต่อเนื่อง, (2) บริการ OCI GoldenGate + Data Science GPU Cluster ที่รันอยู่บน OCI Public Region <code>us-ashburn-1</code> — ควรออกแบบ Network Path ทั้ง 2 ส่วนอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  • ส่วนที่ (1) ใช้ <strong>Oracle AI Database@Google Cloud</strong> (Colocated ใน GCP <code>us-east4</code> + ODB Network + Shared VPC / PSC) เพื่อได้ Latency &lt; 2 ms และ Zero Local Egress.<br>
+  • ส่วนที่ (2) เชื่อม GKE/GCP VPC กับ OCI Public Region <code>us-ashburn-1</code> ผ่าน <strong>Oracle Interconnect for Google Cloud</strong> (จับคู่ Google Partner Interconnect / Cross-Cloud Interconnect กับ OCI FastConnect)</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. เหตุใด Oracle AI Database@Azure, @AWS และ @Google Cloud จึงให้ Latency ต่ำกว่า 2 ms และไม่มีค่า Egress ภายใน Region เดียวกัน?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะฮาร์ดแวร์ Exadata และ Infrastructure ของ OCI ถูกนำไปวางแบบ <strong>Colocated ภายใน Data Center / Availability Zone ของ Hyperscaler โดยตรง</strong> ทราฟฟิก Data Plane วิ่งภายในโครงข่าย Local ของ CSP ไม่ต้องข้ามไปยัง OCI Public Region</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. จับคู่ Networking Construct ของทั้ง 3 ค่ายให้ถูกต้อง: Azure, AWS และ Google Cloud ใช้กลไกใดเชื่อมเข้ากับ App VPC/VNet?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">• <strong>Azure:</strong> <strong>Delegated Subnet</strong> (<code>Oracle.Database/networkAttachments</code>) ใน Azure VNet + VNet Peering<br>• <strong>AWS:</strong> <strong>ODB Network</strong> (Client/Backup Subnets) + <strong>ODB Peering</strong> (หรือ Transit Gateway)<br>• <strong>GCP:</strong> <strong>ODB Network</strong> + <strong>VPC Network Peering / Shared VPC / Private Service Connect (PSC)</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หากเชื่อมต่อระหว่าง OCI Public Region กับ AWS VPC (ไม่ใช่ Colocated) ต้องใช้บริการใดของทั้งสองค่าย?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>OCI FastConnect</strong> จับคู่กับ <strong>AWS Direct Connect</strong> (ผ่าน Colocation/SDCI Partner) — ต่างจาก Azure และ GCP ที่มีบริการ Pre-integrated ชื่อ <em>OCI Interconnect for Azure</em> และ <em>OCI Interconnect for Google Cloud</em></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. Control Plane และ Data Plane ใน Oracle AI Database@CSP แตกต่างกันอย่างไร และถ้าเชื่อมโยง Control Link ไป Parent OCI Region ขัดข้องชั่วคราว ฐานข้อมูลจะดับหรือไม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Control Plane</strong> จัดการ Lifecycle/Provision/Scale ผ่าน CSP Portal ↔ Parent OCI Region; ส่วน <strong>Data Plane</strong> ประมวลผล SQL และทราฟฟิกของแอปภายใน CSP Data Center โดยตรง ดังนั้น <strong>ฐานข้อมูลและแอปที่กำลังทำงานอยู่ยังรันต่อได้ตามปกติ</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. Telemetry (Metrics และ Logs) ของ Oracle AI Database@Azure / @AWS / @Google Cloud ส่งออกไปที่ใดได้บ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ส่งออกไปยังเครื่องมือ Native ของแต่ละ CSP โดยตรง (<strong>Azure Monitor / Log Analytics</strong>, <strong>Amazon CloudWatch / EventBridge</strong>, <strong>Google Cloud Monitoring / Logging</strong>) ควบคู่กับ <strong>OCI Monitoring และ Database Management</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-azure/oaa-overview.htm" target="_blank" rel="noopener">Oracle Database@Azure Architecture &amp; Delegated Subnets</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-aws/home.htm" target="_blank" rel="noopener">Oracle Database@AWS Architecture &amp; ODB Networks</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-gcp/home.htm" target="_blank" rel="noopener">Oracle Database@Google Cloud Architecture &amp; Shared VPC / Peering</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/azure.htm" target="_blank" rel="noopener">OCI Interconnect for Microsoft Azure</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/gcp.htm" target="_blank" rel="noopener">OCI Interconnect for Google Cloud</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d1-multicloud-solutions.html"><small>ก่อนหน้า</small>← D1 · Multicloud Solutions</a>
+    <a href="d3-onboarding-billing.html" style="text-align:right"><small>ถัดไป</small>D3 · Onboarding &amp; Billing →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบข้อกำหนด CIDR และ Regional Availability กับเอกสารทางการก่อนสอบ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

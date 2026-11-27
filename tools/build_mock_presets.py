@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validate OCI mock exam JSON sets and build offline/online presets.js & Architect index.json.
+Validate OCI mock exam JSON sets and build offline/online presets.js & course index.json files.
 
 Usage:
     python tools/build_mock_presets.py
@@ -28,6 +28,11 @@ COURSES = [
     {
         "name": "architect",
         "bank_dir": ROOT_DIR / "oci-architect-associate" / "mock_exam" / "question-bank",
+        "update_index": True,
+    },
+    {
+        "name": "multicloud",
+        "bank_dir": ROOT_DIR / "oci-multicloud-foundations" / "mock_exam" / "question-bank",
         "update_index": True,
     },
 ]

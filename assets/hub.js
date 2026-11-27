@@ -16,6 +16,10 @@
     'oci-study-leitner-v1',
     'oci-study-wrong-ids',
     'oci-study-exam-session-v1',
+    'oci-mc-progress-v1',
+    'oci-mc-leitner-v1',
+    'oci-mc-wrong-ids',
+    'oci-mc-exam-session-v1',
     'oci-arch-progress-v1',
     'oci-arch-leitner-v1',
     'oci-arch-wrong-ids',
@@ -219,6 +223,15 @@
     var fndExam = document.getElementById('fnd-exam-latest');
     fndExam.textContent = fnd.examText;
     fndExam.className = fnd.examPass === true ? 'pass' : (fnd.examPass === false ? 'fail' : '');
+
+    var mc = readCourseStats('oci-mc-progress-v1', 'oci-mc-leitner-v1', 15, 65);
+    document.getElementById('mc-obj-text').textContent = mc.objDone + '/' + mc.totalObjectives;
+    updateProgressRing('mc-obj-bar', 'mc-obj-pct', mc.objPct);
+    document.getElementById('mc-quiz-acc').textContent = mc.quizAcc;
+    document.getElementById('mc-fc-mastered').textContent = mc.fcMastered + ' ใบ';
+    var mcExam = document.getElementById('mc-exam-latest');
+    mcExam.textContent = mc.examText;
+    mcExam.className = mc.examPass === true ? 'pass' : (mc.examPass === false ? 'fail' : '');
 
     var arch = readCourseStats('oci-arch-progress-v1', 'oci-arch-leitner-v1', 16, 68);
     document.getElementById('arch-obj-text').textContent = arch.objDone + '/' + arch.totalObjectives;

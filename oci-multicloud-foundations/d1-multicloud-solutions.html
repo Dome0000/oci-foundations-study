@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · Oracle Multicloud Solutions | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations (1Z0-1144-26) Domain 1: Oracle Multicloud Strategy, Business Drivers (Data Gravity, Best-of-Breed, Zero-Rewrite, Unified Licensing), OCI Distributed Cloud vs Multicloud (Public Cloud, Dedicated Region, Oracle Alloy), Use Cases &amp; Azure/AWS/Google Cloud Partnerships">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 Strategy, Drivers &amp; Distributed Cloud</a></li>
+      <li><a href="#diagram-strategy">แผนภาพ: Strategy &amp; Ecosystem</a></li>
+      <li><a href="#obj-1-2">1.2 Use Cases &amp; Hyperscaler Partnerships</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> Multicloud Solutions</nav>
+<article class="article">
+
+  <h1>Domain 1: Explaining Oracle's Multicloud Solutions <span class="badge badge-d1">D1 · 10%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 1.1 – 1.2 · ปูพื้นฐานแนวคิด Oracle Multicloud Strategy, แรงขับเคลื่อนทางธุรกิจ, OCI Distributed Cloud 4 รูปแบบ และความร่วมมือกับ Azure, AWS และ Google Cloud</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน Multicloud)</h2>
+  <p>องค์กรขนาดใหญ่จำนวนมากไม่ได้รันระบบทั้งหมดบนคลาวด์เดียวอีกต่อไป แต่กระจาย Workload ไปยัง Hyperscaler (ผู้ให้บริการคลาวด์ขนาดใหญ่) ที่เหมาะกับงานแต่ละประเภท เช่น รันแอปพลิเคชันหรือบริการ AI บน Microsoft Azure, Amazon Web Services (AWS) หรือ Google Cloud Platform (GCP) ในขณะที่ฐานข้อมูลหลักขององค์กร (Core ERP, ระบบการเงิน, ข้อมูลลูกค้า) ยังคงพึ่งพาความสามารถระดับ Mission-Critical ของ Oracle Database อย่าง Real Application Clusters (RAC), Exadata และ Autonomous Database การเข้าใจ <strong>ทำไม Oracle จึงนำฮาร์ดแวร์และบริการฐานข้อมูลไปวางในศูนย์ข้อมูลของ Hyperscaler โดยตรง</strong> คือกุญแจสำคัญในการตอบข้อสอบ Domain 1 และเลือกสถาปัตยกรรมที่ถูกต้องในโลกจริง</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาสำหรับสถาปนิก (Multicloud Analogy)</span><br>
+  ลองนึกภาพ <strong>"Data Gravity (แรงดึงดูดของข้อมูล)"</strong> เหมือนโรงงานผลิตขนาดมหึมาที่หนักเกินกว่าจะยกย้ายไปมาได้สะดวก แต่ลูกค้าต้องการเปิดหน้าร้านและศูนย์ AI วิเคราะห์สินค้าอยู่บนถนนสายหลักของ Azure, AWS หรือ Google Cloud — แทนที่จะบังคับให้ลูกค้าเดินทางไกลข้ามเมือง (Public Internet / Long-haul Link) หรือทุบโรงงานทิ้งแล้วสร้างใหม่ทั้งหมด (Rewriting SQL/Apps to another DB) <strong>Oracle Multicloud</strong> ยกเครื่องจักร Exadata ประสิทธิภาพสูงไปตั้งไว้ <em>ในนิคมอุตสาหกรรมเดียวกับหน้าร้านของ Hyperscaler</em> เพื่อให้คุยกันเร็วระดับเสี้ยววินาทีโดยไม่ต้องเปลี่ยนโค้ดเดิม</div>
+
+  <h2 id="obj-1-1">1.1 Oracle Multicloud Strategy, Business Drivers &amp; OCI Distributed Cloud</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (Oracle Multicloud Strategy, Business Drivers &amp; OCI Distributed Cloud vs Multicloud) จบแล้ว
+  </label>
+
+  <h3>Business Drivers — ทำไมองค์กรจึงเลือก Oracle Multicloud</h3>
+  <p>ข้อสอบ <strong>1Z0-1144-26</strong> มักตั้งคำถามเชิงเหตุผลทางธุรกิจและสถาปัตยกรรมว่า แรงขับเคลื่อนหลัก (Business Drivers) ที่ทำให้องค์กรเลือกใช้ <strong>Oracle AI Database@CSP</strong> (เดิมเรียกว่า Oracle Database@CSP โดย CSP หมายถึง Cloud Service Provider เช่น Azure, AWS, Google Cloud) มีอะไรบ้าง:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Business Driver (แรงขับเคลื่อน)</th><th>ปัญหาเดิมเมื่อแยกคลาวด์</th><th>คำตอบจาก Oracle Multicloud</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Data Gravity (แรงดึงดูดของข้อมูล)</strong></td><td>ฐานข้อมูลหลักขนาดหลายสิบ TB อยู่ที่หนึ่ง แต่แอปและ AI อยู่อีกคลาวด์ ทำให้เกิด Network Latency สูงและค่าส่งข้อมูลข้ามคลาวด์ (Cross-Cloud Egress) บานปลาย</td><td>นำฐานข้อมูล OCI ไปวางในศูนย์ข้อมูลเดียวกับ App Tier (<strong>Colocated</strong>) ได้ Latency ระดับ <strong>&lt; 2 ms</strong> และ <strong>ไม่มีค่า Data Egress</strong> ระหว่างฐานข้อมูลกับ App Subnet ใน Region เดียวกัน</td></tr>
+      <tr><td><strong>2. Best-of-Breed CSP Services (เลือกสิ่งที่ดีที่สุดของแต่ละคลาวด์)</strong></td><td>หากบังคับให้ย้ายทุกอย่างมาคลาวด์เดียว ทีมพัฒนาอาจเสียเครื่องมือที่ลงทุนไว้แล้ว เช่น Azure OpenAI, Amazon Bedrock หรือ Google Vertex AI / BigQuery</td><td>ผสานพลัง <strong>Exadata / Autonomous AI Database / RAC</strong> เข้ากับบริการ Application, Analytics และ Generative AI ของ Azure, AWS และ GCP ได้อย่างไร้รอยต่อ</td></tr>
+      <tr><td><strong>3. Zero-Rewrite App Compatibility (ไม่ต้องรื้อโค้ดแอป)</strong></td><td>การแปลงระบบที่ใช้ Oracle Database (PL/SQL, Stored Procedures, Partitioning, Oracle RAC) ไปเป็นฐานข้อมูลยี่ห้ออื่นใช้เวลานาน เสี่ยงบั๊ก และต้นทุนสูง</td><td>รัน Workload เดิมบน Oracle Database Engine เดิม <strong>100% Compatible</strong> ทั้งระดับ SQL, PL/SQL, Driver และ Exadata Offloading โดยไม่ต้อง Rewrite แอปพลิเคชัน</td></tr>
+      <tr><td><strong>4. Unified Oracle Licensing &amp; Procurement (ลิขสิทธิ์และการจัดซื้อรวมศูนย์)</strong></td><td>การจัดการสัญญาแยกฝั่ง ทำให้ไม่คุ้มค่า Cloud Spend Commitment ที่มีอยู่กับ Hyperscaler และยุ่งยากเรื่อง Oracle License Mobility</td><td>ซื้อผ่าน <strong>CSP Marketplace</strong> ตัดยอดสัญญาผูกมัดเดิมได้ (เช่น Azure MACC, AWS EDP, GCP Commit) พร้อมรองรับ <strong>BYOL (Bring Your Own License)</strong>, <strong>License Included</strong> และ <strong>Multicloud Universal Credits (MUC)</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>OCI Distributed Cloud (คลาวด์แบบกระจายตัว) vs Multicloud</h3>
+  <p><strong>OCI Distributed Cloud</strong> คือยุทธศาสตร์ภาพใหญ่ของ Oracle ในการส่งมอบบริการคลาวด์ของ OCI (มากกว่า 150+ บริการคลาวด์และ AI) ออกไปนอกขอบเขตศูนย์ข้อมูลสาธารณะแบบดั้งเดิม เพื่อให้ลูกค้าเลือกสถานที่รันระบบตามข้อกำหนดด้านกฎหมาย (Data Residency/Sovereignty), ความหน่วงต่ำ (Low Latency) และความเข้ากันได้ของ Ecosystem โดยแบ่งออกเป็น <strong>4 รูปแบบหลัก</strong> ที่ข้อสอบชอบนำมาเปรียบเทียบกัน:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Deployment Model (รูปแบบการวางระบบ)</th><th>ผู้เป็นเจ้าของและตำแหน่งฮาร์ดแวร์</th><th>บริการที่รองรับ &amp; ลักษณะเด่น</th><th>เหมาะกับโจทย์แบบใด (Exam Cue)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Public Cloud (OCI Regions)</strong></td><td>ศูนย์ข้อมูลสาธารณะของ Oracle ทั่วโลก (Commercial, EU Sovereign, US/UK Government)</td><td>บริการ OCI เต็มรูปแบบทั้งหมด (Compute, OKE, GPU Superclusters, ADB, Exadata, Object Storage ฯลฯ)</td><td>สร้าง Cloud-native Apps ใหม่, AI Training ขนาดใหญ่บน OCI GPU, หรือเป็น Parent Region ให้ระบบ Multicloud</td></tr>
+      <tr><td><strong>2. Dedicated Region Cloud@Customer (DRCC)</strong></td><td>Oracle ติดตั้งและบริหารจัดการฮาร์ดแวร์ OCI <strong>ภายใน Data Center ของลูกค้าเอง</strong> (On-Premises)</td><td>ได้ความสามารถ OCI Public Cloud เกือบทั้งหมดแบบ Dedicated เฉพาะองค์กรเดียว ไม่แชร์กับลูกค้าอื่น</td><td>Strict Data Sovereignty/Residency (ห้ามข้อมูลออกนอกประเทศ/อาคาร), โรงงานหรือ Core Mainframe ที่ต้องการ Latency ระดับ LAN On-Prem</td></tr>
+      <tr><td><strong>3. Oracle Alloy</strong></td><td>Partner ของ Oracle (เช่น Telco, System Integrator, Cloud Provider ท้องถิ่น) ถือครองและให้บริการใน Data Center ของ Partner</td><td>Partner สามารถ Rebrand, ปรับแต่ง UI/Billing และให้บริการ OCI Services ภายใต้แบรนด์ตนเอง พร้อมควบคุมตามกฎระเบียบท้องถิ่น</td><td>องค์กรหรือภาครัฐที่ต้องการใช้คลาวด์ท้องถิ่นที่บริหารโดย Partner (Local Sovereign Cloud Partner)</td></tr>
+      <tr><td><strong>4. Multicloud (Oracle AI Database@CSP &amp; Interconnects)</strong></td><td>Oracle บริหารฮาร์ดแวร์ Exadata / Autonomous <strong>ภายใน Data Center ของ Hyperscaler</strong> (Azure, AWS, Google Cloud) หรือเชื่อมตรง OCI ↔ CSP</td><td>บริการฐานข้อมูลหลักของ Oracle (Autonomous AI Database, Exadata Database Service, Base Database Service) ทำงานติดกับ App/AI ของ CSP</td><td><strong>แอปพลิเคชันและบริการ AI ขององค์กรอยู่บน Azure / AWS / GCP อยู่แล้ว</strong> และต้องการใช้ Oracle Database ด้วย Latency ต่ำสุดและซื้อผ่าน CSP Marketplace</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout callout-tip"><span class="callout-title">จำให้แม่น: Multicloud เป็นส่วนหนึ่งของ OCI Distributed Cloud</span><br>
+  <strong>OCI Distributed Cloud</strong> คือ "ร่มใหญ่ (Umbrella Strategy)" ส่วน <strong>Multicloud</strong> (เช่น <code>Oracle AI Database@Azure</code>, <code>@AWS</code>, <code>@Google Cloud</code>) คือหนึ่งใน 4 เสาหลักภายใต้ Distributed Cloud โดยความต่างสำคัญคือ <em>DRCC</em> วางฮาร์ดแวร์ใน Data Center ของลูกค้า, <em>Alloy</em> ให้ Partner เป็นผู้ให้บริการต่อ, ส่วน <em>Multicloud</em> วางฮาร์ดแวร์ OCI ใน Data Center ของ Hyperscaler (Azure/AWS/GCP)</div>
+
+  <h2 id="diagram-strategy">แผนภาพ: Oracle Distributed Cloud &amp; Multicloud Ecosystem</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพเปรียบเทียบ OCI Distributed Cloud 4 รูปแบบและระบบนิเวศ Oracle Multicloud ที่เชื่อมกับ Azure, AWS และ Google Cloud">
+    <svg viewBox="0 0 720 385" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Top Umbrella: OCI Distributed Cloud -->
+      <rect x="14" y="12" width="692" height="122" rx="12" fill="#0D766E" fill-opacity="0.07" stroke="#0D766E" stroke-width="1.8"/>
+      <text x="360" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="currentColor">OCI Distributed Cloud Strategy (4 รูปแบบการส่งมอบบริการคลาวด์ของ Oracle)</text>
+
+      <!-- 4 Pillars -->
+      <rect x="28" y="48" width="154" height="72" rx="8" fill="#35599C" fill-opacity="0.13" stroke="#35599C" stroke-width="1.4"/>
+      <text x="105" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Public Cloud</text>
+      <text x="105" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Commercial /</text>
+      <text x="105" y="99" text-anchor="middle" font-size="9.5" fill="currentColor">Sovereign / Gov Regions</text>
+      <text x="105" y="113" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">(ครบทุก OCI Services)</text>
+
+      <rect x="196" y="48" width="158" height="72" rx="8" fill="#A16207" fill-opacity="0.13" stroke="#A16207" stroke-width="1.4"/>
+      <text x="275" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Dedicated Region</text>
+      <text x="275" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">Cloud@Customer (DRCC)</text>
+      <text x="275" y="99" text-anchor="middle" font-size="9.5" fill="currentColor">ใน Data Center ลูกค้าเอง</text>
+      <text x="275" y="113" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">(Strict Residency)</text>
+
+      <rect x="368" y="48" width="150" height="72" rx="8" fill="#6D48A8" fill-opacity="0.13" stroke="#6D48A8" stroke-width="1.4"/>
+      <text x="443" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Oracle Alloy</text>
+      <text x="443" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">Partner-Operated Cloud</text>
+      <text x="443" y="99" text-anchor="middle" font-size="9.5" fill="currentColor">Rebrand &amp; Local Control</text>
+      <text x="443" y="113" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">(Partner Sovereign)</text>
+
+      <rect x="532" y="48" width="160" height="72" rx="8" fill="#C74634" fill-opacity="0.16" stroke="#C74634" stroke-width="2"/>
+      <text x="612" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Multicloud ★</text>
+      <text x="612" y="84" text-anchor="middle" font-size="9.5" fill="currentColor">Oracle AI Database@CSP</text>
+      <text x="612" y="99" text-anchor="middle" font-size="9.5" fill="currentColor">ในศูนย์ข้อมูล Hyperscaler</text>
+      <text x="612" y="113" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">(โฟกัสหลักของ 1Z0-1144-26)</text>
+
+      <!-- Connector down to Hyperscaler Ecosystem -->
+      <line x1="612" y1="120" x2="612" y2="146" stroke="#C74634" stroke-width="1.8"/>
+      <line x1="130" y1="146" x2="612" y2="146" stroke="#C74634" stroke-width="1.8"/>
+      <line x1="130" y1="146" x2="130" y2="164" stroke="#C74634" stroke-width="1.8"/>
+      <line x1="360" y1="146" x2="360" y2="164" stroke="#C74634" stroke-width="1.8"/>
+      <line x1="590" y1="146" x2="590" y2="164" stroke="#C74634" stroke-width="1.8"/>
+
+      <!-- 3 Hyperscaler Cards -->
+      <!-- Azure -->
+      <rect x="20" y="164" width="220" height="162" rx="10" fill="#0369A1" fill-opacity="0.09" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="130" y="185" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Oracle AI Database@Azure</text>
+      <text x="130" y="201" text-anchor="middle" font-size="9.5" fill="currentColor">App/AI: AKS · Azure OpenAI · Fabric</text>
+      <rect x="34" y="212" width="192" height="52" rx="6" fill="#C74634" fill-opacity="0.14" stroke="#C74634"/>
+      <text x="130" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Colocated Exadata / ADB / Base DB</text>
+      <text x="130" y="246" text-anchor="middle" font-size="9" fill="currentColor">Delegated Subnet (Azure VNet)</text>
+      <text x="130" y="259" text-anchor="middle" font-size="8.5" fill="currentColor">Entra ID · Azure Portal · MACC</text>
+      <text x="130" y="286" text-anchor="middle" font-size="9" fill="currentColor">+ OCI Interconnect for Azure</text>
+      <text x="130" y="301" text-anchor="middle" font-size="8.5" fill="currentColor">(FastConnect ↔ ExpressRoute)</text>
+      <text x="130" y="317" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369A1">Latency &lt; 2ms · Zero Local Egress</text>
+
+      <!-- AWS -->
+      <rect x="250" y="164" width="220" height="162" rx="10" fill="#A16207" fill-opacity="0.09" stroke="#A16207" stroke-width="1.6"/>
+      <text x="360" y="185" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Oracle AI Database@AWS</text>
+      <text x="360" y="201" text-anchor="middle" font-size="9.5" fill="currentColor">App/AI: EKS/EC2 · Bedrock · SageMaker</text>
+      <rect x="264" y="212" width="192" height="52" rx="6" fill="#C74634" fill-opacity="0.14" stroke="#C74634"/>
+      <text x="360" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Colocated Exadata / ADB</text>
+      <text x="360" y="246" text-anchor="middle" font-size="9" fill="currentColor">ODB Network + ODB Peering (VPC)</text>
+      <text x="360" y="259" text-anchor="middle" font-size="8.5" fill="currentColor">AWS IAM · AWS Console · AWS EDP</text>
+      <text x="360" y="286" text-anchor="middle" font-size="9" fill="currentColor">+ FastConnect ↔ Direct Connect</text>
+      <text x="360" y="301" text-anchor="middle" font-size="8.5" fill="currentColor">(เชื่อมต่อ OCI Region ภายนอก)</text>
+      <text x="360" y="317" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#A16207">Zero-ETL Analytics &amp; Bedrock RAG</text>
+
+      <!-- GCP -->
+      <rect x="480" y="164" width="220" height="162" rx="10" fill="#0D766E" fill-opacity="0.09" stroke="#0D766E" stroke-width="1.6"/>
+      <text x="590" y="185" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Oracle AI Database@Google Cloud</text>
+      <text x="590" y="201" text-anchor="middle" font-size="9.5" fill="currentColor">App/AI: GKE · Vertex AI · BigQuery</text>
+      <rect x="494" y="212" width="192" height="52" rx="6" fill="#C74634" fill-opacity="0.14" stroke="#C74634"/>
+      <text x="590" y="230" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Colocated Exadata / ADB / Base DB</text>
+      <text x="590" y="246" text-anchor="middle" font-size="9" fill="currentColor">ODB Network / Shared VPC / PSC</text>
+      <text x="590" y="259" text-anchor="middle" font-size="8.5" fill="currentColor">GCP IAM · Cloud Console · Commit</text>
+      <text x="590" y="286" text-anchor="middle" font-size="9" fill="currentColor">+ OCI Interconnect for Google Cloud</text>
+      <text x="590" y="301" text-anchor="middle" font-size="8.5" fill="currentColor">(FastConnect ↔ Partner Interconnect)</text>
+      <text x="590" y="317" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0D766E">Unified AI &amp; BigQuery Integration</text>
+
+      <!-- Bottom summary bar -->
+      <rect x="20" y="340" width="680" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+      <text x="360" y="361" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">4 Drivers หลัก: Data Gravity · Best-of-Breed CSP Services · Zero-Rewrite Compatibility · Unified Licensing &amp; Commit Draw-Down</text>
+    </svg>
+    <figcaption>OCI Distributed Cloud ครอบคลุม 4 รูปแบบ โดย Multicloud นำฐานข้อมูล Oracle ไปวางร่วมศูนย์ข้อมูลของ Azure, AWS และ Google Cloud เพื่อเชื่อมกับ App และ AI Tier โดยตรง</figcaption>
+  </figure>
+
+  <h2 id="obj-1-2">1.2 Common Multicloud Use Cases &amp; Hyperscaler Partnerships</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (Common Multicloud Use Cases &amp; Overview of Azure, AWS, and Google Cloud Partnerships) จบแล้ว
+  </label>
+
+  <h3>Common Multicloud Use Cases (กรณีใช้งานหลักที่พบบ่อย)</h3>
+  <ol>
+    <li><strong>ERP &amp; Mission-Critical Database Modernization (การยกระดับ ERP และฐานข้อมูลแกนกลางใกล้ App Tiers)</strong>
+      <ul>
+        <li>องค์กรที่รัน SAP, Oracle E-Business Suite (EBS), JD Edwards, PeopleSoft หรือ Core Banking/Telecom โดยย้าย Application Tier ขึ้นไปบน AKS / Azure VMs, Amazon EKS / EC2 หรือ Google GKE / Compute Engine แล้ว แต่ไม่ต้องการลดทอนประสิทธิภาพหรือฟีเจอร์ High Availability ของฐานข้อมูล (เช่น <strong>Oracle RAC</strong> ที่คู่แข่งไม่มีใน Managed RDS/Cloud SQL)</li>
+        <li>การวาง Exadata หรือ Autonomous AI Database ในศูนย์ข้อมูลเดียวกันกับ App Tier ทำให้ Response Time ต่ำเทียบเท่า On-Premises LAN (&lt; 2 ms) และลดความเสี่ยงจากการแก้โค้ด SQL/PL/SQL</li>
+      </ul>
+    </li>
+    <li><strong>AI, RAG &amp; Analytics Integration (ผสาน Oracle AI Database 23ai/26ai Vector Search กับ AI ของ Hyperscaler)</strong>
+      <ul>
+        <li><strong>Oracle AI Database 23ai / 26ai</strong> (เดิมเรียกว่า Oracle Database 23ai และพัฒนาต่อเนื่องเป็น Oracle AI Database 26ai) มีฟีเจอร์ <strong>AI Vector Search</strong> ในตัว ทำให้เก็บ Vector Embeddings ร่วมกับข้อมูลเชิงสัมพันธ์ (Relational Business Data), JSON และ Graph ในฐานข้อมูลเดียวกัน ไม่ต้องทำ ETL ซ้ำซ้อนไป Vector DB แยกต่างหาก</li>
+        <li>ใน Multicloud แอป AI ที่สร้างบน <strong>Azure OpenAI Service / Azure AI Foundry</strong>, <strong>Amazon Bedrock / SageMaker</strong> หรือ <strong>Google Vertex AI</strong> สามารถดึง Context และทำ Similarity Search จาก Oracle AI Database ที่ Colocated อยู่ติดกันเพื่อทำ <strong>Retrieval-Augmented Generation (RAG)</strong> ได้ทันทีด้วย Latency ต่ำและ Security ระดับฐานข้อมูลองค์กร (Enterprise RBAC, VPD, TDE)</li>
+        <li>ด้าน Analytics: ส่งข้อมูลหรือเชื่อมกับ <strong>Microsoft Fabric / Power BI</strong>, <strong>Amazon Redshift / AWS Glue</strong>, และ <strong>Google BigQuery / Looker</strong> โดยใช้ GoldenGate, Autonomous Data Warehouse (ADW) หรือ Zero-ETL Patterns</li>
+      </ul>
+    </li>
+    <li><strong>Split-Stack &amp; Phased Cloud Migration (สถาปัตยกรรมแยกชั้นและการย้ายขึ้นคลาวด์แบบทยอย)</strong>
+      <ul>
+        <li>บางระบบยังติด Dependency ของ App บน AWS/Azure หรือต้องเชื่อมกับ Identity/Network เดิมบน Hyperscaler จึงย้าย Database ขึ้น Multicloud Exadata ก่อนด้วย Zero Downtime Migration (ZDM) โดยไม่ต้องย้าย App ออกมาจาก CSP เดิม</li>
+      </ul>
+    </li>
+    <li><strong>Cross-Cloud High Availability &amp; Disaster Recovery (การทำ HA/DR ข้ามคลาวด์และข้าม Region)</strong>
+      <ul>
+        <li>ใช้ <strong>Oracle Active Data Guard</strong> หรือ <strong>OCI Full Stack DR</strong> เชื่อมระบบระหว่าง Colocated Multicloud Site ใน Region หนึ่งไปยัง Region สำรองของ CSP เดียวกัน หรือสำรองข้ามไป OCI Region เพื่อความต่อเนื่องทางธุรกิจระดับองค์กร</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>Overview of Azure, AWS, and Google Cloud Partnerships</h3>
+  <p>Oracle มีความร่วมมือเชิงลึก (Strategic Multicloud Partnerships) กับทั้ง 3 Hyperscalers ชั้นนำ โดยแบ่งรูปแบบการใช้งานเป็น <strong>2 ระดับ</strong> ที่ต้องแยกให้ออกก่อนเข้าสู่ Domain 2:</p>
+  <ul>
+    <li><strong>ระดับที่ 1 — Colocated Services (<code>Oracle AI Database@CSP</code>):</strong> ฮาร์ดแวร์ Exadata / OCI Cloud Infrastructure ถูกติดตั้ง <em>ภายใน Data Center ของ CSP</em> (Managed by Oracle, Consumed natively in CSP) — ให้ Latency ต่ำสุด (&lt; 2 ms) ไม่เสียค่า Egress ภายใน Local AZ/Region และจัดการ/ออกบิลผ่าน CSP โดยตรง</li>
+    <li><strong>ระดับที่ 2 — Cross-Cloud Interconnect (<code>OCI Interconnect</code>):</strong> กรณีฐานข้อมูลหรือบริการ OCI อื่นๆ รันอยู่ใน <em>OCI Public Region</em> แล้วเชื่อมท่อ Private ความเร็วสูงไปยัง Azure (<code>OCI Interconnect for Azure</code>) หรือ Google Cloud (<code>OCI Interconnect for Google Cloud</code>) หรือใช้ FastConnect + AWS Direct Connect — เหมาะเมื่อต้องการใช้บริการ OCI Public Cloud ครบชุดนอกเหนือจากฐานข้อมูล หรือใน Region ที่ยังไม่มี Colocated Site</li>
+  </ul>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Microsoft Azure Partnership</th><th>AWS Partnership</th><th>Google Cloud Partnership</th></tr></thead>
+    <tbody>
+      <tr><td><strong>บริการ Colocated หลัก</strong></td><td><strong>Oracle AI Database@Azure</strong> (เดิม Oracle Database@Azure)</td><td><strong>Oracle AI Database@AWS</strong> (เดิม Oracle Database@AWS)</td><td><strong>Oracle AI Database@Google Cloud</strong> (เดิม Oracle Database@Google Cloud)</td></tr>
+      <tr><td><strong>บริการฐานข้อมูลที่รองรับ</strong></td><td>Exadata Database Service (Dedicated &amp; Exascale), Autonomous AI Database (Serverless &amp; Dedicated), Base Database Service</td><td>Exadata Database Service (Dedicated &amp; Exascale), Autonomous AI Database</td><td>Exadata Database Service (Dedicated &amp; Exascale), Autonomous AI Database, Base Database Service</td></tr>
+      <tr><td><strong>จุดเด่นการเชื่อมต่อ AI &amp; Data</strong></td><td>Azure OpenAI Service, Azure AI Foundry, Microsoft Fabric, Power BI, AKS</td><td>Amazon Bedrock, Amazon SageMaker, Amazon Redshift, Amazon S3, EKS/EC2</td><td>Google Vertex AI, BigQuery, Looker, Gemini Models, GKE</td></tr>
+      <tr><td><strong>การจัดซื้อและ Commit Draw-down</strong></td><td>Azure Marketplace (Private/Public Offer) · หักยอด <strong>MACC</strong></td><td>AWS Marketplace (Private/Public Offer) · หักยอด <strong>AWS EDP</strong></td><td>Google Cloud Marketplace · หักยอด <strong>GCP Commit</strong></td></tr>
+      <tr><td><strong>Cross-Cloud Link (หากใช้ OCI Region)</strong></td><td><strong>Oracle Interconnect for Azure</strong> (OCI FastConnect ↔ ExpressRoute)</td><td><strong>OCI FastConnect + AWS Direct Connect</strong> (ผ่าน Partner / Direct Link)</td><td><strong>Oracle Interconnect for Google Cloud</strong> (OCI FastConnect ↔ Partner Interconnect)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout callout-extra"><span class="callout-title">หมายเหตุเรื่องชื่อเรียกใหม่ (Naming Update 2025–2026)</span><br>
+  ในเอกสารทางการล่าสุดและข้อสอบ <strong>1Z0-1144-26</strong> Oracle อัปเดตชื่อจาก <em>Oracle Database@Azure / @AWS / @Google Cloud</em> และ <em>Autonomous Database</em> เป็น <strong>Oracle AI Database@Azure / @AWS / @Google Cloud</strong> และ <strong>Oracle Autonomous AI Database</strong> (คู่กับ Oracle AI Database 26ai/23ai) เพื่อสะท้อนความสามารถ AI Vector Search ในตัว — ทั้งสองชื่อหมายถึงสถาปัตยกรรมเดียวกัน</div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">คำใบ้ในข้อสอบ Domain 1 (1Z0-1144-26)</span>
+    <ul>
+      <li>"Large core <strong>Oracle RAC / Exadata</strong> database cannot move easily; latency to Azure/AWS apps must be minimal without egress charges" → <strong>Data Gravity</strong> + <strong>Colocated Oracle AI Database@CSP</strong></li>
+      <li>"Enterprise wants to run Oracle workloads <strong>without rewriting PL/SQL or application code</strong> while using <strong>Azure OpenAI / Amazon Bedrock / Vertex AI</strong>" → <strong>Zero-Rewrite App Compatibility</strong> + <strong>Best-of-Breed CSP Services</strong> + <strong>AI Vector Search (23ai/26ai)</strong></li>
+      <li>"Customer requires OCI services physically inside <strong>their own corporate data center</strong> for strict data sovereignty" → <strong>Dedicated Region Cloud@Customer (DRCC)</strong> (ไม่ใช่ Multicloud!)</li>
+      <li>"Local telecom or system integrator wants to <strong>rebrand and resell OCI services</strong> in-country" → <strong>Oracle Alloy</strong> (ไม่ใช่ DRCC และไม่ใช่ Multicloud!)</li>
+      <li>"Customer wants to run <strong>Oracle Database inside AWS/Azure/GCP data centers</strong> and pay via existing cloud spend commitment" → <strong>Multicloud (Oracle AI Database@CSP)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "สับสนระหว่าง Dedicated Region กับ Multicloud":</strong> ถ้าวางฮาร์ดแวร์ OCI ใน <em>Data Center ของลูกค้าเอง</em> = <strong>Dedicated Region Cloud@Customer</strong>; ถ้าวางใน <em>Data Center ของ Hyperscaler (Azure/AWS/GCP)</em> = <strong>Oracle AI Database@CSP (Multicloud)</strong>; ถ้าวางใน <em>Data Center ของ Partner เพื่อ Rebrand ขายต่อ</em> = <strong>Oracle Alloy</strong></li>
+      <li><strong>กับดัก "คิดว่าย้ายไป Multicloud ต้อง Rewrite แอป":</strong> จุดขายหลักของ Oracle Multicloud คือ <strong>Zero-Rewrite Compatibility</strong> แอปที่รันบน Oracle Database เดิม (RAC, Exadata, PL/SQL) ทำงานต่อได้ทันที</li>
+      <li><strong>กับดัก "คิดว่าต้องแยกซื้อ Vector Database ต่างหากสำหรับ RAG":</strong> Oracle AI Database 23ai/26ai มี <strong>AI Vector Search</strong> ในตัว เก็บ Vectors คู่กับ Relational Data ได้เลย แล้วให้ Azure OpenAI / Bedrock / Vertex AI เรียกใช้ผ่าน Multicloud</li>
+      <li><strong>กับดัก "สับสนระหว่าง Colocated vs Interconnect":</strong> <em>Colocated (@Azure/@AWS/@GCP)</em> คือฮาร์ดแวร์อยู่ <strong>ข้างใน</strong> ศูนย์ข้อมูล CSP (&lt; 2 ms) ส่วน <em>OCI Interconnect</em> คือท่อเชื่อม <strong>ระหว่าง OCI Region สาธารณะ กับ CSP Region</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios (สถานการณ์จำลองระดับสถาปนิก)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: ธนาคารใช้ Microsoft Azure + Core Oracle RAC + Generative AI</span><br>
+  ธนาคารแห่งหนึ่งรันแอปพลิเคชันดิจิทัลบน AKS (Azure Kubernetes Service) และสร้างระบบผู้ช่วยพนักงานด้วย <strong>Azure OpenAI Service</strong> แต่ฐานข้อมูลหลัก (Core Banking 45 TB) ยังอยู่บน <strong>Oracle Exadata RAC</strong> ใน On-Premises ทีมผู้บริหารต้องการย้ายฐานข้อมูลขึ้นคลาวด์โดย <em>ห้ามแก้ไขโค้ด PL/SQL</em>, ต้องการ Latency ระหว่าง AKS กับ DB ต่ำกว่า 2 ms, และต้องการตัดงบจากสัญญา <strong>MACC</strong> ของ Microsoft ที่มีอยู่แล้ว — ควรเลือกสถาปัตยกรรมใด?<br>
+  <strong>วิธีวิเคราะห์:</strong> เลือก <strong>Oracle AI Database@Azure (Exadata Database Service)</strong> เพราะ:<br>
+  1) รองรับ <strong>Oracle RAC</strong> บน Exadata แบบ Colocated ภายใน Azure Data Center (Latency &lt; 2 ms และ Zero Egress ใน VNet เดียวกัน).<br>
+  2) ได้ <strong>Zero-Rewrite Compatibility</strong> ไม่ต้องแก้โค้ด PL/SQL และเปิดใช้ <strong>AI Vector Search</strong> ให้ Azure OpenAI ทำ RAG ได้โดยตรง.<br>
+  3) จัดซื้อผ่าน Azure Marketplace เพื่อ <strong>Draw down ยอด MACC</strong> ได้ทันที.</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: แยกแยะ Distributed Cloud Models ให้ถูกโจทย์</span><br>
+  บริษัทพลังงานข้ามชาติมี 3 โจทย์แยกกัน: (A) ระบบโรงกลั่นที่กฎหมายห้ามข้อมูลออกนอกโรงงานและต้องใช้ OCI Object Storage/Compute ภายในอาคาร, (B) ระบบ Analytics ที่รันบน <strong>Google BigQuery &amp; Vertex AI</strong> ต้องการเข้าถึง Oracle Autonomous Database แบบ Latency ต่ำสุด, (C) กลุ่มธุรกิจพาร์ทเนอร์โทรคมนาคมอยากเปิดคลาวด์ท้องถิ่นขายบริการ OCI ภายใต้แบรนด์ตนเอง — จับคู่แต่ละโจทย์กับ OCI Distributed Cloud อย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  • โจทย์ (A) → <strong>Oracle Dedicated Region Cloud@Customer (DRCC)</strong> (ตั้งในอาคารลูกค้าเองและมี OCI services ครบชุด).<br>
+  • โจทย์ (B) → <strong>Oracle AI Database@Google Cloud (Multicloud)</strong> (Autonomous AI Database วางร่วมศูนย์ข้อมูล Google Cloud เชื่อม BigQuery/Vertex AI).<br>
+  • โจทย์ (C) → <strong>Oracle Alloy</strong> (แพลตฟอร์มให้ Partner Rebrand และให้บริการ OCI ในตลาดท้องถิ่น).</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Business Drivers หลัก 4 ประการที่ผลักดันให้องค์กรเลือก Oracle Multicloud คืออะไรบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">1) <strong>Data Gravity</strong> (วาง DB ติดกับ App ลด Latency &amp; Egress), 2) <strong>Best-of-Breed CSP Services</strong> (ผสาน Oracle DB กับ AI/App ของ Azure/AWS/GCP), 3) <strong>Zero-Rewrite App Compatibility</strong> (ไม่ต้องรื้อโค้ด SQL/PL/SQL/RAC), และ 4) <strong>Unified Oracle Licensing &amp; Procurement</strong> (ซื้อผ่าน CSP Marketplace, ตัด Commit, ใช้ BYOL/MUC)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ความแตกต่างสำคัญระหว่าง OCI Distributed Cloud ทั้ง 4 รูปแบบ (Public Cloud, Dedicated Region, Oracle Alloy, Multicloud) คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Public Cloud</strong> รันในศูนย์ข้อมูลสาธารณะของ Oracle; <strong>Dedicated Region Cloud@Customer</strong> ตั้งใน Data Center ของลูกค้าเองสำหรับ Strict Sovereignty; <strong>Oracle Alloy</strong> ให้ Partner ถือครองและ Rebrand ขายบริการ OCI เอง; ส่วน <strong>Multicloud</strong> นำฮาร์ดแวร์ OCI ไปวางใน Data Center ของ Hyperscaler (Azure/AWS/GCP)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หากแอปพลิเคชัน Generative AI อยู่บน Amazon Bedrock หรือ Azure OpenAI จะผสานกับข้อมูลองค์กรใน Oracle Database อย่างไรให้ลดความซับซ้อนของสถาปัตยกรรม?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>AI Vector Search</strong> ใน <strong>Oracle AI Database 23ai/26ai</strong> (บน Exadata หรือ Autonomous AI Database ที่ Colocated ใน AWS/Azure) เพื่อเก็บ Vector Embeddings ร่วมกับข้อมูลธุรกิจในฐานข้อมูลเดียว ไม่ต้อง Sync ไป Vector DB แยก และเชื่อมต่อ Bedrock/Azure OpenAI ด้วย Latency &lt; 2 ms</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อแอปที่รันบน Azure/AWS/GCP ต้องการย้ายฐานข้อมูลโดยไม่ต้องเปลี่ยนจากสถาปัตยกรรม Clustered Database (RAC) เหตุใด Oracle AI Database@CSP จึงได้เปรียบกว่าการแปลงไปใช้ Managed DB อื่น?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะให้ความเข้ากันได้ 100% (<strong>Zero-Rewrite Compatibility</strong>) ทั้ง Oracle RAC, Exadata Smart Scan และ PL/SQL โดยไม่ต้อง Refactor แอปพลิเคชัน ลดความเสี่ยงและระยะเวลาโครงการ</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. ความต่างระหว่าง "Oracle AI Database@Azure" กับ "Oracle Interconnect for Azure" คืออะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Oracle AI Database@Azure</strong> วางฮาร์ดแวร์ OCI Exadata/Autonomous <em>ภายใน Data Center ของ Azure</em> โดยตรง (Colocated, Latency &lt; 2 ms); ส่วน <strong>Oracle Interconnect for Azure</strong> เป็นท่อเชื่อมความเร็วสูง (FastConnect ↔ ExpressRoute) ระหว่าง <em>OCI Public Region</em> กับ <em>Azure Region</em></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://www.oracle.com/cloud/multicloud/" target="_blank" rel="noopener">Oracle Multicloud Overview &amp; Strategy</a> · <a href="https://www.oracle.com/cloud/distributed-cloud/" target="_blank" rel="noopener">OCI Distributed Cloud Portfolio</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-azure/home.htm" target="_blank" rel="noopener">Oracle Database@Azure / Oracle AI Database@Azure Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-aws/home.htm" target="_blank" rel="noopener">Oracle Database@AWS / Oracle AI Database@AWS Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/database-at-gcp/home.htm" target="_blank" rel="noopener">Oracle Database@Google Cloud Documentation</a> · <a href="https://www.oracle.com/database/ai-vector-search/" target="_blank" rel="noopener">Oracle AI Database Vector Search</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมข้อสอบ 1Z0-1144-26</a>
+    <a href="d2-multicloud-architecture.html" style="text-align:right"><small>ถัดไป</small>D2 · Multicloud Architecture →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบรายละเอียดการสอบและฟีเจอร์ล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 6 · Migration &amp; Security | OCI Multicloud Study</title>
+<meta name="description" content="Oracle Multicloud Foundations Domain 6: Migration Assessment (CPAT), Zero Downtime Migration (ZDM Physical vs Logical), OCI Database Migration (DMS), GoldenGate, Data Pump/RMAN, 3-Party Multicloud Shared Responsibility, TDE/CMK (OCI Vault, Azure Key Vault, AWS KMS, GCP Cloud KMS) และ Oracle Data Safe">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">OCI</span><span class="brand-name">Multicloud Study<small>1Z0-1144-26 · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร"><a class="cs-link" href="../index.html">Hub</a><a class="cs-link" href="../oci-foundations-study/index.html">Foundations</a><a class="cs-link active" href="index.html" aria-current="true">Multicloud</a><a class="cs-link" href="../oci-architect-associate/index.html">Architect</a></nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-multicloud-solutions.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Multicloud Solutions</a></li>
+      <li><a href="d2-multicloud-architecture.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · Multicloud Architecture</a></li>
+      <li><a href="d3-onboarding-billing.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Onboarding &amp; Billing</a></li>
+      <li><a href="d4-database-lifecycle.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · DB Services &amp; Lifecycle</a></li>
+      <li><a href="d5-resilience-ha.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Data Resilience &amp; HA</a></li>
+      <li><a href="d6-migration-security.html" data-objective-link="6.1" aria-current="page"><span class="obj-dot"></span>D6 · Migration &amp; Security</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-6-1">6.1 Migration Assessment &amp; Tools (CPAT, ZDM, DMS)</a></li>
+      <li><a href="#obj-6-2">6.2 3-Party Security, CMK &amp; Oracle Data Safe</a></li>
+      <li><a href="#diagram-d6">แผนภาพ: ZDM Paths &amp; 3-Party Responsibility</a></li>
+      <li><a href="#exam-focus">Exam Focus</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Multicloud Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d6">Domain 6</span> Migration &amp; Security</nav>
+<article class="article">
+
+  <h1>Domain 6: Migration &amp; Security <span class="badge badge-d6">D6 · 15%</span></h1>
+  <p style="color:var(--muted)">น้ำหนักสอบ ~15% (~6 ข้อ) · ครอบคลุม Objectives 6.1 และ 6.2 — เน้นการประเมินและเลือกเครื่องมือย้ายฐานข้อมูลสู่ Multicloud (CPAT, ZDM Physical vs Logical, OCI DMS, GoldenGate, Data Pump, RMAN) และแบบจำลองความรับผิดชอบด้านความปลอดภัยแบบ 3 ฝ่าย (Oracle vs CSP vs Customer) รวมถึง CMK ข้ามคลาวด์และ Oracle Data Safe</p>
+
+  <h2 id="why">Why it matters — ทำไมเรื่องนี้สำคัญในงาน Multicloud</h2>
+  <p>ก่อนจะได้ใช้งานฐานข้อมูลในฝันบน Azure, AWS หรือ Google Cloud องค์กรต้องผ่าน 2 ด่านหิน: ด่านแรกคือ <strong>การย้ายข้อมูลระดับ Terabytes จาก On-premises หรือ VM บนคลาวด์เดิมโดยไม่ให้ระบบล่มนาน (Zero/Near-Zero Downtime Migration)</strong> และด่านสองคือ <strong>ความเข้าใจว่าในสภาพแวดล้อมที่มีเจ้าของโครงสร้างถึง 3 ฝ่าย (Oracle + Hyperscaler + Customer) ใครเป็นคนดูแลเรื่องไหน</strong> พร้อมวิธีเก็บกุญแจเข้ารหัส (CMK) และป้องกันข้อมูลรั่วไหล (Data Safe)</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาเชิงสถาปัตยกรรม (Migration &amp; Security Analogy)</span><br>
+  <strong>CPAT</strong> = วิศวกรสำรวจบ้านเก่าก่อนขนย้าย เพื่อเช็กว่าเฟอร์นิเจอร์ชิ้นไหนเข้าประตูบ้านใหม่ไม่ได้ · <strong>ZDM Physical (RMAN + Data Guard)</strong> = ยกทั้งตัวบ้านไปวางบนที่ดินใหม่แบบเหมือนเดิมเป๊ะ (ต้องใช้ฐานราก/Endian เดียวกัน) · <strong>ZDM Logical (Data Pump + GoldenGate)</strong> = แพ็กของทีละกล่องไปจัดในคอนโดหรู (Autonomous DB) หรืออัปเกรดโครงสร้างใหม่ข้ามรุ่น/ข้าม OS ได้ · <strong>3-Party Security Model</strong> = เจ้าของอาคาร (Hyperscaler ดูแลไฟ/แอร์/ผนังตึก) + เจ้าของห้องนิรภัย (Oracle ดูแลตู้เซฟ Exadata) + ผู้เช่า (Customer ถือรหัสตู้เซฟ CMK, ตั้งกฎ Firewall และตรวจกล้อง Data Safe เอง)</div>
+
+  <h2 id="obj-6-1">6.1 Migration Assessment &amp; Tools — CPAT, ZDM, DMS, GoldenGate</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="6.1"> ทำเครื่องหมายว่าอ่าน Objective 6.1 (Migration Assessment, ZDM Physical vs Logical &amp; Tool Matrix) จบแล้ว
+  </label>
+
+  <h3>1) Migration Assessment ด้วย CPAT (Cloud Premigration Advisor Tool)</h3>
+  <ul>
+    <li><strong>บทบาทของ CPAT</strong>: เครื่องมือวิเคราะห์ฐานข้อมูลต้นทาง (On-premises, AWS RDS for Oracle, Azure/AWS/GCP VM) <em>ก่อน</em> ลงมือย้ายไปยัง Autonomous AI Database, Exadata Database Service หรือ Base Database Service</li>
+    <li><strong>สิ่งที่ CPAT ตรวจจับ</strong>: Character set, Unsupported features/datatypes (เช่น บน Autonomous DB Serverless), Initialization parameters ที่ต้องปรับ, Schema/Object dependencies และออกรายงาน HTML/JSON พร้อม <strong>สคริปต์ช่วยแก้ไขปัญหาล่วงหน้า (Pre-migration remediation)</strong></li>
+    <li><strong>จุดเชื่อมต่อ</strong>: ใช้งานแบบ Standalone ได้ หรือทำงานอัตโนมัติอยู่ภายใน <strong>Zero Downtime Migration (ZDM)</strong> และ <strong>OCI Database Migration (DMS)</strong></li>
+  </ul>
+
+  <h3>2) Zero Downtime Migration (ZDM) — Physical vs Logical Workflow</h3>
+  <p><strong>Oracle Zero Downtime Migration (ZDM)</strong> เป็นเครื่องมืออัตโนมัติ (รันบน ZDM Service Host) ที่สอดคล้องกับมาตรฐาน MAA เพื่อย้ายฐานข้อมูลเข้าสู่ OCI และ Multicloud (@Azure/@AWS/@GCP) โดยมี 2 เส้นทางหลัก:</p>
+  <ul>
+    <li><strong>ZDM Physical Migration (RMAN + Data Guard)</strong>:
+      <ul>
+        <li><strong>กลไก</strong>: ใช้ <strong>RMAN</strong> สำรองและคืนข้อมูล (ผ่าน Object Storage / NFS) แล้วเชื่อม <strong>Data Guard</strong> ซิงก์ Redo Logs แบบต่อเนื่อง จากนั้นทำ <strong>Switchover</strong> ตัดถ่ายงานในหลักวินาที–นาที</li>
+        <li><strong>ข้อจำกัด &amp; ความเหมาะสม</strong>: รวดเร็วมากและคง Block/Physical layout เดิม เหมาะสำหรับย้ายสู่ <strong>Exadata Database Service หรือ Base Database Service</strong> โดย <strong>ต้นทางและปลายทางต้องเป็น Database Version และ OS Endianness เดียวกัน</strong> (ไม่รองรับการย้ายเข้า Autonomous DB Serverless โดยตรง)</li>
+      </ul>
+    </li>
+    <li><strong>ZDM Logical Migration (Data Pump + GoldenGate)</strong>:
+      <ul>
+        <li><strong>กลไก</strong>: ใช้ <strong>Oracle Data Pump</strong> (<code>expdp</code>/<code>impdp</code>) ขนย้ายข้อมูลเริ่มต้น แล้วใช้ <strong>Oracle GoldenGate</strong> ทำ Change Data Capture (CDC) ซิงก์ข้อมูลที่เปลี่ยนระหว่างย้ายแบบ Real-time จนพร้อมสลับแอป (Online Logical)</li>
+        <li><strong>ความเหมาะสม</strong>: รองรับการ <strong>ข้าม Platform/Endianness, ข้ามเวอร์ชัน (อัปเกรด 11g/12c → 19c/23ai/26ai พร้อมย้าย), Non-CDB → PDB</strong> และเป็นเส้นทางหลักสำหรับย้ายสู่ <strong>Autonomous AI Database Serverless</strong>!</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>3) ตารางตัดสินใจเลือกเครื่องมือ Migration</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ / วิธี</th><th>เทคโนโลยีเบื้องหลัง</th><th>Downtime</th><th>เหมาะกับสถานการณ์ใด</th></tr></thead>
+    <tbody>
+      <tr><td><b>ZDM Physical (Online)</b></td><td>RMAN + Data Guard</td><td>Near-Zero (Switchover)</td><td>ย้ายขนาดใหญ่ (TB–PB) <strong>Same OS Endian &amp; DB Version</strong> ไปยัง <strong>Exadata / Base DB</strong></td></tr>
+      <tr><td><b>ZDM Logical (Online)</b></td><td>Data Pump + GoldenGate</td><td>Near-Zero</td><td>ย้ายไปยัง <strong>Autonomous AI DB</strong>, <strong>ข้ามเวอร์ชัน / ข้าม OS Endian</strong> หรือ Non-CDB → PDB</td></tr>
+      <tr><td><b>OCI Database Migration (DMS)</b></td><td>Managed CPAT + Data Pump + GoldenGate</td><td>Near-Zero / Minimal</td><td>ต้องการบริการ <strong>Fully Managed บน OCI Console</strong> ไม่ต้องตั้งและดูแล ZDM VM Host เอง</td></tr>
+      <tr><td><b>Oracle GoldenGate</b></td><td>Log-based CDC (Heterogeneous &amp; Homogeneous)</td><td>Zero / Near-Zero</td><td>ย้ายจาก <strong>Non-Oracle DB (SQL Server, PostgreSQL, DB2)</strong> หรือต้องการ Active-Active ระหว่างช่วง Transition</td></tr>
+      <tr><td><b>Oracle Data Pump (expdp/impdp)</b></td><td>Logical Export / Import</td><td>มี Downtime (Offline)</td><td>ฐานข้อมูลขนาดเล็ก–กลาง, ย้ายบาง Schema, อัปเกรด/ข้าม Platform ที่ยอมรับ Downtime ช่วงกลางคืนได้</td></tr>
+      <tr><td><b>RMAN (Backup/Restore / XTTS)</b></td><td>Physical Block Backup / Transportable Tablespaces</td><td>ปานกลาง–สูง (Offline ช่วง Cutover)</td><td>ย้าย Physical ด้วยตัวเองแบบประหยัด ไม่ตั้ง Data Guard / GoldenGate</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-6-2">6.2 3-Party Security, CMK Encryption &amp; Oracle Data Safe</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="6.2"> ทำเครื่องหมายว่าอ่าน Objective 6.2 (3-Party Shared Responsibility, CMK &amp; Data Safe) จบแล้ว
+  </label>
+
+  <h3>1) แบบจำลองความรับผิดชอบร่วมกัน 3 ฝ่าย (3-Party Multicloud Shared Responsibility)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฝ่ายที่รับผิดชอบ</th><th>ขอบเขตความรับผิดชอบด้านความปลอดภัย</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Hyperscaler CSP</b><br><small>(Microsoft Azure / AWS / Google Cloud)</small></td><td>ความปลอดภัยทางกายภาพของ Data Center (ระบบไฟ แอร์ รปภ.), โครงข่าย Backbone/VNet/VPC หลักของ CSP, ระบบ CSP IAM/RBAC และ API Portal/Billing ของ Hyperscaler</td></tr>
+      <tr><td><b>2. Oracle (OCI)</b></td><td>ฮาร์ดแวร์และเฟิร์มแวร์ Exadata / OCI Compute ภายใน Data Center ของ CSP, Hypervisor/Storage Server Isolation, โครงสร้าง OCI Control Plane <em>(และสำหรับ Autonomous DB: ดูแล OS Patching, DB Patching และ Auto-TDE ด้วย)</em></td></tr>
+      <tr><td><b>3. Customer (องค์กรลูกค้า)</b></td><td>ข้อมูลและ Schema ในฐานข้อมูล, บัญชีและสิทธิ์ระดับ DB Users, <strong>OS &amp; DB Patching (สำหรับ Co-managed Exadata &amp; Base DB)</strong>, Network Security Groups (NSG/Security Groups), วงจรชีวิตกุญแจ <strong>CMK (Rotation/Revocation)</strong>, การ Audit และการ Mask ข้อมูล</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2) การเข้ารหัส TDE, Customer-Managed Keys (CMK) และ Network Isolation</h3>
+  <ul>
+    <li><strong>Always-On TDE (Transparent Data Encryption)</strong>: ข้อมูลใน Tablespaces และ Backups ถูกเข้ารหัสขณะจัดเก็บ (Encryption at Rest) ตลอดเวลาด้วยสถาปัตยกรรม 2 ชั้น (Data Encryption Key + Master Encryption Key)</li>
+    <li><strong>Customer-Managed Keys (CMK) ข้ามคลาวด์</strong>: ลูกค้าสามารถเลือกถือ Master Key เองแทน Oracle-Managed Key โดยผูกเข้ากับ:
+      <ul>
+        <li><strong>OCI Vault (HSM FIPS 140-2 Level 3)</strong> — ศูนย์รวมคีย์บน OCI</li>
+        <li><strong>Native CSP Key Management</strong>: <strong>Azure Key Vault (AKV)</strong> บน @Azure, <strong>AWS KMS</strong> บน @AWS, และ <strong>Google Cloud KMS</strong> บน @Google Cloud — หากลูกค้าสั่ง <em>Disable/Revoke</em> คีย์ใน KMS ของตนเอง ฐานข้อมูลจะไม่สามารถถอดรหัสข้อมูลได้ทันที (Data Sovereignty)</li>
+      </ul>
+    </li>
+    <li><strong>Network Isolation</strong>: ฐานข้อมูลทำงานใน Private Subnet เท่านั้น (Delegated Subnet / ODB Subnet) <em>ไม่มี Public IP</em> และจำกัด Port ผ่าน Azure NSG / AWS Security Groups / GCP Firewall Rules (เปิดเฉพาะ App Subnet → DB Port 1521/2484)</li>
+  </ul>
+
+  <h3>3) Oracle Data Safe &amp; Compliance — ศูนย์ควบคุมความปลอดภัยฐานข้อมูล</h3>
+  <p><strong>Oracle Data Safe</strong> คือศูนย์ควบคุมความปลอดภัยฐานข้อมูลแบบรวมศูนย์ (รวมอยู่ในบริการ Oracle Database บน OCI และ Multicloud) ประกอบด้วย 5 ความสามารถหลัก:</p>
+  <ul>
+    <li><strong>Security Assessment</strong>: ประเมินความเสี่ยงของการตั้งค่า DB, พารามิเตอร์ และการเข้ารหัสเทียบกับมาตรฐานสากล (เช่น CIS Benchmarks, DISA STIG, GDPR)</li>
+    <li><strong>User Assessment</strong>: ตรวจสอบบัญชีผู้ใช้ที่ถือสิทธิ์เกินจำเป็น (Excessive privileges) หรือบัญชีที่ไม่เคลื่อนไหว</li>
+    <li><strong>Data Discovery &amp; Data Masking</strong>: ค้นหาคอลัมน์ข้อมูลอ่อนไหว (PII, เลขบัตรประชาชน, บัตรเครดิต) แล้วทำ <strong>Data Masking</strong> (ปกปิด/แปลงข้อมูลจริงเป็นข้อมูลเทียม) ก่อนส่ง Clone ไปให้ทีม Dev/Test</li>
+    <li><strong>Activity Auditing</strong>: รวบรวม Audit Logs จากฐานข้อมูลมาเก็บและแจ้งเตือนพฤติกรรมผิดปกติแบบรวมศูนย์</li>
+    <li><strong>Oracle SQL Firewall</strong>: เฝ้าตรวจและบล็อกคำสั่ง SQL Injection หรือคำสั่งที่อยู่นอก Allow-list ภายใน Database Kernel โดยตรง (19c/23ai/26ai)</li>
+  </ul>
+
+  <figure id="diagram-d6" class="diagram" role="img" aria-label="แผนภาพเส้นทาง ZDM Physical vs Logical และแบบจำลองความรับผิดชอบ 3 ฝ่ายพร้อม CMK">
+    <svg viewBox="0 0 720 355" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <rect x="10" y="10" width="700" height="335" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">ZDM Migration Paths &amp; 3-Party Multicloud Security Model</text>
+
+      <!-- Top Box: ZDM Paths -->
+      <rect x="24" y="48" width="672" height="118" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <text x="360" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Oracle Zero Downtime Migration (ZDM) + CPAT Pre-Check</text>
+
+      <rect x="40" y="80" width="142" height="72" rx="6" fill="var(--surface)" stroke="currentColor"/>
+      <text x="111" y="103" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Source Database</text>
+      <text x="111" y="119" text-anchor="middle" font-size="9.5" fill="currentColor">On-Prem / AWS RDS / VM</text>
+      <text x="111" y="136" text-anchor="middle" font-size="9" font-weight="bold" fill="var(--d4)">1. Assess via CPAT</text>
+
+      <rect x="218" y="80" width="222" height="32" rx="6" fill="var(--d1-soft)" stroke="var(--d1)"/>
+      <text x="329" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Physical: RMAN + Data Guard (Same OS/Ver)</text>
+
+      <rect x="218" y="120" width="222" height="32" rx="6" fill="var(--d6-soft)" stroke="var(--d6)"/>
+      <text x="329" y="140" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Logical: Data Pump + GoldenGate (Any/ADB)</text>
+
+      <line x1="182" y1="96" x2="218" y2="96" stroke="var(--d1)" stroke-width="1.5"/>
+      <line x1="182" y1="136" x2="218" y2="136" stroke="var(--d6)" stroke-width="1.5"/>
+      <line x1="440" y1="96" x2="476" y2="96" stroke="var(--d1)" stroke-width="1.5"/>
+      <line x1="440" y1="136" x2="476" y2="136" stroke="var(--d6)" stroke-width="1.5"/>
+
+      <rect x="476" y="80" width="204" height="72" rx="6" fill="var(--surface)" stroke="var(--d5)" stroke-width="1.4"/>
+      <text x="578" y="102" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Target: Oracle DB@CSP</text>
+      <text x="578" y="118" text-anchor="middle" font-size="9.5" fill="currentColor">Physical → Exadata / Base DB</text>
+      <text x="578" y="134" text-anchor="middle" font-size="9.5" fill="currentColor">Logical → Autonomous AI DB / Any</text>
+
+      <!-- Bottom Box: 3-Party Shared Responsibility -->
+      <text x="360" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">3-Party Multicloud Shared Security Responsibility &amp; CMK</text>
+
+      <rect x="24" y="202" width="212" height="128" rx="8" fill="var(--d3-soft)" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="130" y="224" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d3)">1. Hyperscaler CSP</text>
+      <text x="130" y="242" text-anchor="middle" font-size="9.5" fill="currentColor">Physical Datacenter Facility</text>
+      <text x="130" y="258" text-anchor="middle" font-size="9.5" fill="currentColor">CSP Network Backbone (VNet/VPC)</text>
+      <text x="130" y="274" text-anchor="middle" font-size="9.5" fill="currentColor">CSP IAM / RBAC &amp; Portal</text>
+      <text x="130" y="298" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">KMS: AKV / AWS KMS / GCP KMS</text>
+
+      <rect x="254" y="202" width="212" height="128" rx="8" fill="var(--d2-soft)" stroke="var(--d2)" stroke-width="1.4"/>
+      <text x="360" y="224" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d2)">2. Oracle (OCI)</text>
+      <text x="360" y="242" text-anchor="middle" font-size="9.5" fill="currentColor">Exadata Hardware &amp; Firmware</text>
+      <text x="360" y="258" text-anchor="middle" font-size="9.5" fill="currentColor">Hypervisor &amp; Storage Isolation</text>
+      <text x="360" y="274" text-anchor="middle" font-size="9.5" fill="currentColor">OCI Control Plane &amp; Vault HSM</text>
+      <text x="360" y="298" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">+OS/DB Patching (Autonomous DB)</text>
+
+      <rect x="484" y="202" width="212" height="128" rx="8" fill="var(--d1-soft)" stroke="var(--d1)" stroke-width="1.4"/>
+      <text x="590" y="224" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--d1)">3. Customer (ลูกค้า)</text>
+      <text x="590" y="242" text-anchor="middle" font-size="9.5" fill="currentColor">Data, Schemas &amp; DB Privileges</text>
+      <text x="590" y="258" text-anchor="middle" font-size="9.5" fill="currentColor">NSGs / Security Groups</text>
+      <text x="590" y="274" text-anchor="middle" font-size="9.5" fill="currentColor">CMK Lifecycle &amp; Oracle Data Safe</text>
+      <text x="590" y="298" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">+OS/DB Patch (Exadata/Base DB)</text>
+    </svg>
+    <figcaption>บน Multicloud ฝั่ง Hyperscaler ดูแล Data Center/VNet/VPC, Oracle ดูแลฮาร์ดแวร์ Exadata/Control Plane และลูกค้าดูแล Data/NSG/CMK/Data Safe</figcaption>
+  </figure>
+
+  <h2 id="exam-focus">Exam Focus — สิ่งที่ข้อสอบชอบถาม</h2>
+  <div class="callout callout-exam"><span class="callout-title">ข้อสอบชอบถาม &amp; Signal Words</span>
+    <ul>
+      <li><strong>ต้องการประเมิน Compatibility และแก้ปัญหาก่อนย้ายฐานข้อมูลเข้า Multicloud</strong> → <strong>CPAT (Cloud Premigration Advisor Tool)</strong></li>
+      <li><strong>ย้ายเข้า Autonomous AI Database Serverless แบบ Downtime น้อยที่สุด (หรือข้ามเวอร์ชัน/ข้าม OS Endianness)</strong> → <strong>ZDM Logical Migration</strong> (Data Pump + GoldenGate)</li>
+      <li><strong>ย้าย DB ขนาดใหญ่มากเวอร์ชัน/OS เดิมเข้า Exadata DB Service แบบ Near-Zero Downtime</strong> → <strong>ZDM Physical Migration</strong> (RMAN + Data Guard)</li>
+      <li><strong>ต้องการย้าย DB แบบ Serverless Managed บน OCI Console โดยไม่อยากดูแล ZDM Server เอง</strong> → <strong>OCI Database Migration (DMS)</strong></li>
+      <li><strong>ย้ายจาก SQL Server หรือ PostgreSQL มายัง Oracle AI Database@Azure</strong> → <strong>Oracle GoldenGate</strong> (Heterogeneous CDC)</li>
+      <li><strong>ลูกค้าต้องการถือ Master Key ในระบบคลาวด์ที่ใช้อยู่เพื่อควบคุมการถอดรหัส TDE เอง</strong> → <strong>CMK ผ่าน Azure Key Vault / AWS KMS / Google Cloud KMS</strong> (หรือ OCI Vault)</li>
+      <li><strong>ต้องการ Discover ข้อมูล PII แล้ว Mask ก่อนส่งให้ทีม Test + ตรวจ SQL Injection +CIS Benchmarks</strong> → <strong>Oracle Data Safe</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps — กับดักที่คนมักตอบผิด</h2>
+  <div class="callout callout-trap"><span class="callout-title">กับดักข้อสอบ</span>
+    <ul>
+      <li><strong>"ใช้ ZDM Physical (RMAN + Data Guard) ย้ายจาก On-premises AIX/Solaris (Big-Endian) ไปยัง Oracle Database@Azure (Linux x86 Little-Endian) หรือ Autonomous DB Serverless ได้"</strong> — ผิด! ZDM Physical ใช้ไม่ได้เมื่อข้าม OS Endianness หรือย้ายเข้า Autonomous DB Serverless ต้องใช้ <strong>ZDM Logical (Data Pump + GoldenGate)</strong></li>
+      <li><strong>"บน Multicloud เมื่อใช้ Exadata Database Service Oracle เป็นผู้ Patch OS และ DB Home ให้เองอัตโนมัติเหมือน Autonomous DB"</strong> — ผิด! Exadata DB Service และ Base DB เป็น <strong>Co-managed</strong>: Oracle แพตช์ Physical Exadata/Firmware ส่วน <strong>Customer เป็นผู้สั่ง/รับผิดชอบการแพตช์ OS, Grid Infrastructure และ DB</strong></li>
+      <li><strong>"ถ้าใช้ Azure Key Vault / AWS KMS ทำ CMK แสดงว่า TDE ไม่ทำงานบนฐานข้อมูล ต้องตั้งค่าแยก"</strong> — ผิด! TDE เปิดทำงานตลอดเวลา (Always-on) อยู่แล้ว การเลือก CMK แค่ย้ายตัว Master Key ไปให้ KMS ของลูกค้าถือแทน Oracle-Managed Key</li>
+      <li><strong>"OCI Database Migration (DMS) ใช้ย้ายเฉพาะ Offline เท่านั้น"</strong> — ผิด! DMS รองรับทั้ง Offline (Data Pump) และ <strong>Online Near-Zero Downtime</strong> (ผสาน GoldenGate + CPAT)</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Multicloud Scenarios — โจทย์สถานการณ์จำลอง</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 1: Cross-Platform Upgrade to Autonomous AI Database@Google Cloud</span><br>
+  องค์กรมีฐานข้อมูล Oracle 12c รันบนระบบ Unix เก่า (Big-Endian) ใน Data Center ตัวเอง ต้องการย้ายขึ้น <strong>Oracle Autonomous AI Database@Google Cloud (23ai/26ai)</strong> โดยยอมให้ Downtime ได้ไม่เกิน 5 นาที และต้องการตรวจสอบ Feature ที่ไม่รองรับล่วงหน้า ควรใช้เครื่องมือชุดใด?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) รัน <strong>CPAT</strong> ประเมินความเข้ากันได้และเตรียมแก้ไขปัญหาล่วงหน้า (2) ใช้ <strong>ZDM Logical Online</strong> (Data Pump + GoldenGate) หรือ <strong>OCI Database Migration (DMS) Online</strong> เพราะสามารถข้าม OS Endianness, อัปเกรดเวอร์ชัน 12c → 23ai/26ai และนำเข้าสู่ Autonomous AI Database ได้โดยแทบไม่มี Downtime</div>
+
+  <div class="callout callout-scenario"><span class="callout-title">Scenario 2: Strict Financial Sovereignty &amp; Dev/Test Data Protection on @Azure</span><br>
+  สถาบันการเงินใช้งาน <strong>Oracle Exadata Database Service@Azure</strong> ต้องปฏิบัติตามกฎหมาย 2 ข้อ: (1) กุญแจ Master Key ที่เข้ารหัสฐานข้อมูลต้องเก็บอยู่ใน <strong>Azure Key Vault</strong> ที่ทีม Security ของธนาคารควบคุมการ Revoke ได้ (2) ข้อมูลเลขบัตรประชาชนใน Production ห้ามหลุดไปในระบบ Dev/Test เมื่อทำการ Clone ควรใช้ฟีเจอร์ใด?<br>
+  <strong>วิธีวิเคราะห์:</strong> (1) ตั้งค่า <strong>TDE with Customer-Managed Keys (CMK)</strong> เชื่อมกับ <strong>Azure Key Vault</strong> (ภายใต้แบบจำลอง 3 ฝ่ายที่ลูกค้าคุม Lifecycle ของ CMK) (2) ใช้ <strong>Oracle Data Safe (Data Discovery &amp; Data Masking)</strong> ค้นหาคอลัมน์ PII และ Mask ข้อมูลบน Clone สำหรับ Dev/Test</div>
+
+  <h2 id="check">Check yourself — ทดสอบความเข้าใจ</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. เมื่อไหร่ควรเลือก ZDM Physical (RMAN + Data Guard) และเมื่อไหร่ต้องใช้ ZDM Logical (Data Pump + GoldenGate)?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>ZDM Physical</strong> เมื่อปลายทางเป็น Exadata/Base DB ที่มี OS Endianness และ DB Version เดียวกัน (เร็วที่สุด) ใช้ <strong>ZDM Logical</strong> เมื่อย้ายเข้า <strong>Autonomous DB Serverless</strong>, ข้ามเวอร์ชัน, ข้าม OS/Endianness หรือแปลง Non-CDB เป็น PDB</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. CPAT (Cloud Premigration Advisor Tool) ช่วยลดความเสี่ยงในการย้ายฐานข้อมูลอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ตรวจสอบฐานข้อมูลต้นทางล่วงหน้าเพื่อหาฟีเจอร์ที่เข้ากันไม่ได้, ปัญหา Character set, และพารามิเตอร์ที่ต้องแก้ไข พร้อมให้แนวทาง/สคริปต์แก้ไขก่อนย้ายจริง</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ใน 3-Party Shared Responsibility Model ของ Exadata DB@AWS ใครดูแล Physical Datacenter, ใครดูแล Exadata Hardware และใครดูแล DB Privileges?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>AWS</strong> ดูแล Physical Datacenter &amp; VPC Backbone · <strong>Oracle</strong> ดูแล Physical Exadata Hardware/Firmware/Control Plane · <strong>Customer</strong> ดูแล Data, DB Privileges, OS/DB Patching (Co-managed), Security Groups, CMK และ Data Safe</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. Multicloud รองรับการเก็บ Customer-Managed Keys (CMK) สำหรับ TDE ในบริการใดบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">รองรับทั้ง <strong>OCI Vault (HSM)</strong> และ KMS ของ Hyperscaler ได้แก่ <strong>Azure Key Vault</strong>, <strong>AWS KMS</strong> และ <strong>Google Cloud KMS</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>5. หากต้องการปิดบังข้อมูลส่วนบุคคล (PII) ก่อนส่งฐานข้อมูลไปใช้ทดสอบและตรวจสอบการตั้งค่าความปลอดภัย ควรใช้บริการใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Oracle Data Safe</strong> (ใช้โมดูล Data Discovery &amp; Data Masking ร่วมกับ Security Assessment และ User Assessment)</div></div>
+
+  <h2 id="sources">Sources — เอกสารอ้างอิงทางการ</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en/database/oracle/zero-downtime-migration/index.html" target="_blank" rel="noopener">Oracle Zero Downtime Migration (ZDM) &amp; CPAT Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/database-migration/index.html" target="_blank" rel="noopener">OCI Database Migration (DMS)</a> · <a href="https://docs.oracle.com/en/middleware/goldengate/index.html" target="_blank" rel="noopener">Oracle GoldenGate</a></li>
+    <li><a href="https://docs.oracle.com/en/cloud/paas/data-safe/index.html" target="_blank" rel="noopener">Oracle Data Safe Documentation</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm" target="_blank" rel="noopener">OCI Vault &amp; Multicloud CMK Integration (AKV / AWS KMS / Cloud KMS)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d5-resilience-ha.html"><small>ก่อนหน้า</small>← D5 · Data Resilience &amp; HA</a>
+    <a href="cheatsheet.html" style="text-align:right"><small>ถัดไป</small>Cheatsheet (สรุปก่อนสอบ) →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · เนื้อหาเรียบเรียงจากเอกสารสาธารณะบน docs.oracle.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script>window.OCI_COURSE_CONFIG = { id:'multicloud', code:'1Z0-1144-26', name:'Oracle Multicloud Foundations', progressKey:'oci-mc-progress-v1', leitnerKey:'oci-mc-leitner-v1', wrongIdsKey:'oci-mc-wrong-ids', examSessionKey:'oci-mc-exam-session-v1', exportFilename:'oci-multicloud-progress.json', totalObjectives:15, passPct:65, domains:{'1':{name:'D1 · Multicloud Solutions',page:'d1-multicloud-solutions.html',totalObj:2},'2':{name:'D2 · Multicloud Architecture',page:'d2-multicloud-architecture.html',totalObj:3},'3':{name:'D3 · Onboarding & Billing',page:'d3-onboarding-billing.html',totalObj:3},'4':{name:'D4 · DB Services & Lifecycle',page:'d4-database-lifecycle.html',totalObj:3},'5':{name:'D5 · Data Resilience & HA',page:'d5-resilience-ha.html',totalObj:2},'6':{name:'D6 · Migration & Security',page:'d6-migration-security.html',totalObj:2}} };</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

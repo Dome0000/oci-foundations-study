@@ -1,0 +1,1919 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "1Z0-1144-26",
+    "title": "Oracle Multicloud Foundations Associate",
+    "syllabus_version": "1Z0-1144-26",
+    "question_language": "en"
+  },
+  "set": {
+    "id": "oci-multicloud-set-001",
+    "title": "Oracle Multicloud Foundations Mock Exam - Set 001",
+    "created_at": "2026-11-27T00:00:00Z",
+    "question_count": 40,
+    "time_limit_minutes": 60,
+    "passing_score_percent": 65,
+    "blueprint": [
+      {
+        "domain": "Explaining Oracle's Multicloud Solutions",
+        "question_count": 4
+      },
+      {
+        "domain": "Understanding Multicloud Architecture",
+        "question_count": 8
+      },
+      {
+        "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+        "question_count": 8
+      },
+      {
+        "domain": "Describing Database Services & Lifecycle Management",
+        "question_count": 8
+      },
+      {
+        "domain": "Explaining Data Resilience & High Availability",
+        "question_count": 6
+      },
+      {
+        "domain": "Migration & Security",
+        "question_count": 6
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "oci-mc-001-q001",
+      "domain": "Explaining Oracle's Multicloud Solutions",
+      "subtopics": [
+        "Multicloud Strategy",
+        "Data Gravity",
+        "Business Drivers"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "What primary business driver explains why enterprises adopt Oracle Multicloud offerings (such as Oracle AI Database@Azure, @AWS, and @Google Cloud) instead of refactoring all applications to move out of their preferred hyperscaler?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To automatically convert Oracle PL/SQL stored procedures into non-relational NoSQL documents."
+        },
+        {
+          "id": "B",
+          "text": "To keep mission-critical Oracle databases physically close to existing hyperscaler applications (addressing data gravity) without rewriting application code."
+        },
+        {
+          "id": "C",
+          "text": "To eliminate the need for any OCI tenancy or Oracle control plane telemetry during database operations."
+        },
+        {
+          "id": "D",
+          "text": "To run Oracle Exadata hardware inside customer-owned retail branches rather than cloud data centers."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "หัวใจสำคัญของกลยุทธ์ Oracle Multicloud คือการแก้ปัญหา **Data Gravity** และความซับซ้อนในการย้ายแอปพลิเคชันขนาดใหญ่ โดยนำบริการ Oracle Database (เช่น Exadata และ Autonomous AI Database) ไปติดตั้งแบบ Colocated ภายใน Data Center ของ Hyperscaler (Azure, AWS, Google Cloud) ทำให้แอปพลิเคชันเดิมเชื่อมต่อได้ด้วยความหน่วงต่ำมากโดยไม่ต้องเขียนโค้ดใหม่ (Zero-Rewrite)\n- ตัวเลือก A ผิด เพราะ Oracle Multicloud ยังคงใช้ความสามารถของ Oracle Database และ PL/SQL ได้เต็มรูปแบบ ไม่ได้แปลงเป็น NoSQL\n- ตัวเลือก C ผิด เพราะ Oracle AI Database@CSP ยังต้องเชื่อมโยงกับ OCI Tenancy ในระดับ Control Plane เพื่อบริหารจัดการและมอนิเตอร์\n- ตัวเลือก D ผิด เพราะการวางฮาร์ดแวร์ในศูนย์ข้อมูลของลูกค้าเองคือโมเดล Dedicated Region Cloud@Customer หรือ Exadata Cloud@Customer ไม่ใช่ Multicloud@CSP",
+      "tags": [
+        "multicloud-strategy",
+        "data-gravity",
+        "zero-rewrite"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q002",
+      "domain": "Explaining Oracle's Multicloud Solutions",
+      "subtopics": [
+        "Best-of-Breed Cloud",
+        "Multicloud Strategy",
+        "Application Modernization"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "How does Oracle's 'best-of-breed' multicloud strategy help organizations modernize enterprise workloads across Azure, AWS, and Google Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It restricts enterprises to deploying every compute, AI, and storage microservice exclusively on Oracle Linux VMs."
+        },
+        {
+          "id": "B",
+          "text": "It replaces hyperscaler serverless compute services like AWS Lambda and Azure Functions with on-premises batch schedulers."
+        },
+        {
+          "id": "C",
+          "text": "It allows teams to combine hyperscaler-native compute, analytics, and AI platforms with full-featured Oracle AI Database and Exadata capabilities in one low-latency architecture."
+        },
+        {
+          "id": "D",
+          "text": "It forces customers to migrate all Oracle databases to third-party open-source databases before running cloud analytics."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "แนวคิด **Best-of-Breed Multicloud** ของ Oracle เปิดทางให้องค์กรเลือกใช้จุดแข็งที่ดีที่สุดของแต่ละคลาวด์ร่วมกัน เช่น ใช้บริการ Compute/Serverless/AI ของ Azure, AWS หรือ Google Cloud ควบคู่กับความสามารถระดับองค์กรของ Oracle AI Database และ Exadata ในสภาพแวดล้อมเดียวกันที่มีความหน่วงต่ำ\n- ตัวเลือก A ผิด เพราะไม่ได้บังคับให้ย้าย Microservice ทั้งหมดมาอยู่บน Oracle Linux VM\n- ตัวเลือก B ผิด เพราะไม่ได้มาแทนที่ AWS Lambda หรือ Azure Functions\n- ตัวเลือก D ผิด เพราะเป้าหมายคือการใช้งาน Oracle Database เต็มประสิทธิภาพบน Hyperscaler โดยไม่ต้อง Rewrite",
+      "tags": [
+        "best-of-breed",
+        "modernization",
+        "multicloud-strategy"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q003",
+      "domain": "Explaining Oracle's Multicloud Solutions",
+      "subtopics": [
+        "AI Use Cases",
+        "Vector Search",
+        "Hyperscaler AI"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which modern AI and analytics capability makes Oracle AI Database@CSP particularly effective when paired with Azure OpenAI Service, Amazon Bedrock, or Google Vertex AI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Oracle AI Database converts hyperscaler AI models into SQL triggers that execute only on standby Data Guard nodes."
+        },
+        {
+          "id": "B",
+          "text": "Oracle AI Database trains foundational large language models natively inside Exadata storage cells without using GPUs."
+        },
+        {
+          "id": "C",
+          "text": "Oracle AI Database forces all hyperscaler AI endpoints to route through the public internet using unencrypted REST calls."
+        },
+        {
+          "id": "D",
+          "text": "Built-in AI Vector Search inside Oracle AI Database allows applications to combine semantic vector similarity queries with transactional relational data without duplicating data into a separate vector database."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "ความสามารถ **AI Vector Search** ใน Oracle AI Database (23ai/26ai) ช่วยให้จัดเก็บ Vector Embeddings ร่วมกับข้อมูลธุรกิจเชิงสัมพันธ์ (Relational/JSON/Graph) ในฐานข้อมูลเดียวกัน ทำให้แอปพลิเคชันที่เรียกใช้ Azure OpenAI, Amazon Bedrock หรือ Google Vertex AI ทำ RAG (Retrieval-Augmented Generation) ได้ทันทีโดยไม่ต้องส่งออกข้อมูลไป Vector DB แยกต่างหาก\n- ตัวเลือก B ผิด เพราะ Exadata Storage Cells ใช้เร่งความเร็วการค้นหา SQL/Vector ด้วย Smart Scan ไม่ได้ใช้เทรน Foundation LLM แทน GPU\n- ตัวเลือก C ผิด เพราะการเชื่อมต่อระหว่าง Database และบริการ AI ของ CSP สามารถวิ่งผ่านเครือข่ายส่วนตัวแบบปิดได้\n- ตัวเลือก A ผิด เพราะการทำงานร่วมกับ AI Platform ไม่ได้แปลงโมเดลเป็น SQL Trigger บน Standby Node",
+      "tags": [
+        "ai-vector-search",
+        "rag",
+        "bedrock",
+        "azure-openai",
+        "vertex-ai"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q004",
+      "domain": "Explaining Oracle's Multicloud Solutions",
+      "subtopics": [
+        "Commercial Benefits",
+        "Zero Data Egress",
+        "Marketplace"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Which combination accurately describes core commercial and operational benefits of deploying Oracle AI Database@Azure, @AWS, or @Google Cloud?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Procurement through the hyperscaler's native marketplace, zero data egress charges between the colocated Oracle database and CSP applications, and Oracle-managed database infrastructure."
+        },
+        {
+          "id": "B",
+          "text": "Customer-owned physical hardware maintenance, mandatory separate invoicing outside CSP commitments, and cross-continent WAN routing by default."
+        },
+        {
+          "id": "C",
+          "text": "Automatic migration of third-party non-Oracle relational engines without tooling, and permanent exemption from database encryption requirements."
+        },
+        {
+          "id": "D",
+          "text": "Self-managed rack cabling by the customer and manual bare-metal BIOS updates via hyperscaler consoles."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "จุดเด่นทั้งเชิงพาณิชย์และปฏิบัติการของ **Oracle AI Database@CSP** ได้แก่:\n1. จัดซื้อและหักยอดค่าใช้จ่ายผ่าน Marketplace ของ CSP นั้นๆ ได้โดยตรง\n2. ไม่เสียค่าบริการ Data Egress สำหรับการรับส่งข้อมูลระหว่างฐานข้อมูลแบบ Colocated กับแอปพลิเคชันใน CSP เดียวกัน\n3. Oracle เป็นผู้ดูแลฮาร์ดแวร์ Exadata และซอฟต์แวร์โครงสร้างพื้นฐานให้ทั้งหมด\n- ตัวเลือก B, C และ D ผิด เพราะลูกค้าไม่ต้องดูแลฮาร์ดแวร์/เดินสาย Rack เอง, ใช้จ่ายรวมกับ Marketplace commitment ได้ และไม่ต้องวิ่งผ่าน WAN ข้ามทวีป",
+      "tags": [
+        "benefits",
+        "marketplace",
+        "egress",
+        "managed-infrastructure"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q005",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "Colocated Architecture",
+        "Latency"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "How does Oracle AI Database@CSP achieve sub-2 millisecond network latency between application tiers running on Azure, AWS, or Google Cloud and Oracle Exadata databases?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By caching entire Oracle tables inside browser local storage on end-user workstations."
+        },
+        {
+          "id": "B",
+          "text": "By routing every SQL query through an IPSec site-to-site VPN tunnel over the public internet to the nearest OCI Region."
+        },
+        {
+          "id": "C",
+          "text": "OCI-managed Exadata and Autonomous hardware is physically colocated inside the partner hyperscaler's data center and wired directly into the hyperscaler's local network fabric."
+        },
+        {
+          "id": "D",
+          "text": "By converting every database transaction into asynchronous batch files uploaded once per hour."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ความหน่วงระดับต่ำกว่า 2 มิลลิวินาที (Sub-2ms latency) เกิดจากการออกแบบแบบ **Colocated Architecture** ที่นำ Rack ฮาร์ดแวร์ของ Oracle Exadata ไปติดตั้งไว้ภายใน Data Center ของ Azure, AWS หรือ Google Cloud โดยตรงและเชื่อมต่อเข้ากับ Network Fabric ของ CSP นั้นๆ\n- ตัวเลือก A ผิด ไม่เกี่ยวข้องกับระบบฐานข้อมูลระดับองค์กร\n- ตัวเลือก B ผิด เพราะ VPN ผ่านอินเทอร์เน็ตสาธารณะมีความหน่วงสูงและไม่เสถียร\n- ตัวเลือก D ผิด เพราะระบบรองรับ Real-time OLTP ไม่ใช่ Batch รายชั่วโมง",
+      "tags": [
+        "colocated",
+        "latency",
+        "exadata",
+        "architecture"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q006",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "Hardware Lifecycle",
+        "Colocated Operations"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Inside a colocated Oracle AI Database@CSP deployment, which party physically manages, patches, and replaces faulty hardware components on the Oracle Exadata racks located in the hyperscaler facility?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The customer's internal data center facilities team via physical badge entry to the hyperscaler floor"
+        },
+        {
+          "id": "B",
+          "text": "Oracle, operating OCI-managed Exadata hardware remotely and through coordinated data center operations with the hyperscaler partner"
+        },
+        {
+          "id": "C",
+          "text": "A customer-appointed third-party colocation hardware broker"
+        },
+        {
+          "id": "D",
+          "text": "Application developers running Kubernetes DaemonSets on client worker nodes"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "แม้ฮาร์ดแวร์ Oracle Exadata จะติดตั้งอยู่ภายใน Data Center ของ Hyperscaler (Azure, AWS หรือ Google Cloud) แต่ **Oracle** ยังคงเป็นผู้รับผิดชอบการบริหารจัดการ ดูแลสุขภาพ ตรวจซ่อม/เปลี่ยนชิ้นส่วน และอัปเดตเฟิร์มแวร์ของ Exadata Infrastructure ทั้งหมดร่วมกับพาร์ทเนอร์ผู้ให้บริการ\n- ตัวเลือก A, C และ D ผิด เพราะลูกค้าหรือนักพัฒนาไม่สามารถและไม่จำเป็นต้องเข้าจัดการฮาร์ดแวร์ทางกายภาพในศูนย์ข้อมูลของผู้ให้บริการคลาวด์",
+      "tags": [
+        "hardware-management",
+        "exadata",
+        "colocated",
+        "architecture"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q007",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "Azure Networking",
+        "Delegated Subnet"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "When configuring networking inside an Azure Virtual Network (VNet) for Oracle AI Database@Azure, what special Azure subnet configuration is required for the database VM cluster network interfaces?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An Azure Bastion subnet shared concurrently with Azure Kubernetes Service worker nodes."
+        },
+        {
+          "id": "B",
+          "text": "A public-facing Azure Application Gateway subnet with a public IPv4 address assigned to every RAC scan listener."
+        },
+        {
+          "id": "C",
+          "text": "A GatewaySubnet exclusively reserved for ExpressRoute circuits without VNet address space."
+        },
+        {
+          "id": "D",
+          "text": "A dedicated Delegated Subnet delegated to `Oracle.Database/networkAttachments`."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "ใน **Oracle AI Database@Azure** จำเป็นต้องสร้าง Subnet เฉพาะภายใน Azure VNet และตั้งค่า Subnet Delegation ให้กับ `Oracle.Database/networkAttachments` เพื่อเชื่อม Network Interface ของ Exadata/Autonomous VM Cluster เข้าสู่ VNet ของลูกค้าโดยตรง\n- ตัวเลือก A ผิด เพราะห้ามแชร์ Subnet นี้ร่วมกับ Azure Bastion หรือ AKS nodes\n- ตัวเลือก B ผิด เพราะ SCAN Listener และ Database client access ควรอยู่บน Subnet ส่วนตัว ไม่ใช่ Public IP\n- ตัวเลือก C ผิด เพราะ `GatewaySubnet` ใช้สำหรับ Azure Virtual Network Gateway / ExpressRoute ไม่ใช่ Delegated Subnet ของ Oracle Database",
+      "tags": [
+        "azure",
+        "delegated-subnet",
+        "vnet",
+        "networking"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q008",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "AWS Networking",
+        "ODB Network",
+        "ODB Peering"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "In Oracle AI Database@AWS, what is the purpose of an ODB Network (Oracle Database network) and ODB Peering?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ODB Peering is a billing discount mechanism used to convert AWS Credits into Oracle Support renewals."
+        },
+        {
+          "id": "B",
+          "text": "An ODB Network provides an isolated private network (with client and backup subnet CIDRs) hosting Exadata or Autonomous VM clusters in an AWS Availability Zone, and ODB Peering privately connects it to Amazon VPCs."
+        },
+        {
+          "id": "C",
+          "text": "An ODB Network replaces Amazon Route 53 and serves as the global authoritative DNS server for all AWS accounts."
+        },
+        {
+          "id": "D",
+          "text": "An ODB Network exposes Oracle database listeners directly onto AWS CloudFront edge locations via public DNS."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ใน **Oracle AI Database@AWS** โครงสร้างเครือข่ายเฉพาะคือ **ODB Network** ซึ่งเป็นเครือข่ายส่วนตัวแบบแยกส่วนภายใน AWS Availability Zone ที่ประกอบด้วย Client Subnet CIDR และ Backup Subnet CIDR สำหรับวาง Exadata/Autonomous VM Clusters โดยค่าเริ่มต้นจะแยกขาดจากอินเทอร์เน็ตและ VPC อื่น จากนั้นใช้ **ODB Peering** เพื่อเชื่อมต่อไปยัง Amazon VPC ของแอปพลิเคชันแบบส่วนตัว\n- ตัวเลือก A, C และ D ผิด ทั้งในแง่หน้าที่และความปลอดภัยของ ODB Network",
+      "tags": [
+        "aws",
+        "odb-network",
+        "odb-peering",
+        "vpc"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q009",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "GCP Networking",
+        "ODB Network",
+        "Shared VPC"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which networking capability allows Oracle AI Database@Google Cloud deployments to cleanly separate central network administration from database provisioning across multiple Google Cloud projects?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Using Google Cloud Pub/Sub topics to transport binary SQL packets between GKE and Exadata."
+        },
+        {
+          "id": "B",
+          "text": "Attaching external NAT Gateways with static public IPs to every Exadata storage cell."
+        },
+        {
+          "id": "C",
+          "text": "Integrating the ODB Network and VPC Network Peering / Private Service Connect with Google Cloud Shared VPC topologies."
+        },
+        {
+          "id": "D",
+          "text": "Enabling Cloud Armor DDoS protection directly on the OCI SCAN listener inside the Google Cloud console."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ใน **Oracle AI Database@Google Cloud** การใช้ **ODB Network** ร่วมกับ **VPC Network Peering / Private Service Connect (PSC)** และ **Google Cloud Shared VPC** ช่วยให้ทีม Network Admin ดูแล VPC กลาง (Host Project) ขณะที่ทีม DBA สามารถ Provision ฐานข้อมูลใน Service Project ได้อย่างเป็นสัดส่วน\n- ตัวเลือก A, B และ D ผิด เพราะไม่ใช่กลไกการแยกหน้าที่เครือข่ายใน GCP",
+      "tags": [
+        "gcp",
+        "google-cloud",
+        "shared-vpc",
+        "odb-network",
+        "psc"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Google Cloud Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-gcp"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q010",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "OCI Interconnect",
+        "FastConnect",
+        "Cross-Cloud Connectivity"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "How does OCI Interconnect (for Azure or Google Cloud) differ in purpose from the colocated Oracle AI Database@CSP deployment model?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Interconnect establishes a dedicated private cross-cloud network link (e.g., FastConnect + ExpressRoute or Cloud Interconnect) between a CSP virtual network and an OCI Region for broader OCI services, whereas Oracle AI Database@CSP places Exadata/Autonomous hardware physically inside the CSP data center."
+        },
+        {
+          "id": "B",
+          "text": "OCI Interconnect requires customers to ship physical hard drives between clouds, whereas Oracle AI Database@CSP uses satellite links."
+        },
+        {
+          "id": "C",
+          "text": "OCI Interconnect only supports unencrypted HTTP traffic, whereas Oracle AI Database@CSP only supports FTP transfers."
+        },
+        {
+          "id": "D",
+          "text": "OCI Interconnect is mandatory for any SQL query inside Oracle AI Database@Azure to reach the colocated Exadata cluster in the same Azure VNet."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "**OCI Interconnect** (เช่น OCI Interconnect for Azure ที่เชื่อม FastConnect กับ ExpressRoute หรือ OCI Interconnect for Google Cloud) ใช้สำหรับเชื่อมเครือข่ายส่วนตัวระหว่าง Virtual Network ของ CSP กับ **OCI Region** เพื่อเข้าถึงบริการอื่นๆ ใน OCI (เช่น OCI Object Storage, OKE, Compute หรือระบบเดิมบน OCI) ส่วน **Oracle AI Database@CSP** เป็นการนำฮาร์ดแวร์ฐานข้อมูลไปวางไว้ใน Data Center ของ CSP โดยตรง\n- ตัวเลือก B และ C ผิดโดยสิ้นเชิง\n- ตัวเลือก D ผิด เพราะทราฟฟิกระหว่างแอปใน Azure VNet กับฐานข้อมูลแบบ Colocated ใน Data Center เดียวกันวิ่งตรงผ่าน Delegated Subnet โดยไม่ต้องข้ามไป OCI Interconnect",
+      "tags": [
+        "interconnect",
+        "fastconnect",
+        "expressroute",
+        "architecture"
+      ],
+      "references": [
+        {
+          "title": "Oracle Interconnect for Azure Concepts",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/azure.htm"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q011",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "Private DNS",
+        "SCAN Resolution",
+        "Split-Horizon DNS"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "How do applications inside a hyperscaler virtual network reliably resolve private Oracle database hostnames (such as RAC SCAN names and Private Endpoint FQDNs) without sending DNS queries over the public internet?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By publishing private `10.x` database node IPs to global public root DNS servers"
+        },
+        {
+          "id": "B",
+          "text": "By hardcoding ephemeral storage cell hardware MAC addresses into every application JAR file"
+        },
+        {
+          "id": "C",
+          "text": "By bypassing DNS altogether and exposing database listeners via public cloud CDN hostnames"
+        },
+        {
+          "id": "D",
+          "text": "Through private DNS integration and forwarding (such as Azure Private DNS Zones, AWS Route 53 private hosted zones/resolvers, or Google Cloud Private DNS) linked to the VNet/VPC"
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "การแปลงชื่อ Private FQDN ของ Oracle SCAN หรือ Autonomous Private Endpoint ใน Multicloud ต้องใช้ระบบ **Private DNS** ของแต่ละคลาวด์ (เช่น **Azure Private DNS**, **AWS Route 53 Private Hosted Zones / Resolver** หรือ **Google Cloud Private DNS**) ที่เชื่อมกับ VNet/VPC ของลูกค้าเพื่อให้ได้ Private IP ภายในโดยไม่ออกสู่ Public DNS\n- ตัวเลือก A, B และ C ผิดทั้งด้านสถาปัตยกรรมและความปลอดภัย",
+      "tags": [
+        "private-dns",
+        "scan",
+        "route53",
+        "azure-dns",
+        "cloud-dns"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q012",
+      "domain": "Understanding Multicloud Architecture",
+      "subtopics": [
+        "Identity Federation",
+        "Unified Telemetry"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO statements accurately describe identity federation and telemetry flow in an Oracle AI Database@CSP deployment? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hyperscaler identity providers such as Microsoft Entra ID, AWS IAM Identity Center, or Google Cloud Identity can federate with OCI Identity Domains for unified single sign-on."
+        },
+        {
+          "id": "B",
+          "text": "Administrators must create duplicate static passwords in every individual Pluggable Database (PDB) because identity federation is blocked in multicloud setups."
+        },
+        {
+          "id": "C",
+          "text": "Database metrics and logs can be emitted both to native CSP observability tools (such as Azure Monitor, Amazon CloudWatch, or Google Cloud Monitoring) and to OCI Monitoring."
+        },
+        {
+          "id": "D",
+          "text": "Telemetry is strictly locked inside Exadata storage cells and cannot be exported outside the rack."
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "ในสถาปัตยกรรม Multicloud ทั้งการยืนยันตัวตนและการเก็บข้อมูล Telemetry ถูกออกแบบให้เชื่อมประสานข้ามคลาวด์ได้:\n- **ตัวเลือก A ถูก**: รองรับการทำ Identity Federation ระหว่าง IdP ของ CSP (Microsoft Entra ID, AWS IAM / Identity Center, Google Cloud Identity) กับ OCI Identity Domains เพื่อให้ทำ SSO และจัดการสิทธิ์ได้เป็นระบบเดียว\n- **ตัวเลือก C ถูก**: ข้อมูล Metrics, Logs และ Events ถูกส่งออกไปยังเครื่องมือ Observability ของ CSP (Azure Monitor / CloudWatch / Cloud Monitoring) ควบคู่กับ OCI Monitoring\n- ตัวเลือก B ผิด เพราะรองรับ Identity Federation ทั้งระดับ Control Plane และ Database authentication\n- ตัวเลือก D ผิด เพราะ Telemetry สามารถส่งออกไปยังแพลตฟอร์ม Monitoring ของทั้ง CSP และ OCI ได้",
+      "tags": [
+        "identity-federation",
+        "telemetry",
+        "entra-id",
+        "oci-identity-domains"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q013",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "Onboarding Workflow",
+        "Multicloud Link",
+        "Prerequisites"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "What are the foundational prerequisite steps before provisioning the first Exadata or Autonomous database cluster in Oracle AI Database@CSP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Install an on-premises Oracle Enterprise Manager agent inside the hyperscaler hypervisor BIOS."
+        },
+        {
+          "id": "B",
+          "text": "Confirm regional availability, ensure required capacity/quotas are approved, procure the offering via the CSP Marketplace, and establish the Multicloud Link between the CSP account/subscription/project and an OCI tenancy."
+        },
+        {
+          "id": "C",
+          "text": "Migrate all DNS domains to OCI DNS prior to linking the Azure subscription, AWS account, or Google Cloud project."
+        },
+        {
+          "id": "D",
+          "text": "Deploy a separate bare-metal Linux jump host on Oracle Alloy before purchasing a Marketplace subscription."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ขั้นตอน **Onboarding Prerequisites** มาตรฐานสำหรับ Oracle AI Database@CSP คือ:\n1. ตรวจสอบความพร้อมใช้งานใน Region เป้าหมาย (Regional Availability)\n2. ตรวจสอบและขออนุมัติ Quota/Capacity สำหรับ Exadata หรือ Autonomous VM Cluster\n3. จัดซื้อ/สมัครบริการผ่าน CSP Marketplace (Public หรือ Private Offer)\n4. เชื่อมโยง (Multicloud Link) ระหว่าง Azure Subscription / AWS Account / Google Cloud Project กับ OCI Tenancy (สร้างใหม่หรือเชื่อมของเดิม)\n- ตัวเลือก A, C และ D ไม่ใช่ข้อกำหนดก่อนการ Onboarding",
+      "tags": [
+        "onboarding",
+        "prerequisites",
+        "multicloud-link",
+        "quota"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q014",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "OCI Tenancy",
+        "Account Linking"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "During onboarding for Oracle AI Database@CSP, when should an organization choose to link to an EXISTING OCI tenancy rather than creating a brand-new OCI tenancy?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only when the organization has never created any cloud account on AWS, Azure, or Google Cloud."
+        },
+        {
+          "id": "B",
+          "text": "Because existing OCI tenancies receive 10x higher Exadata CPU clock speeds than new tenancies."
+        },
+        {
+          "id": "C",
+          "text": "When the organization already uses OCI with established compartments, IAM policies, OCI Vault keys, or existing OCI Data Guard standby databases and wants centralized governance in one tenancy."
+        },
+        {
+          "id": "D",
+          "text": "Because linking to a new OCI tenancy prohibits creating Pluggable Databases (PDBs)."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "การเลือกเชื่อมกับ **Existing OCI Tenancy** เหมาะสำหรับองค์กรที่มีบัญชี OCI ใช้งานอยู่แล้วและต้องการใช้โครงสร้าง Compartments, IAM Policies, Identity Domains, OCI Vault หรือการทำ Cross-Cloud Data Guard ร่วมกับทรัพยากรเดิมอย่างต่อเนื่องภายใต้การกำกับดูแลแบบรวมศูนย์\n- ตัวเลือก A, B และ D ผิดทั้งด้านข้อเท็จจริงและประสิทธิภาพฮาร์ดแวร์",
+      "tags": [
+        "oci-tenancy",
+        "onboarding",
+        "governance"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q015",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "Azure RBAC",
+        "OCI IAM",
+        "Separation of Duties"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "In Oracle AI Database@Azure, how do Azure RBAC and OCI IAM Policies work together to govern operations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI IAM policies directly create and delete Azure Virtual Machines without requiring any Azure permissions."
+        },
+        {
+          "id": "B",
+          "text": "Neither Azure RBAC nor OCI IAM is used; access is granted strictly via a single shared root password."
+        },
+        {
+          "id": "C",
+          "text": "Azure RBAC completely disables OCI IAM policies so that every Azure Contributor automatically becomes an OCI Tenancy Administrator."
+        },
+        {
+          "id": "D",
+          "text": "Azure RBAC controls Azure-side resource groups, VNets, delegated subnets, and Marketplace subscriptions, while OCI IAM policies inside compartments govern OCI-side database lifecycle, Vault, and Data Guard actions."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "ใน **Oracle AI Database@Azure** ระบบสิทธิ์แบ่งหน้าที่ชัดเจน: **Azure RBAC** ควบคุมทรัพยากรฝั่ง Azure (Resource Group, VNet, Delegated Subnet, การสั่ง Provision จาก Azure Portal และการซื้อ Marketplace) ส่วน **OCI IAM Policies** ควบคุมทรัพยากรและสิทธิ์ลึกฝั่ง OCI เช่น การจัดการ Compartments, Vault, Autonomous Recovery Service หรือ Data Guard\n- ตัวเลือก A, B และ C ผิด เพราะแต่ละฝั่งยังคงรักษาระบบควบคุมสิทธิ์ของตนเองอย่างปลอดภัย",
+      "tags": [
+        "azure-rbac",
+        "oci-iam",
+        "governance"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q016",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "AWS IAM",
+        "Service-Linked Roles"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "In Oracle AI Database@AWS, why are dedicated AWS IAM permissions and service-linked roles required during onboarding and infrastructure provisioning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To expose the AWS root user credentials inside every Oracle PDB system table."
+        },
+        {
+          "id": "B",
+          "text": "To authorize creating and peering ODB Networks, managing AWS KMS / CloudWatch integrations, and orchestrating Exadata or Autonomous clusters within the linked AWS account."
+        },
+        {
+          "id": "C",
+          "text": "To bypass AWS account billing checks so Exadata clusters run free of charge."
+        },
+        {
+          "id": "D",
+          "text": "To replace the OCI Control Plane with Amazon EC2 Auto Scaling groups for Exadata storage servers."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ใน **Oracle AI Database@AWS** จำเป็นต้องกำหนด AWS IAM Roles/Policies และ Service-Linked Roles เพื่อให้บริการสามารถสร้างและจัดการ **ODB Network**, **ODB Peering**, การส่ง Logs/Metrics ไป CloudWatch และการเชื่อมโยงกับ AWS KMS / AWS Marketplace ภายใน AWS Account ได้อย่างถูกต้องตามหลัก Least Privilege\n- ตัวเลือก A, C และ D ไม่ถูกต้อง",
+      "tags": [
+        "aws-iam",
+        "service-linked-role",
+        "onboarding"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q017",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "Google Cloud IAM",
+        "Roles",
+        "Projects"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "In Oracle AI Database@Google Cloud, how are administrative responsibilities structured when using Google Cloud IAM?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Granular Google Cloud IAM roles (such as Network Admin, Exadata/Autonomous DB Admin, and Viewer) govern GCP projects and Shared VPC networks, complementing OCI compartment policies."
+        },
+        {
+          "id": "B",
+          "text": "Google Cloud IAM can only grant read-only access and cannot authorize database creation or scaling."
+        },
+        {
+          "id": "C",
+          "text": "Permissions are controlled by editing `/etc/sudoers` on Google Cloud routers."
+        },
+        {
+          "id": "D",
+          "text": "All users in a Google Cloud Organization automatically inherit Owner permissions on every Oracle database."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "**Oracle AI Database@Google Cloud** ใช้ **Google Cloud IAM Predefined Roles** ที่แยกบทบาทเฉพาะทาง เช่น ผู้ดูแลเครือข่าย (Network/ODB Admin), ผู้ดูแล Exadata/Autonomous Database และผู้ดูข้อมูล (Viewer) บนระดับ GCP Project / Shared VPC ควบคู่กับ OCI IAM Policies\n- ตัวเลือก B, C และ D ผิด",
+      "tags": [
+        "gcp-iam",
+        "roles",
+        "separation-of-duties"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Google Cloud Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-gcp"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q018",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "Universal Credits",
+        "Billing Consolidation",
+        "Marketplace"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "How do Oracle Universal Credits and Multicloud Universal Credits simplify financial management for enterprises adopting Oracle Database services across OCI and partner hyperscalers?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They force customers to sign separate hardware lease contracts for every individual Pluggable Database (PDB)."
+        },
+        {
+          "id": "B",
+          "text": "They are strictly non-transferable tokens locked to a single non-production Autonomous container."
+        },
+        {
+          "id": "C",
+          "text": "They provide flexible pre-committed cloud funds that draw down dynamically across eligible OCI and multicloud database services based on actual metered consumption, consolidating enterprise spend."
+        },
+        {
+          "id": "D",
+          "text": "They apply exclusively to customer on-premises desktop installations and exclude all cloud services."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "**Oracle Universal Credits / Multicloud Universal Credits** เป็นโมเดลการผูกยอดงบประมาณแบบยืดหยุ่นที่องค์กรสามารถนำไปตัดใช้กับบริการ OCI และบริการ Multicloud ที่รองรับตามปริมาณการใช้งานจริง (Metered Consumption) ลดความซับซ้อนในการจัดซื้อแยกบริการรายชิ้น\n- ตัวเลือก A, B และ D ผิด",
+      "tags": [
+        "universal-credits",
+        "billing",
+        "finops",
+        "multicloud"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q019",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "BYOL Eligibility",
+        "Active Support",
+        "License Conversion"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "What essential licensing condition must an organization satisfy before applying Bring Your Own License (BYOL) to an Oracle AI Database@CSP deployment?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The organization must surrender all software support contracts permanently prior to onboarding."
+        },
+        {
+          "id": "B",
+          "text": "Only Oracle Database Standard Edition 2 licenses are eligible; Enterprise Edition licenses cannot be converted."
+        },
+        {
+          "id": "C",
+          "text": "BYOL requires purchasing new full License Included subscriptions alongside existing on-premises processor licenses."
+        },
+        {
+          "id": "D",
+          "text": "The existing on-premises Oracle Database licenses must be covered under an active Oracle Software Update License & Support contract and mapped according to cloud OCPU/ECPU conversion ratios."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "เงื่อนไขสำคัญของ **BYOL (Bring Your Own License)** คือ องค์กรต้องมีลิขสิทธิ์ Oracle Database เดิมที่ยังอยู่ในความคุ้มครองของ **Active Oracle Support Contract** และนำจำนวน Processor Licenses เดิมมาแปลงตามอัตราส่วนที่กำหนดเป็นจำนวน OCPU/ECPU บน Cloud (เช่น Exadata หรือ Autonomous AI Database)\n- ตัวเลือก A, B และ C ผิด",
+      "tags": [
+        "byol",
+        "licensing",
+        "active-support",
+        "ecpu"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q020",
+      "domain": "Onboarding Foundations for Oracle AI Database@CSP",
+      "subtopics": [
+        "Joint Collaborative Support",
+        "Support Model"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO statements accurately characterize the Joint Collaborative Support model for Oracle AI Database@CSP? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hyperscaler support engineers hold exclusive authority over Oracle RDBMS kernel patches and ORA-600 bug fixes."
+        },
+        {
+          "id": "B",
+          "text": "Oracle and the hyperscaler partner maintain coordinated backend escalation channels so infrastructure, networking, and database issues can be triaged jointly without forcing the customer to mediate manually."
+        },
+        {
+          "id": "C",
+          "text": "Joint support requires customers to purchase a separate third-party managed service provider contract before opening any Severity 1 ticket."
+        },
+        {
+          "id": "D",
+          "text": "Customers can initiate support requests through the hyperscaler support portal or My Oracle Support (MOS) depending on the issue domain, with both teams collaborating on cross-boundary root cause analysis."
+        }
+      ],
+      "correct_answer": [
+        "B",
+        "D"
+      ],
+      "explanation": "**Joint Collaborative Support** เป็นจุดแข็งสำคัญของความร่วมมือระหว่าง Oracle กับ Azure / AWS / Google Cloud:\n- **ตัวเลือก B ถูก**: ทั้งสองฝ่ายมีช่องทางประสานงานหลังบ้านร่วมกันเพื่อแก้ปัญหาที่คาบเกี่ยวระหว่างเครือข่ายของ CSP กับระบบ Exadata/Database ของ Oracle\n- **ตัวเลือก D ถูก**: ลูกค้าเปิดเคสได้ผ่าน Portal ของ CSP หรือ My Oracle Support (MOS) แล้วทีมวิศวกรทั้งสองฝั่งจะร่วมวิเคราะห์ปัญหาให้\n- ตัวเลือก A ผิด เพราะ Oracle เป็นผู้รับผิดชอบ Oracle Database software patches และ ORA-600\n- ตัวเลือก C ผิด เพราะไม่จำเป็นต้องซื้อสัญญาจาก Outsource รายอื่นเพิ่มเติม",
+      "tags": [
+        "joint-support",
+        "mos",
+        "operations"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q021",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Database Portfolio",
+        "Autonomous",
+        "Exadata",
+        "Base Database"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Which statement accurately compares Oracle Autonomous AI Database, Exadata Database Service, and Base Database Service in multicloud deployments?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Base Database Service is the only service capable of supporting Oracle RAC and Exadata Smart Scan storage servers."
+        },
+        {
+          "id": "B",
+          "text": "Exadata Database Service cannot run multiple Pluggable Databases (PDBs) inside a Container Database (CDB)."
+        },
+        {
+          "id": "C",
+          "text": "Autonomous AI Database automates provisioning, tuning, scaling, and patching without OS access; Exadata Database Service gives co-managed full VM/DBA control on Exadata hardware; Base Database Service runs single-node or 2-node RAC DBs on cloud VM compute/storage."
+        },
+        {
+          "id": "D",
+          "text": "Autonomous AI Database grants root SSH access to the underlying hypervisor for custom kernel module compilation."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ความแตกต่างหลักของบริการฐานข้อมูลทั้ง 3 กลุ่ม:\n- **Autonomous AI Database**: ระบบอัตโนมัติครบวงจร (Self-driving, Self-securing, Self-repairing) ไม่มีสิทธิ์เข้า OS/Root\n- **Exadata Database Service**: รูปแบบ Co-managed บนฮาร์ดแวร์ Exadata ประสิทธิภาพสูง (Smart Scan, RDMA) ที่ DBA ควบคุม OS/Grid/CDB/PDB ได้เต็มที่\n- **Base Database Service**: ฐานข้อมูล Oracle บน VM Compute ทั่วไป (Single instance หรือ 2-node RAC) ที่มีความคุ้มค่าสำหรับเวิร์กโหลดทั่วไป\n- ตัวเลือก A, B และ D ผิดทั้งหมด",
+      "tags": [
+        "autonomous-database",
+        "exadata",
+        "base-database",
+        "portfolio"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q022",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Exadata Smart Scan",
+        "Storage Offloading",
+        "RDMA"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "How does Exadata Smart Scan accelerate analytical and large-table SQL queries in Oracle Exadata Database Service@CSP compared with standard cloud block-storage VMs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By sending every uncompressed disk block across the public internet to client web browsers for local filtering."
+        },
+        {
+          "id": "B",
+          "text": "By offloading predicate filtering and column projection directly to intelligent Exadata storage cells so only relevant rows and columns travel over RDMA to database compute nodes."
+        },
+        {
+          "id": "C",
+          "text": "By disabling SQL indexes and storing all tables solely inside AWS S3 standard buckets."
+        },
+        {
+          "id": "D",
+          "text": "By limiting every database cluster to a single thread on one non-RAC compute node."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "**Exadata Smart Scan** ช่วยเร่งความเร็วคำสั่ง SQL ขนาดใหญ่โดยส่งงานกรองแถว (Predicate Filtering) และการเลือกเฉพาะคอลัมน์ที่ต้องการ (Column Projection) ลงไปประมวลผลที่ระดับ **Exadata Storage Cells** โดยตรง แล้วจึงส่งเฉพาะข้อมูลที่คัดกรองแล้วผ่านเครือข่าย RDMA ความเร็วสูงไปยัง Database Compute Nodes ลดปริมาณ I/O และทราฟฟิกเครือข่ายได้มหาศาลเมื่อเทียบกับ VM ที่อ่านบล็อกทั้งหมดจาก Block Storage ทั่วไป\n- ตัวเลือก A, C และ D ผิด",
+      "tags": [
+        "exadata",
+        "smart-scan",
+        "rdma",
+        "performance"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q023",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Provisioning Hierarchy",
+        "VM Cluster",
+        "CDB/PDB"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which hierarchical sequence accurately represents provisioning resources for Exadata Database Service on Dedicated Infrastructure versus Autonomous AI Database Serverless in Oracle AI Database@CSP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Exadata Dedicated follows Exadata Infrastructure -> Exadata VM Cluster -> Container/Pluggable Databases (CDB/PDB); Autonomous Serverless provisions the Autonomous AI Database directly onto a delegated subnet/private endpoint."
+        },
+        {
+          "id": "B",
+          "text": "Autonomous Serverless must always sit inside an Exadata VM Cluster managed via root SSH."
+        },
+        {
+          "id": "C",
+          "text": "Exadata Dedicated provisions a PDB directly without any VM Cluster, while Autonomous Serverless requires creating a physical Exadata Infrastructure rack first."
+        },
+        {
+          "id": "D",
+          "text": "Both services require creating an Amazon EC2 Bare Metal instance and installing Oracle Grid Infrastructure manually from ISO files."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ลำดับการสร้างทรัพยากร (Provisioning Hierarchy):\n- **Exadata Dedicated**: สร้าง `Exadata Infrastructure` -> สร้าง `Exadata VM Cluster` (กำหนด OCPU/ECPU, Memory, Subnet) -> สร้าง `DB Home / CDB / PDB`\n- **Autonomous AI Database Serverless**: เลือก Workload Type, ECPU, Storage และ Private Endpoint/Subnet แล้วสร้าง `Autonomous AI Database` ได้ทันทีโดยไม่ต้องจัดการ Infrastructure หรือ VM Cluster\n- ตัวเลือก B, C และ D สลับลำดับและข้อกำหนดผิด",
+      "tags": [
+        "provisioning",
+        "vm-cluster",
+        "autonomous-serverless",
+        "cdb-pdb"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q024",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Connectivity",
+        "Private Endpoint",
+        "SCAN",
+        "mTLS",
+        "TLS"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which statement correctly distinguishes mTLS (mutual TLS) and 1-way TLS connectivity for Autonomous AI Database in a private multicloud network?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1-way TLS sends database passwords and SQL rows in unencrypted plaintext across the VNet or VPC."
+        },
+        {
+          "id": "B",
+          "text": "mTLS works only over the public internet and cannot be used across Azure Delegated Subnets or AWS ODB Networks."
+        },
+        {
+          "id": "C",
+          "text": "SCAN (Single Client Access Name) listeners are used only by 1-way TLS and never by Oracle RAC Exadata clusters."
+        },
+        {
+          "id": "D",
+          "text": "mTLS requires clients to present a downloaded Oracle client wallet/certificate in addition to encrypted transport, whereas 1-way TLS over a Private Endpoint allows walletless encrypted connections when configured on the database."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "**mTLS (Mutual TLS)** บังคับใช้ Client Wallet (ใบรับรองทั้งสองฝั่ง) เพื่อความปลอดภัยสูงสุด ส่วน **1-way TLS** (Walletless) สามารถเปิดใช้งานบน Autonomous AI Database ที่จำกัดการเข้าถึงผ่าน **Private Endpoint / ACL** เพื่อช่วยให้แอปพลิเคชันเชื่อมต่อได้สะดวกโดยไม่ต้องแจกจ่ายไฟล์ Wallet แต่การรับส่งข้อมูลยังคงเข้ารหัส TLS ตามปกติ\n- ตัวเลือก A ผิด เพราะ 1-way TLS ยังเข้ารหัสการเชื่อมต่อ (TLS encryption)\n- ตัวเลือก B ผิด เพราะ mTLS ใช้ได้ทั้ง Private และ Public access\n- ตัวเลือก C ผิด เพราะ SCAN Listener เป็นหัวใจการเชื่อมต่อของ Oracle RAC / Exadata VM Cluster",
+      "tags": [
+        "mtls",
+        "tls",
+        "wallet",
+        "private-endpoint",
+        "scan"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Azure Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q025",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "ECPU",
+        "Auto-Scaling",
+        "Online Scaling"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "How does Compute Auto-Scaling behave on Oracle Autonomous AI Database in multicloud deployments?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It requires shutting down the database for 30 minutes before adding each ECPU."
+        },
+        {
+          "id": "B",
+          "text": "It dynamically scales compute capacity up to 3x the base allocated ECPUs during workload spikes with zero downtime and bills per-second only for the extra compute consumed."
+        },
+        {
+          "id": "C",
+          "text": "It scales compute down to zero permanently and deletes all tables after 15 minutes of inactivity."
+        },
+        {
+          "id": "D",
+          "text": "It only scales storage capacity up to 3x and never adjusts compute ECPUs."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ฟีเจอร์ **Compute Auto-Scaling** ใน Oracle Autonomous AI Database สามารถขยายกำลังประมวลผล (ECPU) อัตโนมัติสูงสุดถึง **3 เท่า (3x)** ของค่า Base ECPUs เมื่อมีทราฟฟิกสูงโดยไม่มี Downtime และปรับลดลงอัตโนมัติเมื่อโหลดลดลง คิดค่าใช้จ่ายตามวินาทีจริงเฉพาะช่วงที่ขยายเพิ่ม\n- ตัวเลือก A ผิด เพราะการขยายขนาดเป็น Online scaling ไม่ต้องปิดระบบ\n- ตัวเลือก C ผิด เพราะข้อมูลไม่ถูกลบ\n- ตัวเลือก D ผิด เพราะฟีเจอร์นี้ขยายทั้ง Compute Auto-Scaling (และยังรองรับ Storage Auto-Scaling แยกต่างหาก)",
+      "tags": [
+        "ecpu",
+        "auto-scaling",
+        "autonomous-database"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q026",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Patching",
+        "Maintenance",
+        "Rolling Patching"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "What is the difference in patching responsibility and execution between Autonomous AI Database and Exadata Database Service on Dedicated Infrastructure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Autonomous AI Database requires DBAs to log in via SSH and run `opatch apply` manually each quarter."
+        },
+        {
+          "id": "B",
+          "text": "Neither service supports rolling patching; both require full cluster outages during every security update."
+        },
+        {
+          "id": "C",
+          "text": "Autonomous AI Database handles OS, Grid, and DB patching automatically with no DBA action, whereas Exadata Dedicated lets DBAs schedule and trigger rolling Grid Infrastructure and Database Release Update (RU) patches across RAC nodes."
+        },
+        {
+          "id": "D",
+          "text": "Exadata Dedicated patches are applied automatically every night at midnight without customer scheduling controls."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ความรับผิดชอบด้านการอัปเดต Patch:\n- **Autonomous AI Database**: Oracle จัดการ Patching ทั้ง Stack ให้อัตโนมัติ (Zero-touch)\n- **Exadata Database Service (Co-managed)**: Oracle จัดการ Infrastructure/Storage server patching ในกรอบเวลาที่ลูกค้ากำหนดได้ ส่วน Grid Infrastructure และ Database Release Updates (RU) ระดับ VM Cluster/DB Home นั้น DBA เป็นผู้เลือกเวอร์ชันและสั่งรันแบบ **Rolling Patching** ทีละ Node เพื่อลด Downtime\n- ตัวเลือก A, B และ D ผิด",
+      "tags": [
+        "patching",
+        "rolling-patching",
+        "maintenance",
+        "co-managed"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@AWS Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-aws"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q027",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Database Cloning",
+        "Refreshable Clones",
+        "Thin Clones"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO statements accurately describe database cloning capabilities for Oracle AI Database@CSP lifecycle management? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Refreshable clones allow a read-only clone of an Autonomous AI Database to periodically sync changes from the source database for reporting or refreshed test baselines."
+        },
+        {
+          "id": "B",
+          "text": "Metadata-only clones duplicate every terabyte of production table rows and historical redo logs."
+        },
+        {
+          "id": "C",
+          "text": "Cloning requires taking the production source database offline for the entire duration of the copy."
+        },
+        {
+          "id": "D",
+          "text": "Thin/snapshot clones (such as Exadata Exascale / ACFS sparse clones) create writable dev/test copies almost instantaneously while consuming storage only for changed blocks."
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "D"
+      ],
+      "explanation": "ความสามารถด้านการ Clone ฐานข้อมูลใน Multicloud ช่วยเร่งความเร็วทีม Dev/Test และ Analytics:\n- **ตัวเลือก A ถูก**: **Refreshable Clone** ของ Autonomous AI Database สามารถอัปเดตข้อมูลจากฐานข้อมูลต้นทางเป็นระยะ (Refresh) ได้เหมาะกับงาน Reporting หรือ Baseline การทดสอบ\n- **ตัวเลือก D ถูก**: **Thin / Snapshot Clone** (เช่นบน Exascale หรือ ACFS) สร้างชุดทดสอบที่เขียนได้ทันทีและใช้พื้นที่ Storage เฉพาะบล็อกที่มีการเปลี่ยนแปลง (Copy-on-write)\n- ตัวเลือก B ผิด เพราะ Metadata Clone คัดลอกเฉพาะ Schema/โครงสร้าง ไม่ได้คัดลอกแถวข้อมูล\n- ตัวเลือก C ผิด เพราะสามารถ Clone แบบ Online ได้โดยไม่ต้องปิด Production",
+      "tags": [
+        "cloning",
+        "refreshable-clone",
+        "thin-clone",
+        "lifecycle"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q028",
+      "domain": "Describing Database Services & Lifecycle Management",
+      "subtopics": [
+        "Observability",
+        "CSP Monitoring",
+        "OCI Monitoring"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO monitoring integrations allow operations teams to observe Oracle AI Database@CSP health inside their preferred cloud platform? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Exporting metrics exclusively to CSV files downloaded manually once per month."
+        },
+        {
+          "id": "B",
+          "text": "Streaming database metrics, audit events, and logs directly into hyperscaler-native services such as Azure Monitor/Log Analytics, Amazon CloudWatch/EventBridge, or Google Cloud Monitoring/Logging."
+        },
+        {
+          "id": "C",
+          "text": "Using OCI Monitoring and OCI Database Management (including AWR, ADDM, and SQL Performance Analyzer) for deep Oracle-specific performance diagnostics."
+        },
+        {
+          "id": "D",
+          "text": "Deploying SNMP v1 plaintext traps across the public internet as the sole supported telemetry protocol."
+        }
+      ],
+      "correct_answer": [
+        "B",
+        "C"
+      ],
+      "explanation": "ระบบ **Observability** ของ Oracle AI Database@CSP รองรับการทำงานแบบสองทาง (Dual/Unified Observability):\n- **ตัวเลือก B ถูก**: ส่ง Metrics/Logs เข้าเครื่องมือ Native ของแต่ละ CSP ได้แก่ **Azure Monitor / Log Analytics**, **Amazon CloudWatch / EventBridge** และ **Google Cloud Monitoring / Logging**\n- **ตัวเลือก C ถูก**: ใช้ **OCI Monitoring** และ **OCI Database Management** เพื่อวิเคราะห์เชิงลึกระดับ Oracle เช่น AWR, ADDM, ASH และ SQL Tuning\n- ตัวเลือก A และ D ไม่ถูกต้อง",
+      "tags": [
+        "observability",
+        "azure-monitor",
+        "cloudwatch",
+        "cloud-monitoring",
+        "database-management"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Google Cloud Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-gcp"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q029",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "Backup & Recovery",
+        "PITR",
+        "Retention"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "Which recovery capability allows a DBA to restore a multicloud Oracle database to the exact state right before an accidental table drop or logical corruption occurred?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Creating a new empty Pluggable Database (PDB) with a Metadata-Only clone."
+        },
+        {
+          "id": "B",
+          "text": "Restarting the Azure Virtual Network or AWS ODB Network gateway."
+        },
+        {
+          "id": "C",
+          "text": "Disabling TDE encryption keys on the primary database."
+        },
+        {
+          "id": "D",
+          "text": "Point-in-Time Recovery (PITR) specifying an exact timestamp or System Change Number (SCN)."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "**Point-in-Time Recovery (PITR)** ช่วยให้สามารถกู้คืนฐานข้อมูลย้อนกลับไปยังจุดเวลาที่เจาะจง (Timestamp) หรือหมายเลข **SCN (System Change Number)** ก่อนเกิดข้อผิดพลาดระดับตรรกะ เช่น การลบตารางหรืออัปเดตข้อมูลผิดพลาด\n- ตัวเลือก A, B และ C ไม่สามารถกู้คืนข้อมูลย้อนเวลาได้",
+      "tags": [
+        "pitr",
+        "scn",
+        "backup-restore"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Autonomous Recovery Service",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/recovery-service"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q030",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "Autonomous Recovery Service",
+        "Real-Time Redo",
+        "Ransomware"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "What distinguishes Oracle Database Autonomous Recovery Service from standard object-storage RMAN backups for multicloud Oracle databases?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It supports only Microsoft SQL Server and excludes Oracle Exadata and Autonomous databases."
+        },
+        {
+          "id": "B",
+          "text": "It uses an incremental-forever architecture that eliminates weekly full backups, supports Real-Time Redo Transport for sub-second RPO, automatically validates backups, and provides immutable ransomware protection."
+        },
+        {
+          "id": "C",
+          "text": "It stores backups solely on unencrypted local VM `/tmp` directories inside the compute node."
+        },
+        {
+          "id": "D",
+          "text": "It forces a full level-0 backup every night while shutting down database read/write operations."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "**Oracle Database Autonomous Recovery Service** สร้างบนเทคโนโลยี Zero Data Loss Recovery Appliance (ZDLRA) ที่มีจุดเด่นคือ:\n1. สถาปัตยกรรม **Incremental-Forever** ลดภาระ CPU/I/O ของฐานข้อมูลเพราะไม่ต้องรัน Full Backup ทุกสัปดาห์\n2. **Real-Time Redo Transport** ลด RPO ลงเหลือต่ำกว่า 1 วินาที\n3. ตรวจสอบความสมบูรณ์ของ Backup อัตโนมัติ (Automated Validation)\n4. มี **Immutability / Retention Lock** ป้องกันการลบหรือเข้ารหัสโดย Ransomware\n- ตัวเลือก A, C และ D ผิด",
+      "tags": [
+        "recovery-service",
+        "real-time-redo",
+        "incremental-forever",
+        "ransomware"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Autonomous Recovery Service",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/recovery-service"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q031",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "Backup Locations",
+        "Multicloud Storage"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "When configuring automated backups with Autonomous Recovery Service or native backup policies for Oracle AI Database@CSP, what backup storage location flexibility is supported?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Backups must always be mailed on LTO magnetic tapes to an Oracle warehouse."
+        },
+        {
+          "id": "B",
+          "text": "Cross-region backup replication is completely unavailable across all three hyperscalers."
+        },
+        {
+          "id": "C",
+          "text": "Backups can be stored within the local partner hyperscaler cloud environment (to satisfy regional residency and fast local restore) or centrally in OCI depending on policy and service configuration."
+        },
+        {
+          "id": "D",
+          "text": "Backups can only be stored inside the same database datafiles tablespace on local Exadata flash cache."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "บริการสำรองข้อมูลสำหรับ Multicloud (รวมถึง Autonomous Recovery Service) มีความยืดหยุ่นให้เลือกจัดเก็บ Backup ได้ทั้งภายในสภาพแวดล้อมของ Hyperscaler นั้นๆ (เพื่อความเร็วในการกู้คืนและ Data Residency) หรือจัดเก็บ/จำลองไปยังศูนย์กลางบน OCI ตามนโยบายขององค์กร\n- ตัวเลือก A, B และ D ไม่ถูกต้อง",
+      "tags": [
+        "backup-destination",
+        "residency",
+        "recovery-service"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database Autonomous Recovery Service",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/recovery-service"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q032",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "MAA Platinum",
+        "GoldenGate Active-Active",
+        "Zero Downtime"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which capability distinguishes the Oracle Maximum Availability Architecture (MAA) Platinum tier from MAA Gold for mission-critical multicloud deployments?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Adding active-active multi-master replication (using Oracle GoldenGate) alongside RAC and Active Data Guard to enable continuous zero-downtime availability even during major database upgrades and cross-region read/write workloads."
+        },
+        {
+          "id": "B",
+          "text": "Replacing multi-node Oracle RAC with a single-instance database using manual cold weekly exports."
+        },
+        {
+          "id": "C",
+          "text": "Disabling automatic failover and restricting standby sites to offline tape storage."
+        },
+        {
+          "id": "D",
+          "text": "Requiring full cluster shutdowns for every minor application schema change."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ระดับสูงสุดของสถาปัตยกรรม **Oracle MAA Platinum** ต่อยอดจาก MAA Gold (RAC + Active Data Guard) ด้วยการเพิ่ม **Oracle GoldenGate** แบบ Active-Active Multi-Master เพื่อรองรับการอ่าน/เขียนพร้อมกันข้าม Region และให้ Zero Downtime แม้ในระหว่างการอัปเกรดโครงสร้างหรือซอฟต์แวร์ขนาดใหญ่\n- ตัวเลือก B, C และ D ผิดตรงข้ามกับหลักความพร้อมใช้งานสูงของ MAA Platinum",
+      "tags": [
+        "maa",
+        "platinum",
+        "goldengate",
+        "active-active",
+        "ha-dr"
+      ],
+      "references": [
+        {
+          "title": "Oracle Maximum Availability Architecture (MAA)",
+          "url": "https://docs.oracle.com/en/database/oracle/maximum-availability-architecture"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q033",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "Active Data Guard",
+        "Switchover",
+        "Failover"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "Which statement accurately differentiates Oracle Active Data Guard from basic Oracle Data Guard, as well as Switchover from Failover?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Switchover permanently destroys the original primary database so it can never act as a standby again."
+        },
+        {
+          "id": "B",
+          "text": "Failover is a zero-risk scheduled maintenance operation that leaves the primary database healthy without reinstating it."
+        },
+        {
+          "id": "C",
+          "text": "Basic Data Guard allows read/write OLTP transactions on the standby simultaneously, whereas Active Data Guard keeps the standby mounted and closed."
+        },
+        {
+          "id": "D",
+          "text": "Active Data Guard allows the standby database to remain open read-only while continuously applying redo logs and performing Automatic Block Repair; Switchover is a planned zero-data-loss role reversal, whereas Failover is an unplanned emergency promotion of the standby."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "ความแตกต่างสำคัญในการทำงานของ Data Guard:\n- **Active Data Guard**: Standby เปิดให้ Query แบบ **Read-Only** ได้พร้อมกับการ Apply Redo Logs แบบ Real-time และมีฟีเจอร์ **Automatic Block Repair** ซ่อมแซมบล็อกที่เสียหายอัตโนมัติ (ต่างจาก Data Guard พื้นฐานที่ Standby อยู่สถานะ Mount เท่านั้น)\n- **Switchover**: การสลับบทบาทแบบวางแผนล่วงหน้า (Planned) โดยไม่มีข้อมูลสูญหาย (Zero data loss) และสลับกลับได้ทันที\n- **Failover**: การเปลี่ยน Standby เป็น Primary แบบฉุกเฉินเมื่อ Primary ล่มกะทันหัน (Unplanned)\n- ตัวเลือก A, B และ C ผิด",
+      "tags": [
+        "active-data-guard",
+        "switchover",
+        "failover",
+        "dr"
+      ],
+      "references": [
+        {
+          "title": "Oracle Maximum Availability Architecture (MAA)",
+          "url": "https://docs.oracle.com/en/database/oracle/maximum-availability-architecture"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q034",
+      "domain": "Explaining Data Resilience & High Availability",
+      "subtopics": [
+        "Cross-Region DR",
+        "Cross-Cloud DR",
+        "RAC"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO resilience patterns are valid designs for protecting production workloads on Oracle AI Database@CSP against regional disasters? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relying solely on local RAID mirroring within a single rack to survive an entire cloud region power grid outage."
+        },
+        {
+          "id": "B",
+          "text": "Disabling redo log archiving on the primary database to reduce standby network bandwidth."
+        },
+        {
+          "id": "C",
+          "text": "Cross-Region Disaster Recovery using Active Data Guard between a primary Oracle AI Database@CSP deployment in Region A and a standby deployment in Region B of the same hyperscaler."
+        },
+        {
+          "id": "D",
+          "text": "Cross-Cloud Disaster Recovery using Data Guard between an Oracle AI Database@CSP primary database and a standby Exadata or Autonomous cluster in an OCI Region."
+        }
+      ],
+      "correct_answer": [
+        "C",
+        "D"
+      ],
+      "explanation": "การป้องกันเหตุล่มระดับ Region (Regional Disaster) ใน Multicloud ทำได้ 2 แนวทางหลัก:\n- **ตัวเลือก C ถูก**: **Cross-Region DR** ภายใน Hyperscaler เดียวกัน (เช่น Azure East US -> Azure West US หรือ AWS us-east-1 -> us-west-2) ด้วย Data Guard / Active Data Guard\n- **ตัวเลือก D ถูก**: **Cross-Cloud DR** โดยวาง Standby ไว้ใน **OCI Region** เพื่อเพิ่มความทนทานแม้ระดับผู้ให้บริการ Cloud รายเดียวมีปัญหา\n- ตัวเลือก A ผิด เพราะ RAC / RAID ใน Rack เดียวกันป้องกันได้เฉพาะความเสียหายระดับ Local ไม่ใช่ Regional Outage\n- ตัวเลือก B ผิด เพราะการปิด Redo/Archivelog จะทำให้ Data Guard และ PITR ไม่สามารถทำงานได้",
+      "tags": [
+        "cross-region-dr",
+        "cross-cloud-dr",
+        "data-guard"
+      ],
+      "references": [
+        {
+          "title": "Oracle Maximum Availability Architecture (MAA)",
+          "url": "https://docs.oracle.com/en/database/oracle/maximum-availability-architecture"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q035",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "CPAT",
+        "Migration Assessment"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "What is the primary purpose of running the Cloud Premigration Advisor Tool (CPAT) before migrating an Oracle database to Oracle AI Database@CSP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To permanently delete source database backups prior to cutover."
+        },
+        {
+          "id": "B",
+          "text": "To analyze the source database for compatibility issues, deprecated features, initialization parameters, and schema/character-set blockers so remediation can happen before migration."
+        },
+        {
+          "id": "C",
+          "text": "To convert Oracle databases into Apache Cassandra clusters."
+        },
+        {
+          "id": "D",
+          "text": "To automatically provision Azure VNets and AWS ODB Networks in all global regions."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "**Cloud Premigration Advisor Tool (CPAT)** เป็นเครื่องมือวิเคราะห์ความพร้อมก่อนย้ายฐานข้อมูล (Pre-migration Assessment) ที่ตรวจสอบ Schema, Data Types, Initialization Parameters, Character Set และฟีเจอร์ที่อาจไม่รองรับในระบบปลายทาง (เช่น Autonomous AI Database หรือ Exadata เวอร์ชันใหม่) เพื่อแก้ไขก่อนลงมือย้ายจริงด้วย ZDM หรือ DMS\n- ตัวเลือก A, C และ D ไม่ใช่หน้าที่ของ CPAT",
+      "tags": [
+        "cpat",
+        "migration",
+        "assessment"
+      ],
+      "references": [
+        {
+          "title": "Oracle Zero Downtime Migration (ZDM)",
+          "url": "https://docs.oracle.com/en/database/oracle/zero-downtime-migration"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q036",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "ZDM",
+        "Physical Migration",
+        "Logical Migration"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "How do the Physical Online and Logical Online migration workflows differ in Oracle Zero Downtime Migration (ZDM)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Physical Online requires weeks of full application downtime, whereas Logical Online copies only SQL schema definitions without table rows."
+        },
+        {
+          "id": "B",
+          "text": "Logical Online is restricted strictly to Linux x86-64 sources, whereas Physical Online migrates AIX big-endian databases directly to Exadata x86 without conversion."
+        },
+        {
+          "id": "C",
+          "text": "Physical Online uses RMAN and Data Guard for byte-level synchronization (requiring compatible endianness and physical structure), whereas Logical Online uses Data Pump and GoldenGate to support cross-endian, cross-version upgrades, and schema subsetting."
+        },
+        {
+          "id": "D",
+          "text": "Physical Online relies on Oracle GoldenGate trails exclusively and never uses Oracle Data Guard."
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "ใน **Oracle Zero Downtime Migration (ZDM)** มี 2 รูปแบบหลัก:\n- **Physical Online**: ใช้ RMAN ร่วมกับ Data Guard เพื่อซิงโครไนซ์ระดับ Block/Physical จึงเร็วและคงโครงสร้างเดิม เหมาะกับระบบที่ Endianness และเวอร์ชันเข้ากันได้\n- **Logical Online**: ใช้ Data Pump ร่วมกับ **Oracle GoldenGate** เพื่อย้ายระดับ Logical จึงข้าม Platform/Endianness (เช่น AIX/SPARC -> Linux x86), อัปเกรดข้ามเวอร์ชัน หรือเลือกย้ายเฉพาะบาง Schema/PDB ไปยัง Autonomous AI Database ได้\n- ตัวเลือก A, B และ D สลับข้อเท็จจริงผิด",
+      "tags": [
+        "zdm",
+        "physical-migration",
+        "logical-migration",
+        "goldengate"
+      ],
+      "references": [
+        {
+          "title": "Oracle Zero Downtime Migration (ZDM)",
+          "url": "https://docs.oracle.com/en/database/oracle/zero-downtime-migration"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q037",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "OCI Database Migration",
+        "DMS",
+        "Data Pump"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Which statement accurately describes OCI Database Migration (DMS) in comparison with standalone Data Pump exports/imports?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standalone Data Pump automatically creates Azure Delegated Subnets and AWS ODB Peering links."
+        },
+        {
+          "id": "B",
+          "text": "Standalone Data Pump streams live redo logs in sub-second real-time without stopping transactions, whereas DMS performs only manual CSV exports."
+        },
+        {
+          "id": "C",
+          "text": "OCI Database Migration (DMS) requires purchasing physical Exadata migration appliances shipped via courier."
+        },
+        {
+          "id": "D",
+          "text": "OCI Database Migration (DMS) is a fully managed cloud service powered by ZDM orchestration with built-in CPAT prechecks and optional GoldenGate real-time replication for minimal downtime, whereas standalone Data Pump requires manual execution and offline downtime during export/import."
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "**OCI Database Migration (DMS)** เป็นบริการ Cloud แบบ Managed เต็มรูปแบบบน OCI ที่ใช้เอ็นจิน ZDM, ตรวจสอบ CPAT อัตโนมัติ และผสานกับ Oracle GoldenGate เพื่อลด Downtime ระหว่างย้ายฐานข้อมูล ต่างจากการใช้ **Data Pump (`expdp`/`impdp`)** แบบ Stand-alone ที่ต้องจัดการสคริปต์เองและมักต้องหยุดการเขียนข้อมูล (Offline) ช่วง Export/Import เพื่อให้ข้อมูลตรงกัน\n- ตัวเลือก A, B และ C ผิด",
+      "tags": [
+        "dms",
+        "database-migration",
+        "data-pump",
+        "zdm"
+      ],
+      "references": [
+        {
+          "title": "OCI Database Migration Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-migration"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q038",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "Shared Responsibility Model",
+        "3-Party Security"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "In the 3-Party Multicloud Shared Responsibility Model for Oracle AI Database@CSP, how are core security responsibilities divided among the Hyperscaler CSP, Oracle, and the Customer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The CSP secures physical facilities and host virtual network fabric; Oracle secures the Exadata hardware, hypervisor, and managed DB/service control plane; the Customer secures data classification, DB users/privileges, encryption key governance, and network access rules."
+        },
+        {
+          "id": "B",
+          "text": "The Customer is responsible for physical biometric guards inside Azure, AWS, and Google Cloud data center cages."
+        },
+        {
+          "id": "C",
+          "text": "Oracle assumes 100% responsibility for application SQL injection vulnerabilities, customer password rotation, and VNet NSG firewall rules."
+        },
+        {
+          "id": "D",
+          "text": "The Hyperscaler CSP manages Oracle RDBMS patching and internal database user privileges inside customer PDBs."
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "**โมเดลความรับผิดชอบร่วมกัน 3 ฝ่าย (3-Party Shared Responsibility Model)** ใน Multicloud แบ่งดังนี้:\n- **Hyperscaler CSP**: ดูแลความปลอดภัยทางกายภาพของ Data Center, พลังงาน และ Network Fabric ของคลาวด์นั้นๆ\n- **Oracle**: ดูแลฮาร์ดแวร์ Exadata, เฟิร์มแวร์, ระบบจัดการ Control Plane และซอฟต์แวร์ฐานข้อมูล (Autonomous ดูแลครบ / Exadata ดูแลระดับ Infra และจัดหา Patch)\n- **Customer**: ดูแลข้อมูลของตนเอง, การตั้งค่า Network Security (NSG/Security Groups), สิทธิ์ผู้ใช้งาน (IAM/DB Users), การจัดการ Key เข้ารหัส (CMK) และการปกป้องข้อมูลระดับแอปพลิเคชัน\n- ตัวเลือก B, C และ D แบ่งความรับผิดชอบผิดฝ่าย",
+      "tags": [
+        "shared-responsibility",
+        "3-party-security",
+        "governance"
+      ],
+      "references": [
+        {
+          "title": "Oracle Multicloud Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q039",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "TDE",
+        "CMK",
+        "KMS",
+        "Key Vault"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": false,
+      "question": "How does Transparent Data Encryption (TDE) with Customer-Managed Keys (CMK) protect Oracle AI Database@CSP deployments?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CMK disables database encryption so backups can be inspected in plaintext by Azure or AWS storage administrators."
+        },
+        {
+          "id": "B",
+          "text": "Data at rest is always encrypted using TDE, and organizations can store and control the master encryption key inside OCI Vault or supported CSP key management services (Azure Key Vault, AWS KMS, Google Cloud KMS) for full key lifecycle and revocation control."
+        },
+        {
+          "id": "C",
+          "text": "CMK stores all database tables directly inside Azure Key Vault or AWS KMS secrets instead of Exadata storage."
+        },
+        {
+          "id": "D",
+          "text": "TDE is optional in Autonomous AI Database and disabled by default unless the customer purchases a third-party file encryption agent."
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ฐานข้อมูลใน Oracle AI Database@CSP เข้ารหัสข้อมูลที่จัดเก็บ (Data at rest) เสมอด้วย **TDE (Transparent Data Encryption)** และรองรับ **Customer-Managed Keys (CMK)** เพื่อให้องค์กรถือครองและควบคุม Master Encryption Key ผ่าน **OCI Vault** หรือ KMS ของ Hyperscaler (เช่น **Azure Key Vault**, **AWS KMS**, **Google Cloud KMS**) เพื่อทำ Key Rotation และเพิกถอนสิทธิ์ได้เอง\n- ตัวเลือก A, C และ D ผิด",
+      "tags": [
+        "tde",
+        "cmk",
+        "kms",
+        "azure-key-vault",
+        "oci-vault"
+      ],
+      "references": [
+        {
+          "title": "Oracle Database@Google Cloud Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-gcp"
+        }
+      ]
+    },
+    {
+      "id": "oci-mc-001-q040",
+      "domain": "Migration & Security",
+      "subtopics": [
+        "Oracle Data Safe",
+        "Data Masking",
+        "Security Assessment"
+      ],
+      "difficulty": "hard",
+      "type": "multiple",
+      "scenario": false,
+      "question": "Which TWO security and compliance capabilities are provided by Oracle Data Safe for Oracle databases running in multicloud environments? (Choose two.)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Security Assessment and User Assessment to evaluate configuration drift, risky user privileges, and compliance baselines."
+        },
+        {
+          "id": "B",
+          "text": "Hardware DDoS scrubbing at hyperscaler subsea fiber landing stations."
+        },
+        {
+          "id": "C",
+          "text": "Sensitive Data Discovery and Data Masking to locate regulated data (such as PII/PCI) and irreversibly obfuscate it for non-production clones, alongside Activity Auditing and SQL Firewall."
+        },
+        {
+          "id": "D",
+          "text": "Automatic BGP route advertisement between AWS Direct Connect and corporate branch Wi-Fi routers."
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "**Oracle Data Safe** เป็นศูนย์ควบคุมความปลอดภัยข้อมูลแบบรวมศูนย์สำหรับ Oracle Database (ทั้งบน OCI, Multicloud และ On-premises) โดยมี 5 ความสามารถหลัก:\n- **Security Assessment & User Assessment** (ตัวเลือก A ถูก): ตรวจสอบ Configuration ตามมาตรฐาน (CIS/STIG) และประเมินบัญชีผู้ใช้ที่มีสิทธิ์สูงเกินไป\n- **Sensitive Data Discovery, Data Masking, Activity Auditing & SQL Firewall** (ตัวเลือก C ถูก): ค้นหาข้อมูลอ่อนไหว, ปกปิด/แปลงข้อมูล (Masking) ก่อนนำไปใช้ใน Dev/Test, ตรวจสอบ Audit Trail และป้องกัน SQL Injection\n- ตัวเลือก B และ D เป็นหน้าที่ระดับ Network Infrastructure ไม่ใช่ Oracle Data Safe",
+      "tags": [
+        "data-safe",
+        "data-masking",
+        "security-assessment",
+        "sql-firewall"
+      ],
+      "references": [
+        {
+          "title": "Oracle Data Safe Documentation",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/data-safe"
+        }
+      ]
+    }
+  ]
+}
