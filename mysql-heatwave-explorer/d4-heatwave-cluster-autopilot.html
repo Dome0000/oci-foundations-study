@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 · HeatWave In-Memory Cluster, Autopilot &amp; Lakehouse | MySQL HeatWave Explorer</title>
+<meta name="description" content="MySQL HeatWave Explorer Domain 4: HeatWave Cluster Architecture (In-Memory Query Accelerator, Hybrid Columnar, Query Offload &amp; Real-Time Sync), MySQL Autopilot 8+ ML Routines และ HeatWave Lakehouse (Object Storage / S3 CSV, Parquet, Avro, JSON)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 HeatWave Cluster Architecture</a></li>
+      <li><a href="#diagram-cluster">แผนภาพ: Dual-Engine Execution</a></li>
+      <li><a href="#obj-4-2">4.2 MySQL Autopilot</a></li>
+      <li><a href="#obj-4-3">4.3 HeatWave Lakehouse</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Analytics Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> HeatWave Cluster, Autopilot &amp; Lakehouse</nav>
+<article class="article">
+
+  <h1>Domain 4: HeatWave In-Memory Cluster, Autopilot &amp; Lakehouse <span class="badge badge-d4">D4 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–60 นาที · Objectives 4.1 – 4.3 (น้ำหนัก 20% ของข้อสอบ) · เจาะลึกกลไกของ HeatWave Cluster ที่เปลี่ยน MySQL ให้เป็นเอนจิน Analytics แบบ Scale-Out In-Memory, ฟีเจอร์ ML อัตโนมัติของ MySQL Autopilot และความสามารถของ HeatWave Lakehouse ในการ Query ข้อมูลจาก Object Storage / S3</p>
+
+  <h2 id="why">Why it matters (หัวใจความเร็วของ HeatWave)</h2>
+  <p>เอนจิน <strong>InnoDB</strong> ของ MySQL เก็บข้อมูลแบบ <strong>Row-oriented</strong> บน Disk ซึ่งยอดเยี่ยมสำหรับ OLTP (อ่าน/เขียนทีละไม่กี่แถว) แต่จะช้ามากเมื่อต้องสแกนข้อมูลหลายร้อยล้านแถวเพื่อทำ Aggregation หรือ Multi-Table Joins ในทางกลับกัน <strong>HeatWave Cluster</strong> เพิ่ม Node ประมวลผลแบบ <strong>Scale-Out In-Memory</strong> ที่จัดเก็บข้อมูลในรูปแบบ <strong>Hybrid Columnar</strong> ใน RAM และกระจายงานประมวลผลแบบขนาน (Massive Parallel Processing) ทำให้คำสั่ง Analytics เร็วขึ้นหลายร้อยเท่าโดยไม่ต้องแก้ไข SQL</p>
+
+  <h2 id="obj-4-1" data-objective="4.1">4.1 HeatWave Cluster Architecture (Hybrid Columnar, Query Offload &amp; Sync)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน objective 4.1 (Scale-Out In-Memory Query Accelerator, Hybrid Columnar, Query Offload &amp; Real-Time Propagation) จบแล้ว
+  </label>
+
+  <ul>
+    <li><strong>Massively Parallel Scale-Out In-Memory Architecture:</strong> HeatWave Cluster ประกอบด้วยหลาย Nodes (สูงสุดหลายร้อย Nodes) ที่ทำงานร่วมกันแบบขนาน โดยแบ่ง Partition ของตารางกระจายไว้ใน RAM ของแต่ละ Node</li>
+    <li><strong>Hybrid Columnar Format (In-Memory):</strong> แตกต่างจาก InnoDB (Row Store) โดยจัดเก็บข้อมูลแยกตามคอลัมน์ (Columnar) ใน RAM พร้อมการบีบอัด — ช่วยให้อ่านเฉพาะคอลัมน์ที่ใช้ใน Query จริง และประมวลผลแบบ Vectorized Execution ได้ความเร็วสูง</li>
+    <li><strong>Automatic Query Offload (Dual-Engine Execution):</strong> เมื่อ Client ส่ง SQL มายัง MySQL DB System ตัว Optimizer จะประเมิน Cost อัตโนมัติ:
+      <ul>
+        <li>คำสั่ง <strong>OLTP</strong> (Point Lookup, Short Transaction, DML) → รันบน <strong>InnoDB</strong></li>
+        <li>คำสั่ง <strong>Analytics / OLAP</strong> (Scan ใหญ่, Join, Group By, Subquery) → <strong>Offload ไปรันบน HeatWave Nodes</strong> อัตโนมัติ (โดยมี <code>SECONDARY_ENGINE = RAPID</code> เป็น Secondary Engine ของตาราง)</li>
+      </ul>
+    </li>
+    <li><strong>Real-Time Change Propagation:</strong> ทุกการ <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> บน InnoDB จะถูกส่งต่อ (Propagate) เข้าไปยัง Memory ของ HeatWave Cluster แบบอัตโนมัติและต่อเนื่อง ทำให้ผล Analytics สดใหม่แบบ Real-time</li>
+    <li><strong>Warm Restart / Fast Recovery:</strong> ข้อมูลที่โหลดขึ้น HeatWave Memory จะมี Snapshot เก็บไว้บน Object Storage เพื่อให้ Reload กลับเข้า RAM ได้รวดเร็วหลัง Cluster หยุดชั่วคราวหรือ Restart</li>
+  </ul>
+
+  <h2 id="diagram-cluster">แผนภาพ: HeatWave Cluster &amp; Dual-Engine Query Execution</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพการทำงานร่วมกันแบบ Dual-Engine ระหว่าง MySQL DB System (InnoDB สำหรับ OLTP) และ HeatWave In-Memory Cluster (Hybrid Columnar สำหรับ Analytics และ ML)">
+    <svg viewBox="0 0 740 330" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Client Queries -->
+      <rect x="20" y="16" width="335" height="52" rx="8" fill="var(--d2)" fill-opacity="0.12" stroke="var(--d2)" stroke-width="1.5"/>
+      <text x="187" y="37" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">OLTP Queries (INSERT · UPDATE · Point SELECT)</text>
+      <text x="187" y="54" text-anchor="middle" font-size="8.8" fill="currentColor">Low-latency transactional traffic</text>
+
+      <rect x="385" y="16" width="335" height="52" rx="8" fill="var(--d1)" fill-opacity="0.12" stroke="var(--d1)" stroke-width="1.5"/>
+      <text x="552" y="37" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">OLAP / Lakehouse / AutoML / GenAI SQL</text>
+      <text x="552" y="54" text-anchor="middle" font-size="8.8" fill="currentColor">Complex Joins · Aggregations · ML_TRAIN · RAG</text>
+
+      <!-- MySQL Optimizer Router -->
+      <rect x="140" y="92" width="460" height="52" rx="8" fill="var(--d3)" fill-opacity="0.14" stroke="var(--d3)" stroke-width="1.8"/>
+      <text x="370" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MySQL Optimizer &amp; Cost-Based Query Router</text>
+      <text x="370" y="131" text-anchor="middle" font-size="9" fill="currentColor">Automatically decides: InnoDB (Primary Engine) vs HeatWave (SECONDARY_ENGINE = RAPID)</text>
+
+      <line x1="187" y1="68" x2="260" y2="92" stroke="var(--d2)" stroke-width="1.8"/>
+      <line x1="552" y1="68" x2="480" y2="92" stroke="var(--d1)" stroke-width="1.8"/>
+
+      <!-- Left: InnoDB -->
+      <rect x="20" y="176" width="245" height="134" rx="10" fill="var(--d2)" fill-opacity="0.10" stroke="var(--d2)" stroke-width="1.8"/>
+      <text x="142" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MySQL DB System (InnoDB)</text>
+      <text x="142" y="218" text-anchor="middle" font-size="9.2" fill="currentColor">Row-Oriented Storage on Block Volume</text>
+      <text x="142" y="238" text-anchor="middle" font-size="8.8" fill="currentColor">• ACID Transactions &amp; Locking</text>
+      <text x="142" y="256" text-anchor="middle" font-size="8.8" fill="currentColor">• Primary OLTP Execution</text>
+      <text x="142" y="274" text-anchor="middle" font-size="8.8" fill="currentColor">• Streams Redo/Row Changes</text>
+      <text x="142" y="292" text-anchor="middle" font-size="8.5" fill="var(--d2)">Zero ETL Required</text>
+
+      <line x1="250" y1="144" x2="170" y2="176" stroke="var(--d2)" stroke-width="2"/>
+      <polygon points="168,170 175,179 164,178" fill="var(--d2)"/>
+
+      <!-- Sync arrow -->
+      <line x1="265" y1="244" x2="322" y2="244" stroke="var(--d4)" stroke-width="2.2"/>
+      <polygon points="316,239 316,249 325,244" fill="var(--d4)"/>
+      <text x="293" y="233" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d4)">Real-Time</text>
+      <text x="293" y="261" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d4)">Change Sync</text>
+
+      <!-- Right: HeatWave Cluster -->
+      <rect x="326" y="176" width="394" height="134" rx="10" fill="var(--d4)" fill-opacity="0.10" stroke="var(--d4)" stroke-width="1.8"/>
+      <text x="523" y="199" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">HeatWave Cluster (Scale-Out In-Memory Nodes)</text>
+      <text x="523" y="217" text-anchor="middle" font-size="9" fill="currentColor">Hybrid Columnar Format in RAM + MySQL Autopilot</text>
+
+      <rect x="342" y="229" width="112" height="66" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)"/>
+      <text x="398" y="250" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Node 1</text>
+      <text x="398" y="266" text-anchor="middle" font-size="8" fill="currentColor">Partition Slice</text>
+      <text x="398" y="280" text-anchor="middle" font-size="8" fill="currentColor">Parallel Scan/Join</text>
+
+      <rect x="467" y="229" width="112" height="66" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)"/>
+      <text x="523" y="250" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Node 2</text>
+      <text x="523" y="266" text-anchor="middle" font-size="8" fill="currentColor">Partition Slice</text>
+      <text x="523" y="280" text-anchor="middle" font-size="8" fill="currentColor">Vectorized Exec</text>
+
+      <rect x="592" y="229" width="112" height="66" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)"/>
+      <text x="648" y="250" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Node N</text>
+      <text x="648" y="266" text-anchor="middle" font-size="8" fill="currentColor">Partition Slice</text>
+      <text x="648" y="280" text-anchor="middle" font-size="8" fill="currentColor">AutoML / GenAI</text>
+
+      <line x1="480" y1="144" x2="523" y2="176" stroke="var(--d1)" stroke-width="2"/>
+      <polygon points="517,175 526,170 526,179" fill="var(--d1)"/>
+    </svg>
+    <figcaption>สถาปัตยกรรม Dual-Engine: MySQL Optimizer แยกคำสั่ง OLTP ไป InnoDB และ Offload คำสั่ง Analytics/Lakehouse/ML ไปประมวลผลแบบขนานใน RAM ของ HeatWave Nodes โดยซิงค์ข้อมูลจาก InnoDB แบบ Real-time</figcaption>
+  </figure>
+
+  <h2 id="obj-4-2" data-objective="4.2">4.2 MySQL Autopilot ML Automation (8+ Automated Capabilities)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน objective 4.2 (Auto Provisioning, Auto Parallel Load, Auto Encoding, Auto Data Placement, Auto Query Plan Improvement, Auto Unload, Auto Thread Pooling, Auto Error Recovery) จบแล้ว
+  </label>
+
+  <p><strong>MySQL Autopilot</strong> คือชุดความสามารถที่ใช้ Machine Learning เข้ามาช่วย Automate งานดูแลและจูนประสิทธิภาพของ DB System และ HeatWave Cluster โดยอัตโนมัติ ไม่ต้องให้ DBA เดาขนาดหรือปรับจูนเอง:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟีเจอร์ MySQL Autopilot</th><th>หน้าที่และการทำงานอัตโนมัติ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Auto Provisioning</strong></td><td>สุ่มตัวอย่างข้อมูล (Sampling) เพื่อทำนายขนาด RAM และ<strong>จำนวน HeatWave Nodes ที่เหมาะสมที่สุด</strong>ก่อน Provision Cluster</td></tr>
+      <tr><td><strong>2. Auto Parallel Load</strong></td><td>ปรับจำนวน Thread และการแบ่ง Load ข้อมูลจาก InnoDB หรือ Object Storage เข้า HeatWave Memory แบบขนานให้เร็วที่สุด</td></tr>
+      <tr><td><strong>3. Auto Encoding</strong></td><td>เลือกวิธีการเข้ารหัสคอลัมน์ (เช่น Dictionary Encoding vs Variable-Length) ให้ประหยัด RAM และ Query เร็วสุด</td></tr>
+      <tr><td><strong>4. Auto Data Placement</strong></td><td>วิเคราะห์ประวัติ Query เพื่อทำนายว่าควร <strong>Partition ตารางตามคอลัมน์ใด</strong> และวางไว้ใน Node ใดเพื่อลดการส่งข้อมูลข้าม Node ตอนทำ Join</td></tr>
+      <tr><td><strong>5. Auto Query Plan Improvement</strong></td><td>เรียนรู้จากผล Execution จริงในอดีต เพื่อปรับปรุง Cardinality Estimation และ Execution Plan ของ Query ถัดไปให้แม่นยำขึ้นเรื่อยๆ</td></tr>
+      <tr><td><strong>6. Auto Unload</strong></td><td>ตรวจจับตารางที่ไม่ถูก Query นาน (Cold Tables) แล้วถอด (Unload) ออกจาก RAM อัตโนมัติเมื่อ Memory ใกล้เต็ม เพื่อเปิดพื้นที่ให้ตารางใหม่</td></tr>
+      <tr><td><strong>7. Auto Thread Pooling</strong></td><td>ปรับจัดการ Thread Concurrency แบบอัตโนมัติ (Admission Control) เพื่อไม่ให้ OLTP Workload ถูกถล่มจนช้าเมื่อมี Concurrent Connections สูง</td></tr>
+      <tr><td><strong>8. Auto Error Recovery</strong></td><td>กู้คืนและ Reload ข้อมูลเข้า HeatWave Memory อัตโนมัติเมื่อ Node เกิดความขัดข้องหรือ Cluster Restart</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-3" data-objective="4.3">4.3 HeatWave Lakehouse (Direct SQL over Object Storage &amp; AWS S3)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.3"> ทำเครื่องหมายว่าอ่าน objective 4.3 (HeatWave Lakehouse: Query Object Storage / S3 CSV, Parquet, Avro, JSON Combined with InnoDB without ETL) จบแล้ว
+  </label>
+
+  <p><strong>HeatWave Lakehouse</strong> ขยายความสามารถของ HeatWave Cluster ให้สามารถประมวลผลข้อมูลปริมาณมหาศาล (ระดับหลายสิบถึง 500 TB) ที่จัดเก็บอยู่ใน Cloud Object Storage ภายนอกฐานข้อมูลได้โดยตรงด้วยคำสั่ง SQL มาตรฐาน:</p>
+  <ul>
+    <li><strong>รองรับแหล่งจัดเก็บ:</strong> <strong>OCI Object Storage</strong> และ <strong>Amazon S3</strong> (บน HeatWave on AWS)</li>
+    <li><strong>รองรับไฟล์หลายรูปแบบ (Open &amp; Structured Formats):</strong> <strong><code>CSV</code></strong>, <strong><code>Parquet</code></strong>, <strong><code>Avro</code></strong>, <strong><code>JSON</code></strong> รวมถึงไฟล์ Export จาก Amazon Aurora / Redshift</li>
+    <li><strong>Combine Lakehouse + InnoDB in One Query:</strong> สามารถเขียน SQL <code>JOIN</code> ระหว่างข้อมูล Transaction ล่าสุดที่อยู่ใน <strong>InnoDB Tables</strong> กับข้อมูล Log / History ขนาดใหญ่ใน <strong>Object Storage External Tables</strong> ได้ใน Query เดียวโดยไม่ต้อง ETL</li>
+    <li><strong>Autopilot for Lakehouse:</strong> มี Auto Schema Inference (เดาโครงสร้าง Schema จากไฟล์บน Object Storage ให้อัตโนมัติ) และ Auto Parallel Load โหลดไฟล์เข้า Memory Cluster อย่างรวดเร็ว</li>
+  </ul>
+
+  <pre><code>-- ตัวอย่างการโหลดตารางขึ้น HeatWave (Autopilot) และ Lakehouse External Table
+-- 1) โหลดตารางใน Schema โดยให้ Autopilot จัดการอัตโนมัติ
+CALL sys.heatwave_load(JSON_ARRAY('ecommerce_db'));
+
+-- 2) สร้าง External Table ชี้ไปยังไฟล์ Parquet บน Object Storage (Lakehouse)
+CREATE TABLE clickstream_ext (
+  user_id BIGINT, event_time DATETIME, page_url VARCHAR(255)
+) ENGINE=lakehouse
+  SECONDARY_ENGINE=RAPID
+  ENGINE_ATTRIBUTE='{"file":[{"bucket":"lakehouse-data","namespace":"tenancy","region":"ap-singapore-1","name":"clicks/*.parquet"}]}';
+
+-- 3) JOIN ข้อมูล InnoDB (orders) กับ Lakehouse (clickstream_ext) ใน SQL เดียว!
+SELECT o.customer_id, COUNT(c.page_url) AS views, SUM(o.amount) AS total_spend
+FROM ecommerce_db.orders o
+JOIN clickstream_ext c ON o.customer_id = c.user_id
+GROUP BY o.customer_id;</code></pre>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 4</span>
+    <ul>
+      <li>"In-memory storage format used by HeatWave Cluster for ultra-fast analytics" → <strong>Hybrid Columnar Format</strong></li>
+      <li>"Predicts the optimal number of HeatWave nodes needed based on table data sampling" → <strong>MySQL Autopilot — Auto Provisioning</strong></li>
+      <li>"Chooses partition keys across nodes to minimize network data movement during joins" → <strong>Auto Data Placement</strong></li>
+      <li>"Automatically frees HeatWave memory by removing inactive/cold tables" → <strong>Auto Unload</strong></li>
+      <li>"Query CSV, Parquet, Avro, and JSON files in Object Storage/S3 directly and JOIN with InnoDB tables without ETL" → <strong>HeatWave Lakehouse</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "HeatWave เก็บข้อมูลหลักแทน InnoDB บน Disk":</strong> ผิด! ข้อมูล Master และ ACID Transaction ยังคงอยู่ใน <strong>InnoDB</strong> เสมอ ส่วน HeatWave เป็น <strong>Secondary In-Memory Engine (<code>RAPID</code>)</strong></li>
+      <li><strong>กับดัก "HeatWave Lakehouse บังคับให้แปลงไฟล์ CSV/JSON เป็น InnoDB ก่อนจึงจะ Query ได้":</strong> ผิด! Lakehouse สามารถอ่าน <code>CSV</code>, <code>Parquet</code>, <code>Avro</code> และ <code>JSON</code> จาก Object Storage / S3 เข้า HeatWave Memory เพื่อ Query โดยตรงและ JOIN กับ InnoDB ได้ทันที</li>
+      <li><strong>กับดัก "ต้องใช้คำสั่ง SQL พิเศษที่ไม่ใช่ MySQL เพื่อ Offload งานไป HeatWave":</strong> ผิด! ใช้ Standard MySQL SQL เดิมได้เลย Optimizer จะ Offload อัตโนมัติ</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Analytics Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: วิเคราะห์ข้อมูล Log บน Object Storage ร่วมกับยอดขายบน InnoDB</span><br>
+  บริษัทเกมเก็บประวัติการซื้อไอเทม (500 GB) ใน MySQL InnoDB และเก็บ Event Logs ของผู้เล่น (40 TB) เป็นไฟล์ <strong>Parquet</strong> บน OCI Object Storage ทีม Data ต้องการเขียน SQL เดียวเพื่อเชื่อมยอดซื้อกับพฤติกรรมในเกม โดยไม่อยากเขียน Spark ETL และไม่อยากเดาเองว่าต้องใช้ HeatWave กี่ Nodes — ควรใช้ฟีเจอร์ใดบ้าง?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) รัน <strong>MySQL Autopilot — Auto Provisioning</strong> เพื่อคำนวณจำนวน HeatWave Nodes ที่เหมาะสม<br>
+  2) เปิดใช้ <strong>HeatWave Lakehouse</strong> สร้างตารางชี้ไปยังไฟล์ <code>Parquet</code> บน OCI Object Storage (ใช้ Auto Schema Inference ช่วยสร้างนิยามคอลัมน์)<br>
+  3) เขียน Standard SQL <code>JOIN</code> ระหว่างตาราง InnoDB และ Lakehouse External Table โดยทำงานบน <strong>Hybrid Columnar In-Memory</strong> ของ HeatWave Cluster</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. เหตุใด HeatWave Cluster จึงประมวลผลคำสั่ง Analytics ได้เร็วกว่า InnoDB มาก?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะจัดเก็บข้อมูลในรูปแบบ <strong>Hybrid Columnar</strong> ใน <strong>RAM (In-Memory)</strong> และประมวลผลแบบ <strong>Scale-Out Massively Parallel Processing</strong> ข้ามหลาย Nodes</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. ฟีเจอร์ MySQL Autopilot ตัวใดที่ช่วยเลือก Partition Key เพื่อลด Data Movement เวลาทำ Join?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Auto Data Placement</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. HeatWave Lakehouse รองรับไฟล์รูปแบบใดบ้างบน OCI Object Storage และ AWS S3?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>CSV</code></strong>, <strong><code>Parquet</code></strong>, <strong><code>Avro</code></strong> และ <strong><code>JSON</code></strong> (รวมถึง Export จาก Aurora/Redshift)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อ RAM ของ HeatWave Cluster ใกล้เต็ม ฟีเจอร์ใดของ Autopilot จะนำตารางที่ไม่ค่อยถูกใช้งานออกให้อัตโนมัติ?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>Auto Unload</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-architecture.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — Cluster Architecture &amp; Hybrid Columnar</a></li>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-autopilot.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — MySQL Autopilot</a></li>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — HeatWave Lakehouse</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-connecting-heatwave.html"><small>ก่อนหน้า</small>← D3 · Connecting to HeatWave</a>
+    <a href="d5-automl-genai-career.html" style="text-align:right"><small>ถัดไป</small>D5 · AutoML, GenAI &amp; Career →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

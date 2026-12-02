@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · MySQL HeatWave Database Service Overview | MySQL HeatWave Explorer</title>
+<meta name="description" content="MySQL HeatWave Explorer Domain 1: MySQL HeatWave Fully Managed Cloud Service (OLTP + Analytics OLAP + Lakehouse + AutoML + GenAI แบบ Zero ETL), Multicloud (OCI, AWS, Azure) และ Product Ecosystem &amp; Enterprise Capabilities">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 Fully Managed Service &amp; Zero ETL</a></li>
+      <li><a href="#diagram-platform">แผนภาพ: Unified Platform</a></li>
+      <li><a href="#obj-1-2">1.2 Ecosystem &amp; Enterprise Features</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Architecture Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> MySQL HeatWave Overview</nav>
+<article class="article">
+
+  <h1>Domain 1: MySQL HeatWave Database Service Overview <span class="badge badge-d1">D1 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 35–45 นาที · Objectives 1.1 – 1.2 (น้ำหนัก 20% ของข้อสอบ) · ทำความเข้าใจบริการ Oracle Cloud Infrastructure (OCI) MySQL HeatWave Database Service ในฐานะบริการฐานข้อมูลแบบ Fully Managed ที่รวม 5 Workload ไว้ในบริการเดียวโดยไม่ต้องทำ ETL พร้อมทางเลือกการรันแบบ Multicloud และความสามารถระดับ Enterprise</p>
+
+  <h2 id="why">Why it matters (ทำไม MySQL HeatWave ถึงสำคัญ)</h2>
+  <p>โดยทั่วไปองค์กรที่ใช้ MySQL (<strong>OLTP</strong> — Online Transaction Processing) มักเจอปัญหาเมื่อต้องนำข้อมูลไปทำรายงานวิเคราะห์ขนาดใหญ่ (<strong>OLAP</strong> — Online Analytical Processing) หรือสร้างโมเดล Machine Learning และ Generative AI: ทีมงานต้องตั้ง Data Warehouse แยก, เขียน Pipeline <strong>ETL (Extract, Transform, Load)</strong> ย้ายข้อมูลข้ามระบบ, เสี่ยง Latency ล่าช้า (Stale Data) และต้องดูแลฐานข้อมูลหลายตัวแยกกัน</p>
+  <div class="callout callout-tip"><span class="callout-title">หัวใจสำคัญของ MySQL HeatWave (Zero ETL)</span><br>
+  <strong>MySQL HeatWave</strong> แก้ปัญหานี้ด้วยการเป็น <strong>Single Fully Managed Cloud Service</strong> ที่ผสาน <strong>OLTP + Real-Time Analytics (OLAP) + Lakehouse + AutoML + GenAI</strong> เข้าด้วยกันบน MySQL เดียว แอปพลิเคชันเดิมเชื่อมต่อผ่านโปรโตคอล MySQL มาตรฐานโดยไม่ต้องแก้โค้ด แต่ได้ความเร็วระดับ Scale-Out In-Memory Analytics และ AI ในฐานข้อมูลทันทีแบบ <strong>Zero ETL</strong></div>
+
+  <h2 id="obj-1-1" data-objective="1.1">1.1 MySQL HeatWave Fully Managed Cloud Service (Zero ETL &amp; Multicloud)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (MySQL HeatWave Fully Managed Service, 5 Workloads, Zero ETL, Multicloud) จบแล้ว
+  </label>
+
+  <h3>1) 5 Workloads ในบริการเดียว (Unified Single Service)</h3>
+  <p>MySQL HeatWave ถูกออกแบบและบริหารจัดการโดยทีมวิศวกร MySQL ของ Oracle โดยตรง (Developed and Managed by the MySQL Team) รองรับงาน 5 ด้านหลักใน DB System เดียวกัน:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Workload</th><th>องค์ประกอบหลัก</th><th>บทบาทและจุดเด่น</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. OLTP (Transaction Processing)</strong></td><td>MySQL DB System (<strong>InnoDB</strong> Engine)</td><td>รองรับ Transaction ที่ต้องการ ACID, Concurrency สูง และ Latency ต่ำระดับมิลลิวินาที พร้อม High Availability และ Read Replicas</td></tr>
+      <tr><td><strong>2. Real-Time Analytics (OLAP)</strong></td><td><strong>HeatWave In-Memory Cluster</strong></td><td>เร่งความเร็วคำสั่งวิเคราะห์ที่ซับซ้อน (Joins, Aggregations, Subqueries) บนข้อมูล InnoDB แบบ Real-time โดย Query ถูก Offload อัตโนมัติ</td></tr>
+      <tr><td><strong>3. Lakehouse</strong></td><td><strong>HeatWave Lakehouse</strong></td><td>Query ข้อมูลขนาดหลายสิบถึงหลายร้อย TB ที่เก็บอยู่บน <strong>OCI Object Storage / AWS S3</strong> (ไฟล์ <code>CSV</code>, <code>Parquet</code>, <code>Avro</code>, <code>JSON</code>) ผสมกับตาราง InnoDB ในคำสั่ง SQL เดียวโดยไม่ต้อง Import ล่วงหน้า</td></tr>
+      <tr><td><strong>4. In-Database Machine Learning</strong></td><td><strong>HeatWave AutoML</strong></td><td>ฝึกโมเดล ทำนายผล และอธิบายเหตุผล (<code>ML_TRAIN</code>, <code>ML_PREDICT_*</code>, <code>ML_EXPLAIN</code>) ภายในฐานข้อมูลโดยไม่ต้องส่งออกข้อมูลไปเครื่อง ML ภายนอก</td></tr>
+      <tr><td><strong>5. Generative AI &amp; Vector Store</strong></td><td><strong>HeatWave GenAI</strong></td><td>In-Database LLMs + Automated Vector Store (<code>VECTOR</code> Data Type + Embeddings จากเอกสาร Object Storage) เพื่อทำ <strong>RAG</strong> และ <strong>HeatWave Chat</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2) Zero ETL และ Fully Managed Benefits</h3>
+  <ul>
+    <li><strong>Zero ETL:</strong> ไม่ต้องสร้างหรือดูแลท่อ ETL เพื่อก๊อปปี้ข้อมูลจาก MySQL ไป Data Warehouse หรือระบบ ML/Vector ภายนอก — ทุกการเปลี่ยนแปลงบน InnoDB ถูกส่งต่อแบบ Real-time ไปยัง HeatWave Cluster</li>
+    <li><strong>100% MySQL Compatibility:</strong> ใช้งานร่วมกับ Driver, ORM, BI Tools และแอปพลิเคชัน MySQL เดิมได้ทันทีโดยไม่ต้องเปลี่ยน SQL Dialect</li>
+    <li><strong>Fully Managed Operations:</strong> Oracle ดูแลการ Provisioning, OS &amp; MySQL Security Patching, Minor/Major Upgrades, Automated Backups, Point-in-Time Recovery (PITR) และ Monitoring ให้ครบวงจร</li>
+    <li><strong>MySQL Autopilot:</strong> ใช้ Machine Learning ช่วย Automate งานบริหารจัดการและจูนประสิทธิภาพอัตโนมัติ (รายละเอียดใน Domain 4)</li>
+  </ul>
+
+  <h3>3) Multicloud Availability (OCI, AWS, Microsoft Azure)</h3>
+  <p>MySQL HeatWave ไม่ได้จำกัดเฉพาะบน OCI Public Cloud เท่านั้น แต่รองรับสถาปัตยกรรม <strong>Multicloud</strong> เพื่อลด Cross-Cloud Latency และให้ใกล้แอปพลิเคชันของลูกค้ามากที่สุด:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>สภาพแวดล้อมคลาวด์</th><th>รูปแบบการให้บริการ</th><th>จุดเด่นที่ต้องรู้</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Oracle Cloud Infrastructure (OCI)</strong></td><td>Native OCI Service &amp; OCI Dedicated Region</td><td>ครบทุกฟีเจอร์ (OLTP, HA, Read Replicas, HeatWave, Lakehouse, AutoML, GenAI) ทำงานร่วมกับ OCI Vault, Bastion, Object Storage และ VCN</td></tr>
+      <tr><td><strong>Amazon Web Services (AWS)</strong></td><td><strong>MySQL HeatWave on AWS</strong></td><td>รัน Native บน AWS infrastructure พร้อม Control Plane ของ HeatWave, เชื่อมต่อจาก AWS VPC ได้ Latency ต่ำ และ Query ไฟล์บน <strong>Amazon S3</strong> ด้วย HeatWave Lakehouse ได้โดยตรง</td></tr>
+      <tr><td><strong>Microsoft Azure</strong></td><td><strong>MySQL HeatWave on Azure</strong> (ผ่าน Oracle Interconnect / OCI-Azure)</td><td>ช่วยให้แอปพลิเคชันบน Azure VNet เชื่อมต่อกับ MySQL HeatWave ด้วยความหน่วงต่ำ (&lt;2ms บน Interconnect) และจ่าย/บริหารผ่านระบบคลาวด์ที่รองรับ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="diagram-platform">แผนภาพ: สถาปัตยกรรมรวมของ MySQL HeatWave (Unified Platform)</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพสถาปัตยกรรม MySQL HeatWave Unified Platform แสดง OLTP, HeatWave In-Memory Cluster, Lakehouse, AutoML, GenAI และ Multicloud">
+    <svg viewBox="0 0 740 370" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Top Layer: Apps & Clients -->
+      <rect x="20" y="14" width="700" height="58" rx="10" fill="var(--d3)" fill-opacity="0.10" stroke="var(--d3)" stroke-width="1.6"/>
+      <text x="370" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">Applications · BI Tools · MySQL Shell (mysqlsh) · AI / HeatWave Chat</text>
+      <text x="370" y="53" text-anchor="middle" font-size="9.5" fill="currentColor">Standard MySQL Protocol (Port 3306 / X Protocol 33060) — No Application Rewrite Required</text>
+
+      <!-- Arrow down -->
+      <line x1="370" y1="72" x2="370" y2="100" stroke="var(--d1)" stroke-width="2.2"/>
+      <polygon points="365,94 375,94 370,103" fill="var(--d1)"/>
+
+      <!-- Middle Core: MySQL HeatWave DB System -->
+      <rect x="20" y="104" width="700" height="176" rx="12" fill="var(--d1)" fill-opacity="0.07" stroke="var(--d1)" stroke-width="2"/>
+      <text x="370" y="125" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">MY-SQL HEATWAVE MANAGED CLOUD SERVICE (OCI · AWS · Azure) — ZERO ETL</text>
+
+      <!-- Left: OLTP InnoDB -->
+      <rect x="38" y="140" width="210" height="122" rx="8" fill="var(--d2)" fill-opacity="0.12" stroke="var(--d2)" stroke-width="1.5"/>
+      <text x="143" y="162" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MySQL DB System (OLTP)</text>
+      <text x="143" y="180" text-anchor="middle" font-size="9.5" fill="currentColor">InnoDB Storage Engine</text>
+      <text x="143" y="198" text-anchor="middle" font-size="8.8" fill="currentColor">• Standalone / 3-Node HA</text>
+      <text x="143" y="214" text-anchor="middle" font-size="8.8" fill="currentColor">• Read Replicas + LB</text>
+      <text x="143" y="230" text-anchor="middle" font-size="8.8" fill="currentColor">• Smart Query Router</text>
+      <text x="143" y="246" text-anchor="middle" font-size="8.8" fill="currentColor">• Enterprise Security</text>
+
+      <!-- Sync arrow -->
+      <line x1="248" y1="200" x2="294" y2="200" stroke="var(--d4)" stroke-width="2.2"/>
+      <polygon points="288,195 288,205 297,200" fill="var(--d4)"/>
+      <text x="271" y="188" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d4)">Real-Time</text>
+      <text x="271" y="216" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d4)">Sync</text>
+
+      <!-- Right: HeatWave Cluster -->
+      <rect x="298" y="140" width="404" height="122" rx="8" fill="var(--d4)" fill-opacity="0.10" stroke="var(--d4)" stroke-width="1.6"/>
+      <text x="500" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">HeatWave Scale-Out In-Memory Cluster + MySQL Autopilot</text>
+
+      <rect x="312" y="172" width="118" height="76" rx="6" fill="var(--d1)" fill-opacity="0.15" stroke="var(--d1)"/>
+      <text x="371" y="194" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Analytics (OLAP)</text>
+      <text x="371" y="211" text-anchor="middle" font-size="8.2" fill="currentColor">Hybrid Columnar</text>
+      <text x="371" y="226" text-anchor="middle" font-size="8.2" fill="currentColor">MPP Query Offload</text>
+      <text x="371" y="240" text-anchor="middle" font-size="8.2" fill="currentColor">Sub-second SQL</text>
+
+      <rect x="441" y="172" width="118" height="76" rx="6" fill="var(--d5)" fill-opacity="0.15" stroke="var(--d5)"/>
+      <text x="500" y="194" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">HeatWave AutoML</text>
+      <text x="500" y="211" text-anchor="middle" font-size="8.2" fill="currentColor">ML_TRAIN / SCORE</text>
+      <text x="500" y="226" text-anchor="middle" font-size="8.2" fill="currentColor">ML_PREDICT / EXPLAIN</text>
+      <text x="500" y="240" text-anchor="middle" font-size="8.2" fill="currentColor">In-DB Training</text>
+
+      <rect x="570" y="172" width="118" height="76" rx="6" fill="var(--d3)" fill-opacity="0.15" stroke="var(--d3)"/>
+      <text x="629" y="194" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">HeatWave GenAI</text>
+      <text x="629" y="211" text-anchor="middle" font-size="8.2" fill="currentColor">In-DB LLMs &amp; RAG</text>
+      <text x="629" y="226" text-anchor="middle" font-size="8.2" fill="currentColor">Vector Store</text>
+      <text x="629" y="240" text-anchor="middle" font-size="8.2" fill="currentColor">HeatWave Chat</text>
+
+      <!-- Bottom Layer: Object Storage / Lakehouse -->
+      <line x1="500" y1="262" x2="500" y2="294" stroke="var(--d5)" stroke-width="2" stroke-dasharray="4 2"/>
+      <rect x="20" y="296" width="700" height="58" rx="10" fill="var(--d5)" fill-opacity="0.10" stroke="var(--d5)" stroke-width="1.6"/>
+      <text x="370" y="319" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">HeatWave Lakehouse &amp; Object Storage (OCI Object Storage · AWS S3)</text>
+      <text x="370" y="338" text-anchor="middle" font-size="9" fill="currentColor">Direct SQL over CSV, Parquet, Avro, JSON + Unstructured Docs (PDF/TXT/HTML for GenAI) + Backups / PITR</text>
+    </svg>
+    <figcaption>สถาปัตยกรรม MySQL HeatWave แบบครบวงจร: OLTP รันบน InnoDB ขณะที่งานวิเคราะห์ (OLAP), Lakehouse, AutoML และ GenAI ถูกเร่งความเร็วบน HeatWave Cluster แบบ Zero ETL</figcaption>
+  </figure>
+
+  <h2 id="obj-1-2" data-objective="1.2">1.2 MySQL HeatWave Product Ecosystem, Enterprise Capabilities &amp; Resources</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (Product Ecosystem, Enterprise Capabilities Included &amp; Official Docs) จบแล้ว
+  </label>
+
+  <h3>1) Included MySQL Enterprise Capabilities (ไม่ต้องซื้อ Add-on แยก)</h3>
+  <p>จุดต่างสำคัญเมื่อย้ายจาก MySQL Community Self-Managed มาใช้ <strong>MySQL HeatWave Cloud Service</strong> คือ ลูกค้าจะได้รับความสามารถระดับ <strong>MySQL Enterprise Edition</strong> รวมอยู่ในบริการโดยอัตโนมัติ:</p>
+  <ul>
+    <li><strong>MySQL Thread Pool:</strong> จัดการ Connection จำนวนมากพร้อมกันอย่างมีประสิทธิภาพ ป้องกัน Thread Thrashing เมื่อ Traffic พุ่งสูง</li>
+    <li><strong>MySQL Enterprise Encryption &amp; TDE:</strong> เข้ารหัสข้อมูลทั้งขณะจัดเก็บ (At Rest) และขณะส่ง (TLS In Transit) รวมถึงฟังก์ชันเข้ารหัสระดับคอลัมน์</li>
+    <li><strong>MySQL Enterprise Data Masking &amp; De-identification:</strong> ปกปิด/ซ่อนข้อมูลละเอียดอ่อน (เช่น บัตรเครดิต, เบอร์โทร, PII) ก่อนส่งออกหรือให้ทีมทดสอบใช้งาน</li>
+    <li><strong>MySQL Enterprise Firewall:</strong> ป้องกันการโจมตี SQL Injection ด้วย Allowlist ของรูปแบบ SQL ที่ได้รับอนุญาต</li>
+    <li><strong>MySQL Enterprise Audit:</strong> บันทึก Audit Log การเข้าถึงและเปลี่ยนแปลงข้อมูลเพื่อให้ผ่านมาตรฐาน Compliance (เช่น PCI-DSS, HIPAA, PDPA)</li>
+  </ul>
+
+  <h3>2) MySQL HeatWave Product Ecosystem &amp; Community Resources</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ / แหล่งข้อมูล</th><th>บทบาทใน Ecosystem</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MySQL Shell (<code>mysqlsh</code>)</strong></td><td>CLI รุ่นใหม่รองรับ SQL, Python และ JavaScript พร้อม <code>util.dumpInstance()</code> / <code>util.loadDump()</code> แบบ Parallel และเป็นหน้าต่างเชื่อมต่อกับ Object Storage</td></tr>
+      <tr><td><strong>MySQL Workbench &amp; VS Code Extension</strong></td><td>เครื่องมือ GUI สำหรับเขียน SQL, ออกแบบ Schema/EER, ดู Visual Explain และทำงานร่วมกับ HeatWave</td></tr>
+      <tr><td><strong>MySQL Router &amp; Connectors</strong></td><td>Middleware กระจาย Traffic อ่าน/เขียนอัตโนมัติ พร้อม Connectors สำหรับ Java, Python, Node.js, C#, Go, PHP</td></tr>
+      <tr><td><strong>OCI Database Management &amp; Performance Hub</strong></td><td>เฝ้าระวังประสิทธิภาพ (CPU, Memory, InnoDB Buffer Pool, Slow Queries, HeatWave Cluster Load) จาก OCI Console</td></tr>
+      <tr><td><strong>Official Documentation &amp; Community</strong></td><td>เอกสารทางการบน <code>docs.oracle.com/en-us/iaas/mysql-database/</code> และ <code>dev.mysql.com/doc/heatwave/</code> รวมถึง MySQL Blog, Oracle LiveLabs (Sandbox ทดลองฟรี) และ MySQL Community Slack/Forums</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 1</span>
+    <ul>
+      <li>"Single fully managed cloud service combining OLTP, analytics, lakehouse, ML, and GenAI without ETL" → <strong>MySQL HeatWave</strong></li>
+      <li>"Run MySQL HeatWave natively on Amazon infrastructure querying S3 directly" → <strong>MySQL HeatWave on AWS</strong></li>
+      <li>"Which MySQL Enterprise capabilities are included in MySQL HeatWave at no extra license?" → <strong>Thread Pool, Data Masking, Enterprise Firewall, Enterprise Audit, Encryption</strong></li>
+      <li>"Does MySQL HeatWave require modifying existing MySQL application SQL queries for analytics?" → <strong>ไม่ต้องแก้โค้ด (No application changes / 100% MySQL compatible; Query Offload ทำงานอัตโนมัติ)</strong></li>
+      <li>"Managed and developed directly by which team?" → <strong>Oracle's MySQL Engineering Team</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "ต้องตั้ง ETL Pipeline แยกจาก OLTP ไป HeatWave":</strong> ผิด! HeatWave เป็นสถาปัตยกรรม <strong>Zero ETL</strong> ที่เชื่อมกับ InnoDB โดยตรงและซิงค์การเปลี่ยนแปลงแบบ Real-time</li>
+      <li><strong>กับดัก "MySQL HeatWave ใช้ได้เฉพาะบน OCI เท่านั้น":</strong> ผิด! สามารถใช้งานได้แบบ <strong>Multicloud</strong> ทั้งบน <strong>OCI</strong>, <strong>AWS</strong> และ <strong>Microsoft Azure</strong></li>
+      <li><strong>กับดัก "MySQL HeatWave เท่ากับ MySQL Community Edition บน VM":</strong> ผิด! HeatWave เป็นบริการ Fully Managed บนคลาวด์ที่รวมความสามารถ <strong>MySQL Enterprise Edition</strong> และเอนจิน HeatWave In-Memory / AutoML / GenAI ที่ไม่มีใน Community Edition</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Architecture Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: รวมระบบ E-Commerce OLTP และ Dashboard วิเคราะห์แบบ Real-Time</span><br>
+  บริษัท E-Commerce ใช้ MySQL เก็บคำสั่งซื้อ (OLTP) แต่ทุกสิ้นวันต้องใช้เวลา 4 ชั่วโมงทำ ETL ย้ายข้อมูลไป Data Warehouse แยก ทำให้ทีมการตลาดดูยอดขายย้อนหลัง 1 วันและต้องดูแล 2 ระบบ พร้อมทั้งอยากรัน Prediction ทำนายลูกค้าที่กำลังจะยกเลิกบริการ (Churn) — ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) ย้ายฐานข้อมูลมาใช้ <strong>MySQL HeatWave Database Service</strong> และเปิดใช้ <strong>HeatWave Cluster</strong><br>
+  2) แอปพลิเคชัน E-Commerce ยังเขียนข้อมูลลง <strong>InnoDB</strong> ตามปกติ ส่วน BI Dashboard ยิง SQL วิเคราะห์มาที่ DB System เดียวกัน ซึ่งระบบจะ <strong>Offload ไปที่ HeatWave In-Memory Cluster</strong> โดยอัตโนมัติ (<strong>Zero ETL</strong>, ได้ข้อมูล Real-time)<br>
+  3) ใช้ <strong>HeatWave AutoML</strong> ฝึกโมเดลทำนาย Churn บนข้อมูลจริงในฐานข้อมูลโดยไม่ต้อง Export ข้อมูลออกไปภายนอก</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Workload ทั้ง 5 ประเภทที่ MySQL HeatWave รองรับในบริการเดียวมีอะไรบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>OLTP</strong> (InnoDB), <strong>Real-Time Analytics / OLAP</strong> (HeatWave Cluster), <strong>Lakehouse</strong> (Object Storage / S3), <strong>In-Database Machine Learning</strong> (HeatWave AutoML) และ <strong>Generative AI</strong> (HeatWave GenAI / Vector Store / RAG)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. คำว่า "Zero ETL" ใน MySQL HeatWave หมายถึงอะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ไม่จำเป็นต้องสร้างท่อ ETL เพื่อย้ายข้อมูลออกจาก MySQL ไปยังระบบ Data Warehouse, ML หรือ Vector DB แยกต่างหาก เพราะ HeatWave ซิงค์การเปลี่ยนแปลงจาก InnoDB เข้า Memory Cluster แบบ Real-time และทำงานทุก Workload ในบริการเดียว</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. MySQL HeatWave สามารถ Deploy บนคลาวด์ใดได้บ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>OCI</strong> (Oracle Cloud Infrastructure และ Dedicated Region), <strong>AWS</strong> (MySQL HeatWave on AWS) และ <strong>Microsoft Azure</strong> (MySQL HeatWave on Azure)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. ยกตัวอย่างความสามารถระดับ MySQL Enterprise ที่รวมมาให้ใน MySQL HeatWave Cloud Service?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>MySQL Thread Pool</strong>, <strong>Enterprise Data Masking &amp; De-identification</strong>, <strong>Enterprise Firewall</strong>, <strong>Enterprise Audit</strong> และ <strong>Enterprise Encryption</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/overview-mysql-heatwave.html" target="_blank" rel="noopener">OCI Documentation — Overview of MySQL HeatWave</a></li>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-overview.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — Introduction &amp; Architecture</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/supported-cloud-environments.html" target="_blank" rel="noopener">MySQL HeatWave Multicloud Deployments (OCI, AWS, Azure)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมหลักสูตร</a>
+    <a href="d2-db-system-features.html" style="text-align:right"><small>ถัดไป</small>D2 · DB System, HA &amp; Security →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

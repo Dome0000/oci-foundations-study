@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet — อ่านคืนก่อนสอบ HEATWAVE-EXPLORER | MySQL HeatWave Explorer</title>
+<meta name="description" content="สรุป 2 คอลัมน์พิมพ์ A4 ก่อนสอบ MySQL HeatWave Explorer (HEATWAVE-EXPLORER): Zero-ETL Platform, Standalone vs 3-Node HA vs Read Replicas, Bastion &amp; Ports, HeatWave Cluster &amp; Autopilot, Lakehouse, AutoML, GenAI และ 1Z0-915-1">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cheat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.1rem; }
+  @media (max-width: 768px) { .cheat-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cheat-block { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-s); padding: .5rem .65rem; background: var(--surface); break-inside: avoid; font-size: .85rem; }
+  .cheat-block h3 { margin: .1rem 0 .35rem; font-size: .9rem; border-bottom: 2px solid var(--border-strong); padding-bottom: .15rem; }
+  .cheat-block ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+  .cheat-block li { margin: .16rem 0; }
+  .cheat-block pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: auto; }
+  .cheat-block table { font-size: .77rem; width: 100%; }
+  .cheat-block th, .cheat-block td { overflow-wrap: anywhere; word-break: break-word; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    .cheat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+    .cheat-block { min-width: 0; overflow: visible; font-size: 8pt; padding: .28rem .4rem; border-color: #999; }
+    .cheat-block h3 { font-size: 8.8pt; }
+    .cheat-block table { font-size: 7.4pt; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress no-print" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar no-print">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar no-print" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html" aria-current="page">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb no-print" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › Cheatsheet</nav>
+<article class="article" style="max-width:none">
+
+  <h1>MySQL HeatWave Explorer Cheatsheet — สรุปก่อนสอบ <span class="badge badge-d5">พิมพ์ A4 ได้</span></h1>
+  <div class="no-print" style="margin-bottom:.75rem"><button class="btn btn-primary" onclick="window.print()" type="button">พิมพ์หน้านี้ (Print A4)</button> <span style="font-size:.85rem;color:var(--muted)">กด Ctrl+P แล้วเลือกกระดาษ A4 · Portrait · เปิด "Background graphics"</span></div>
+
+  <div class="cheat-grid">
+
+    <section class="cheat-block">
+      <h3>1. MySQL HeatWave Platform Overview (D1)</h3>
+      <ul>
+        <li><strong>Assessment</strong>: <strong>~20 ข้อ</strong> · <strong>30 นาที</strong> · ซ้อมผ่าน <strong>80%</strong> (ทางการ MyLearn 75%–80%) · 5 Domains × 20%</li>
+        <li><strong>Single Managed Service</strong>: รวม <strong>OLTP + Real-Time Analytics (OLAP) + Lakehouse + AutoML + GenAI</strong> ในบริการเดียวแบบ <strong>Zero ETL</strong></li>
+        <li><strong>Multicloud</strong>: รันได้บน <strong>OCI</strong> (Native + Dedicated Region), <strong>AWS</strong> (HeatWave on AWS, S3 Lakehouse) และ <strong>Microsoft Azure</strong> (HeatWave on Azure)</li>
+        <li><strong>Enterprise Capabilities Included</strong>: Thread Pool, Data Masking, Enterprise Firewall, Enterprise Audit, Encryption — รวมอยู่ในบริการคลาวด์โดยไม่ต้องซื้อ License แยก</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>2. DB System Deployment, Lifecycle &amp; Security (D2)</h3>
+      <table>
+        <thead><tr><th>โหมด</th><th>สถาปัตยกรรม &amp; จุดเด่น</th></tr></thead>
+        <tbody>
+          <tr><td><b>Standalone</b></td><td>DB Instance เดี่ยว เหมาะกับ Dev/Test หรือ Workload ที่ทน Downtime ได้</td></tr>
+          <tr><td><b>High Availability</b></td><td><strong>3-Node MySQL Group Replication</strong> กระจายข้าม ADs/FDs · Automatic Failover <strong>&lt; 60 วินาที</strong> (RPO = 0)</td></tr>
+          <tr><td><b>Read Replicas</b></td><td>สูงสุด <strong>18 Read Replicas</strong> + Built-in <strong>Read Replica Load Balancer</strong> กระจาย <code>SELECT</code> อัตโนมัติ (Asynchronous)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Lifecycle &amp; Storage</strong>: Compute Shapes (Always Free / E4 / E5 / HeatWave shapes), <strong>Storage Auto-Expansion</strong> (ขยายอัตโนมัติ ไม่หดลง), Automated/Manual Backups, <strong>PITR</strong> (กู้คืนย้อนหลังถึงวินาที), Inbound Replication Channels, Automated Patching/Upgrades</li>
+        <li><strong>Security-First</strong>: <strong>Private Subnet Default</strong> (ไม่มี Public IP), Encryption at Rest (AES-256) + <strong>TLS in Transit</strong>, OCI IAM Policies, <strong>OCI Vault CMK</strong>, Data Masking &amp; Firewall/Audit</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>3. Connectivity, Ports &amp; Client Tools (D3)</h3>
+      <ul>
+        <li><strong>Network &amp; Ports</strong>: VCN + Private Subnet + Security List/NSG เปิด <strong>Port <code>3306</code></strong> (MySQL Classic Protocol) และ <strong><code>33060</code></strong> (X Protocol สำหรับ MySQL Shell)</li>
+        <li><strong>Secure Access Paths</strong>:
+          <br>1) <strong>OCI Bastion Service</strong>: <strong>SSH Port Forwarding Session</strong> (Managed, ไม่ต้องดูแล Jump Host เอง, เชื่อมต่อแบบ Ephemeral)
+          <br>2) <strong>OCI Compute Jump Host</strong>: VM ใน Public Subnet สำหรับ SSH Tunneling (<code>ssh -L</code>)
+          <br>3) <strong>Site-to-Site VPN / FastConnect</strong>: เชื่อม On-Premises เข้า Private IP โดยตรง</li>
+        <li><strong>Client Tools &amp; Migration</strong>: <code>mysql</code> CLI · <strong>MySQL Shell (<code>mysqlsh</code>)</strong> ใช้ <code>util.dumpInstance()</code> / <code>util.loadDump()</code> ผ่าน <strong>OCI Object Storage</strong> (Parallel, เร็วกว่า <code>mysqldump</code>) · MySQL Workbench · MySQL Router · OCI Database Management</li>
+        <li><strong>Endpoints</strong>: <strong>Read/Write Endpoint</strong> (Primary ชี้สำหรับ DML/DDL) vs <strong>Read-Only Endpoint</strong> (Load Balancer ของ Read Replicas)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>4. HeatWave Cluster, Autopilot &amp; Lakehouse (D4)</h3>
+      <ul>
+        <li><strong>HeatWave Cluster</strong>: Scale-out <strong>In-Memory Query Accelerator</strong> (Massive Parallel Processing) เก็บข้อมูลแบบ <strong>Hybrid Columnar</strong> ใน RAM · <strong>Query Offload อัตโนมัติ</strong> (Analytics ส่งไป HeatWave Nodes; OLTP รันบน <strong>InnoDB</strong>) + Real-Time Change Propagation จาก InnoDB (ไม่ต้องทำ ETL)</li>
+        <li><strong>MySQL Autopilot (ML Automation)</strong>:
+          <code>Auto Provisioning</code> (ทายจำนวน Nodes) · <code>Auto Parallel Load</code> · <code>Auto Encoding</code> (Dictionary vs Varlen) · <code>Auto Data Placement</code> (Partition Key สำหรับ Join) · <code>Auto Query Plan Improvement</code> · <code>Auto Unload</code> (คืน RAM ตารางที่ไม่ใช้) · <code>Auto Thread Pooling</code> · <code>Auto Error Recovery</code></li>
+        <li><strong>HeatWave Lakehouse</strong>: Query ข้อมูลตรงจาก <strong>OCI Object Storage / AWS S3</strong> ไฟล์ <strong><code>CSV</code>, <code>Parquet</code>, <code>Avro</code>, <code>JSON</code></strong> (และ Aurora/Redshift exports) ผสม JOIN กับตาราง <strong>InnoDB</strong> ได้ใน SQL เดียวโดยไม่ต้อง ETL</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>5. HeatWave AutoML &amp; GenAI (D5)</h3>
+      <table>
+        <thead><tr><th>SQL Routine / Feature</th><th>หน้าที่หลัก (ทำงานในฐานข้อมูลโดยตรง)</th></tr></thead>
+        <tbody>
+          <tr><td><code>ML_TRAIN</code></td><td>ฝึกโมเดลอัตโนมัติ (Preprocessing + Algorithm + Tuning): Classification, Regression, Forecasting, Anomaly Detection, Recommendation</td></tr>
+          <tr><td><code>ML_PREDICT_ROW</code> / <code>TABLE</code></td><td>ทำนายผลแบบ Real-time รายแถว หรือ Batch ทั้งตารางด้วย SQL</td></tr>
+          <tr><td><code>ML_EXPLAIN</code></td><td>อธิบาย Feature Importance / Prediction Explanations (SHAP/Permutation)</td></tr>
+          <tr><td><code>ML_SCORE</code></td><td>ประเมินความแม่นยำโมเดลเทียบ Ground Truth (เช่น Accuracy, F1, R2)</td></tr>
+          <tr><td><strong>HeatWave GenAI</strong></td><td><strong>In-Database LLMs</strong> + <strong>Automated Vector Store</strong> (<code>VECTOR</code> data type + Embeddings จาก Object Storage PDF/TXT/HTML) + <strong>RAG</strong> + <strong>HeatWave Chat</strong> (ถาม-ตอบภาษาธรรมชาติ)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>6. Troubleshooting &amp; Career Path (D3 &amp; D5)</h3>
+      <ul>
+        <li><strong>Connection Checklist (D3)</strong>: 1) DB System Status <code>ACTIVE</code> 2) ใช้ Private IP / Endpoint ถูกตัว (RW vs RO) 3) NSG / Security List อนุญาต <code>3306</code> / <code>33060</code> 4) Bastion Target IP &amp; Port ตรง 5) TLS Mode (<code>REQUIRED</code>/<code>VERIFY_CA</code>) และ User Host <code>'user'@'%'</code> ถูกต้อง</li>
+        <li><strong>Certification Path (D5)</strong>:
+          <br>• <strong>MySQL HeatWave Explorer</strong> (Explorer Badge ฟรี ~20 ข้อ / 30 นาที)
+          <br>• <strong>MySQL HeatWave Implementation Associate (<code>1Z0-915-1</code>)</strong> — รับรองทักษะ Architect, Provisioning, Migration, HeatWave, Lakehouse, AutoML, GenAI
+          <br>• เส้นทางอื่น: <strong>MySQL Implementation Associate</strong>, <strong>MySQL Database Administrator (OCP)</strong></li>
+      </ul>
+      <pre><code>-- ตัวอย่าง Flow AutoML ใน MySQL HeatWave
+CALL sys.ML_TRAIN('db.sales', 'churn', JSON_OBJECT('task','classification'), @model);
+CALL sys.ML_LOAD(@model, NULL);
+SELECT sys.ML_PREDICT_ROW(JSON_OBJECT('age',35,'spend',1200), @model);</code></pre>
+    </section>
+
+  </div>
+</article>
+</main>
+</div>
+
+<footer class="footer no-print">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ (Unofficial Study Guide)</strong> — ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay no-print" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

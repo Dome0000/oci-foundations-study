@@ -1,0 +1,1833 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "HEATWAVE-EXPLORER",
+    "title": "MySQL HeatWave Explorer",
+    "syllabus_version": "HEATWAVE-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "mysql-heatwave-set-002",
+    "title": "MySQL HeatWave Explorer Mock Exam - Set 002 (40 ข้อ)",
+    "created_at": "2026-12-02T00:00:00Z",
+    "question_count": 40,
+    "time_limit_minutes": 60,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: MySQL HeatWave Database Service Overview",
+        "question_count": 8
+      },
+      {
+        "domain": "D2: MySQL DB System Features, HA & Security",
+        "question_count": 8
+      },
+      {
+        "domain": "D3: Connecting to a MySQL HeatWave DB System",
+        "question_count": 8
+      },
+      {
+        "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+        "question_count": 8
+      },
+      {
+        "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+        "question_count": 8
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "HW-S2-001",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "OLTP + OLAP",
+        "Zero-ETL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "บริษัทโลจิสติกส์เคยใช้ MySQL สำหรับระบบรับออเดอร์ (OLTP) และต้องส่งข้อมูลช่วงกลางคืนผ่าน ETL ไปยัง Data Warehouse อื่น ทำให้รายงานผู้บริหารล่าช้า 1 วัน หากย้ายมาใช้ MySQL HeatWave ปัญหานี้จะถูกแก้ไขอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HeatWave รันคิวรีวิเคราะห์บนข้อมูลล่าสุดใน InnoDB ได้ทันทีแบบ Real-Time โดยไม่ต้องตั้งค่า ETL ไปยังฐานข้อมูลแยก"
+        },
+        {
+          "id": "B",
+          "text": "HeatWave จะบีบอัดข้อมูลเป็นไฟล์ CSV แล้วส่งอีเมลให้ผู้บริหารทุกชั่วโมง"
+        },
+        {
+          "id": "C",
+          "text": "ต้องปิดระบบรับออเดอร์ OLTP ทุกครั้งที่รันรายงาน OLAP"
+        },
+        {
+          "id": "D",
+          "text": "ต้องเขียน ETL ใหม่ด้วย Perl เพื่อให้ซิงก์เร็วขึ้น"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "สถาปัตยกรรม Zero-ETL ของ MySQL HeatWave จะซิงก์การเปลี่ยนแปลงจาก InnoDB ไปยัง HeatWave Cluster แบบอัตโนมัติและต่อเนื่อง ทำให้คิวรี OLAP เห็นข้อมูลปัจจุบันล่าสุดโดยไม่กระทบประสิทธิภาพ OLTP",
+      "tags": [
+        "real-time-analytics",
+        "zero-etl"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-002",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "Unified Architecture",
+        "Components"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "สถาปัตยกรรม MySQL HeatWave ประกอบด้วยส่วนประกอบหลัก 2 ส่วนที่ทำงานร่วมกันภายใน DB System เดียวคือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL DB System (สำหรับจัดการเชื่อมต่อ, SQL Layer และ InnoDB OLTP) และ HeatWave Cluster (สำหรับเร่งความเร็ว OLAP/Lakehouse/ML/GenAI)"
+        },
+        {
+          "id": "B",
+          "text": "Oracle RAC และ MongoDB Atlas"
+        },
+        {
+          "id": "C",
+          "text": "MyISAM Engine และ OCI Load Balancer"
+        },
+        {
+          "id": "D",
+          "text": "PostgreSQL Primary และ Apache Spark Cluster"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL HeatWave ผสาน MySQL DB System (ซึ่งรัน InnoDB สำหรับงาน OLTP) เข้ากับ HeatWave Cluster แบบ Scale-Out In-Memory (Secondary Engine RAPID) ภายใต้ Endpoint เดียวกัน",
+      "tags": [
+        "architecture",
+        "db-system",
+        "heatwave-cluster"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave Architecture",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-architecture.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-003",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "Official Documentation",
+        "Compatibility"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "แอปพลิเคชันเดิมที่เชื่อมต่อกับ MySQL 8.x On-Premises อยู่แล้ว เมื่อย้ายมาเชื่อมต่อ MySQL HeatWave ต้องแก้ไขไดรเวอร์หรือภาษา SQL ใหม่ทั้งหมดหรือไม่?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ต้องเขียนโค้ด SQL ใหม่ทั้งหมดเป็น PL/SQL"
+        },
+        {
+          "id": "B",
+          "text": "ไม่จำเป็น เพราะ MySQL HeatWave เข้ากันได้ 100% กับ MySQL Protocol และ SQL มาตรฐาน รวมถึงเครื่องมือ MySQL เดิม"
+        },
+        {
+          "id": "C",
+          "text": "ต้องเปลี่ยนมาใช้ REST API เท่านั้น ไม่รองรับ JDBC/ODBC"
+        },
+        {
+          "id": "D",
+          "text": "ต้องเปลี่ยนจากภาษา SQL เป็น GraphQL"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL HeatWave พัฒนาและดูแลโดยทีมวิศวกร MySQL ของ Oracle โดยตรง จึงรองรับ MySQL Client, Drivers (JDBC, ODBC, Python, Node.js), SQL และเครื่องมือ BI ยอดนิยมได้ทันทีโดยไม่ต้องแก้โค้ดแอปพลิเคชัน",
+      "tags": [
+        "compatibility",
+        "drivers"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-004",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "Enterprise Capabilities",
+        "Thread Pool"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ความสามารถระดับองค์กรใดบ้างที่ถูกผนวกมาให้ใช้งานได้ใน MySQL HeatWave โดยพัฒนาต่อยอดจาก MySQL Enterprise Edition? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL Enterprise Thread Pool สำหรับจัดการการเชื่อมต่อพร้อมกันจำนวนมากอย่างมีประสิทธิภาพ"
+        },
+        {
+          "id": "B",
+          "text": "MySQL Enterprise Data Masking & De-identification และ Enterprise Firewall"
+        },
+        {
+          "id": "C",
+          "text": "การอนุญาตให้เข้าถึง OS Root Shell ของเครื่อง Server เพื่อปรับแต่ง Kernel"
+        },
+        {
+          "id": "D",
+          "text": "การบังคับใช้ MyISAM เป็น Storage Engine หลักแทน InnoDB"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "MySQL HeatWave มาพร้อม MySQL Enterprise Thread Pool, Data Masking, Enterprise Firewall, Audit และ Encryption; ส่วน C ผิดเพราะเป็น Managed Service ที่ไม่เปิด Root OS Access และ D ผิดเพราะ InnoDB เป็น Engine หลักที่รองรับการซิงก์เข้า HeatWave",
+      "tags": [
+        "enterprise",
+        "thread-pool",
+        "data-masking"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave Security & Enterprise Features",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-005",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "Always Free",
+        "Free Trial"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ผู้เริ่มต้นเรียนรู้สามารถทดลองใช้งาน MySQL HeatWave บน Oracle Cloud Infrastructure ได้ด้วยวิธีใดอย่างเป็นทางการ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Free Tier (Always Free / Free Trial Credits) หรือ OCI LiveLabs"
+        },
+        {
+          "id": "B",
+          "text": "ต้องซื้อเซิร์ฟเวอร์ Exadata On-Premises ก่อนเท่านั้น"
+        },
+        {
+          "id": "C",
+          "text": "ต้องดาวน์โหลด HeatWave Engine ไปคอมไพล์เองจาก GPL Source Code"
+        },
+        {
+          "id": "D",
+          "text": "ต้องสมัครใบรับรอง 1Z0-915-1 ให้ผ่านก่อนจึงจะเปิดบัญชี OCI ได้"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ผู้เรียนสามารถใช้เครดิตทดลองใช้งาน OCI Free Tier หรือฝึกผ่านห้องปฏิบัติการออนไลน์ OCI LiveLabs เพื่อทดลองสร้าง DB System และใช้งาน HeatWave ได้โดยตรง\n- C ผิด เพราะ HeatWave In-Memory Engine เป็น Proprietary Cloud Engine ของ Oracle ไม่ได้แจก Source แบบ GPL",
+      "tags": [
+        "oci-free-tier",
+        "livelabs"
+      ],
+      "references": [
+        {
+          "title": "Oracle Cloud Free Tier & MySQL HeatWave",
+          "url": "https://www.oracle.com/cloud/free/"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-006",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "Workloads",
+        "AI & Lakehouse"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "สถาปนิกข้อมูลต้องการลดจำนวนระบบย่อยในองค์กร จากเดิมที่ต้องดูแลแยก 4 ระบบ (OLTP DB, OLAP Warehouse, ML Platform และ Vector DB สำหรับ RAG) ให้เหลือบริการเดียว ควรเลือกฟีเจอร์ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL Community Edition แบบ Standalone VM"
+        },
+        {
+          "id": "B",
+          "text": "MySQL HeatWave (OLTP + Analytics + Lakehouse + AutoML + GenAI/Vector Store)"
+        },
+        {
+          "id": "C",
+          "text": "OCI Object Storage Static Website"
+        },
+        {
+          "id": "D",
+          "text": "MySQL Workbench Local Connection"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL HeatWave รวมทั้ง 5 Workload หลัก (OLTP, Analytics, Lakehouse, AutoML และ GenAI พร้อม Vector Store) ไว้ในบริการเดียว ช่วยลดค่าใช้จ่าย ความซับซ้อน และการเคลื่อนย้ายข้อมูลระหว่างหลายแพลตฟอร์ม",
+      "tags": [
+        "workloads",
+        "consolidation"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave Overview",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/overview.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-007",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "OCI Resource",
+        "Compartment"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "เมื่อสร้าง MySQL HeatWave DB System บน OCI ทรัพยากรนี้ต้องถูกสร้างอยู่ภายใต้โครงสร้างการจัดกลุ่มใดของ OCI เพื่อใช้แยกสิทธิ์การเข้าถึงและการคิดค่าใช้จ่ายตามแผนก?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Compartment"
+        },
+        {
+          "id": "B",
+          "text": "Tablespace"
+        },
+        {
+          "id": "C",
+          "text": "Pluggable Database (PDB)"
+        },
+        {
+          "id": "D",
+          "text": "Internet Gateway"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Compartment เป็นหน่วยตรรกะพื้นฐานใน OCI สำหรับจัดระเบียบทรัพยากร (รวมถึง MySQL DB System, VCN, Backups) และใช้กำหนด OCI IAM Policies เพื่อควบคุมสิทธิ์",
+      "tags": [
+        "oci",
+        "compartment",
+        "iam"
+      ],
+      "references": [
+        {
+          "title": "Creating a MySQL DB System",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/creating-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-008",
+      "domain": "D1: MySQL HeatWave Database Service Overview",
+      "subtopics": [
+        "MySQL HeatWave on AWS"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ทีมวิศวกรที่รันแอปพลิเคชันอยู่บน AWS EC2 ต้องการใช้งาน MySQL HeatWave โดยให้ข้อมูลและทราฟฟิกอยู่ใน AWS VPC เพื่อลด Latency สูงสุด สามารถเลือกใช้รูปแบบการ Deploy ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL HeatWave on AWS (Control Plane และ Data Plane รัน Native บน AWS)"
+        },
+        {
+          "id": "B",
+          "text": "ไม่สามารถใช้ได้ ต้องย้าย EC2 ทั้งหมดมา OCI ก่อนเท่านั้น"
+        },
+        {
+          "id": "C",
+          "text": "ต้องสร้าง Read Replica บน Azure แล้วต่อข้ามทวีป"
+        },
+        {
+          "id": "D",
+          "text": "ต้องรัน MySQL 5.5 บน S3 Bucket"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL HeatWave on AWS รันทั้ง Control Plane, Data Plane และ HeatWave Cluster บนโครงสร้างพื้นฐานของ AWS เอง ทำให้เชื่อมต่อกับแอปพลิเคชันใน AWS VPC และไฟล์บน Amazon S3 ได้ด้วย Latency ต่ำมาก",
+      "tags": [
+        "aws",
+        "multicloud"
+      ],
+      "references": [
+        {
+          "title": "MySQL HeatWave on AWS",
+          "url": "https://dev.mysql.com/doc/heatwave-aws/en/"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-009",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Deployment Types",
+        "Standalone vs HA"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "สภาพแวดล้อม Development / Test ที่มีงบประมาณจำกัดและไม่ต้องการ SLA แบบ Zero-Downtime Failover ควรเลือกประเภทการติดตั้ง DB System แบบใดใน MySQL HeatWave?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standalone DB System (อินสแตนซ์เดี่ยว)"
+        },
+        {
+          "id": "B",
+          "text": "High Availability 3-Node Group Replication"
+        },
+        {
+          "id": "C",
+          "text": "Multi-Region Read Replica 18 ตัว"
+        },
+        {
+          "id": "D",
+          "text": "HeatWave Cluster ขนาด 64 โหนด"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL HeatWave มี Deployment Type หลัก 2 แบบ ได้แก่ Standalone (1 อินสแตนซ์ เหมาะกับ Dev/Test หรือระบบที่ไม่วิกฤต) และ High Availability (3 อินสแตนซ์สำหรับ Production ที่ต้องการความต่อเนื่องสูง)",
+      "tags": [
+        "standalone",
+        "deployment"
+      ],
+      "references": [
+        {
+          "title": "DB System Types",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/mysql-db-system-overview.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-010",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Storage Auto-Expansion"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ระบบ Production มีปริมาณข้อมูลเติบโตเร็วเกินคาด DBA กังวลว่าพื้นที่เก็บข้อมูล (Block Volume) ของ MySQL DB System จะเต็มจนเขียนไม่ได้ ควรเปิดใช้งานฟีเจอร์ใดเพื่อให้ระบบเพิ่มขนาดพื้นที่ให้อัตโนมัติ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Storage Auto-Expansion (พร้อมกำหนด Max Storage Size)"
+        },
+        {
+          "id": "B",
+          "text": "Delete Protection"
+        },
+        {
+          "id": "C",
+          "text": "Crash Recovery Disable"
+        },
+        {
+          "id": "D",
+          "text": "Auto Unload"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Storage Auto-Expansion ตรวจสอบการใช้งานพื้นที่และขยายขนาด Block Storage ของ DB System อัตโนมัติ (แบบ Online ไม่ต้อง Downtime) เมื่อพื้นที่ใกล้เต็ม โดยสามารถตั้งเพดานสูงสุด (Max Storage Size) เพื่อคุมงบประมาณได้",
+      "tags": [
+        "storage",
+        "auto-expansion"
+      ],
+      "references": [
+        {
+          "title": "Storage Auto-Expansion",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/managing-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-011",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Inbound Replication",
+        "Channels"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "องค์กรต้องการซิงก์ข้อมูลแบบ Real-Time จากฐานข้อมูล MySQL On-Premises มายัง MySQL HeatWave DB System บน OCI เพื่อลด Downtime ระหว่างการ Migrate หรือทำ Hybrid Reporting ควรใช้ฟีเจอร์ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inbound Replication Channel"
+        },
+        {
+          "id": "B",
+          "text": "Read Replica Load Balancer"
+        },
+        {
+          "id": "C",
+          "text": "Manual Backup Export"
+        },
+        {
+          "id": "D",
+          "text": "OCI Bastion"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Inbound Replication Channel ช่วยให้ MySQL HeatWave DB System ทำหน้าที่เป็น Replica รับข้อมูลอย่างต่อเนื่องจาก MySQL Source ภายนอก (On-Premises หรือ Cloud อื่น) เหมาะสำหรับ Zero-Downtime Migration และ Hybrid Architecture",
+      "tags": [
+        "inbound-replication",
+        "migration"
+      ],
+      "references": [
+        {
+          "title": "Replication Channels",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/channels.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-012",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Automated Upgrades",
+        "Maintenance Window"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "การอัปเดต Security Patch และ Minor Version Upgrade ของ MySQL HeatWave DB System มีการทำงานอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ดำเนินการอัตโนมัติโดย OCI ตาม Maintenance Window ที่ผู้ใช้กำหนด (และทำ Rolling Upgrade บนระบบ HA เพื่อลดผลกระทบ)"
+        },
+        {
+          "id": "B",
+          "text": "ผู้ใช้ต้อง SSH เข้าไปรัน apt-get upgrade ด้วยตนเองทุกเดือน"
+        },
+        {
+          "id": "C",
+          "text": "ต้องลบ DB System ทิ้งแล้วสร้างใหม่ทุกครั้งที่มี Security Patch"
+        },
+        {
+          "id": "D",
+          "text": "ไม่มีการอัปเดตแพตช์ความปลอดภัยหลังสร้าง DB System"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "OCI จัดการ Patching และ Minor Version Upgrade อัตโนมัติในช่วง Maintenance Window ที่กำหนดได้ และในระบบ HA จะทำการอัปเกรดทีละโหนดแบบ Rolling Upgrade เพื่อรักษาความพร้อมใช้งาน",
+      "tags": [
+        "maintenance",
+        "upgrades"
+      ],
+      "references": [
+        {
+          "title": "Upgrades and Maintenance",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/upgrades.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-013",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Security",
+        "OCI Vault",
+        "CMK"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "สถาบันการเงินมีข้อกำหนด Compliance ให้ต้องควบคุมกุญแจเข้ารหัสข้อมูลที่จัดเก็บ (Customer-Managed Keys: CMK) และสั่งเพิกถอนกุญแจได้เอง MySQL HeatWave บน OCI รองรับการผสานรวมกับบริการใดเพื่อตอบโจทย์นี้?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Vault (Key Management Service)"
+        },
+        {
+          "id": "B",
+          "text": "OCI Announcements"
+        },
+        {
+          "id": "C",
+          "text": "OCI Email Delivery"
+        },
+        {
+          "id": "D",
+          "text": "MySQL Shell Dump"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "โดยค่าเริ่มต้น OCI เข้ารหัสข้อมูลด้วย Oracle-Managed Keys แต่ลูกค้าสามารถเลือกใช้ Customer-Managed Keys (CMK) ที่จัดเก็บใน OCI Vault เพื่อควบคุม Key Rotation และการเพิกถอนกุญแจเองตามข้อกำหนด Compliance ได้",
+      "tags": [
+        "oci-vault",
+        "cmk",
+        "encryption"
+      ],
+      "references": [
+        {
+          "title": "Encryption Keys in MySQL HeatWave",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/security.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-014",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Backups",
+        "Automated vs Manual"
+      ],
+      "difficulty": "easy",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับระบบ Backup ของ MySQL HeatWave DB System? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Automated Backups สามารถกำหนดช่วงเวลา Backup Window และระยะเวลาเก็บ (Retention Period สูงสุด 35 วัน) ได้"
+        },
+        {
+          "id": "B",
+          "text": "Manual Backups สามารถเก็บไว้ได้นานกว่า Automated Backups (เช่น เก็บระยะยาวหรือคัดลอกข้าม Region ได้)"
+        },
+        {
+          "id": "C",
+          "text": "Automated Backups จะลบฐานข้อมูลต้นฉบับทุกครั้งที่สำรองเสร็จ"
+        },
+        {
+          "id": "D",
+          "text": "การ Backup สามารถทำได้เฉพาะเมื่อปิด DB System (Offline) เท่านั้น"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "MySQL HeatWave รองรับทั้ง Automated Backups (ตั้ง Backup Window และ Retention 1–35 วัน) และ Manual Backups (ทำได้ทุกเมื่อ เก็บได้สูงสุด 365 วัน และคัดลอกข้าม Region ได้) โดยทำงานแบบ Online ไม่ต้องปิดฐานข้อมูล",
+      "tags": [
+        "backup",
+        "retention",
+        "cross-region"
+      ],
+      "references": [
+        {
+          "title": "Managing Backups",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/backups.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-015",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Deletion Protection",
+        "Lifecycle"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "เพื่อป้องกันผู้ดูแลระบบหรือสคริปต์อัตโนมัติเผลอลบ Production MySQL DB System โดยไม่ตั้งใจ ควรเปิดการตั้งค่าใดในคอนโซล OCI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deletion Protection (Is Delete Protected)"
+        },
+        {
+          "id": "B",
+          "text": "Crash Recovery Off"
+        },
+        {
+          "id": "C",
+          "text": "Auto Unload"
+        },
+        {
+          "id": "D",
+          "text": "Public IP Assignment"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Deletion Protection จะล็อกไม่ให้ลบ DB System ได้ทั้งจาก Console, CLI, API หรือ Terraform จนกว่าจะมีการปลดล็อก Delete Protection ออกก่อน จึงช่วยป้องกันการลบโดยอุบัติเหตุ",
+      "tags": [
+        "deletion-protection",
+        "lifecycle"
+      ],
+      "references": [
+        {
+          "title": "Managing a DB System",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/managing-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-016",
+      "domain": "D2: MySQL DB System Features, HA & Security",
+      "subtopics": [
+        "Compute Shapes",
+        "Configuration"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน MySQL HeatWave DB System เมื่อต้องการเปลี่ยนขนาดทรัพยากรประมวลผล (OCPU และ RAM) ให้รองรับทราฟฟิกที่เพิ่มขึ้น ผู้ดูแลระบบสามารถทำได้อย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "แก้ไข Shape (Edit Shape) ของ DB System ผ่าน OCI Console/CLI/API"
+        },
+        {
+          "id": "B",
+          "text": "เปิดฝาเครื่อง Server ใน Data Center ของ Oracle เพื่อเพิ่ม RAM"
+        },
+        {
+          "id": "C",
+          "text": "รันคำสั่ง ALTER SERVER ADD CPU;"
+        },
+        {
+          "id": "D",
+          "text": "ไม่สามารถเปลี่ยน Shape ได้หลังสร้างเสร็จ ต้องทิ้งข้อมูลเดิมทั้งหมด"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "OCI อนุญาตให้เปลี่ยน Compute Shape (Scale Up/Down OCPU และ RAM) และเปลี่ยน Configuration ของ MySQL DB System ได้ผ่าน Console/CLI/API โดยข้อมูลเดิมยังคงอยู่ครบถ้วน",
+      "tags": [
+        "shapes",
+        "scaling"
+      ],
+      "references": [
+        {
+          "title": "Supported Shapes for MySQL HeatWave",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/supported-shapes.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-017",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "Compute Jump Host",
+        "SSH Tunnel"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "องค์กรวาง MySQL HeatWave DB System ไว้ใน Private Subnet และสร้าง OCI Compute Instance ไว้ใน Public Subnet เพื่อใช้เป็น Jump Host (Bastion Host) หากต้องการเชื่อม MySQL Workbench จากเครื่องส่วนตัวผ่าน Jump Host นี้แบบปลอดภัย ควรใช้วิธีใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ใช้ SSH Tunneling (Standard TCP/IP over SSH ใน MySQL Workbench) ผ่าน Public IP ของ Jump Host ไปยัง Private IP:3306 ของ DB System"
+        },
+        {
+          "id": "B",
+          "text": "เปิดพอร์ต 3306 บน Public Subnet Security List แล้วต่อตรงเข้า Jump Host"
+        },
+        {
+          "id": "C",
+          "text": "ย้าย DB System ไปไว้ใน Public Subnet โดยให้ Public IP"
+        },
+        {
+          "id": "D",
+          "text": "ปิด Firewall ทั้งหมดใน VCN"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "การใช้ Standard TCP/IP over SSH (SSH Tunnel) ผ่าน Jump Host ช่วยให้เครื่อง Client เชื่อมต่อผ่านท่อเข้ารหัส SSH (พอร์ต 22) ไปยัง Private IP:3306 ของ DB System ได้โดยไม่ต้องเปิดพอร์ตฐานข้อมูล 3306 สู่อินเทอร์เน็ต",
+      "tags": [
+        "jump-host",
+        "ssh-tunnel",
+        "workbench"
+      ],
+      "references": [
+        {
+          "title": "Connecting with MySQL Workbench via SSH",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-018",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "Site-to-Site VPN",
+        "FastConnect"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "แอปพลิเคชัน On-Premises ใน Data Center ของบริษัทจำเป็นต้องเชื่อมต่อกับ MySQL HeatWave DB System ใน OCI Private Subnet อย่างต่อเนื่องเป็นสายตรงระดับเครือข่ายองค์กร ควรใช้บริการเชื่อมต่อใดของ OCI? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Site-to-Site VPN (IPsec VPN ผ่าน Dynamic Routing Gateway)"
+        },
+        {
+          "id": "B",
+          "text": "OCI FastConnect (วงจรเช่าส่วนตัวความเร็วสูง Latency ต่ำและเสถียร)"
+        },
+        {
+          "id": "C",
+          "text": "Service Gateway เพื่อออกอินเทอร์เน็ตสาธารณะ"
+        },
+        {
+          "id": "D",
+          "text": "NAT Gateway สำหรับรับ Inbound จาก On-Premises"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "การเชื่อมเครือข่ายองค์กร On-Premises เข้ากับ VCN Private Subnet บน OCI ใช้ Dynamic Routing Gateway (DRG) ร่วมกับ Site-to-Site VPN หรือ FastConnect\n- C (Service Gateway) ใช้เข้าถึง OCI Public Services เช่น Object Storage โดยไม่ออกอินเทอร์เน็ต\n- D (NAT Gateway) ใช้สำหรับ Outbound จาก Private Subnet ออกสู่อินเทอร์เน็ตเท่านั้น",
+      "tags": [
+        "vpn",
+        "fastconnect",
+        "drg"
+      ],
+      "references": [
+        {
+          "title": "Connectivity Options for MySQL HeatWave",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-019",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "MySQL Router"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "MySQL Router มีบทบาทสำคัญอย่างไรเมื่อใช้งานร่วมกับสถาปัตยกรรมฐานข้อมูลที่มีทั้ง Primary และ Read Replicas หรือ Group Replication?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ทำหน้าที่เป็น Lightweight Middleware ช่วยกระจายและกำหนดเส้นทางการเชื่อมต่อ (Read/Write Routing) ไปยัง Primary หรือ Read Replicas อัตโนมัติ"
+        },
+        {
+          "id": "B",
+          "text": "ทำหน้าที่เป็นตัวจัดเก็บ Object Storage สำหรับไฟล์ Parquet"
+        },
+        {
+          "id": "C",
+          "text": "ทำหน้าที่ฝึกโมเดล AutoML แทน HeatWave Cluster"
+        },
+        {
+          "id": "D",
+          "text": "ทำหน้าที่แทน VCN Subnet"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL Router เป็น Lightweight Proxy ที่ช่วยรับการเชื่อมต่อจากแอปพลิเคชันและส่งต่อคำสั่ง Read/Write ไปยังโหนดที่เหมาะสมอย่างโปร่งใส รวมถึงรองรับการ Route ใหม่เมื่อเกิด Failover",
+      "tags": [
+        "mysql-router",
+        "routing"
+      ],
+      "references": [
+        {
+          "title": "MySQL Router Documentation",
+          "url": "https://dev.mysql.com/doc/mysql-router/8.4/en/"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-020",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "Migration",
+        "Compatibility Check"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ก่อนนำเข้าข้อมูลจาก MySQL 5.7 On-Premises ขึ้น MySQL HeatWave 8.x บน OCI ควรใส่ตัวเลือกใดในคำสั่ง util.dumpInstance() ของ MySQL Shell เพื่อตรวจสอบและปรับแก้ปัญหาความเข้ากันได้ (เช่น Storage Engine MyISAM หรือ User Privileges ที่ไม่อนุญาต)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ocimds: true และ compatibility: [...]"
+        },
+        {
+          "id": "B",
+          "text": "skip_checks: true"
+        },
+        {
+          "id": "C",
+          "text": "force_myisam: true"
+        },
+        {
+          "id": "D",
+          "text": "drop_all_tables: true"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "พารามิเตอร์ ocimds: true ใน util.dumpInstance() / util.dumpSchemas() จะสั่งตรวจสอบความเข้ากันได้กับ MySQL HeatWave (OCI MySQL Database Service) และใช้ร่วมกับ compatibility option (เช่น force_innodb, strip_definers, strip_restricted_grants) เพื่อแก้ไขให้อัตโนมัติระหว่างการ Dump",
+      "tags": [
+        "mysqlsh",
+        "ocimds",
+        "migration"
+      ],
+      "references": [
+        {
+          "title": "MySQL Shell Dump & Load Utilities",
+          "url": "https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-shell-utilities-dump-instance-schema.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-021",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "TLS",
+        "SSL Connection"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในการเชื่อมต่อเข้า MySQL HeatWave DB System หากแอปพลิเคชันต้องการบังคับให้เข้ารหัสการสื่อสารระหว่าง Client และ Server ตลอดเวลา (Encryption in Transit) ควรกำหนดโหมด SSL ของ Client เป็นค่าใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "--ssl-mode=DISABLED"
+        },
+        {
+          "id": "B",
+          "text": "--ssl-mode=REQUIRED (หรือ VERIFY_CA / VERIFY_IDENTITY)"
+        },
+        {
+          "id": "C",
+          "text": "--protocol=UNENCRYPTED"
+        },
+        {
+          "id": "D",
+          "text": "--skip-ssl"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL HeatWave รองรับและแนะนำการเชื่อมต่อแบบเข้ารหัส TLS โดยมีระดับความเข้มงวดจาก --ssl-mode=REQUIRED (บังคับเข้ารหัส) ไปจนถึง VERIFY_CA และ VERIFY_IDENTITY (ตรวจสอบใบรับรอง CA และ Hostname)\n- A, C และ D เป็นการปิดการเข้ารหัส",
+      "tags": [
+        "tls",
+        "ssl-mode",
+        "security"
+      ],
+      "references": [
+        {
+          "title": "Connecting Securely with TLS",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-022",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "Troubleshooting",
+        "NSG & Route Table"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "Compute Instance ใน Subnet A ไม่สามารถเชื่อมต่อ MySQL HeatWave DB System ที่อยู่ใน Private Subnet B (ใน VCN เดียวกัน) ได้ สาเหตุใดบ้างที่ควรตรวจสอบใน Checklist? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Security List / NSG ของ Subnet B ยังไม่ได้อนุญาต Ingress TCP 3306 (และ 33060) จาก CIDR ของ Subnet A"
+        },
+        {
+          "id": "B",
+          "text": "Egress Rule ของ Compute Instance (Subnet A) ถูกจำกัดไม่ให้ออกพอร์ต 3306 ไปยัง Private IP ของ Subnet B"
+        },
+        {
+          "id": "C",
+          "text": "DB System ยังไม่ได้ผูก Internet Gateway โดยตรง"
+        },
+        {
+          "id": "D",
+          "text": "ยังไม่ได้เปิดใช้งาน HeatWave GenAI"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "การสื่อสารภายใน VCN เดียวกันต้องตรวจสอบทั้งฝั่งผู้ส่ง (Egress Rule ของ Client Compute/NSG) และฝั่งผู้รับ (Ingress Rule พอร์ต 3306/33060 ของ DB System Subnet/NSG) รวมถึง Host Firewall (เช่น firewalld/iptables บน Linux)\n- C ไม่จำเป็นสำหรับการสื่อสารภายใน VCN\n- D ไม่เกี่ยวข้องกับการเชื่อมต่อ TCP",
+      "tags": [
+        "troubleshooting",
+        "nsg",
+        "connectivity"
+      ],
+      "references": [
+        {
+          "title": "Troubleshooting Connections",
+          "url": "https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-mysql-db-system.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-023",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "Database Management",
+        "Monitoring"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "บริการใดของ OCI ที่ผสานรวมกับ MySQL HeatWave เพื่อติดตาม Performance Hub, Top SQL Queries, Execution Plans และตัวชี้วัดสุขภาพของ Fleet ฐานข้อมูลได้จากหน้าจอกราฟิกกลาง?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OCI Database Management"
+        },
+        {
+          "id": "B",
+          "text": "OCI Container Registry"
+        },
+        {
+          "id": "C",
+          "text": "OCI Edge Services WAF"
+        },
+        {
+          "id": "D",
+          "text": "OCI Block Volume Clone"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "OCI Database Management (สำหรับ HeatWave MySQL) ให้บริการ Performance Hub, การวิเคราะห์ Top SQL, Wait Events, Storage Utilization และ Alerts เพื่อช่วย DBA วินิจฉัยคอขวดได้อย่างรวดเร็ว",
+      "tags": [
+        "database-management",
+        "monitoring"
+      ],
+      "references": [
+        {
+          "title": "Database Management for MySQL HeatWave",
+          "url": "https://docs.oracle.com/en-us/iaas/database-management/doc/mysql-heatwave-management.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-024",
+      "domain": "D3: Connecting to a MySQL HeatWave DB System",
+      "subtopics": [
+        "SSH Port Forwarding",
+        "Bastion"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อสร้าง SSH Port Forwarding Session ผ่าน OCI Bastion ไปยัง MySQL DB System (10.0.2.20:3306) และรันคำสั่ง ssh -N -L 3307:10.0.2.20:3306 ... บนเครื่องแล็ปท็อป ใน MySQL Workbench ควรระบุ Hostname และ Port เป็นค่าใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hostname: 127.0.0.1 และ Port: 3307"
+        },
+        {
+          "id": "B",
+          "text": "Hostname: 10.0.2.20 และ Port: 3307"
+        },
+        {
+          "id": "C",
+          "text": "Hostname: 127.0.0.1 และ Port: 22"
+        },
+        {
+          "id": "D",
+          "text": "Hostname: 0.0.0.0 และ Port: 33060"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "คำสั่ง -L 3307:10.0.2.20:3306 จะเปิดพอร์ตฟังบนเครื่อง Local (127.0.0.1:3307) แล้วส่งต่อทราฟฟิกผ่านอุโมงค์ SSH ไปยัง 10.0.2.20:3306 ดังนั้น Client บนเครื่องแล็ปท็อปจึงต้องเชื่อมต่อไปที่ 127.0.0.1 พอร์ต 3307",
+      "tags": [
+        "ssh-tunnel",
+        "port-forwarding",
+        "bastion"
+      ],
+      "references": [
+        {
+          "title": "OCI Bastion Port Forwarding",
+          "url": "https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/creatingportforwardingsession.htm"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-025",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "Dual-Engine Execution",
+        "OLTP vs OLAP"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ในระบบที่มีการเปิดใช้งาน HeatWave Cluster เมื่อแอปพลิเคชันส่งคำสั่ง INSERT, UPDATE หรือ Point-Lookup SELECT ที่ดึงข้อมูลเพียง 1 แถวด้วย Primary Key คำสั่งนั้นจะถูกประมวลผลที่เอนจินใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ประมวลผลบน MySQL InnoDB Primary Engine และส่งต่อการเปลี่ยนแปลงไปยัง HeatWave Cluster แบบอัตโนมัติ"
+        },
+        {
+          "id": "B",
+          "text": "ประมวลผลเฉพาะบน HeatWave Cluster โดยข้าม InnoDB"
+        },
+        {
+          "id": "C",
+          "text": "ประมวลผลบน OCI Object Storage"
+        },
+        {
+          "id": "D",
+          "text": "ประมวลผลบน MySQL Workbench ฝั่ง Client"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "งานเขียน (DML) และคิวรี OLTP ต้นทุนต่ำ (Point Lookup) จะทำงานบน InnoDB ตามปกติ จากนั้น Change Propagation จะอัปเดตไปยัง HeatWave In-Memory Cluster แบบ Real-time ส่วนคิวรีวิเคราะห์ที่มี Cost สูงจึงจะถูก Offload ไปยัง HeatWave",
+      "tags": [
+        "dual-engine",
+        "innodb",
+        "change-propagation"
+      ],
+      "references": [
+        {
+          "title": "HeatWave Query Processing",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-architecture.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-026",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "MySQL Autopilot",
+        "Auto Encoding & Unload"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "HeatWave Cluster มีหน่วยความจำจำกัดและมีตารางจำนวนมากในฐานข้อมูล ฟีเจอร์ใดของ MySQL Autopilot ที่ช่วยประหยัด RAM และเพิ่มประสิทธิภาพการจัดเก็บในหน่วยความจำโดยอัตโนมัติ? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Auto Encoding เลือกวิธีการเข้ารหัสคอลัมน์ (เช่น Dictionary หรือ Variable-length) ที่เหมาะกับคิวรีและขนาดหน่วยความจำที่สุด"
+        },
+        {
+          "id": "B",
+          "text": "Auto Unload ช่วยถอดตารางที่ไม่ถูกใช้งาน (Cold Tables) ออกจากหน่วยความจำ HeatWave อัตโนมัติเพื่อคืน RAM ให้ตารางสำคัญ"
+        },
+        {
+          "id": "C",
+          "text": "Auto Table Truncation ลบข้อมูลดิบในตาราง InnoDB ออกจากดิสก์อัตโนมัติทุกคืน"
+        },
+        {
+          "id": "D",
+          "text": "Auto Index Deletion ลบ Primary Key ของทุกตาราง InnoDB"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Auto Encoding ช่วยบีบอัด/เข้ารหัสคอลัมน์ให้ประหยัด RAM และประมวลผลเร็ว ส่วน Auto Unload ช่วยปลดปล่อยพื้นที่หน่วยความจำจากตารางที่ไม่ได้ถูกคิวรีเป็นเวลานานโดยอัตโนมัติ (ข้อมูลต้นฉบับใน InnoDB ยังอยู่ครบ)\n- C และ D ไม่มีจริง",
+      "tags": [
+        "autopilot",
+        "auto-encoding",
+        "auto-unload"
+      ],
+      "references": [
+        {
+          "title": "MySQL Autopilot Features",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-autopilot.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-027",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "HeatWave Lakehouse",
+        "File Formats"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ข้อใดไม่ใช่รูปแบบไฟล์ (File Format) ที่ HeatWave Lakehouse รองรับการโหลดและคิวรีโดยตรงจาก Object Storage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Apache Parquet และ CSV"
+        },
+        {
+          "id": "B",
+          "text": "Apache Avro และ JSON"
+        },
+        {
+          "id": "C",
+          "text": "ไฟล์ Backup ส่งออกจาก Amazon Aurora / Redshift"
+        },
+        {
+          "id": "D",
+          "text": "ไฟล์ปฏิบัติการไบนารี .exe และ .dll ของ Windows"
+        }
+      ],
+      "correct_answer": [
+        "D"
+      ],
+      "explanation": "HeatWave Lakehouse รองรับไฟล์ข้อมูลเชิงโครงสร้างและกึ่งโครงสร้างยอดนิยม ได้แก่ CSV, Parquet, Avro, JSON รวมถึง Aurora/Redshift export files ไม่ได้รองรับไฟล์โปรแกรม .exe/.dll",
+      "tags": [
+        "lakehouse",
+        "parquet",
+        "avro",
+        "csv"
+      ],
+      "references": [
+        {
+          "title": "Supported File Formats in HeatWave Lakehouse",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-028",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "Autopilot",
+        "Auto Parallel Load"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่ง Stored Procedure ใดของ MySQL Autopilot ที่ใช้โหลดสคีมาหรือตารางหลายตารางเข้าสู่ HeatWave Cluster แบบขนานอัตโนมัติ (Auto Parallel Load) พร้อมเลือกการเข้ารหัสที่เหมาะสมให้ในคราวเดียว?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CALL sys.heatwave_load(JSON_ARRAY('sales_db'), NULL);"
+        },
+        {
+          "id": "B",
+          "text": "CALL sys.ml_train('sales_db', ...);"
+        },
+        {
+          "id": "C",
+          "text": "LOAD DATA INFILE 'sales_db' INTO CLUSTER;"
+        },
+        {
+          "id": "D",
+          "text": "IMPORT CLUSTER sales_db;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "sys.heatwave_load() เป็น Autopilot Routine ที่สแกนตาราง ประมาณการใช้ RAM กำหนด Encoding และ Data Placement พร้อมโหลดข้อมูลเข้า HeatWave Cluster แบบ Parallel อัตโนมัติ\n- B ใช้ฝึกโมเดล AutoML\n- C และ D ไม่ใช่คำสั่งโหลดเข้า HeatWave",
+      "tags": [
+        "heatwave-load",
+        "autopilot",
+        "parallel-load"
+      ],
+      "references": [
+        {
+          "title": "Auto Parallel Load with heatwave_load",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-autopilot-load.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-029",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "Autopilot",
+        "Auto Thread Pooling",
+        "Auto Error Recovery"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "หากโหนดใดโหนดหนึ่งใน HeatWave Cluster เกิดความขัดข้องชั่วคราว (Node Failure) ฟีเจอร์ใดของ MySQL Autopilot ที่ช่วยกู้คืนคลัสเตอร์และโหลดข้อมูลกลับเข้าหน่วยความจำให้พร้อมใช้งานต่อโดยอัตโนมัติ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Auto Error Recovery"
+        },
+        {
+          "id": "B",
+          "text": "Auto Query Plan Improvement"
+        },
+        {
+          "id": "C",
+          "text": "Auto Provisioning"
+        },
+        {
+          "id": "D",
+          "text": "Auto Schema Inference"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Auto Error Recovery ตรวจจับความล้มเหลวของ HeatWave Node และจัดเตรียมโหนดทดแทนพร้อมโหลดข้อมูลจาก Object Storage / InnoDB กลับเข้า RAM อัตโนมัติโดยผู้ดูแลไม่ต้องสั่งกู้คืนทีละตารางเอง",
+      "tags": [
+        "auto-error-recovery",
+        "autopilot",
+        "resilience"
+      ],
+      "references": [
+        {
+          "title": "Auto Error Recovery",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-autopilot.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-030",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "HeatWave Lakehouse",
+        "External Tables"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ใน HeatWave Lakehouse ตารางที่เชื่อมโยงกับไฟล์ Parquet บน Object Storage (External Table) มีคุณสมบัติการจัดเก็บข้อมูลอย่างไรต่างจากตาราง InnoDB ปกติ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ข้อมูลต้นฉบับยังคงอยู่บน Object Storage ไม่ได้ถูกเขียนซ้ำลงใน Block Storage ของ InnoDB โดยข้อมูลถูกโหลดเข้า HeatWave Memory เพื่อประมวลผล SQL เท่านั้น"
+        },
+        {
+          "id": "B",
+          "text": "ระบบจะแปลงไฟล์ Parquet ทั้งหมดให้กลายเป็นตาราง MyISAM บนดิสก์ของ Primary Node"
+        },
+        {
+          "id": "C",
+          "text": "External Table สามารถใช้คำสั่ง UPDATE และ DELETE แก้ไขไฟล์ Parquet ต้นทางได้โดยตรง"
+        },
+        {
+          "id": "D",
+          "text": "External Table รองรับเฉพาะไฟล์ขนาดไม่เกิน 10 MB"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "HeatWave Lakehouse อ่านข้อมูลจาก Object Storage เข้าสู่หน่วยความจำของ HeatWave Cluster เพื่อประมวลผล SQL โดยไม่ต้องเก็บสำเนาในพื้นที่ดิสก์ InnoDB และใช้ในลักษณะ Read/Analytics บนชุดข้อมูล Lakehouse ได้ขนาดใหญ่ถึงหลายร้อยเทราไบต์",
+      "tags": [
+        "lakehouse",
+        "external-tables"
+      ],
+      "references": [
+        {
+          "title": "HeatWave Lakehouse Overview",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-031",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "Secondary Engine",
+        "DDL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่ง SQL มาตรฐานที่ใช้กำหนด Secondary Engine ให้กับตาราง InnoDB ชื่อ orders ก่อนโหลดเข้าสู่ HeatWave Cluster คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ALTER TABLE orders SECONDARY_ENGINE = RAPID;"
+        },
+        {
+          "id": "B",
+          "text": "ALTER TABLE orders ENGINE = HEATWAVE;"
+        },
+        {
+          "id": "C",
+          "text": "CREATE CLUSTER ON orders;"
+        },
+        {
+          "id": "D",
+          "text": "SET SECONDARY_ENGINE = INNO;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "HeatWave ใช้ชื่อ Secondary Engine ภายในว่า RAPID ดังนั้นหากกำหนดทีละตารางด้วย DDL จะใช้ ALTER TABLE <tbl> SECONDARY_ENGINE = RAPID; แล้วตามด้วย ALTER TABLE <tbl> SECONDARY_LOAD; (หรือให้ sys.heatwave_load จัดการให้อัตโนมัติ)",
+      "tags": [
+        "rapid",
+        "secondary-engine"
+      ],
+      "references": [
+        {
+          "title": "Loading Data into HeatWave",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-loading-data.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-032",
+      "domain": "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse",
+      "subtopics": [
+        "Autopilot",
+        "Auto Data Placement"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อต้อง Join ตารางขนาดใหญ่ 2 ตารางบน HeatWave Cluster (เช่น orders และ order_items) ฟีเจอร์ Auto Data Placement ช่วยเพิ่มประสิทธิภาพได้อย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "แนะนำและจัดแบ่งพาร์ติชันคอลัมน์ (Data Placement Key เช่น order_id) ให้แถวที่ต้อง Join กันอยู่บน HeatWave Node เดียวกันเพื่อลดการส่งข้อมูลข้ามเครือข่าย"
+        },
+        {
+          "id": "B",
+          "text": "ย้ายตารางทั้งหมดไปรันบนเครื่องแล็ปท็อปของผู้ใช้"
+        },
+        {
+          "id": "C",
+          "text": "ปิดการทำ Hash Join แล้วบังคับ Nested Loop บนโหนดเดียว"
+        },
+        {
+          "id": "D",
+          "text": "ลบคอลัมน์ Foreign Key ออกจากตาราง"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "Auto Data Placement วิเคราะห์ประวัติคิวรีและรูปแบบการ Join เพื่อเลือกคอลัมน์สำหรับแบ่งพาร์ติชันข้อมูล (Data Placement Key) ให้การ Join ทำงานแบบ Local บนแต่ละโหนดได้มากที่สุด ลด Network Shuffle",
+      "tags": [
+        "auto-data-placement",
+        "autopilot",
+        "joins"
+      ],
+      "references": [
+        {
+          "title": "Auto Data Placement",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-autopilot-placement.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-033",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "AutoML",
+        "Supported Tasks"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ประเภทงาน Machine Learning (Task Types) ใดบ้างที่ HeatWave AutoML รองรับผ่านคำสั่ง SQL โดยตรง? (เลือก 3 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Classification และ Regression"
+        },
+        {
+          "id": "B",
+          "text": "Time-Series Forecasting (การพยากรณ์อนุกรมเวลา)"
+        },
+        {
+          "id": "C",
+          "text": "Anomaly Detection และ Recommendation"
+        },
+        {
+          "id": "D",
+          "text": "การเรนเดอร์วิดีโอ 3 มิติด้วย Ray Tracing"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "HeatWave AutoML รองรับ Classification, Regression, Time-Series Forecasting, Anomaly Detection (Unsupervised/Supervised) และ Recommendation System ภายในฐานข้อมูลโดยไม่ต้องย้ายข้อมูลออกไป Python Notebook ภายนอก\n- D ไม่ใช่ ML Task ของ AutoML",
+      "tags": [
+        "automl",
+        "forecasting",
+        "anomaly-detection",
+        "recommendation"
+      ],
+      "references": [
+        {
+          "title": "HeatWave AutoML Overview",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-automl.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-034",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "AutoML",
+        "ML_SCORE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "หลังจากฝึกโมเดล Regression เสร็จแล้ว ทีม Data Science ต้องการวัดความแม่นยำของโมเดล (เช่น ค่า R2 หรือ RMSE) เทียบกับชุดข้อมูลทดสอบ (Test Dataset) ควรเรียกใช้ Routine ใดของ HeatWave AutoML?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CALL sys.ML_SCORE(...)"
+        },
+        {
+          "id": "B",
+          "text": "CALL sys.ML_TRAIN(...)"
+        },
+        {
+          "id": "C",
+          "text": "CALL sys.ML_MODEL_UNLOAD(...)"
+        },
+        {
+          "id": "D",
+          "text": "CALL sys.HEATWAVE_UNLOAD(...)"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "sys.ML_SCORE ใช้ประเมินประสิทธิภาพของโมเดลบน Test Table ตาม Metric ที่ระบุ (เช่น accuracy, f1, r2, neg_root_mean_squared_error)\n- B ใช้ฝึกโมเดล\n- C ใช้ปลดโมเดลออกจากหน่วยความจำ\n- D ใช้ปลดตารางออกจาก HeatWave",
+      "tags": [
+        "automl",
+        "ml-score"
+      ],
+      "references": [
+        {
+          "title": "ML_SCORE Routine",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hwaml-ml-score.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-035",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "HeatWave GenAI",
+        "VECTOR Data Type"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "MySQL HeatWave รองรับชนิดข้อมูลเฉพาะทางใดในระดับคอลัมน์ของตาราง เพื่อใช้จัดเก็บ Vector Embeddings และค้นหาความคล้ายคลึงเชิงความหมาย (Semantic Similarity Search)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "VECTOR (เช่น VECTOR(384))"
+        },
+        {
+          "id": "B",
+          "text": "ENUM"
+        },
+        {
+          "id": "C",
+          "text": "TINYINT"
+        },
+        {
+          "id": "D",
+          "text": "YEAR"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ชนิดข้อมูล VECTOR ใน MySQL HeatWave ใช้เก็บอาเรย์ของค่า Floating-Point ที่แทนความหมายเชิงเวกเตอร์ (Embeddings) เพื่อใช้ร่วมกับฟังก์ชันระยะห่างเช่น DISTANCE() ในการค้นหาแบบ Semantic Search และ RAG",
+      "tags": [
+        "vector",
+        "embeddings",
+        "genai"
+      ],
+      "references": [
+        {
+          "title": "HeatWave Vector Store",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-genai-vector-store.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-036",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "HeatWave GenAI",
+        "HeatWave Chat"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "ผู้ใช้งานทางธุรกิจที่ไม่ถนัดเขียน SQL ต้องการถามคำถามด้วยภาษาธรรมชาติ (Natural Language) เกี่ยวกับข้อมูลและเอกสารของบริษัทพร้อมให้ระบบอ้างอิงแหล่งที่มา (Citations) จาก Vector Store ได้ทันที ควรใช้เครื่องมือใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HeatWave Chat"
+        },
+        {
+          "id": "B",
+          "text": "mysqldump"
+        },
+        {
+          "id": "C",
+          "text": "mysqladmin"
+        },
+        {
+          "id": "D",
+          "text": "OCI Bastion"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "HeatWave Chat เป็นผู้ช่วยสนทนาเชิงโต้ตอบในระบบ HeatWave GenAI (ใช้งานได้ผ่าน MySQL Studio / CLI / API) ที่รองรับทั้งการสนทนาแบบ RAG บนเอกสาร Vector Store และการสร้างคำตอบจากฐานข้อมูลโดยคงบริบทการสนทนาต่อเนื่อง",
+      "tags": [
+        "heatwave-chat",
+        "genai",
+        "rag"
+      ],
+      "references": [
+        {
+          "title": "HeatWave Chat",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-genai-chat.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-037",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "HeatWave GenAI",
+        "ML_RAG"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ในการพัฒนาแอปพลิเคชัน GenAI ด้วย HeatWave GenAI เหตุใดการรัน Automated Vector Store และ In-Database LLMs ภายใน HeatWave Cluster จึงปลอดภัยและลดต้นทุนกว่าการส่งข้อมูลออกไปเรียก API ภายนอก?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ข้อมูลองค์กร เอกสาร และ Embeddings ไม่ต้องถูกส่งออกนอกขอบเขตฐานข้อมูล (Zero Data Egress) และไม่ต้องเสียค่าใช้จ่ายดูแล Vector Database แยกต่างหาก"
+        },
+        {
+          "id": "B",
+          "text": "เพราะปิดระบบการเข้ารหัส TLS ทั้งหมดในฐานข้อมูล"
+        },
+        {
+          "id": "C",
+          "text": "เพราะจำกัดให้ถามคำถามได้เพียง 1 คำต่อครั้ง"
+        },
+        {
+          "id": "D",
+          "text": "เพราะแปลงข้อมูลทั้งหมดเป็นไฟล์สาธารณะบนอินเทอร์เน็ต"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "HeatWave GenAI ฝังโมเดล Embedding และ In-Database LLM รวมถึงระบบจัดการ Vector Store (เช่น sys.VECTOR_STORE_LOAD และ sys.ML_RAG) ไว้ใน HeatWave Cluster โดยตรง ทำให้ข้อมูลลับไม่ต้องถูกส่งออกไปภายนอกและจัดการสิทธิ์ผ่าน MySQL Security ได้ครบถ้วน",
+      "tags": [
+        "genai",
+        "in-database-llm",
+        "security"
+      ],
+      "references": [
+        {
+          "title": "HeatWave GenAI Capabilities",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hw-genai.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-038",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "AutoML",
+        "Model Lifecycle"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ก่อนเรียกใช้ sys.ML_PREDICT_ROW หรือ sys.ML_PREDICT_TABLE กับโมเดลที่ฝึกเก็บไว้ใน Model Catalog ของ AutoML ผู้ใช้ต้องดำเนินการขั้นตอนใดก่อนหากโมเดลนั้นยังไม่ได้อยู่ในหน่วยความจำ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เรียก CALL sys.ML_MODEL_LOAD(@model, NULL); เพื่อโหลดโมเดลเข้าหน่วยความจำ"
+        },
+        {
+          "id": "B",
+          "text": "เรียก DROP MODEL @model;"
+        },
+        {
+          "id": "C",
+          "text": "รีสตาร์ต MySQL DB System ใหม่ทุกครั้ง"
+        },
+        {
+          "id": "D",
+          "text": "ส่งออกโมเดลเป็นไฟล์ .docx"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "โมเดลของ HeatWave AutoML ที่ถูกสร้างด้วย ML_TRAIN จะถูกบันทึกไว้ใน Model Catalog ของผู้ใช้ และต้องโหลดเข้าหน่วยความจำด้วย sys.ML_MODEL_LOAD() ก่อนนำไปทำนายด้วย ML_PREDICT_* หรืออธิบายด้วย ML_EXPLAIN",
+      "tags": [
+        "ml-model-load",
+        "automl"
+      ],
+      "references": [
+        {
+          "title": "ML_MODEL_LOAD Routine",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hwaml-ml-model-load.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-039",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "AutoML",
+        "ML_EXPLAIN"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ฝ่ายอนุมัติสินเชื่อต้องการทราบว่าเหตุใดโมเดล AutoML จึงทำนายว่าลูกค้ารายนี้มีความเสี่ยงผิดนัดชำระหนี้สูง (เช่น ปัจจัยรายได้หรืออายุบัญชีมีน้ำหนักเท่าใด) ควรใช้ Routine ใดของ HeatWave AutoML?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ML_EXPLAIN (ทั้ง Prediction Explainer และ Model Explainer)"
+        },
+        {
+          "id": "B",
+          "text": "ML_TRAIN"
+        },
+        {
+          "id": "C",
+          "text": "VECTOR_STORE_LOAD"
+        },
+        {
+          "id": "D",
+          "text": "SHOW GRANTS"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ML_EXPLAIN (หรือการขอคำอธิบายร่วมกับการทำนาย) ให้ผลลัพธ์ Explainability ที่ระบุ Feature Importance ว่าคอลัมน์ใดส่งผลต่อการตัดสินใจของโมเดลมากที่สุด ช่วยให้ธุรกิจตรวจสอบความโปร่งใสและ Compliance ได้",
+      "tags": [
+        "ml-explain",
+        "explainability",
+        "automl"
+      ],
+      "references": [
+        {
+          "title": "Model and Prediction Explanations",
+          "url": "https://dev.mysql.com/doc/heatwave/en/mys-hwaml-explain.html"
+        }
+      ]
+    },
+    {
+      "id": "HW-S2-040",
+      "domain": "D5: HeatWave AutoML, GenAI & Career Path",
+      "subtopics": [
+        "Career Path",
+        "Oracle Certifications"
+      ],
+      "difficulty": "easy",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดคือเส้นทางการเรียนรู้และใบรับรอง (Certification Path) ที่เป็นทางการของ Oracle University สำหรับสายงาน MySQL และ MySQL HeatWave? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "เริ่มต้นพื้นฐานจาก MySQL Explorer และ MySQL HeatWave Explorer (Explorer Badges)"
+        },
+        {
+          "id": "B",
+          "text": "ต่อยอดสู่ระดับ Implementation/Administrator เช่น MySQL HeatWave Implementation Associate (1Z0-915-1) และ MySQL Database Administrator"
+        },
+        {
+          "id": "C",
+          "text": "ต้องสอบใบรับรอง Cisco CCIE Routing & Switching ก่อนจึงจะสอบ MySQL ได้"
+        },
+        {
+          "id": "D",
+          "text": "Oracle University ไม่มีหลักสูตรและใบรับรองสำหรับ MySQL"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Oracle University มีเส้นทางการเรียนรู้ครบวงจรตั้งแต่ระดับเริ่มต้น (MySQL Explorer / MySQL HeatWave Explorer) ไปจนถึงระดับมืออาชีพ เช่น MySQL HeatWave Implementation Associate (1Z0-915-1) และ MySQL Database Administration / Developer Certifications\n- C และ D ไม่ถูกต้อง",
+      "tags": [
+        "career-path",
+        "certification",
+        "1z0-915-1"
+      ],
+      "references": [
+        {
+          "title": "Oracle University MySQL Learning Path",
+          "url": "https://education.oracle.com/mysql-heatwave-implementation-associate/pexam_1Z0-915-1"
+        }
+      ]
+    }
+  ]
+}

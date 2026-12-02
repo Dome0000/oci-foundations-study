@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2 · MySQL CLI &amp; Workbench | MySQL Explorer</title>
+<meta name="description" content="MySQL Explorer Domain 2: การใช้งาน mysql CLI และ MySQL Shell (mysqlsh), คำสั่งลัด \G \c \s source, SHOW/DESCRIBE, MySQL Workbench (EER Modeling, Visual Explain, Server Logs) และการจัดการ User Accounts ('user'@'host', caching_sha2_password, CREATE USER, GRANT/REVOKE)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MySQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Overview &amp; Client/Server</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1" aria-current="page"><span class="obj-dot"></span>D2 · CLI &amp; MySQL Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries &amp; DML</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Complex Queries &amp; Joins</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-1">2.1 mysql CLI &amp; mysqlsh</a></li>
+      <li><a href="#obj-2-2">2.2 MySQL Workbench</a></li>
+      <li><a href="#obj-2-3">2.3 User Accounts &amp; Privileges</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">CLI &amp; Grant Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> MySQL CLI &amp; Workbench</nav>
+<article class="article">
+
+  <h1>Domain 2: MySQL Command-Line Tool &amp; Workbench <span class="badge badge-d2">D2 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 30–40 นาที · Objectives 2.1 – 2.3 · เจาะลึกการใช้งาน <code>mysql</code> CLI และ MySQL Shell (<code>mysqlsh</code>), เครื่องมือกราฟิก MySQL Workbench (SQL Editor, EER Modeling, Visual Explain, Server Status) และการสร้างบัญชีผู้ใช้ <code>'user'@'host'</code> พร้อมสิทธิ์การเข้าถึงอย่างปลอดภัย</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน MySQL)</h2>
+  <p>ไม่ว่าคุณจะเป็น Developer ที่พัฒนาแอปพลิเคชันหรือ DBA ที่ดูแลเซิร์ฟเวอร์บน Linux/Cloud คุณจะต้องสลับใช้เครื่องมือ 2 กลุ่มหลักเป็นประจำ คือ <strong>Command-Line Tools (<code>mysql</code> และ <code>mysqlsh</code>)</strong> สำหรับงานสคริปต์และเข้าถึงเซิร์ฟเวอร์ระยะไกลอย่างรวดเร็ว และ <strong>MySQL Workbench</strong> สำหรับออกแบบโมเดลข้อมูล (EER) และวิเคราะห์แผนการทำงานของ Query (Visual Explain) ขณะเดียวกัน ความเข้าใจเรื่องโมเดลบัญชีผู้ใช้แบบ <strong><code>'user'@'host'</code></strong> คือรากฐานสำคัญของความปลอดภัยใน MySQL</p>
+
+  <h2 id="obj-2-1" data-objective="2.1">2.1 <code>mysql</code> Command-Line Client &amp; MySQL Shell (<code>mysqlsh</code>)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.1"> ทำเครื่องหมายว่าอ่าน objective 2.1 (mysql CLI, mysqlsh, Flags, Client Commands \G/\c/\s/source &amp; SHOW/DESCRIBE) จบแล้ว
+  </label>
+
+  <h3>พารามิเตอร์เชื่อมต่อพื้นฐานของ <code>mysql</code> CLI</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Flag (Short)</th><th>Long Option</th><th>ความหมายและตัวอย่างการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><code>-h</code></td><td><code>--host=name</code></td><td>ระบุชื่อ Host หรือ IP ของเซิร์ฟเวอร์ (ค่าเริ่มต้น <code>localhost</code>) เช่น <code>-h 127.0.0.1</code></td></tr>
+      <tr><td><code>-P</code> (ตัวใหญ่!)</td><td><code>--port=num</code></td><td>ระบุพอร์ต TCP (ค่าเริ่มต้น <code>3306</code>) เช่น <code>-P 3306</code></td></tr>
+      <tr><td><code>-u</code></td><td><code>--user=name</code></td><td>ระบุชื่อผู้ใช้ MySQL เช่น <code>-u app_user</code></td></tr>
+      <tr><td><code>-p</code> (ตัวเล็ก!)</td><td><code>--password</code></td><td>ให้ถามรหัสผ่านแบบปลอดภัย (Interactive prompt) — <strong>ห้ามเว้นวรรค</strong> ถ้าใส่รหัสหลัง <code>-p</code> และไม่ควรพิมพ์รหัสใน CLI ตรง ๆ เพราะจะติดใน shell history</td></tr>
+      <tr><td><code>-D</code></td><td><code>--database=name</code></td><td>เลือก Default Database ทันทีที่เชื่อมต่อ เช่น <code>-D world</code> (หรือพิมพ์ท้ายคำสั่งได้เลย)</td></tr>
+      <tr><td><code>-e</code></td><td><code>--execute="stmt"</code></td><td>รันคำสั่ง SQL แบบ Batch แล้วออกจากโปรแกรมทันที เช่น <code>mysql -u root -p -e "SHOW DATABASES;"</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>คำสั่งลัดภายใน <code>mysql</code> CLI Prompt</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>คำสั่งลัด</th><th>รูปแบบเต็ม</th><th>การทำงาน</th></tr></thead>
+    <tbody>
+      <tr><td><code>\G</code></td><td><code>ego</code></td><td><strong>Vertical Output:</strong> แสดงผลลัพธ์ในแนวตั้ง (1 คอลัมน์ต่อบรรทัด) เหมาะมากเวลาตารางมีหลายคอลัมน์หรือข้อความยาว เช่น <code>SHOW SLAVE STATUS\G</code> หรือ <code>SELECT * FROM sakila.film LIMIT 1\G</code></td></tr>
+      <tr><td><code>\c</code></td><td><code>clear</code></td><td>ยกเลิกคำสั่ง SQL ที่พิมพ์ค้างไว้ในบรรทัดปัจจุบัน (Clear input buffer) โดยไม่ออกจาก <code>mysql</code></td></tr>
+      <tr><td><code>\s</code></td><td><code>status</code></td><td>แสดงสถานะเซิร์ฟเวอร์ปัจจุบัน: MySQL version, Connection ID, Current database, Current user, SSL และ Uptime</td></tr>
+      <tr><td><code>source file.sql</code></td><td><code>\. file.sql</code></td><td>รันชุดคำสั่ง SQL จากไฟล์สคริปต์ภายนอก (เช่น โหลดฐานข้อมูล <code>world.sql</code>)</td></tr>
+      <tr><td><code>\q</code> / <code>exit</code></td><td><code>quit</code></td><td>ออกจาก <code>mysql</code> CLI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>คำสั่งสำรวจโครงสร้างฐานข้อมูล (<code>SHOW</code> และ <code>DESCRIBE</code>)</h3>
+  <ul>
+    <li><code>SHOW DATABASES;</code> — แสดงรายชื่อฐานข้อมูล (Schemas) ทั้งหมดที่ผู้ใช้มีสิทธิ์มองเห็น</li>
+    <li><code>USE world;</code> — สลับ Default Database ปัจจุบันไปที่ <code>world</code></li>
+    <li><code>SHOW TABLES;</code> — แสดงรายชื่อตารางและ Views ในฐานข้อมูลปัจจุบัน</li>
+    <li><code>DESCRIBE city;</code> (หรือย่อ <code>DESC city;</code> หรือ <code>SHOW COLUMNS FROM city;</code>) — แสดงชื่อคอลัมน์, Data Type, Nullability, Key (<code>PRI</code>, <code>UNI</code>, <code>MUL</code>), Default และ Extra (เช่น <code>auto_increment</code>)</li>
+    <li><code>SHOW CREATE TABLE city\G</code> — แสดงคำสั่ง DDL <code>CREATE TABLE</code> ฉบับเต็มของตาราง รวมถึง Storage Engine, Charset และ Foreign Keys</li>
+  </ul>
+
+  <h3>MySQL Shell (<code>mysqlsh</code>) — CLI ยุคใหม่</h3>
+  <p><strong>MySQL Shell (<code>mysqlsh</code>)</strong> เป็น Advanced Client และ Code Editor ที่รองรับ 3 ภาษาในตัวเดียวคือ <strong>SQL, JavaScript (<code>\js</code>) และ Python (<code>\py</code>)</strong> เชื่อมต่อได้ทั้ง Classic Protocol (3306) และ X Protocol (33060) และมีโมดูลทรงพลังในตัว เช่น <code>util.dumpInstance()</code> / <code>util.loadDump()</code> สำหรับ Backup/Restore แบบขนานความเร็วสูง รวมถึง <code>dba</code> API สำหรับบริหาร InnoDB Cluster</p>
+
+  <h2 id="obj-2-2" data-objective="2.2">2.2 MySQL Workbench (GUI Administration &amp; Development)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.2"> ทำเครื่องหมายว่าอ่าน objective 2.2 (MySQL Workbench: Connection Manager, SQL Editor, Schema Inspector, EER Modeling, Visual Explain &amp; Server Status) จบแล้ว
+  </label>
+
+  <p><strong>MySQL Workbench</strong> เป็นเครื่องมือ GUI อย่างเป็นทางการแบบ Cross-Platform (Windows, macOS, Linux) แบ่งความสามารถหลักออกเป็น 5 ส่วน:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ฟีเจอร์ใน Workbench</th><th>หน้าที่และการใช้งานจริง</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Connection Manager</strong></td><td>จัดการโปรไฟล์การเชื่อมต่อเซิร์ฟเวอร์ทั้ง Local, Remote TCP/IP และ <strong>Standard TCP/IP over SSH</strong> (เชื่อมต่อผ่าน Bastion/SSH Tunnel ได้ในคลิกเดียว)</td></tr>
+      <tr><td><strong>2. SQL Editor &amp; Schema Inspector</strong></td><td>เขียน SQL พร้อม Syntax Highlighting, Auto-complete, ดู Result Grid (แก้ไขข้อมูลได้โดยตรงถ้ามี PK), และสำรวจ Tables/Columns/Indexes/DDL ผ่าน Schema Inspector</td></tr>
+      <tr><td><strong>3. EER Modeling (Data Modeling)</strong></td><td>สร้างและแก้ไข <strong>Enhanced Entity-Relationship (EER) Diagrams</strong> แบบลากวาง, ทำ <strong>Forward Engineering</strong> (สร้างฐานข้อมูลจาก EER Diagram) และ <strong>Reverse Engineering</strong> (สร้างแผนภาพ EER จากฐานข้อมูลที่มีอยู่จริง)</td></tr>
+      <tr><td><strong>4. Visual Explain</strong></td><td>แปลงผลลัพธ์ของ <code>EXPLAIN</code> เป็นแผนภาพผังสี (Full Table Scan = สีแดง, Index Lookup = สีเขียว/น้ำเงิน) ช่วยหาคอขวดของ Query ได้เร็วกว่าการอ่านตารางข้อความ</td></tr>
+      <tr><td><strong>5. Server Administration &amp; Logs</strong></td><td>ตรวจสอบ <strong>Server Status</strong>, <strong>Client Connections</strong>, <strong>Users and Privileges</strong>, ปรับค่า System Variables และเปิดดู Server Error/Slow Query Logs (เมื่อมีสิทธิ์เข้าถึงโฮสต์)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-2-3" data-objective="2.3">2.3 Basic User Accounts, Authentication &amp; Privileges</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.3"> ทำเครื่องหมายว่าอ่าน objective 2.3 (User Accounts 'user'@'host', caching_sha2_password, CREATE USER, GRANT/REVOKE &amp; SHOW GRANTS) จบแล้ว
+  </label>
+
+  <h3>โครงสร้างบัญชีผู้ใช้แบบ <code>'user_name'@'host_name'</code></h3>
+  <p>จุดสำคัญที่ต่างจากหลาย RDBMS คือ MySQL ระบุตัวตนผู้ใช้จาก <strong>ทั้งชื่อผู้ใช้และ Host ต้นทาง</strong> ประกอบกัน:</p>
+  <ul>
+    <li><code>'alice'@'localhost'</code> — เชื่อมต่อจากเครื่องเซิร์ฟเวอร์เดียวกันเท่านั้น (ถือเป็นคนละบัญชีกับ <code>'alice'@'%'</code>!)</li>
+    <li><code>'alice'@'10.0.1.%'</code> — เชื่อมต่อจาก Subnet <code>10.0.1.0/24</code> (ใช้ Wildcard <code>%</code> และ <code>_</code> ในส่วน Host ได้)</li>
+    <li><code>'alice'@'%'</code> — เชื่อมต่อจาก IP ใดก็ได้ผ่าน TCP/IP (ในบางระบบไม่รวม Socket ของ <code>localhost</code>)</li>
+  </ul>
+
+  <h3>Authentication Plugin: <code>caching_sha2_password</code></h3>
+  <ul>
+    <li>ตั้งแต่ <strong>MySQL 8.0 เป็นต้นมา</strong> Plugin พิสูจน์ตัวตนค่าเริ่มต้นคือ <strong><code>caching_sha2_password</code></strong> (แทน <code>mysql_native_password</code> แบบเก่าที่เลิกใช้ใน MySQL 8.4/9.x) ซึ่งใช้ SHA-256 ที่ปลอดภัยกว่าและมีการ Cache ในฝั่งเซิร์ฟเวอร์เพื่อความเร็ว</li>
+    <li>เมื่อสร้างผู้ใช้ใหม่ด้วย <code>CREATE USER</code> ระบบจะใช้ <code>caching_sha2_password</code> ให้อัตโนมัติ (การเชื่อมต่อผ่าน TCP ที่ไม่ใช้ TLS อาจต้องเปิด <code>--get-server-public-key</code> ในไคลเอนต์)</li>
+  </ul>
+
+  <h3>การจัดการบัญชีและสิทธิ์ (<code>CREATE USER</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>SHOW GRANTS</code>)</h3>
+  <div class="callout callout-tip"><span class="callout-title">หลักการ Least Privilege (ให้สิทธิ์เท่าที่จำเป็น)</span><br>
+  ใน MySQL 8.x <strong>ไม่สามารถใช้ <code>GRANT</code> เพื่อสร้างผู้ใช้ใหม่โดยอัตโนมัติได้อีกต่อไป</strong> (เป็น Syntax Error) ต้องสร้างผู้ใช้ด้วย <code>CREATE USER</code> ก่อนเสมอ แล้วจึงมอบสิทธิ์ด้วย <code>GRANT</code></div>
+
+<pre><code>-- 1. สร้าง User Account (ใช้ caching_sha2_password เป็นค่าเริ่มต้น)
+CREATE USER 'analyst'@'10.0.%.%' IDENTIFIED BY 'StrongP@ssw0rd!';
+
+-- 2. มอบสิทธิ์ระดับ Database (เฉพาะ SELECT บน world และ sakila)
+GRANT SELECT ON world.* TO 'analyst'@'10.0.%.%';
+GRANT SELECT, INSERT ON sakila.rental TO 'analyst'@'10.0.%.%';
+
+-- 3. ตรวจสอบสิทธิ์ที่มีอยู่ของผู้ใช้
+SHOW GRANTS FOR 'analyst'@'10.0.%.%';
+
+-- 4. เพิกถอนสิทธิ์ (REVOKE) และลบบัญชี (DROP USER)
+REVOKE INSERT ON sakila.rental FROM 'analyst'@'10.0.%.%';
+DROP USER 'analyst'@'10.0.%.%';</code></pre>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 2 (MySQL Explorer)</span>
+    <ul>
+      <li>"Which terminator displays query output <strong>vertically</strong> in the <code>mysql</code> CLI?" → <strong><code>\G</code></strong> (แทน <code>;</code>)</li>
+      <li>"Which option specifies the TCP <strong>port</strong> vs asking for the <strong>password</strong>?" → <code>-P</code> (ตัวใหญ่) = Port, <code>-p</code> (ตัวเล็ก) = Password</li>
+      <li>"Which default authentication plugin is used in MySQL 8.x?" → <strong><code>caching_sha2_password</code></strong></li>
+      <li>"Which Workbench feature creates an EER model from an existing database?" → <strong>Reverse Engineering</strong> (สร้าง DB จาก EER = Forward Engineering)</li>
+      <li>"Are <code>'app'@'localhost'</code> and <code>'app'@'%'</code> the same MySQL account?" → <strong>ไม่</strong> เป็นคนละบัญชีและสามารถมีรหัสผ่าน/สิทธิ์ต่างกันได้</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>-p</code> vs <code>-P</code>":</strong> <code>mysql -u root -p 3306</code> จะถูกตีความว่า <code>-p</code> ให้ถามรหัสผ่าน และ <code>3306</code> คือชื่อฐานข้อมูล! ถ้าจะระบุพอร์ตต้องใช้ตัวใหญ่ <code>-P 3306</code></li>
+      <li><strong>กับดัก "ใส่ทั้ง <code>;</code> และ <code>\G</code>":</strong> ถ้าพิมพ์ <code>SELECT * FROM world.city\G;</code> ตัว <code>\G</code> จะรันคำสั่งไปแล้ว และเครื่องหมาย <code>;</code> ต่อท้ายจะกลายเป็นคำสั่งว่างอีก 1 รอบ (<code>ERROR: No query specified</code>)</li>
+      <li><strong>กับดัก "สร้าง User ด้วย <code>GRANT ... IDENTIFIED BY</code>":</strong> เคยใช้ได้ใน MySQL 5.7 แต่ถูกถอดออกใน <strong>MySQL 8.0+</strong> ต้องแยกเป็น <code>CREATE USER</code> แล้วตามด้วย <code>GRANT</code></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">CLI &amp; Grant Scenarios (ตัวอย่างคำสั่งใช้งานจริง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: การใช้งาน mysqlsh และตรวจสอบโครงสร้างตาราง sakila</span>
+<pre><code># เชื่อมต่อด้วย mysql CLI (ถามรหัสผ่านอย่างปลอดภัย) เข้าใช้งานฐานข้อมูล sakila
+mysql -h 127.0.0.1 -P 3306 -u root -p -D sakila
+
+# ภายใน mysql CLI: ดูสถานะและรันสคริปต์ SQL
+\s
+source /path/to/sakila-data.sql
+
+# ดูข้อมูลแถวเดียวแบบแนวตั้งเพื่อไม่ให้ตารางล้นหน้าจอ
+SELECT * FROM film WHERE film_id = 1\G
+
+# เชื่อมต่อด้วย MySQL Shell (mysqlsh) แบบ SQL Mode
+mysqlsh --sql -u root -h localhost -P 33060</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. ใน <code>mysql</code> CLI ถ้าพิมพ์ SQL ผิดกลางคันและขึ้นบรรทัดใหม่เป็น <code>'-&gt;</code> ควรพิมพ์คำสั่งใดเพื่อยกเลิกโดยไม่ออกจากโปรแกรม?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">พิมพ์ <strong><code>\c</code></strong> (clear) เพื่อล้าง buffer คำสั่งปัจจุบันและกลับมาที่ prompt <code>mysql&gt;</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. <code>mysqlsh</code> แตกต่างจาก <code>mysql</code> CLI อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>mysqlsh</code> (MySQL Shell) รองรับทั้งโหมด <strong>SQL, JavaScript และ Python</strong>, เชื่อมต่อ X Protocol (33060) เพื่อทำงานกับ Document Store (JSON) ได้ และมีเครื่องมือในตัวเช่น <code>util.dumpInstance()</code> และ <code>dba</code> API</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. หากสร้างผู้ใช้ <code>'dev'@'localhost'</code> แล้วผู้ใช้พยายามล็อกอินจากเครื่องอื่นผ่าน IP จะเข้าได้หรือไม่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>ไม่ได้</strong> (จะพบ Error 1045 Access denied) เพราะ <code>'dev'@'localhost'</code> อนุญาตเฉพาะการเชื่อมต่อจากเครื่องเซิร์ฟเวอร์เดียวกัน ต้องสร้างบัญชีที่ระบุ Host ต้นทาง เช่น <code>'dev'@'192.168.1.%'</code> หรือ <code>'dev'@'%'</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เครื่องมือใดใน MySQL Workbench ที่ใช้สร้าง EER Diagram จากฐานข้อมูลที่มีอยู่แล้ว และวิเคราะห์ Execution Plan แบบกราฟิก?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">การสร้าง EER Diagram จากฐานข้อมูลจริงใช้ <strong>Reverse Engineering</strong> และการวิเคราะห์แผนการทำงานของ Query แบบกราฟิกใช้ <strong>Visual Explain</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql.html" target="_blank" rel="noopener">MySQL Reference Manual — mysql Command-Line Client</a></li>
+    <li><a href="https://dev.mysql.com/doc/mysql-shell/8.4/en/" target="_blank" rel="noopener">MySQL Shell 8.4 User Guide</a></li>
+    <li><a href="https://dev.mysql.com/doc/workbench/en/" target="_blank" rel="noopener">MySQL Workbench Manual — SQL Editor, Modeling &amp; Visual Explain</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/access-control.html" target="_blank" rel="noopener">MySQL Reference Manual — Access Control and Account Management</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d1-mysql-overview-architecture.html"><small>ก่อนหน้า</small>← D1 · Overview &amp; Client/Server</a>
+    <a href="d3-mysql-basic-queries.html" style="text-align:right"><small>ถัดไป</small>D3 · Basic Queries &amp; DML →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

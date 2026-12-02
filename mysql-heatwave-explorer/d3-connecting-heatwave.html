@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 3 · Connecting to a MySQL HeatWave DB System | MySQL HeatWave Explorer</title>
+<meta name="description" content="MySQL HeatWave Explorer Domain 3: Network &amp; Secure Connection Architecture (VCN, Private Subnet, NSG Port 3306/33060, Compute Jump Host, OCI Bastion Port Forwarding, VPN/FastConnect), Client Tools &amp; Migration (mysql, mysqlsh util.dumpInstance/loadDump, Workbench, Router) และ Read/Write vs Read-Only Endpoints">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1" aria-current="page"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-3-1">3.1 Network &amp; Secure Connection</a></li>
+      <li><a href="#diagram-conn">แผนภาพ: Secure Connection Flow</a></li>
+      <li><a href="#obj-3-2">3.2 Client Tools &amp; Migration</a></li>
+      <li><a href="#obj-3-3">3.3 Endpoints &amp; Troubleshooting</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Connectivity Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d3">Domain 3</span> Connecting to a DB System</nav>
+<article class="article">
+
+  <h1>Domain 3: Connecting to a MySQL HeatWave DB System <span class="badge badge-d3">D3 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 3.1 – 3.3 (น้ำหนัก 20% ของข้อสอบ) · เข้าใจสถาปัตยกรรมเครือข่ายของ OCI VCN (Private Subnet, NSG/Security List, Port 3306 &amp; 33060), ทางเลือกการเชื่อมต่ออย่างปลอดภัย (Compute Jump Host, OCI Bastion SSH Port Forwarding, VPN/FastConnect), เครื่องมือ Client/Migration และ Read/Write vs Read-Only Endpoints</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องการเชื่อมต่อจึงมักเป็นจุดพลาดอันดับหนึ่ง)</h2>
+  <p>เพราะ <strong>MySQL HeatWave DB System</strong> มีเฉพาะ <strong>Private IP</strong> และอยู่ใน <strong>Private Subnet</strong> ผู้เรียนที่เพิ่งเริ่มใช้งานมักสงสัยว่าเหตุใดจึงต่อจากโน้ตบุ๊กตรงๆ ไม่ได้ คำตอบอยู่ที่การวางเส้นทางเครือข่ายผ่าน VCN, การเปิด Port <code>3306</code> / <code>33060</code> ใน Security List หรือ NSG และการเลือกใช้ <strong>OCI Bastion Service</strong>, <strong>Compute Jump Host</strong> หรือ <strong>VPN/FastConnect</strong> ให้เหมาะกับสถานการณ์</p>
+
+  <h2 id="obj-3-1" data-objective="3.1">3.1 Network &amp; Secure Connection Architecture (VCN, NSG, Bastion &amp; VPN)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.1"> ทำเครื่องหมายว่าอ่าน objective 3.1 (VCN, Private Subnet, Ports 3306/33060, Jump Host, OCI Bastion Port Forwarding, VPN/FastConnect) จบแล้ว
+  </label>
+
+  <h3>1) Ports และ Security Rules ที่ต้องเปิด</h3>
+  <ul>
+    <li><strong>Port <code>3306</code> (TCP):</strong> MySQL Classic Protocol — ใช้โดย <code>mysql</code> CLI, Drivers มาตรฐาน (JDBC/PyMySQL/Node), MySQL Workbench และ BI Tools</li>
+    <li><strong>Port <code>33060</code> (TCP):</strong> <strong>MySQL X Protocol</strong> — ใช้โดย <strong>MySQL Shell (<code>mysqlsh</code>)</strong> สำหรับ X DevAPI, Document Store และฟังก์ชันความเร็วสูง</li>
+    <li><strong>Security List / Network Security Group (NSG):</strong> ต้องสร้าง <strong>Ingress Rule</strong> อนุญาต TCP Port <code>3306</code> (และ <code>33060</code> หากใช้ X Protocol) จาก Subnet CIDR หรือ Source NSG ของ Application / Jump Host / OCI Bastion เท่านั้น <em>(หลีกเลี่ยงการเปิด <code>0.0.0.0/0</code>)</em></li>
+  </ul>
+
+  <h3>2) 4 วิธีเชื่อมต่อเข้า Private MySQL HeatWave DB System</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>วิธีเชื่อมต่อ</th><th>กลไกการทำงาน</th><th>เหมาะกับใคร / ข้อดีข้อเสีย</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. OCI Compute (Jump Host / App VM)</strong></td><td>สร้าง VM (เช่น Linux Compute) ใน Public Subnet หรือใน VCN เดียวกัน แล้วใช้ <strong>SSH Tunneling (<code>ssh -L</code>)</strong> หรือติดตั้ง <code>mysqlsh</code> บน VM นั้นเพื่อต่อไปยัง Private IP ของ DB System</td><td>ง่ายต่อการทดสอบหรือรัน Script Import ขนาดใหญ่ใกล้ DB (ต้องดูแล Patch/Security ของ Jump Host VM เอง)</td></tr>
+      <tr><td><strong>2. OCI Bastion Service (SSH Port Forwarding)</strong></td><td>บริการ Managed Bastion ของ OCI สร้าง <strong>Port Forwarding Session</strong> แบบชั่วคราว (Ephemeral, สูงสุดตาม TTL) ส่ง Traffic จากเครื่อง Developer ผ่าน SSH Tunnel เข้า Private IP:3306 โดยตรง</td><td><strong>ปลอดภัยสูงสุด (Zero Jump Host Overhead)</strong> ไม่ต้องสร้าง Public VM และจำกัด CIDR ปลายทาง + มี Audit Log ใน OCI</td></tr>
+      <tr><td><strong>3. Site-to-Site VPN / FastConnect</strong></td><td>เชื่อมต่อเครือข่าย On-Premises เข้า OCI VCN ผ่าน DRG (Dynamic Routing Gateway) ด้วย IPsec VPN (อินเทอร์เน็ต) หรือ FastConnect (Dedicated Private Link)</td><td>เหมาะกับองค์กรที่ต้องการให้เครื่องหรือแอปใน Data Center ต่อเข้า Private IP ของ DB System โดยตรงแบบถาวร</td></tr>
+      <tr><td><strong>4. In-VCN Application Subnet</strong></td><td>App Tier (OKE, Compute, Functions) อยู่ใน Private Subnet ของ VCN เดียวกัน (หรือ VCN Peering) วิ่งคุยตรงข้าม Subnet ภายใน</td><td>Latency ต่ำสุดและเป็นสถาปัตยกรรม Production มาตรฐาน</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code># ตัวอย่างคำสั่ง SSH Port Forwarding (ผ่าน OCI Bastion หรือ Jump Host)
+ssh -i ~/.ssh/id_rsa -N -L 3306:&lt;PRIVATE_IP_OF_DB_SYSTEM&gt;:3306 &lt;BASTION_SESSION_OR_USER&gt;@&lt;BASTION_OR_JUMPHOST_HOST&gt;
+
+# จากนั้นเปิด Terminal อีกหน้าต่างเพื่อเชื่อมต่อเหมือนอยู่บน localhost:3306
+mysqlsh admin@127.0.0.1:3306 --sql --ssl-mode=REQUIRED</code></pre>
+
+  <h2 id="diagram-conn">แผนภาพ: เส้นทางเชื่อมต่อปลอดภัยเข้าสู่ Private MySQL HeatWave</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพเส้นทางเชื่อมต่ออย่างปลอดภัยจาก Developer และ Application ผ่าน OCI Bastion หรือ Jump Host เข้าสู่ Private MySQL HeatWave DB System">
+    <svg viewBox="0 0 740 310" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Left: External Clients -->
+      <rect x="18" y="26" width="175" height="90" rx="8" fill="var(--d3)" fill-opacity="0.12" stroke="var(--d3)" stroke-width="1.6"/>
+      <text x="105" y="50" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Developer / DBA Laptop</text>
+      <text x="105" y="68" text-anchor="middle" font-size="8.8" fill="currentColor">mysqlsh · Workbench · mysql CLI</text>
+      <text x="105" y="85" text-anchor="middle" font-size="8.5" fill="currentColor">SSH Tunnel: 127.0.0.1:3306</text>
+      <text x="105" y="102" text-anchor="middle" font-size="8.2" fill="var(--d3)">TLS 1.2/1.3 + SSH Key</text>
+
+      <rect x="18" y="182" width="175" height="86" rx="8" fill="var(--d5)" fill-opacity="0.12" stroke="var(--d5)" stroke-width="1.6"/>
+      <text x="105" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">On-Premises Data Center</text>
+      <text x="105" y="224" text-anchor="middle" font-size="8.8" fill="currentColor">App Servers / Legacy MySQL</text>
+      <text x="105" y="242" text-anchor="middle" font-size="8.5" fill="currentColor">Site-to-Site VPN / FastConnect</text>
+      <text x="105" y="257" text-anchor="middle" font-size="8.2" fill="var(--d5)">via OCI DRG</text>
+
+      <!-- OCI VCN Container -->
+      <rect x="235" y="14" width="485" height="280" rx="12" fill="var(--d1)" fill-opacity="0.06" stroke="var(--d1)" stroke-width="2"/>
+      <text x="477" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="currentColor">OCI VCN (Virtual Cloud Network)</text>
+
+      <!-- Public / Bastion Layer -->
+      <rect x="255" y="48" width="190" height="114" rx="8" fill="var(--d4)" fill-opacity="0.12" stroke="var(--d4)" stroke-width="1.5"/>
+      <text x="350" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Access Intermediaries</text>
+      <rect x="268" y="78" width="164" height="34" rx="5" fill="var(--d4)" fill-opacity="0.16" stroke="var(--d4)"/>
+      <text x="350" y="94" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">OCI Bastion Service</text>
+      <text x="350" y="106" text-anchor="middle" font-size="7.8" fill="currentColor">Managed SSH Port Forwarding</text>
+      <rect x="268" y="119" width="164" height="34" rx="5" fill="var(--d3)" fill-opacity="0.14" stroke="var(--d3)"/>
+      <text x="350" y="135" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">Compute Jump Host</text>
+      <text x="350" y="147" text-anchor="middle" font-size="7.8" fill="currentColor">Public Subnet VM + mysqlsh</text>
+
+      <!-- App Private Subnet -->
+      <rect x="255" y="182" width="190" height="86" rx="8" fill="var(--d1)" fill-opacity="0.12" stroke="var(--d1)" stroke-width="1.5"/>
+      <text x="350" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Private App Subnet</text>
+      <text x="350" y="224" text-anchor="middle" font-size="8.8" fill="currentColor">OKE · Compute · Functions</text>
+      <text x="350" y="242" text-anchor="middle" font-size="8.5" fill="currentColor">Direct Private IP Traffic</text>
+      <text x="350" y="257" text-anchor="middle" font-size="8.2" fill="var(--d1)">Port 3306 / 33060</text>
+
+      <!-- Private DB Subnet -->
+      <rect x="492" y="48" width="210" height="220" rx="10" fill="var(--d2)" fill-opacity="0.10" stroke="var(--d2)" stroke-width="1.8"/>
+      <text x="597" y="70" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">Private DB Subnet</text>
+      <text x="597" y="87" text-anchor="middle" font-size="8.5" fill="var(--d2)">(No Public IP — NSG / SecList)</text>
+
+      <rect x="510" y="102" width="174" height="72" rx="7" fill="var(--d2)" fill-opacity="0.16" stroke="var(--d2)"/>
+      <text x="597" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">MySQL HeatWave DB</text>
+      <text x="597" y="141" text-anchor="middle" font-size="8.5" fill="currentColor">R/W Primary Endpoint</text>
+      <text x="597" y="157" text-anchor="middle" font-size="8.5" fill="currentColor">TCP 3306 (Classic) · 33060 (X)</text>
+
+      <rect x="510" y="186" width="174" height="66" rx="7" fill="var(--d3)" fill-opacity="0.14" stroke="var(--d3)"/>
+      <text x="597" y="208" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Read Replicas + LB</text>
+      <text x="597" y="224" text-anchor="middle" font-size="8.5" fill="currentColor">Read-Only Endpoint</text>
+      <text x="597" y="240" text-anchor="middle" font-size="8.2" fill="currentColor">Auto-balanced SELECTs</text>
+
+      <!-- Arrows -->
+      <line x1="193" y1="71" x2="252" y2="95" stroke="var(--d3)" stroke-width="2"/>
+      <polygon points="246,97 250,89 255,96" fill="var(--d3)"/>
+      <line x1="193" y1="225" x2="252" y2="225" stroke="var(--d5)" stroke-width="2"/>
+      <polygon points="246,220 246,230 255,225" fill="var(--d5)"/>
+      <line x1="445" y1="105" x2="506" y2="132" stroke="var(--d4)" stroke-width="2"/>
+      <polygon points="500,134 504,126 509,133" fill="var(--d4)"/>
+      <line x1="445" y1="220" x2="506" y2="152" stroke="var(--d1)" stroke-width="2"/>
+      <line x1="445" y1="225" x2="506" y2="225" stroke="var(--d1)" stroke-width="2"/>
+    </svg>
+    <figcaption>การเชื่อมต่อเข้า Private MySQL HeatWave DB System ผ่าน OCI Bastion (SSH Port Forwarding), Compute Jump Host, Private App Subnet และ VPN/FastConnect โดยเปิดเฉพาะ Port 3306/33060 ใน NSG/Security List</figcaption>
+  </figure>
+
+  <h2 id="obj-3-2" data-objective="3.2">3.2 Client Tools &amp; Migration (mysqlsh, Workbench, Router &amp; Object Storage)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.2"> ทำเครื่องหมายว่าอ่าน objective 3.2 (mysql CLI, mysqlsh util.dumpInstance/loadDump, MySQL Workbench, MySQL Router, Database Management) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ</th><th>ความสามารถหลักและบทบาทใน MySQL HeatWave</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MySQL Shell (<code>mysqlsh</code>)</strong></td><td>เครื่องมือแนะนำอันดับ 1 สำหรับ Admin &amp; Migration! รองรับ 3 โหมด (<code>\sql</code>, <code>\py</code>, <code>\js</code>) และใช้ <strong><code>util.dumpInstance()</code></strong> / <strong><code>util.dumpSchemas()</code></strong> / <strong><code>util.loadDump()</code></strong> เพื่อ Export/Import ข้อมูลแบบ <strong>Multi-threaded Parallel</strong> ผ่าน <strong>OCI Object Storage</strong> พร้อมตรวจสอบ HeatWave Compatibility อัตโนมัติ (<code>ocimds: true</code>)</td></tr>
+      <tr><td><strong><code>mysql</code> CLI</strong></td><td>Command-line client มาตรฐาน (Port 3306) สำหรับรันคำสั่ง SQL และ Script <code>.sql</code></td></tr>
+      <tr><td><strong>MySQL Workbench</strong></td><td>GUI ยอดนิยมสำหรับเขียน Query, ออกแบบ ER Diagram, จัดการ User/Schema และดู Visual Explain Plan (รองรับ SSH Tunneling ผ่าน Jump Host ในตัว)</td></tr>
+      <tr><td><strong>MySQL Router</strong></td><td>Lightweight Middleware ทำ Connection Routing และ Load Balancing (เช่น แยก Read/Write Traffic ให้แอปพลิเคชัน)</td></tr>
+      <tr><td><strong>OCI Database Management</strong></td><td>บริการ Cloud Monitoring ใน OCI Console สำหรับดู Performance Hub, Top SQL, Wait Events, HeatWave Memory Usage และ Alert</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code>// ตัวอย่างการ Migrate ด้วย MySQL Shell (โหมด JS) ผ่าน OCI Object Storage
+// 1) ฝั่งต้นทาง: Dump พร้อมตรวจความเข้ากันได้กับ OCI MySQL HeatWave
+util.dumpInstance("my-dump-prefix", {
+  osBucketName: "mysql-migration-bucket",
+  osNamespace: "mytenancy",
+  ocimds: true,
+  compatibility: ["strip_definers", "strip_restricted_grants"],
+  threads: 8
+})
+
+// 2) ฝั่งปลายทาง (เชื่อมต่อเข้า MySQL HeatWave): Load ข้อมูลแบบ Parallel
+util.loadDump("my-dump-prefix", {
+  osBucketName: "mysql-migration-bucket",
+  osNamespace: "mytenancy",
+  threads: 8
+})</code></pre>
+
+  <h2 id="obj-3-3" data-objective="3.3">3.3 Read/Write vs Read-Only Endpoints &amp; Connectivity Troubleshooting</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="3.3"> ทำเครื่องหมายว่าอ่าน objective 3.3 (Read/Write vs Read-Only Endpoints &amp; Troubleshooting Checklist) จบแล้ว
+  </label>
+
+  <h3>1) Read/Write Endpoint vs Read-Only Endpoint</h3>
+  <ul>
+    <li><strong>Read/Write Endpoint (Primary DB System IP/FQDN):</strong> ชี้ไปยัง Primary Instance เสมอ ใช้สำหรับ <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, DDL และงานที่ต้องอ่านข้อมูลล่าสุดแบบ Strong Consistency (หากเปิด HA เมื่อเกิด Failover Endpoint เดิมจะย้ายไปชี้ Primary ใหม่อัตโนมัติ)</li>
+    <li><strong>Read-Only Endpoint (Read Replica Load Balancer IP/FQDN):</strong> เมื่อเปิดใช้ Read Replicas ระบบจะให้ Endpoint กลางสำหรับกระจาย <code>SELECT</code> Queries ไปยัง Read Replicas สูงสุด 18 ตัวแบบอัตโนมัติ (ห้ามส่งคำสั่ง Write มาที่ Endpoint นี้เพราะจะติด Read-Only Error)</li>
+  </ul>
+
+  <h3>2) Connectivity Troubleshooting Checklist (ไล่ตรวจทีละขั้นเมื่อต่อไม่ได้)</h3>
+  <ol>
+    <li><strong>DB System Lifecycle State:</strong> ตรวจใน OCI Console ว่า DB System มีสถานะ <code>ACTIVE</code> (ไม่ใช่ <code>CREATING</code>, <code>UPDATING</code> หรือ <code>INACTIVE</code>)</li>
+    <li><strong>Subnet &amp; Routing:</strong> ตรวจว่าผู้เรียกอยู่ใน VCN เดียวกัน, เชื่อมผ่าน VPN/FastConnect, หรือผ่าน Bastion/Jump Host ที่ Route ไปถึง Private Subnet ของ DB ได้</li>
+    <li><strong>Security List &amp; NSG Rules:</strong> ตรวจ <strong>Ingress</strong> ที่ฝั่ง DB Subnet/NSG ว่าอนุญาต TCP Port <code>3306</code> (และ <code>33060</code>) จาก Source IP/CIDR/NSG และตรวจ <strong>Egress</strong> ฝั่ง Client/Jump Host</li>
+    <li><strong>Bastion Session State &amp; Target:</strong> หากใช้ OCI Bastion ให้ตรวจว่า Session ยังไม่หมดอายุ (TTL) และ Target Private IP + Port ตรงกับ DB System</li>
+    <li><strong>TLS / SSL &amp; Credentials:</strong> ตรวจว่า Client เปิดใช้ TLS (<code>--ssl-mode=REQUIRED</code> หรือ <code>VERIFY_CA</code>) และ User Host Pattern ใน MySQL (เช่น <code>'appuser'@'10.0.%'</code> หรือ <code>'%'</code>) อนุญาต IP ต้นทาง</li>
+    <li><strong>Endpoint Role:</strong> ตรวจว่าไม่ได้ส่งคำสั่ง <code>INSERT/UPDATE</code> ไปยัง <strong>Read-Only Endpoint</strong> ของ Read Replica Load Balancer</li>
+  </ol>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 3</span>
+    <ul>
+      <li>"Connect securely from developer laptop without creating/patching a Compute VM" → <strong>OCI Bastion Service (SSH Port Forwarding Session)</strong></li>
+      <li>"Fastest parallel logical dump and load to OCI MySQL HeatWave via Object Storage with compatibility checks" → <strong>MySQL Shell (<code>mysqlsh</code>) <code>util.dumpInstance()</code> / <code>util.loadDump()</code> with <code>ocimds: true</code></strong></li>
+      <li>"Default port for MySQL Classic vs X Protocol" → <strong><code>3306</code> (Classic) vs <code>33060</code> (X Protocol)</strong></li>
+      <li>"Application gets read-only error when trying to INSERT" → <strong>เชื่อมต่อผิดไปที่ Read-Only (Read Replica LB) Endpoint แทน Read/Write Endpoint</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "ใช้ <code>mysqldump</code> แทน <code>mysqlsh</code> สำหรับย้ายฐานข้อมูลขนาดหลายร้อย GB ขึ้น HeatWave":</strong> <code>mysqldump</code> ทำงานแบบ Single-threaded ช้ามากและไม่มี Auto Compatibility Check — แนวทางปฏิบัติที่ดีที่สุดของ Oracle คือ <strong><code>mysqlsh</code> <code>util.dumpInstance()</code> / <code>util.loadDump()</code></strong> แบบ Parallel</li>
+      <li><strong>กับดัก "เปิด Security List เฉพาะ Port <code>3306</code> แล้วต่อ <code>mysqlsh</code> X Protocol ได้":</strong> ผิด! X Protocol ใช้ Port <strong><code>33060</code></strong> (หากใช้ <code>--mysql</code> classic จึงจะใช้ <code>3306</code>)</li>
+      <li><strong>กับดัก "OCI Bastion เก็บ Session ถาวรตลอดไป":</strong> ผิด! Bastion Session มีอายุจำกัด (Maximum Session TTL) เพื่อความปลอดภัย</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Connectivity Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: ย้ายฐานข้อมูล 500 GB จาก On-Premises ขึ้น Private MySQL HeatWave</span><br>
+  ทีม DBA ต้องย้ายฐานข้อมูล MySQL 8.0 ขนาด 500 GB จาก Data Center ขึ้น MySQL HeatWave ใน OCI Private Subnet โดยต้องการความเร็วสูง ตรวจสอบ Privilege ที่ไม่รองรับบน Cloud อัตโนมัติ และหลังย้ายเสร็จต้องการให้ทีม Data Analyst ต่อจากเครื่องทำงานโดยไม่ต้องสร้าง Jump Host VM — ควรทำอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) ใช้ <strong>MySQL Shell (<code>mysqlsh</code>)</strong> รัน <code>util.dumpInstance()</code> พร้อม <code>ocimds: true</code> ส่ง Parallel Dump ขึ้น <strong>OCI Object Storage</strong><br>
+  2) จากเครื่องใน VCN (หรือ Jump Host ชั่วคราว) ใช้ <code>util.loadDump()</code> โหลดแบบ Parallel เข้า DB System ผ่าน Private Network (Port <code>3306</code>/<code>33060</code>)<br>
+  3) ให้ทีม Data Analyst เชื่อมต่อจากเครื่องผ่าน <strong>OCI Bastion Service (SSH Port Forwarding Session)</strong> แทนการทิ้ง Jump Host VM ไว้ถาวร</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. Port 3306 และ 33060 ใน MySQL HeatWave แตกต่างกันอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>3306</code></strong> คือ MySQL Classic Protocol ส่วน <strong><code>33060</code></strong> คือ <strong>MySQL X Protocol</strong> (ใช้โดย MySQL Shell <code>mysqlsh</code> / X DevAPI)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากไม่อยากดูแล Patch ของ Jump Host VM เอง ควรใช้บริการใดของ OCI เพื่อเชื่อมต่อเข้า Private DB System?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong>OCI Bastion Service</strong> ด้วย <strong>SSH Port Forwarding Session</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. Option ใดใน <code>util.dumpInstance()</code> ของ MySQL Shell ที่ช่วยเช็กความเข้ากันได้กับ OCI MySQL HeatWave?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>ocimds: true</code></strong> (ร่วมกับ <code>compatibility: [...]</code> เช่น <code>strip_definers</code>, <code>strip_restricted_grants</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เมื่อแอปพลิเคชันต้องการแยกทราฟฟิกเขียนและทราฟฟิกอ่าน ควรส่งคำสั่งแต่ละประเภทไปที่ Endpoint ใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">Write (<code>INSERT/UPDATE/DELETE/DDL</code>) ส่งไปที่ <strong>Read/Write Endpoint</strong> (Primary) และ Read (<code>SELECT</code>) ส่งไปที่ <strong>Read-Only Endpoint</strong> (Read Replica Load Balancer)</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/connecting-db-system.html" target="_blank" rel="noopener">OCI MySQL HeatWave — Connecting to a DB System (Bastion, Compute, VPN)</a></li>
+    <li><a href="https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-shell-utilities-dump-instance-schema.html" target="_blank" rel="noopener">MySQL Shell Utilities — Dump &amp; Load (util.dumpInstance / util.loadDump)</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/database-management.html" target="_blank" rel="noopener">OCI Database Management for MySQL HeatWave</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d2-db-system-features.html"><small>ก่อนหน้า</small>← D2 · DB System, HA &amp; Security</a>
+    <a href="d4-heatwave-cluster-autopilot.html" style="text-align:right"><small>ถัดไป</small>D4 · Cluster, Autopilot &amp; Lakehouse →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

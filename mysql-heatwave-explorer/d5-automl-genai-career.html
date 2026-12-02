@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5 · HeatWave AutoML, GenAI &amp; Career Path | MySQL HeatWave Explorer</title>
+<meta name="description" content="MySQL HeatWave Explorer Domain 5: HeatWave AutoML In-Database ML (ML_TRAIN, ML_PREDICT_ROW, ML_PREDICT_TABLE, ML_EXPLAIN, ML_SCORE), HeatWave GenAI (In-Database LLMs, Automated Vector Store, VECTOR Data Type, RAG, HeatWave Chat) และเส้นทางอาชีพ MySQL HeatWave Implementation Associate (1Z0-915-1)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 HeatWave AutoML</a></li>
+      <li><a href="#diagram-ai">แผนภาพ: AutoML &amp; GenAI Workflow</a></li>
+      <li><a href="#obj-5-2">5.2 HeatWave GenAI &amp; Vector Store</a></li>
+      <li><a href="#obj-5-3">5.3 Career &amp; Certification Path</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">AI &amp; RAG Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> AutoML, GenAI &amp; Career Path</nav>
+<article class="article">
+
+  <h1>Domain 5: HeatWave AutoML, GenAI &amp; Career Path <span class="badge badge-d5">D5 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 5.1 – 5.3 (น้ำหนัก 20% ของข้อสอบ) · เรียนรู้การทำ Machine Learning ในฐานข้อมูลด้วย SQL ผ่าน HeatWave AutoML, การสร้างระบบ RAG และแชตถาม-ตอบข้อมูลด้วย HeatWave GenAI (In-DB LLMs &amp; Automated Vector Store) และเส้นทางสอบรับรองวิชาชีพ MySQL HeatWave Implementation Associate (1Z0-915-1)</p>
+
+  <h2 id="why">Why it matters (นำ AI มาหาข้อมูล ไม่ใช่นำข้อมูลออกไปหา AI)</h2>
+  <p>โดยทั่วไปการทำ Machine Learning หรือ Generative AI มักต้องดึงข้อมูลออกจากฐานข้อมูลไปเก็บใน Data Science Server หรือ Vector Database ภายนอก ซึ่งก่อให้เกิดความเสี่ยงด้านความปลอดภัย (Data Leakage), ข้อมูลล้าสมัย และต้องใช้ Pipeline ซับซ้อน — <strong>HeatWave AutoML</strong> และ <strong>HeatWave GenAI</strong> แก้ปัญหานี้ด้วยการนำทั้ง <strong>ML Training/Inference</strong> และ <strong>In-Database LLMs + Automated Vector Store</strong> เข้ามารันภายใน HeatWave Cluster โดยตรงผ่านคำสั่ง SQL</p>
+
+  <h2 id="obj-5-1" data-objective="5.1">5.1 HeatWave AutoML: In-Database Machine Learning</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน objective 5.1 (ML_TRAIN, ML_PREDICT_ROW/TABLE, ML_EXPLAIN, ML_SCORE &amp; ML Tasks) จบแล้ว
+  </label>
+
+  <h3>1) 5 ML Tasks ที่ HeatWave AutoML รองรับ</h3>
+  <ul>
+    <li><strong>Classification:</strong> จำแนกประเภท (เช่น ลูกค้าจะ Churn หรือไม่, อนุมัติสินเชื่อหรือไม่)</li>
+    <li><strong>Regression:</strong> ทำนายค่าตัวเลขต่อเนื่อง (เช่น ราคาอสังหาริมทรัพย์, ยอดขายเดือนหน้า)</li>
+    <li><strong>Time-Series Forecasting:</strong> พยากรณ์ข้อมูลอนุกรมเวลาในอนาคต (เช่น ความต้องการสินค้าตามฤดูกาล)</li>
+    <li><strong>Anomaly Detection:</strong> ตรวจจับความผิดปกติ (เช่น ธุรกรรมทุจริต, Sensor Logs ที่ผิดปกติ)</li>
+    <li><strong>Recommendation:</strong> แนะนำสินค้า/เนื้อหาที่เหมาะกับผู้ใช้แต่ละราย (Collaborative Filtering)</li>
+  </ul>
+
+  <h3>2) SQL Routines หลักของ HeatWave AutoML (อยู่ใน Schema <code>sys</code>)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Routine</th><th>หน้าที่และการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>sys.ML_TRAIN</code></strong></td><td>ทำ Auto-Preprocessing, Algorithm Selection, Feature Selection และ Hyperparameter Tuning ให้อัตโนมัติแล้วบันทึกโมเดลไว้ใน Model Catalog ของ MySQL</td></tr>
+      <tr><td><strong><code>sys.ML_LOAD</code> / <code>ML_UNLOAD</code></strong></td><td>โหลดโมเดลที่ฝึกไว้เข้า RAM ของ HeatWave Cluster ก่อนนำไปทำนายหรืออธิบายผล</td></tr>
+      <tr><td><strong><code>sys.ML_PREDICT_ROW</code></strong></td><td>ทำนายผลแบบ <strong>Real-time รายแถว</strong> โดยส่ง Input JSON เข้าไปใน <code>SELECT</code></td></tr>
+      <tr><td><strong><code>sys.ML_PREDICT_TABLE</code></strong></td><td>ทำนายผลแบบ <strong>Batch ทั้งตาราง</strong> แล้วเขียนผลลัพธ์ลง Output Table</td></tr>
+      <tr><td><strong><code>sys.ML_EXPLAIN</code></strong></td><td><strong>Explainable AI:</strong> อธิบายว่า Feature ใดมีอิทธิพลต่อการทำนายของโมเดล (Global Model Explanation &amp; Per-Row Prediction Explanation)</td></tr>
+      <tr><td><strong><code>sys.ML_SCORE</code></strong></td><td>ประเมินความแม่นยำของโมเดลเทียบกับข้อมูลเฉลย (Test Dataset) ด้วย Metric มาตรฐาน เช่น Accuracy, Balanced Accuracy, F1, R2, Neg Mean Squared Error</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code>-- ตัวอย่าง End-to-End AutoML ด้วย SQL (ไม่ต้องเขียน Python Pipeline แยก)
+-- 1) ฝึกโมเดล Classification ทำนายการยกเลิกบริการ (churn)
+CALL sys.ML_TRAIN('telco.customers_train', 'churn', JSON_OBJECT('task', 'classification'), @churn_model);
+
+-- 2) โหลดโมเดลขึ้น Memory และวัดคะแนนด้วย Test Table
+CALL sys.ML_LOAD(@churn_model, NULL);
+CALL sys.ML_SCORE('telco.customers_test', 'churn', @churn_model, 'balanced_accuracy', @score, NULL);
+SELECT @score;
+
+-- 3) ทำนายแบบ Batch ทั้งตาราง + อธิบายเหตุผล
+CALL sys.ML_PREDICT_TABLE('telco.new_leads', @churn_model, 'telco.lead_predictions', NULL);
+CALL sys.ML_EXPLAIN('telco.customers_test', 'churn', @churn_model, JSON_OBJECT('prediction_explainer', 'shap'), @explain);</code></pre>
+
+  <h2 id="diagram-ai">แผนภาพ: HeatWave AutoML &amp; HeatWave GenAI (RAG + Vector Store)</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพ End-to-End Workflow ของ HeatWave AutoML และ HeatWave GenAI รวมถึง Automated Vector Store, RAG และ HeatWave Chat">
+    <svg viewBox="0 0 740 340" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- Top Box: AutoML -->
+      <rect x="20" y="14" width="700" height="122" rx="10" fill="var(--d5)" fill-opacity="0.08" stroke="var(--d5)" stroke-width="1.8"/>
+      <text x="370" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">1. HeatWave AutoML Workflow (In-Database Machine Learning via SQL)</text>
+
+      <rect x="36" y="48" width="142" height="72" rx="6" fill="var(--d1)" fill-opacity="0.14" stroke="var(--d1)"/>
+      <text x="107" y="70" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Training Table</text>
+      <text x="107" y="86" text-anchor="middle" font-size="8" fill="currentColor">InnoDB / Lakehouse</text>
+      <text x="107" y="102" text-anchor="middle" font-size="8" fill="currentColor">Labeled Columns</text>
+
+      <line x1="178" y1="84" x2="206" y2="84" stroke="var(--d5)" stroke-width="2"/>
+      <polygon points="200,79 200,89 209,84" fill="var(--d5)"/>
+
+      <rect x="210" y="48" width="152" height="72" rx="6" fill="var(--d5)" fill-opacity="0.15" stroke="var(--d5)"/>
+      <text x="286" y="70" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">sys.ML_TRAIN()</text>
+      <text x="286" y="86" text-anchor="middle" font-size="8" fill="currentColor">Preprocess · Select Algo</text>
+      <text x="286" y="102" text-anchor="middle" font-size="8" fill="currentColor">Tune &amp; Save Model</text>
+
+      <line x1="362" y1="84" x2="390" y2="84" stroke="var(--d5)" stroke-width="2"/>
+      <polygon points="384,79 384,89 393,84" fill="var(--d5)"/>
+
+      <rect x="394" y="48" width="146" height="72" rx="6" fill="var(--d4)" fill-opacity="0.15" stroke="var(--d4)"/>
+      <text x="467" y="70" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">sys.ML_SCORE()</text>
+      <text x="467" y="86" text-anchor="middle" font-size="8" fill="currentColor">Evaluate Accuracy / F1</text>
+      <text x="467" y="102" text-anchor="middle" font-size="8" fill="currentColor">sys.ML_EXPLAIN()</text>
+
+      <line x1="540" y1="84" x2="568" y2="84" stroke="var(--d5)" stroke-width="2"/>
+      <polygon points="562,79 562,89 571,84" fill="var(--d5)"/>
+
+      <rect x="572" y="48" width="132" height="72" rx="6" fill="var(--d2)" fill-opacity="0.14" stroke="var(--d2)"/>
+      <text x="638" y="70" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">ML_PREDICT</text>
+      <text x="638" y="86" text-anchor="middle" font-size="8" fill="currentColor">_ROW (Real-time)</text>
+      <text x="638" y="102" text-anchor="middle" font-size="8" fill="currentColor">_TABLE (Batch)</text>
+
+      <!-- Bottom Box: GenAI & RAG -->
+      <rect x="20" y="154" width="700" height="170" rx="10" fill="var(--d3)" fill-opacity="0.08" stroke="var(--d3)" stroke-width="1.8"/>
+      <text x="370" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">2. HeatWave GenAI Workflow (Automated Vector Store + RAG + HeatWave Chat)</text>
+
+      <rect x="36" y="194" width="142" height="110" rx="6" fill="var(--d4)" fill-opacity="0.14" stroke="var(--d4)"/>
+      <text x="107" y="217" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Enterprise Docs</text>
+      <text x="107" y="235" text-anchor="middle" font-size="8" fill="currentColor">OCI Object Storage / S3</text>
+      <text x="107" y="252" text-anchor="middle" font-size="8" fill="currentColor">PDF · TXT · HTML · DOC</text>
+      <text x="107" y="280" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d4)">1. Ingest &amp; Parse</text>
+
+      <line x1="178" y1="249" x2="206" y2="249" stroke="var(--d3)" stroke-width="2"/>
+      <polygon points="200,244 200,254 209,249" fill="var(--d3)"/>
+
+      <rect x="210" y="194" width="152" height="110" rx="6" fill="var(--d1)" fill-opacity="0.14" stroke="var(--d1)"/>
+      <text x="286" y="217" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Automated Vector Store</text>
+      <text x="286" y="235" text-anchor="middle" font-size="8" fill="currentColor">Auto Chunk &amp; Embed</text>
+      <text x="286" y="252" text-anchor="middle" font-size="8" fill="currentColor">MySQL VECTOR Data Type</text>
+      <text x="286" y="280" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d1)">2. Store Embeddings</text>
+
+      <line x1="362" y1="249" x2="390" y2="249" stroke="var(--d3)" stroke-width="2"/>
+      <polygon points="384,244 384,254 393,249" fill="var(--d3)"/>
+
+      <rect x="394" y="194" width="146" height="110" rx="6" fill="var(--d3)" fill-opacity="0.15" stroke="var(--d3)"/>
+      <text x="467" y="217" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Semantic Similarity</text>
+      <text x="467" y="235" text-anchor="middle" font-size="8" fill="currentColor">User Prompt → Embed</text>
+      <text x="467" y="252" text-anchor="middle" font-size="8" fill="currentColor">Retrieve Top-K Context</text>
+      <text x="467" y="280" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d3)">3. RAG Retrieval</text>
+
+      <line x1="540" y1="249" x2="568" y2="249" stroke="var(--d3)" stroke-width="2"/>
+      <polygon points="562,244 562,254 571,249" fill="var(--d3)"/>
+
+      <rect x="572" y="194" width="132" height="110" rx="6" fill="var(--d5)" fill-opacity="0.16" stroke="var(--d5)"/>
+      <text x="638" y="217" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">In-DB LLM + Chat</text>
+      <text x="638" y="235" text-anchor="middle" font-size="8" fill="currentColor">Grounded Answer</text>
+      <text x="638" y="252" text-anchor="middle" font-size="8" fill="currentColor">HeatWave Chat (NL2SQL)</text>
+      <text x="638" y="280" text-anchor="middle" font-size="8" font-weight="bold" fill="var(--d5)">4. Generate &amp; Cite</text>
+    </svg>
+    <figcaption>Workflow แบบครบวงจรภายใน HeatWave Cluster: ด้านบนแสดงขั้นตอน AutoML (ML_TRAIN → ML_SCORE/EXPLAIN → ML_PREDICT) ด้านล่างแสดง HeatWave GenAI (Automated Vector Store → RAG → In-DB LLM &amp; HeatWave Chat)</figcaption>
+  </figure>
+
+  <h2 id="obj-5-2" data-objective="5.2">5.2 HeatWave GenAI: In-Database LLMs, Vector Store, RAG &amp; HeatWave Chat</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน objective 5.2 (In-Database LLMs, Automated Vector Store VECTOR Type, RAG &amp; HeatWave Chat) จบแล้ว
+  </label>
+
+  <ul>
+    <li><strong>In-Database LLMs (Large Language Models):</strong> รันโมเดล LLM (เช่น Llama / Mistral variants ที่ HeatWave จัดเตรียมให้) และ Embedding Models <strong>ภายใน HeatWave Cluster</strong> โดยไม่ต้อง Provision GPU ภายนอกหรือจ่ายค่า API ต่อ Token ออกไปนอกระบบ (หรือสามารถเชื่อม OCI Generative AI Service ได้ตามต้องการ)</li>
+    <li><strong>Automated Vector Store &amp; <code>VECTOR</code> Data Type:</strong>
+      <ul>
+        <li>นำเข้าเอกสารองค์กรที่เก็บใน <strong>OCI Object Storage / AWS S3</strong> (เช่น <code>PDF</code>, <code>TXT</code>, <code>HTML</code>, <code>DOC</code>) ด้วยคำสั่งเดียว (<code>sys.VECTOR_STORE_LOAD</code>)</li>
+        <li>ระบบตัดแบ่งข้อความ (Chunking), สร้าง Embeddings และเก็บลงตารางที่ใช้ชนิดข้อมูล <strong><code>VECTOR</code></strong> ของ MySQL ให้อัตโนมัติ</li>
+      </ul>
+    </li>
+    <li><strong>RAG (Retrieval-Augmented Generation):</strong> เมื่อผู้ใช้ถามคำถาม ระบบค้นหา Chunk ที่มีความคล้ายเชิงความหมาย (Semantic Similarity Search) จาก Vector Store แล้วส่งเป็น Context ให้ In-DB LLM ตอบคำถามอย่างแม่นยำตามข้อมูลจริงขององค์กร พร้อมอ้างอิงแหล่งที่มา ลดอาการหลอน (Hallucination)</li>
+    <li><strong>HeatWave Chat:</strong> อินเทอร์เฟซสนทนาด้วย<strong>ภาษาธรรมชาติ (Natural Language)</strong> ที่ให้ผู้ใช้ถามคำถามเชิงธุรกิจได้ทั้งจากข้อมูลโครงสร้างในตาราง (แปลงเป็น SQL อัตโนมัติ) และเอกสารใน Vector Store (RAG) พร้อมจำบริบทการคุยต่อเนื่อง (Multi-turn Context)</li>
+  </ul>
+
+  <h2 id="obj-5-3" data-objective="5.3">5.3 Become a MySQL DBA &amp; Developer Path (1Z0-915-1 &amp; Certifications)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.3"> ทำเครื่องหมายว่าอ่าน objective 5.3 (MySQL HeatWave Implementation Associate 1Z0-915-1 และ Oracle MySQL Certifications) จบแล้ว
+  </label>
+
+  <p>เมื่อผ่านการเรียนรู้และรับ Explorer Badge ของ <strong>MySQL HeatWave Explorer</strong> แล้ว เส้นทางต่อยอดสู่ระดับมืออาชีพในระบบนิเวศของ Oracle University ได้แก่:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ใบรับรอง / หลักสูตร</th><th>ระดับ &amp; รหัสสอบ</th><th>จุดเน้นสำหรับสายงาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MySQL HeatWave Explorer</strong></td><td>Explorer Badge (ฟรี)</td><td>ปูพื้นฐาน 5 โดเมน: Overview, DB System Features, Connectivity, HeatWave/Autopilot/Lakehouse และ AutoML/GenAI</td></tr>
+      <tr><td><strong>MySQL HeatWave Implementation Associate</strong></td><td>Associate (<strong><code>1Z0-915-1</code></strong>)</td><td><strong>ก้าวถัดไปที่แนะนำโดยตรง!</strong> ทดสอบเชิงปฏิบัติการออกแบบ Provisioning, High Availability, Backup/Restore, Migration (<code>mysqlsh</code>), HeatWave Cluster, Lakehouse, AutoML และ GenAI</td></tr>
+      <tr><td><strong>MySQL Implementation Associate</strong></td><td>Associate</td><td>เน้นทักษะการติดตั้ง บริหารจัดการ และ Security ของ MySQL Database บน On-Premises และ Cloud</td></tr>
+      <tr><td><strong>MySQL Database Administrator (OCP)</strong></td><td>Oracle Certified Professional</td><td>ระดับสูงสำหรับ DBA มืออาชีพ: Architecture, Replication, High Availability (InnoDB Cluster), Performance Tuning และ Backup/Recovery</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 5</span>
+    <ul>
+      <li>"Train an ML model inside HeatWave without moving data out" → <strong><code>sys.ML_TRAIN</code></strong></li>
+      <li>"Real-time single-row prediction vs batch table prediction" → <strong><code>sys.ML_PREDICT_ROW</code> vs <code>sys.ML_PREDICT_TABLE</code></strong></li>
+      <li>"Understand which features influenced a prediction (Explainable AI)" → <strong><code>sys.ML_EXPLAIN</code></strong></li>
+      <li>"Automatically chunk, embed, and store Object Storage PDF/HTML docs in MySQL VECTOR type" → <strong>HeatWave GenAI Automated Vector Store</strong></li>
+      <li>"Natural-language conversational interface over tables and documents" → <strong>HeatWave Chat</strong></li>
+      <li>"Next official Oracle certification exam after MySQL HeatWave Explorer" → <strong>MySQL HeatWave Implementation Associate (<code>1Z0-915-1</code>)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "HeatWave AutoML ต้องส่งออก CSV ไปฝึกบน Python Jupyter ภายนอก":</strong> ผิด! AutoML ทำงาน <strong>In-Database 100%</strong> ผ่าน SQL Routines (<code>sys.ML_*</code>) บน HeatWave Cluster</li>
+      <li><strong>กับดัก "ต้องใช้ Vector Database แยกต่างหากเพื่อทำ RAG กับ MySQL HeatWave":</strong> ผิด! HeatWave GenAI มี <strong>Automated Vector Store</strong> และชนิดข้อมูล <strong><code>VECTOR</code></strong> ในตัว พร้อม In-DB LLMs</li>
+      <li><strong>กับดัก "<code>ML_SCORE</code> ใช้สร้างโมเดลใหม่":</strong> ผิด! <code>ML_TRAIN</code> ใช้ฝึกโมเดล ส่วน <strong><code>ML_SCORE</code></strong> ใช้ประเมินความแม่นยำของโมเดลที่ฝึกแล้วเทียบกับ Test Data</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">AI &amp; RAG Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: สร้างผู้ช่วย AI ตอบคำถามคู่มือผลิตภัณฑ์และวิเคราะห์ยอดขายในที่เดียว</span><br>
+  ฝ่ายบริการลูกค้าต้องการ Chatbot ที่ตอบคำถามจากคู่มือสินค้า (ไฟล์ PDF 2,000 ฉบับบน OCI Object Storage) พร้อมทั้งสรุปยอดขายลูกค้าจากตาราง InnoDB โดยห้ามส่งเอกสารลับออกไปยัง Public LLM API ภายนอก และทีม Data ต้องการระบบทำนายคะแนนความพึงพอใจด้วย — ควรออกแบบอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) ใช้ <strong>HeatWave GenAI Automated Vector Store</strong> โหลดไฟล์ PDF จาก Object Storage เพื่อ Chunk &amp; Embed ลงคอลัมน์ <code>VECTOR</code> อัตโนมัติ<br>
+  2) ใช้ <strong>In-Database LLMs + RAG</strong> และ <strong>HeatWave Chat</strong> เพื่อถาม-ตอบภาษาธรรมชาติโดยข้อมูลทั้งหมดไม่หลุดออกนอก HeatWave Cluster<br>
+  3) ใช้ <strong>HeatWave AutoML (<code>ML_TRAIN</code>, <code>ML_SCORE</code>, <code>ML_PREDICT_ROW</code>)</strong> ฝึกและทำนายคะแนนความพึงพอใจด้วย SQL</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. จงระบุหน้าที่ของ <code>sys.ML_TRAIN</code>, <code>sys.ML_SCORE</code>, <code>sys.ML_EXPLAIN</code> และ <code>sys.ML_PREDICT_ROW</code></span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>ML_TRAIN</code> = ฝึกและปรับจูนโมเดล · <code>ML_SCORE</code> = วัดความแม่นยำกับ Test Data · <code>ML_EXPLAIN</code> = อธิบาย Feature Importance · <code>ML_PREDICT_ROW</code> = ทำนายผลรายแถวแบบ Real-time</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. HeatWave GenAI ใช้ Data Type ใดใน MySQL สำหรับเก็บ Embeddings ของเอกสาร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ชนิดข้อมูล <strong><code>VECTOR</code></strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. HeatWave Chat ช่วยผู้ใช้งานที่ไม่ถนัดเขียน SQL อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ให้ผู้ใช้ถาม-ตอบด้วย<strong>ภาษาธรรมชาติ (Natural Language)</strong> โดยระบบสามารถสร้างคำสั่ง SQL จากตารางหรือค้นหาเอกสารผ่าน RAG (Vector Store) และจำบริบทการสนทนาต่อเนื่องได้</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. รหัสข้อสอบ Oracle Certification ที่ต่อยอดโดยตรงจาก MySQL HeatWave Explorer คือรหัสใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>1Z0-915-1</code> — Oracle MySQL HeatWave Implementation Associate</strong></div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-automl.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — HeatWave AutoML</a></li>
+    <li><a href="https://dev.mysql.com/doc/heatwave/en/mys-hw-genai.html" target="_blank" rel="noopener">MySQL HeatWave User Guide — HeatWave GenAI, Vector Store &amp; HeatWave Chat</a></li>
+    <li><a href="https://education.oracle.com/mysql-heatwave-implementation-associate/pexam_1Z0-915-1" target="_blank" rel="noopener">Oracle University — MySQL HeatWave Implementation Associate (1Z0-915-1)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-heatwave-cluster-autopilot.html"><small>ก่อนหน้า</small>← D4 · Cluster, Autopilot &amp; Lakehouse</a>
+    <a href="quiz.html" style="text-align:right"><small>ฝึกทำข้อสอบ</small>Quiz Mode 120 ข้อ →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -31,7 +31,15 @@
     'oci-db-progress-v1',
     'oci-db-leitner-v1',
     'oci-db-wrong-ids',
-    'oci-db-exam-session-v1'
+    'oci-db-exam-session-v1',
+    'oci-mysql-progress-v1',
+    'oci-mysql-leitner-v1',
+    'oci-mysql-wrong-ids',
+    'oci-mysql-exam-session-v1',
+    'oci-hw-progress-v1',
+    'oci-hw-leitner-v1',
+    'oci-hw-wrong-ids',
+    'oci-hw-exam-session-v1'
   ];
 
   var SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
@@ -244,6 +252,8 @@
     renderCourseCard('arch', 'oci-arch-progress-v1', 'oci-arch-leitner-v1', 16, 68);
     renderCourseCard('sql', 'oci-sql-progress-v1', 'oci-sql-leitner-v1', 13, 80);
     renderCourseCard('db', 'oci-db-progress-v1', 'oci-db-leitner-v1', 13, 80);
+    renderCourseCard('mysql', 'oci-mysql-progress-v1', 'oci-mysql-leitner-v1', 13, 80);
+    renderCourseCard('hw', 'oci-hw-progress-v1', 'oci-hw-leitner-v1', 14, 80);
 
     var note = document.getElementById('hub-storage-note');
     if (note) {
@@ -262,7 +272,7 @@
     });
     return JSON.stringify({
       app: 'oci-study-hub',
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       keys: data
     }, null, 2);

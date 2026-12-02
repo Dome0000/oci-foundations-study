@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-12-02T00:00:00Z",
+  "total_sets": 2,
+  "total_questions": 60,
+  "sets": [
+    {
+      "id": "mysql-explorer-set-001",
+      "filename": "mysql-explorer-set-001.json",
+      "title": "MySQL Explorer Mock Exam - Set 001 (20 ข้อ)",
+      "created_at": "2026-12-02T00:00:00Z",
+      "question_count": 20,
+      "time_limit_minutes": 30,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: MySQL Overview & Client/Server Model": 4,
+        "D2: MySQL Command-Line Tool & Workbench": 4,
+        "D3: Basic Queries in MySQL": 4,
+        "D4: Complex Queries in MySQL": 5,
+        "D5: Troubleshooting & DBA/Developer Path": 3
+      },
+      "types": {
+        "single": 18,
+        "multiple": 2
+      },
+      "difficulties": {
+        "easy": 6,
+        "medium": 13,
+        "hard": 1
+      },
+      "scenario_count": 10
+    },
+    {
+      "id": "mysql-explorer-set-002",
+      "filename": "mysql-explorer-set-002.json",
+      "title": "MySQL Explorer Mock Exam - Set 002 (40 ข้อ)",
+      "created_at": "2026-12-02T00:00:00Z",
+      "question_count": 40,
+      "time_limit_minutes": 60,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: MySQL Overview & Client/Server Model": 8,
+        "D2: MySQL Command-Line Tool & Workbench": 8,
+        "D3: Basic Queries in MySQL": 8,
+        "D4: Complex Queries in MySQL": 10,
+        "D5: Troubleshooting & DBA/Developer Path": 6
+      },
+      "types": {
+        "single": 35,
+        "multiple": 5
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 25,
+        "hard": 3
+      },
+      "scenario_count": 25
+    }
+  ]
+}

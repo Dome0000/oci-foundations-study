@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-12-02T00:00:00Z",
+  "total_sets": 2,
+  "total_questions": 60,
+  "sets": [
+    {
+      "id": "mysql-heatwave-set-001",
+      "filename": "mysql-heatwave-set-001.json",
+      "title": "MySQL HeatWave Explorer Mock Exam - Set 001 (20 ข้อ)",
+      "created_at": "2026-12-02T00:00:00Z",
+      "question_count": 20,
+      "time_limit_minutes": 30,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: MySQL HeatWave Database Service Overview": 4,
+        "D2: MySQL DB System Features, HA & Security": 4,
+        "D3: Connecting to a MySQL HeatWave DB System": 4,
+        "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse": 4,
+        "D5: HeatWave AutoML, GenAI & Career Path": 4
+      },
+      "types": {
+        "single": 16,
+        "multiple": 4
+      },
+      "difficulties": {
+        "easy": 6,
+        "medium": 13,
+        "hard": 1
+      },
+      "scenario_count": 13
+    },
+    {
+      "id": "mysql-heatwave-set-002",
+      "filename": "mysql-heatwave-set-002.json",
+      "title": "MySQL HeatWave Explorer Mock Exam - Set 002 (40 ข้อ)",
+      "created_at": "2026-12-02T00:00:00Z",
+      "question_count": 40,
+      "time_limit_minutes": 60,
+      "passing_score_percent": 80,
+      "domain_breakdown": {
+        "D1: MySQL HeatWave Database Service Overview": 8,
+        "D2: MySQL DB System Features, HA & Security": 8,
+        "D3: Connecting to a MySQL HeatWave DB System": 8,
+        "D4: HeatWave In-Memory Cluster, Autopilot & Lakehouse": 8,
+        "D5: HeatWave AutoML, GenAI & Career Path": 8
+      },
+      "types": {
+        "single": 33,
+        "multiple": 7
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 25,
+        "hard": 3
+      },
+      "scenario_count": 22
+    }
+  ]
+}

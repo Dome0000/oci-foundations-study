@@ -1,0 +1,948 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "MYSQL-EXPLORER",
+    "title": "MySQL Explorer",
+    "syllabus_version": "MYSQL-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "mysql-explorer-set-001",
+    "title": "MySQL Explorer Mock Exam - Set 001 (20 ข้อ)",
+    "created_at": "2026-12-02T00:00:00Z",
+    "question_count": 20,
+    "time_limit_minutes": 30,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: MySQL Overview & Client/Server Model",
+        "question_count": 4
+      },
+      {
+        "domain": "D2: MySQL Command-Line Tool & Workbench",
+        "question_count": 4
+      },
+      {
+        "domain": "D3: Basic Queries in MySQL",
+        "question_count": 4
+      },
+      {
+        "domain": "D4: Complex Queries in MySQL",
+        "question_count": 5
+      },
+      {
+        "domain": "D5: Troubleshooting & DBA/Developer Path",
+        "question_count": 3
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "MYSQL-S1-001",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "MySQL Editions",
+        "Dual Licensing"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "MySQL Edition ใดที่เปิดให้ใช้งานฟรีภายใต้สัญญาอนุญาต GPLv2 (Open Source) แต่ไม่มีฟีเจอร์ระดับองค์กรอย่าง MySQL Enterprise Backup, Audit และ Enterprise Firewall?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL Enterprise Edition"
+        },
+        {
+          "id": "B",
+          "text": "MySQL Community Edition"
+        },
+        {
+          "id": "C",
+          "text": "MySQL Cluster CGE"
+        },
+        {
+          "id": "D",
+          "text": "MySQL HeatWave Service"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL Community Edition เป็นรุ่น Open Source ที่ใช้งานได้ฟรีภายใต้ GPLv2 สำหรับการเรียนรู้และระบบทั่วไป\n- A (Enterprise Edition) เป็นรุ่นเชิงพาณิชย์ที่มี MySQL Enterprise Backup, Audit, Firewall และการสนับสนุน 24/7 จาก Oracle\n- C (Cluster CGE) เป็นรุ่นสำหรับระบบ Telecom/HA แบบ NDB Cluster\n- D (MySQL HeatWave) เป็น Managed Cloud Service บน OCI/AWS/Azure",
+      "tags": [
+        "editions",
+        "community",
+        "licensing"
+      ],
+      "references": [
+        {
+          "title": "MySQL Editions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-editions.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-002",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Storage Engines",
+        "InnoDB"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดเป็นคุณสมบัติเด่นของ Storage Engine ชื่อ InnoDB ซึ่งเป็นค่าเริ่มต้น (Default) ใน MySQL? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "รองรับ Transaction แบบ ACID และสามารถทำ COMMIT / ROLLBACK ได้"
+        },
+        {
+          "id": "B",
+          "text": "เก็บข้อมูลทั้งหมดไว้ในหน่วยความจำ RAM เท่านั้น ข้อมูลจะหายเมื่อรีสตาร์ตเซิร์ฟเวอร์"
+        },
+        {
+          "id": "C",
+          "text": "รองรับการล็อกระดับแถว (Row-level Locking) และ Foreign Key Constraints"
+        },
+        {
+          "id": "D",
+          "text": "ใช้การล็อกทั้งตาราง (Table-level Locking) เสมอและไม่รองรับ Crash Recovery"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "InnoDB เป็น Default Storage Engine ของ MySQL ที่ออกแบบมาเพื่อระบบ OLTP โดยรองรับ ACID Transactions, Row-level Locking, Foreign Keys และ Crash Recovery อัตโนมัติ\n- B เป็นคุณสมบัติของ MEMORY Engine\n- D เป็นลักษณะของ MyISAM Engine",
+      "tags": [
+        "innodb",
+        "storage-engine",
+        "acid"
+      ],
+      "references": [
+        {
+          "title": "The InnoDB Storage Engine",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-003",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Client/Server Architecture",
+        "mysqld",
+        "Ports"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "โปรเซสหลักของ MySQL Server Daemon คือข้อใด และพอร์ต TCP มาตรฐานสำหรับโปรโตคอล MySQL Classic คือพอร์ตใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "โปรเซส mysql และพอร์ต 33060"
+        },
+        {
+          "id": "B",
+          "text": "โปรเซส mysqld และพอร์ต 3306"
+        },
+        {
+          "id": "C",
+          "text": "โปรเซส mysqlsh และพอร์ต 1521"
+        },
+        {
+          "id": "D",
+          "text": "โปรเซส mysqldump และพอร์ต 5432"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "mysqld คือโปรแกรม Server Daemon ที่ทำหน้าที่จัดการฐานข้อมูลและรับการเชื่อมต่อจาก Client โดยใช้พอร์ต 3306 เป็นค่าเริ่มต้นสำหรับ MySQL Classic Protocol\n- A: mysql คือตัว Client CLI ส่วน 33060 เป็นพอร์ตของ X Protocol\n- C: 1521 เป็นพอร์ตของ Oracle Database\n- D: 5432 เป็นพอร์ตของ PostgreSQL และ mysqldump เป็นเครื่องมือ Backup",
+      "tags": [
+        "mysqld",
+        "port-3306",
+        "client-server"
+      ],
+      "references": [
+        {
+          "title": "mysqld — The MySQL Server",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysqld.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-004",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "SQL Layer",
+        "Architecture"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อ Client ส่งคำสั่ง SQL เข้ามายัง MySQL Server ชั้นใดในสถาปัตยกรรมที่เป็นผู้ทำหน้าที่ตรวจสอบไวยากรณ์ (Parser) และเลือกแผนการค้นหาข้อมูลที่เร็วที่สุด (Optimizer) ก่อนส่งต่อไปยัง Storage Engine?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Connection Layer"
+        },
+        {
+          "id": "B",
+          "text": "SQL Layer (Server Layer)"
+        },
+        {
+          "id": "C",
+          "text": "Pluggable Storage Engine Layer"
+        },
+        {
+          "id": "D",
+          "text": "File System & Redo Log Layer"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SQL Layer (หรือ Server Layer) ประกอบด้วย Parser, Preprocessor และ Query Optimizer ที่ทำงานเหนือ Pluggable Storage Engine Layer\n- A (Connection Layer) จัดการการเชื่อมต่อ Thread และการยืนยันตัวตน (Authentication)\n- C (Storage Engine Layer) จัดการการอ่าน/เขียนข้อมูลจริงลงดิสก์หรือหน่วยความจำผ่าน Handler API\n- D เป็นส่วนจัดเก็บไฟล์ระดับระบบปฏิบัติการและ Log ของ Engine",
+      "tags": [
+        "sql-layer",
+        "optimizer",
+        "architecture"
+      ],
+      "references": [
+        {
+          "title": "MySQL Server Architecture",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/pluggable-storage-overview.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-005",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysql CLI",
+        "Commands"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "นักพัฒนารันคำสั่ง SELECT * FROM sakila.film LIMIT 1; บน mysql CLI แล้วพบว่าตารางผลลัพธ์กว้างเกินหน้าจอจนอ่านยาก ควรเปลี่ยนตัวปิดท้ายคำสั่งจาก ; เป็นสัญลักษณ์ใดเพื่อแสดงผลแบบแนวตั้ง (Vertical Format)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "\\c"
+        },
+        {
+          "id": "B",
+          "text": "\\s"
+        },
+        {
+          "id": "C",
+          "text": "\\G"
+        },
+        {
+          "id": "D",
+          "text": "\\q"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "\\G ใน mysql CLI ใช้จบคำสั่งและแสดงผลลัพธ์เป็นรายคอลัมน์ในแนวตั้ง เหมาะกับตารางที่มีหลายคอลัมน์หรือข้อความยาว\n- A (\\c) ใช้ยกเลิกคำสั่งที่พิมพ์ค้างอยู่\n- B (\\s) ใช้ดูสถานะของเซิร์ฟเวอร์และการเชื่อมต่อ\n- D (\\q) ใช้ exit ออกจากโปรแกรม mysql CLI",
+      "tags": [
+        "mysql-cli",
+        "vertical-output"
+      ],
+      "references": [
+        {
+          "title": "mysql Client Commands",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-commands.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-006",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysql CLI",
+        "Flags",
+        "Script Execution"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดใน mysql CLI ที่ใช้รันไฟล์สคริปต์ SQL ชื่อ init_world.sql เมื่อล็อกอินเข้ามาอยู่ในพรอมต์ mysql> แล้ว?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SOURCE init_world.sql;"
+        },
+        {
+          "id": "B",
+          "text": "EXECUTE init_world.sql;"
+        },
+        {
+          "id": "C",
+          "text": "IMPORT init_world.sql;"
+        },
+        {
+          "id": "D",
+          "text": "RUN init_world.sql;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ใน mysql CLI ใช้คำสั่ง SOURCE <file_name> หรือ \\. <file_name> เพื่ออ่านและรันคำสั่ง SQL จากไฟล์ได้ทันที\n- B, C และ D ไม่ใช่คำสั่งในตัวของ mysql CLI สำหรับรันไฟล์สคริปต์",
+      "tags": [
+        "mysql-cli",
+        "source-command"
+      ],
+      "references": [
+        {
+          "title": "Executing SQL Statements from a Text File",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-batch-commands.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-007",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "MySQL Workbench",
+        "Visual Explain",
+        "EER"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ฟีเจอร์ใดใน MySQL Workbench ที่ใช้สร้างแผนภาพความสัมพันธ์ของตารางแบบกราฟิก (Entity-Relationship Diagram) และสามารถทำ Forward Engineering เพื่อสร้างตารางจริงได้?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Server Status Dashboard"
+        },
+        {
+          "id": "B",
+          "text": "EER Diagram (Enhanced Entity-Relationship Modeling)"
+        },
+        {
+          "id": "C",
+          "text": "Performance Schema Reports"
+        },
+        {
+          "id": "D",
+          "text": "Client Connections Viewer"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "EER Diagram ใน MySQL Workbench ใช้สำหรับออกแบบโครงสร้างฐานข้อมูลแบบภาพรวม (Visual Modeling) รวมถึงแปลงเป็นสคริปต์ CREATE TABLE (Forward Engineering) หรือดึงจากฐานข้อมูลเดิม (Reverse Engineering)\n- A, C และ D เป็นเครื่องมือสำหรับติดตามสถานะเซิร์ฟเวอร์และการเชื่อมต่อ",
+      "tags": [
+        "workbench",
+        "eer-modeling"
+      ],
+      "references": [
+        {
+          "title": "MySQL Workbench Database Modeling",
+          "url": "https://dev.mysql.com/doc/workbench/en/wb-data-modeling.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-008",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "User Accounts",
+        "GRANT",
+        "Authentication"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการสร้างผู้ใช้ชื่อ 'app_ro' ให้สามารถเชื่อมต่อได้เฉพาะจากเครื่อง IP 10.0.2.15 เท่านั้น และใช้ปลั๊กอินยืนยันตัวตนมาตรฐานของ MySQL 8 ควรใช้คำสั่งข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CREATE USER 'app_ro'@'%' IDENTIFIED BY 'Str0ngP@ss!';"
+        },
+        {
+          "id": "B",
+          "text": "CREATE USER 'app_ro'@'10.0.2.15' IDENTIFIED BY 'Str0ngP@ss!';"
+        },
+        {
+          "id": "C",
+          "text": "GRANT ALL PRIVILEGES ON *.* TO 'app_ro'@'localhost';"
+        },
+        {
+          "id": "D",
+          "text": "ALTER USER 'app_ro'@'10.0.2.15' ACCOUNT LOCK;"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL ระบุบัญชีผู้ใช้ในรูปแบบ 'user'@'host' ดังนั้น 'app_ro'@'10.0.2.15' จึงจำกัดการเชื่อมต่อเฉพาะโฮสต์ IP 10.0.2.15 และใน MySQL 8 จะใช้ caching_sha2_password เป็น Default Authentication Plugin\n- A ('%') อนุญาตทุกโฮสต์\n- C ให้สิทธิ์ทั้งหมดเฉพาะ localhost และไม่ใช่การสร้างเฉพาะ IP 10.0.2.15\n- D เป็นการล็อกบัญชีที่มีอยู่",
+      "tags": [
+        "create-user",
+        "host-specifier",
+        "security"
+      ],
+      "references": [
+        {
+          "title": "CREATE USER Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-user.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-009",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "Data Types",
+        "DECIMAL vs FLOAT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ระบบชำระเงินต้องการเก็บค่ายอดเงินค่าเช่าภาพยนตร์ (เช่น 4.99 หรือ 12500.50) ที่ต้องการความแม่นยำของทศนิยมแบบ Exact Value โดยไม่มีความคลาดเคลื่อนจากการแปลงเลขฐานสอง ควรเลือกใช้ชนิดข้อมูลใดใน MySQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "FLOAT"
+        },
+        {
+          "id": "B",
+          "text": "DOUBLE"
+        },
+        {
+          "id": "C",
+          "text": "DECIMAL(10, 2)"
+        },
+        {
+          "id": "D",
+          "text": "BIGINT"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "DECIMAL(M, D) เป็น Fixed-Point Exact Numeric Type ที่เก็บเลขทศนิยมได้แม่นยำ เหมาะสำหรับข้อมูลทางการเงิน\n- A (FLOAT) และ B (DOUBLE) เป็น Approximate Floating-Point ที่อาจเกิดความคลาดเคลื่อนเล็กน้อยในการคำนวณ\n- D (BIGINT) เก็บเฉพาะจำนวนเต็ม",
+      "tags": [
+        "data-types",
+        "decimal",
+        "float"
+      ],
+      "references": [
+        {
+          "title": "Fixed-Point Types (Exact Value) - DECIMAL",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-010",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "NULL Semantics",
+        "Null-Safe Equal"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ใน MySQL ผลลัพธ์ของนิพจน์ SELECT NULL = NULL, NULL <=> NULL; จะคืนค่าใดตามลำดับ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1, 1"
+        },
+        {
+          "id": "B",
+          "text": "0, 1"
+        },
+        {
+          "id": "C",
+          "text": "NULL, 1"
+        },
+        {
+          "id": "D",
+          "text": "NULL, NULL"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "การเปรียบเทียบด้วย = กับ NULL จะคืนค่า NULL (Unknown) เสมอ แต่ตัวดำเนินการ <=> (NULL-safe equal) จะถือว่า NULL เทียบเท่ากับ NULL และคืนค่า 1 (TRUE)\n- A, B และ D จึงไม่ตรงตามนิยามของ MySQL NULL Semantics",
+      "tags": [
+        "null",
+        "comparison-operators"
+      ],
+      "references": [
+        {
+          "title": "Comparison Functions and Operators",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/comparison-operators.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-011",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "LIMIT",
+        "OFFSET",
+        "ORDER BY"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "จากตาราง world.city หากต้องการดึงชื่อเมืองที่มีประชากรมากที่สุดอันดับที่ 6 ถึงอันดับที่ 10 (ข้าม 5 แถวแรก และแสดง 5 แถวถัดไป) คำสั่งใดเขียนได้ถูกต้องใน MySQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT Name, Population FROM city ORDER BY Population DESC LIMIT 5, 5;"
+        },
+        {
+          "id": "B",
+          "text": "SELECT Name, Population FROM city ORDER BY Population ASC LIMIT 5 OFFSET 5;"
+        },
+        {
+          "id": "C",
+          "text": "SELECT Name, Population FROM city ORDER BY Population DESC LIMIT 6, 10;"
+        },
+        {
+          "id": "D",
+          "text": "SELECT TOP 5 Name, Population FROM city ORDER BY Population DESC;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "รูปแบบ LIMIT offset, row_count ใน MySQL คือข้าม offset แถวแล้วดึง row_count แถว ดังนั้น LIMIT 5, 5 (หรือ LIMIT 5 OFFSET 5) ร่วมกับ ORDER BY Population DESC จะได้อันดับ 6–10\n- B เรียงจากน้อยไปมาก (ASC)\n- C ข้าม 6 แถวแล้วดึง 10 แถว\n- D เป็นไวยากรณ์ของ SQL Server ไม่ใช่ MySQL",
+      "tags": [
+        "limit",
+        "offset",
+        "order-by"
+      ],
+      "references": [
+        {
+          "title": "SELECT Statement - LIMIT Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-012",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "Transactions",
+        "autocommit",
+        "ROLLBACK"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ใน Session ที่เปิดใช้งาน autocommit = 1 ผู้ใช้รันคำสั่ง START TRANSACTION; จากนั้นรันคำสั่ง UPDATE city SET Population = 0 WHERE ID = 1; แล้วรัน ROLLBACK; ผลลัพธ์จะเป็นอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Population ของเมือง ID = 1 จะถูกเปลี่ยนเป็น 0 ถาวรเพราะ autocommit = 1"
+        },
+        {
+          "id": "B",
+          "text": "การแก้ไขถูกยกเลิก ค่า Population ของเมือง ID = 1 กลับเป็นค่าเดิมก่อนเริ่ม Transaction"
+        },
+        {
+          "id": "C",
+          "text": "เกิดข้อผิดพลาด Error 1064 เพราะไม่สามารถใช้ START TRANSACTION เมื่อ autocommit = 1"
+        },
+        {
+          "id": "D",
+          "text": "ตาราง city ถูกลบแถว ID = 1 ออกจากระบบ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "คำสั่ง START TRANSACTION จะปิดการทำงานของ autocommit ชั่วคราวภายในขอบเขตของ Transaction นั้นจนกว่าจะสั่ง COMMIT หรือ ROLLBACK เมื่อสั่ง ROLLBACK (บนตาราง InnoDB) ข้อมูลจึงถูกย้อนกลับเป็นค่าเดิม\n- A, C และ D ไม่ถูกต้อง",
+      "tags": [
+        "transaction",
+        "rollback",
+        "autocommit"
+      ],
+      "references": [
+        {
+          "title": "START TRANSACTION, COMMIT, and ROLLBACK Statements",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/commit.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-013",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "String Functions",
+        "CONCAT_WS",
+        "NULL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ความแตกต่างสำคัญระหว่างฟังก์ชัน CONCAT('-', 'A', NULL, 'B') กับ CONCAT_WS('-', 'A', NULL, 'B') ใน MySQL คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CONCAT คืนค่า NULL แต่ CONCAT_WS คืนค่า 'A-B'"
+        },
+        {
+          "id": "B",
+          "text": "ทั้งสองฟังก์ชันคืนค่า '-A-B' เหมือนกัน"
+        },
+        {
+          "id": "C",
+          "text": "CONCAT คืนค่า '-AB' แต่ CONCAT_WS คืนค่า NULL"
+        },
+        {
+          "id": "D",
+          "text": "CONCAT_WS จะแปลง NULL ให้กลายเป็นคำว่า 'NULL' แล้วเชื่อมด้วย '-'"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ใน MySQL ฟังก์ชัน CONCAT() จะคืนค่า NULL ทันทีหากมีอาร์กิวเมนต์ตัวใดตัวหนึ่งเป็น NULL แต่ CONCAT_WS() (Concatenate With Separator) จะข้ามค่า NULL ในอาร์กิวเมนต์ที่ตามหลังตัวคั่น ทำให้ได้ผลลัพธ์เป็น 'A-B'\n- B, C และ D ไม่ถูกต้อง",
+      "tags": [
+        "string-functions",
+        "concat",
+        "concat-ws"
+      ],
+      "references": [
+        {
+          "title": "String Functions and Operators",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/string-functions.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-014",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Date Functions",
+        "DATE_FORMAT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่ง SELECT DATE_FORMAT('2026-12-05 14:30:00', '%Y-%m-%d'); จะให้ผลลัพธ์เป็นค่าใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "05-12-2026"
+        },
+        {
+          "id": "B",
+          "text": "2026-12-05"
+        },
+        {
+          "id": "C",
+          "text": "26-Dec-05"
+        },
+        {
+          "id": "D",
+          "text": "2026/12/05 14:30"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Format Specifier ใน MySQL DATE_FORMAT(): %Y คือปี ค.ศ. 4 หลัก (2026), %m คือเดือน 2 หลัก (12) และ %d คือวันที่ 2 หลัก (05) เมื่อคั่นด้วยเครื่องหมาย - จึงได้ '2026-12-05'\n- A, C และ D ไม่ตรงกับ Format Specifier ที่ระบุ",
+      "tags": [
+        "date-functions",
+        "date-format"
+      ],
+      "references": [
+        {
+          "title": "Date and Time Functions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-015",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "GROUP BY",
+        "ONLY_FULL_GROUP_BY"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ใน MySQL 8 ที่เปิด SQL Mode ชื่อ ONLY_FULL_GROUP_BY อยู่ คำสั่ง SELECT CountryCode, Name, COUNT(*) FROM city GROUP BY CountryCode; เกิดข้อผิดพลาด Error 1055 เพราะเหตุใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ห้ามใช้ COUNT(*) ร่วมกับ GROUP BY"
+        },
+        {
+          "id": "B",
+          "text": "คอลัมน์ Name ใน SELECT ไม่ได้อยู่ใน GROUP BY และไม่ได้ถูกครอบด้วย Aggregate Function"
+        },
+        {
+          "id": "C",
+          "text": "ตาราง city ไม่มีคอลัมน์ CountryCode"
+        },
+        {
+          "id": "D",
+          "text": "ต้องเปลี่ยน GROUP BY เป็น ORDER BY ก่อนเสมอ"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "เมื่อเปิด ONLY_FULL_GROUP_BY (ค่าเริ่มต้นใน MySQL 5.7/8.x) ทุกคอลัมน์ใน SELECT ที่ไม่ได้อยู่ใน Aggregate Function (เช่น COUNT, MAX, ANY_VALUE) จะต้องถูกระบุใน GROUP BY หรือขึ้นตรงเชิงฟังก์ชัน (Functionally Dependent) กับคอลัมน์ใน GROUP BY มิฉะนั้นจะเกิด Error 1055\n- A, C และ D ไม่ใช่สาเหตุของ Error 1055",
+      "tags": [
+        "group-by",
+        "sql-mode",
+        "only-full-group-by"
+      ],
+      "references": [
+        {
+          "title": "MySQL Handling of GROUP BY",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-016",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Joins",
+        "LEFT JOIN"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ในฐานข้อมูล world หากต้องการแสดงรายชื่อประเทศ (country) ทุกประเทศ รวมถึงประเทศที่ยังไม่มีรายการภาษาในตาราง countrylanguage โดยให้แสดงคอลัมน์ภาษาเป็น NULL สำหรับประเทศที่ไม่มีข้อมูล ควรใช้ Join แบบใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "country INNER JOIN countrylanguage"
+        },
+        {
+          "id": "B",
+          "text": "country LEFT JOIN countrylanguage"
+        },
+        {
+          "id": "C",
+          "text": "country CROSS JOIN countrylanguage"
+        },
+        {
+          "id": "D",
+          "text": "country RIGHT JOIN countrylanguage"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "LEFT JOIN (LEFT OUTER JOIN) จะเก็บรักษาทุกแถวจากตารางทางซ้าย (country) ไว้ทั้งหมด แม้จะไม่พบแถวที่จับคู่กันได้ในตารางทางขวา (countrylanguage) โดยจะเติม NULL ให้คอลัมน์จากตารางขวา\n- A (INNER JOIN) จะตัดประเทศที่ไม่มีข้อมูลภาษาออก\n- C (CROSS JOIN) สร้างผลคูณคาร์ทีเชียน\n- D (RIGHT JOIN) เก็บทุกแถวของตารางขวาแทน",
+      "tags": [
+        "joins",
+        "left-join",
+        "outer-join"
+      ],
+      "references": [
+        {
+          "title": "JOIN Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-017",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Set Operations",
+        "CTE",
+        "UNION"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับ UNION และ Common Table Expression (WITH) ใน MySQL 8? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "UNION ALL จะรวมผลลัพธ์ทั้งหมดโดยไม่ตัดแถวที่ซ้ำออก และมักทำงานเร็วกว่า UNION"
+        },
+        {
+          "id": "B",
+          "text": "คำสั่ง SELECT ที่นำมาเชื่อมด้วย UNION ไม่จำเป็นต้องมีจำนวนคอลัมน์เท่ากัน"
+        },
+        {
+          "id": "C",
+          "text": "CTE ที่ขึ้นต้นด้วยคีย์เวิร์ด WITH ช่วยแบ่งคิวรีซับซ้อนให้อ่านง่ายและใช้ซ้ำในคิวรีเดียวกันได้"
+        },
+        {
+          "id": "D",
+          "text": "MySQL 8 ไม่รองรับ CTE แบบ Recursive"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "UNION ALL เก็บแถวซ้ำไว้ทั้งหมดโดยไม่ต้องทำ Deduplication จึงเร็วกว่า UNION; และ MySQL 8 รองรับ CTE (WITH ... และ WITH RECURSIVE ...) อย่างสมบูรณ์\n- B ผิด เพราะแต่ละ SELECT ใน UNION ต้องมีจำนวนคอลัมน์เท่ากัน\n- D ผิด เพราะ MySQL 8 รองรับ WITH RECURSIVE",
+      "tags": [
+        "union",
+        "cte",
+        "with"
+      ],
+      "references": [
+        {
+          "title": "WITH (Common Table Expressions)",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/with.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-018",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "Error Codes",
+        "Authentication"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "ผู้ใช้งานรันคำสั่ง mysql -u devuser -p แล้วได้รับข้อความ ERROR 1045 (28000): Access denied for user 'devuser'@'localhost' (using password: YES) สาเหตุที่พบบ่อยที่สุดคือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL Server (mysqld) ไม่ได้เปิดทำงานอยู่"
+        },
+        {
+          "id": "B",
+          "text": "ชื่อผู้ใช้ รหัสผ่าน หรือ Host ของบัญชีไม่ถูกต้อง"
+        },
+        {
+          "id": "C",
+          "text": "ไวยากรณ์คำสั่ง SELECT ผิดพลาด"
+        },
+        {
+          "id": "D",
+          "text": "ค่าคีย์หลัก (Primary Key) ซ้ำกันในตาราง"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ERROR 1045 หมายถึงการยืนยันตัวตนไม่ผ่าน (รหัสผ่านผิด ไม่มีบัญชี 'user'@'host' นี้ หรือไม่มีสิทธิ์เข้าจากโฮสต์นี้)\n- A จะเกิด ERROR 2002 หรือ 2003\n- C จะเกิด ERROR 1064\n- D จะเกิด ERROR 1062",
+      "tags": [
+        "error-1045",
+        "troubleshooting",
+        "authentication"
+      ],
+      "references": [
+        {
+          "title": "Server Error Reference",
+          "url": "https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-019",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "EXPLAIN",
+        "Logs",
+        "Performance"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการตรวจสอบว่าคิวรีที่ช้ากำลังใช้ Index ใด หรือกำลังทำ Full Table Scan (type = ALL) หรือไม่ ควรใช้คำสั่งใดนำหน้าคิวรีเพื่อดู Execution Plan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHOW WARNINGS"
+        },
+        {
+          "id": "B",
+          "text": "EXPLAIN"
+        },
+        {
+          "id": "C",
+          "text": "SHOW DATABASES"
+        },
+        {
+          "id": "D",
+          "text": "FLUSH PRIVILEGES"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "EXPLAIN (และ EXPLAIN ANALYZE) แสดง Execution Plan ที่ MySQL Optimizer เลือก เช่น type, possible_keys, key, rows และ Extra เพื่อตรวจหา Full Table Scan และปรับปรุง Index\n- A ใช้ดูคำเตือนจากคำสั่งล่าสุด\n- C ใช้ดูรายชื่อฐานข้อมูล\n- D ใช้โหลด Grant Tables ใหม่",
+      "tags": [
+        "explain",
+        "query-tuning",
+        "troubleshooting"
+      ],
+      "references": [
+        {
+          "title": "Optimizing Queries with EXPLAIN",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/using-explain.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S1-020",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "Backup",
+        "mysqldump",
+        "MySQL Shell"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "เครื่องมือใดต่อไปนี้ใช้สำหรับสำรองข้อมูลแบบ Logical Backup ให้ได้ไฟล์ SQL Script หรือ Dump แบบ Parallel ความเร็วสูงในระบบนิเวศ MySQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "mysqldump และ util.dumpInstance() ใน MySQL Shell"
+        },
+        {
+          "id": "B",
+          "text": "mysqladmin ping"
+        },
+        {
+          "id": "C",
+          "text": "SHOW PROCESSLIST"
+        },
+        {
+          "id": "D",
+          "text": "MySQL Router"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "mysqldump สร้างไฟล์ Logical Backup ในรูปแบบคำสั่ง SQL ส่วน MySQL Shell มีเมธอด util.dumpInstance() / util.dumpSchemas() ที่รองรับการ Dump แบบ Multithreaded Parallel พร้อมบีบอัด\n- B ใช้ตรวจสอบสถานะเซิร์ฟเวอร์\n- C ใช้ดูเธรดที่กำลังทำงาน\n- D เป็นตัวกลางจัดการ Traffic ไปยัง InnoDB Cluster/Replica",
+      "tags": [
+        "backup",
+        "mysqldump",
+        "mysqlsh"
+      ],
+      "references": [
+        {
+          "title": "mysqldump — A Database Backup Program",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+        }
+      ]
+    }
+  ]
+}

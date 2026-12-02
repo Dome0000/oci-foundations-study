@@ -45,6 +45,16 @@ COURSES = [
         "bank_dir": ROOT_DIR / "oracle-database-explorer" / "mock_exam" / "question-bank",
         "update_index": True,
     },
+    {
+        "name": "mysql-explorer",
+        "bank_dir": ROOT_DIR / "mysql-explorer" / "mock_exam" / "question-bank",
+        "update_index": True,
+    },
+    {
+        "name": "mysql-heatwave",
+        "bank_dir": ROOT_DIR / "mysql-heatwave-explorer" / "mock_exam" / "question-bank",
+        "update_index": True,
+    },
 ]
 
 

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 4 · Complex Queries in MySQL | MySQL Explorer</title>
+<meta name="description" content="MySQL Explorer Domain 4: Built-in Functions (String, Numeric, Date, Control Flow), Multi-Table Joins (INNER, LEFT/RIGHT, SELF, CROSS), UNION vs UNION ALL, Aggregation (COUNT, SUM, AVG, GROUP_CONCAT), GROUP BY/HAVING (ONLY_FULL_GROUP_BY), Subqueries และ CTE (WITH)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MySQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Overview &amp; Client/Server</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · CLI &amp; MySQL Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries &amp; DML</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1" aria-current="page"><span class="obj-dot"></span>D4 · Complex Queries &amp; Joins</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-4-1">4.1 Built-in Functions</a></li>
+      <li><a href="#obj-4-2">4.2 Joins &amp; Set Operations</a></li>
+      <li><a href="#diagram-query-joins">แผนภาพ: Query Flow &amp; Joins</a></li>
+      <li><a href="#obj-4-3">4.3 Aggregation, Subqueries &amp; CTE</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Complex SQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d4">Domain 4</span> Complex Queries in MySQL</nav>
+<article class="article">
+
+  <h1>Domain 4: Complex Queries in MySQL <span class="badge badge-d4">D4 · 25%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 4.1 – 4.3 · โดเมนน้ำหนักสูงสุดของข้อสอบ (25%) ครอบคลุม MySQL Built-in Functions (String, Numeric, Date, Control Flow), Multi-Table Joins &amp; Set Operations (<code>UNION</code>/<code>UNION ALL</code>), การสรุปข้อมูลด้วย <code>GROUP BY</code> / <code>HAVING</code> / <code>GROUP_CONCAT</code> และกฎ <code>ONLY_FULL_GROUP_BY</code> รวมถึง Subqueries และ Common Table Expressions (<code>WITH</code> CTE)</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน MySQL)</h2>
+  <p>การรายงานและวิเคราะห์ข้อมูลจริงแทบทุกครั้งต้องรวมหลายตารางเข้าด้วยกัน จัดรูปแบบข้อความ/วันที่ จัดการค่า <code>NULL</code> ด้วย <code>IFNULL()</code> หรือ <code>COALESCE()</code> และสรุปยอดเป็นรายกลุ่ม เมื่อ Query ซับซ้อนขึ้น การรู้ลำดับการทำงานจริงของ SQL (<code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code>) และการใช้ <strong>CTE (<code>WITH</code>)</strong> จะช่วยให้เขียนคำสั่งที่อ่านง่าย ถูกต้องตามโหมด <code>ONLY_FULL_GROUP_BY</code> และหลีกเลี่ยงบั๊กที่พบบ่อย</p>
+
+  <h2 id="obj-4-1" data-objective="4.1">4.1 MySQL Built-in Functions (String, Numeric, Date &amp; Control Flow)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.1"> ทำเครื่องหมายว่าอ่าน objective 4.1 (Built-in Functions: String, Numeric, Date &amp; Control Flow) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>หมวดฟังก์ชัน</th><th>ฟังก์ชันสำคัญ</th><th>ตัวอย่างและพฤติกรรมเฉพาะใน MySQL</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>String Functions</strong></td>
+        <td><code>CONCAT()</code>, <code>CONCAT_WS()</code>, <code>SUBSTRING()</code>, <code>TRIM()</code>, <code>REPLACE()</code>, <code>CHAR_LENGTH()</code></td>
+        <td><code>CONCAT('A', NULL, 'B')</code> คืน <strong><code>NULL</code></strong>! (ถ้ามี <code>NULL</code> ตัวเดียวผลลัพธ์เป็น <code>NULL</code> ทั้งหมด) · <strong><code>CONCAT_WS(', ', first_name, middle, last_name)</code></strong> จะใส่ตัวคั่นและ <strong>ข้ามค่า <code>NULL</code> อัตโนมัติ</strong> · <code>CHAR_LENGTH('ไทย')</code> นับจำนวนตัวอักษร (= 3) ต่างจาก <code>LENGTH('ไทย')</code> ที่นับจำนวน bytes (= 9 ใน UTF-8)</td>
+      </tr>
+      <tr>
+        <td><strong>Numeric Functions</strong></td>
+        <td><code>ROUND(x, d)</code>, <code>CEIL(x)</code>, <code>FLOOR(x)</code>, <code>MOD(n, m)</code></td>
+        <td><code>ROUND(45.67, 1)</code> = <code>45.7</code>, <code>ROUND(45.67, -1)</code> = <code>50</code> · <code>CEIL(4.1)</code> = <code>5</code> · <code>FLOOR(4.9)</code> = <code>4</code> · <code>MOD(10, 3)</code> (หรือ <code>10 % 3</code>) = <code>1</code></td>
+      </tr>
+      <tr>
+        <td><strong>Date &amp; Time Functions</strong></td>
+        <td><code>NOW()</code>, <code>CURDATE()</code>, <code>DATE_FORMAT()</code>, <code>DATEDIFF()</code>, <code>DATE_ADD()</code></td>
+        <td><code>NOW()</code> คืนวันเวลาขณะเริ่มรัน Query · <code>CURDATE()</code> คืนแค่วันที่ · <code>DATE_FORMAT(rental_date, '%Y-%m-%d %H:%i')</code> จัดรูปแบบวันที่ · <code>DATEDIFF(d1, d2)</code> คืนผลต่าง <code>d1 - d2</code> เป็นจำนวนวัน · <code>DATE_ADD(NOW(), INTERVAL 7 DAY)</code> บวกช่วงเวลา</td>
+      </tr>
+      <tr>
+        <td><strong>Control Flow</strong></td>
+        <td><code>IF(cond, t, f)</code>, <code>IFNULL(a, b)</code>, <code>COALESCE(a, b, ...)</code>, <code>CASE</code></td>
+        <td><code>IF(amount &gt; 5, 'High', 'Low')</code> (สั้นกระชับเฉพาะ MySQL) · <code>IFNULL(IndepYear, 0)</code> รับได้ 2 อาร์กิวเมนต์ · <code>COALESCE(a, b, c)</code> เป็นมาตรฐาน ANSI SQL คืนค่าแรกที่ไม่เป็น <code>NULL</code> · <code>CASE WHEN ... THEN ... ELSE ... END</code> ใช้ได้หลายเงื่อนไข</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-4-2" data-objective="4.2">4.2 Multi-Table Joins &amp; Set Operations (<code>UNION</code> vs <code>UNION ALL</code>)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.2"> ทำเครื่องหมายว่าอ่าน objective 4.2 (Multi-Table Joins: INNER, LEFT/RIGHT, SELF, CROSS, ON/USING &amp; UNION vs UNION ALL) จบแล้ว
+  </label>
+
+  <ul>
+    <li><strong><code>INNER JOIN ... ON</code> / <code>USING</code>:</strong> คืนเฉพาะแถวที่จับคู่กันได้ทั้ง 2 ตาราง (<code>JOIN</code> เปล่า ๆ คือ <code>INNER JOIN</code>) · หากคอลัมน์เชื่อมชื่อตรงกันใช้ <code>USING (country_id)</code> ได้</li>
+    <li><strong><code>LEFT [OUTER] JOIN</code> &amp; <code>RIGHT [OUTER] JOIN</code>:</strong> <code>LEFT JOIN</code> เก็บทุกแถวของตารางซ้ายแม้ฝั่งขวาไม่มีคู่ (เติม <code>NULL</code>); <code>RIGHT JOIN</code> เก็บทุกแถวของตารางขวา · <strong>หมายเหตุสำคัญ:</strong> MySQL <strong>ไม่รองรับคำสั่ง <code>FULL OUTER JOIN</code> โดยตรง</strong> ต้องจำลองด้วย <code>LEFT JOIN ... UNION RIGHT JOIN ...</code></li>
+    <li><strong><code>SELF JOIN</code>:</strong> เชื่อมตารางเข้ากับตัวเองโดยตั้ง Table Alias ต่างกัน เช่น หาคู่ลูกค้าในเมืองเดียวกัน หรือ Staff กับ Manager</li>
+    <li><strong><code>CROSS JOIN</code>:</strong> จับคู่ทุกแถวของตาราง A กับทุกแถวของตาราง B (Cartesian Product = <code>M × N</code> แถว)</li>
+    <li><strong>Set Operations (<code>UNION</code> vs <code>UNION ALL</code>):</strong>
+      <ul>
+        <li><strong><code>UNION</code> (Distinct):</strong> รวมผลลัพธ์จากหลาย <code>SELECT</code> และ <strong>ตัดแถวซ้ำออก</strong> (มีต้นทุน Sort/Dedup)</li>
+        <li><strong><code>UNION ALL</code>:</strong> รวมผลลัพธ์ทั้งหมด <strong>โดยไม่ตัดแถวซ้ำ</strong> เร็วกว่ามากเมื่อรู้อยู่แล้วว่าข้อมูลไม่ซ้ำหรือต้องการเก็บทุกแถว</li>
+        <li><strong>กฎของ <code>UNION</code>:</strong> ทุก <code>SELECT</code> ต้องมี <strong>จำนวนคอลัมน์เท่ากัน</strong> และชนิดข้อมูลเข้ากันได้ โดยชื่อคอลัมน์ผลลัพธ์จะยึดตาม <code>SELECT</code> แรก</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="diagram-query-joins">แผนภาพ: MySQL Logical Query Processing &amp; Join Types</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพแสดงลำดับการประมวลผล Query เชิงตรรกะใน MySQL และรูปแบบ Join หลักทั้ง INNER JOIN, LEFT JOIN, RIGHT JOIN และ FULL OUTER JOIN emulation via UNION">
+    <svg viewBox="0 0 740 325" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <defs>
+        <marker id="arrow-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+        </marker>
+      </defs>
+
+      <!-- Top Section: Logical Query Processing Order -->
+      <text x="16" y="24" font-size="11" font-weight="bold" fill="currentColor">A. ลำดับการทำงานเชิงตรรกะของ MySQL Query (Logical Execution Order)</text>
+
+      <rect x="16" y="38" width="90" height="48" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)" stroke-width="1.4"/>
+      <text x="61" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">1. FROM / JOIN</text>
+      <text x="61" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">รวมตาราง</text>
+      <line x1="106" y1="62" x2="119" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="121" y="38" width="84" height="48" rx="6" fill="var(--d2)" fill-opacity="0.16" stroke="var(--d2)" stroke-width="1.4"/>
+      <text x="163" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">2. WHERE</text>
+      <text x="163" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">กรองแถว</text>
+      <line x1="205" y1="62" x2="218" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="220" y="38" width="92" height="48" rx="6" fill="var(--d3)" fill-opacity="0.16" stroke="var(--d3)" stroke-width="1.4"/>
+      <text x="266" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">3. GROUP BY</text>
+      <text x="266" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">จัดกลุ่ม</text>
+      <line x1="312" y1="62" x2="325" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="327" y="38" width="86" height="48" rx="6" fill="var(--d4)" fill-opacity="0.16" stroke="var(--d4)" stroke-width="1.4"/>
+      <text x="370" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">4. HAVING</text>
+      <text x="370" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">กรองกลุ่ม</text>
+      <line x1="413" y1="62" x2="426" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="428" y="38" width="94" height="48" rx="6" fill="var(--d5)" fill-opacity="0.16" stroke="var(--d5)" stroke-width="1.4"/>
+      <text x="475" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">5. SELECT</text>
+      <text x="475" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">คำนวณ / DISTINCT</text>
+      <line x1="522" y1="62" x2="535" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="537" y="38" width="90" height="48" rx="6" fill="var(--d2)" fill-opacity="0.16" stroke="var(--d2)" stroke-width="1.4"/>
+      <text x="582" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">6. ORDER BY</text>
+      <text x="582" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">เรียงลำดับ</text>
+      <line x1="627" y1="62" x2="640" y2="62" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow-q)"/>
+
+      <rect x="642" y="38" width="84" height="48" rx="6" fill="var(--d1)" fill-opacity="0.16" stroke="var(--d1)" stroke-width="1.4"/>
+      <text x="684" y="59" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">7. LIMIT</text>
+      <text x="684" y="75" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">ตัดจำนวนแถว</text>
+
+      <!-- Divider -->
+      <line x1="16" y1="104" x2="726" y2="104" stroke="var(--border-strong)" stroke-dasharray="4 3"/>
+
+      <!-- Bottom Section: Join Types -->
+      <text x="16" y="126" font-size="11" font-weight="bold" fill="currentColor">B. รูปแบบการเชื่อมตาราง (MySQL Join Types &amp; FULL OUTER Emulation)</text>
+
+      <!-- 1. INNER JOIN -->
+      <rect x="16" y="138" width="168" height="170" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="100" y="159" text-anchor="middle" font-size="10.8" font-weight="bold" fill="currentColor">INNER JOIN</text>
+      <circle cx="78" cy="216" r="36" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="122" cy="216" r="36" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+      <path d="M 100 187 A 36 36 0 0 1 100 245 A 36 36 0 0 1 100 187 Z" fill="var(--d1)" fill-opacity="0.55"/>
+      <text x="62" y="220" text-anchor="middle" font-size="9" fill="currentColor">A</text>
+      <text x="138" y="220" text-anchor="middle" font-size="9" fill="currentColor">B</text>
+      <text x="100" y="275" text-anchor="middle" font-size="8.6" fill="currentColor">เฉพาะแถวที่จับคู่กันได้</text>
+      <text x="100" y="290" text-anchor="middle" font-size="8.6" fill="currentColor">(A ∩ B)</text>
+
+      <!-- 2. LEFT JOIN -->
+      <rect x="196" y="138" width="168" height="170" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="280" y="159" text-anchor="middle" font-size="10.8" font-weight="bold" fill="currentColor">LEFT JOIN</text>
+      <circle cx="258" cy="216" r="36" fill="var(--d3)" fill-opacity="0.45" stroke="var(--d3)" stroke-width="1.5"/>
+      <circle cx="302" cy="216" r="36" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="242" y="220" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">A</text>
+      <text x="318" y="220" text-anchor="middle" font-size="9" fill="currentColor">B</text>
+      <text x="280" y="275" text-anchor="middle" font-size="8.6" fill="currentColor">ทั้งหมดของ A + คู่จาก B</text>
+      <text x="280" y="290" text-anchor="middle" font-size="8.6" fill="currentColor">(ฝั่ง B ที่ไม่ตรง = NULL)</text>
+
+      <!-- 3. RIGHT JOIN -->
+      <rect x="376" y="138" width="168" height="170" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="460" y="159" text-anchor="middle" font-size="10.8" font-weight="bold" fill="currentColor">RIGHT JOIN</text>
+      <circle cx="438" cy="216" r="36" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="482" cy="216" r="36" fill="var(--d4)" fill-opacity="0.45" stroke="var(--d4)" stroke-width="1.5"/>
+      <text x="422" y="220" text-anchor="middle" font-size="9" fill="currentColor">A</text>
+      <text x="498" y="220" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">B</text>
+      <text x="460" y="275" text-anchor="middle" font-size="8.6" fill="currentColor">ทั้งหมดของ B + คู่จาก A</text>
+      <text x="460" y="290" text-anchor="middle" font-size="8.6" fill="currentColor">(ฝั่ง A ที่ไม่ตรง = NULL)</text>
+
+      <!-- 4. FULL OUTER via UNION -->
+      <rect x="556" y="138" width="170" height="170" rx="8" fill="var(--surface-2)" fill-opacity="0.4" stroke="var(--border-strong)"/>
+      <text x="641" y="159" text-anchor="middle" font-size="10.3" font-weight="bold" fill="currentColor">LEFT UNION RIGHT</text>
+      <circle cx="619" cy="216" r="36" fill="var(--d5)" fill-opacity="0.4" stroke="var(--d5)" stroke-width="1.5"/>
+      <circle cx="663" cy="216" r="36" fill="var(--d5)" fill-opacity="0.4" stroke="var(--d5)" stroke-width="1.5"/>
+      <text x="603" y="220" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">A</text>
+      <text x="679" y="220" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">B</text>
+      <text x="641" y="275" text-anchor="middle" font-size="8.4" fill="currentColor">MySQL ไม่มี FULL JOIN</text>
+      <text x="641" y="290" text-anchor="middle" font-size="8.4" fill="currentColor">ใช้ LEFT JOIN UNION RIGHT</text>
+    </svg>
+    <figcaption>แผนภาพลำดับการทำงานของ MySQL Query (Execution Order) และการเปรียบเทียบ Join Types พร้อมวิธีจำลอง FULL OUTER JOIN ด้วย UNION</figcaption>
+  </figure>
+
+  <h2 id="obj-4-3" data-objective="4.3">4.3 Aggregation, <code>GROUP BY</code> / <code>HAVING</code>, Subqueries &amp; CTE (<code>WITH</code>)</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="4.3"> ทำเครื่องหมายว่าอ่าน objective 4.3 (Aggregation, GROUP_CONCAT, GROUP BY/HAVING, ONLY_FULL_GROUP_BY, Subqueries &amp; CTE) จบแล้ว
+  </label>
+
+  <h3>Aggregate Functions และ <code>GROUP_CONCAT()</code></h3>
+  <ul>
+    <li><strong><code>COUNT(*)</code> vs <code>COUNT(col)</code>:</strong> <code>COUNT(*)</code> นับทุกแถวรวม <code>NULL</code> ส่วน <code>COUNT(col)</code>, <code>SUM(col)</code>, <code>AVG(col)</code>, <code>MIN(col)</code>, <code>MAX(col)</code> จะ <strong>ไม่นับค่า <code>NULL</code></strong></li>
+    <li><strong><code>GROUP_CONCAT(col ORDER BY ... SEPARATOR ', ')</code>:</strong> ฟังก์ชันยอดนิยมเฉพาะ MySQL ที่รวมค่าหลายแถวในกลุ่มเดียวกันให้เป็นสตริงเดียวคั่นด้วยตัวแบ่ง (เช่น รายชื่อนักแสดงทั้งหมดในหนังเรื่องหนึ่งเรียงตามตัวอักษร)</li>
+  </ul>
+
+  <h3><code>GROUP BY</code>, <code>HAVING</code> และกับดัก <code>ONLY_FULL_GROUP_BY</code></h3>
+  <ul>
+    <li><strong><code>WHERE</code> vs <code>HAVING</code>:</strong> <code>WHERE</code> กรอง <em>แถวเดี่ยว</em> ก่อนการจัดกลุ่ม (ห้ามใส่ Aggregate Function ใน <code>WHERE</code>) ส่วน <code>HAVING</code> กรอง <em>กลุ่มผลลัพธ์</em> หลังจากทำ <code>GROUP BY</code> แล้ว (ใน MySQL สามารถอ้างอิง Alias ใน <code>GROUP BY</code> และ <code>HAVING</code> ได้ด้วย แต่ควรระวังในมาตรฐาน SQL)</li>
+    <li><strong>กับดัก <code>ONLY_FULL_GROUP_BY</code> (เปิดเป็นค่าเริ่มต้นใน MySQL 5.7+ / 8.x):</strong>
+      หากเปิดโหมดนี้ ทุกคอลัมน์ใน <code>SELECT</code> (ที่ไม่ได้อยู่ใน Aggregate Function เช่น <code>SUM()</code>, <code>COUNT()</code>) <strong>ต้องปรากฏใน <code>GROUP BY</code></strong> หรือขึ้นตรงเชิงฟังก์ชันกับ Primary Key ที่อยู่ใน <code>GROUP BY</code> มิฉะนั้น MySQL จะโยน <strong>Error 1055</strong> (เช่น <code>SELECT Continent, Name, COUNT(*) FROM world.country GROUP BY Continent;</code> จะ Error เพราะ <code>Name</code> ไม่ได้อยู่ใน <code>GROUP BY</code>!)</li>
+  </ul>
+
+  <h3>Subqueries และ Common Table Expressions (<code>WITH</code> CTE)</h3>
+  <ul>
+    <li><strong>Scalar / Single-Row Subquery:</strong> คืนค่า 1 แถว 1 คอลัมน์ ใช้กับ <code>=</code>, <code>&gt;</code>, <code>&lt;</code> (เช่น หาเมืองที่มีประชากรมากกว่าค่าเฉลี่ย)</li>
+    <li><strong>Multi-Row Subquery (<code>IN</code> / <code>EXISTS</code>):</strong> <code>IN</code> เทียบค่าในรายการที่ Subquery คืนมา ส่วน <code>EXISTS</code> ตรวจเพียงว่า Correlated Subquery มีแถวคืนมาอย่างน้อย 1 แถวหรือไม่ (หยุดทันทีเมื่อเจอแถวแรก เหมาะกับตารางใหญ่)</li>
+    <li><strong>Derived Table:</strong> Subquery ใน <code>FROM (...) AS sub</code> — <strong>MySQL บังคับว่า Derived Table ต้องตั้ง Table Alias เสมอ!</strong> มิฉะนั้นเกิด Error 1248</li>
+    <li><strong>CTE (<code>WITH cte_name AS (...)</code>):</strong> รองรับตั้งแต่ <strong>MySQL 8.0+</strong> ช่วยแยก Subquery ที่ซับซ้อนออกมาเป็นชื่อตารางชั่วคราวที่อ่านง่าย ใช้ซ้ำได้หลายครั้งใน Query เดียว และรองรับ <code>WITH RECURSIVE</code> สำหรับข้อมูลลำดับชั้น (Hierarchical Data)</li>
+  </ul>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 4 (MySQL Explorer)</span>
+    <ul>
+      <li>"What happens if one argument in <code>CONCAT(a, b, c)</code> is <code>NULL</code>?" → คืนค่า <strong><code>NULL</code></strong> ทั้งก้อน (ถ้าต้องการข้าม <code>NULL</code> ให้ใช้ <strong><code>CONCAT_WS()</code></strong>)</li>
+      <li>"Which aggregate function concatenates non-NULL values from a group into a single string?" → <strong><code>GROUP_CONCAT()</code></strong></li>
+      <li>"Why does <code>SELECT Continent, Name, COUNT(*) FROM country GROUP BY Continent</code> fail in MySQL 8.x?" → ติด SQL Mode <strong><code>ONLY_FULL_GROUP_BY</code></strong></li>
+      <li>"Which clause filters <strong>groups</strong> after aggregation?" → <strong><code>HAVING</code></strong></li>
+      <li>"How do you emulate a <code>FULL OUTER JOIN</code> in MySQL?" → ใช้ <strong><code>LEFT JOIN ... UNION RIGHT JOIN ...</code></strong></li>
+      <li>"What is the performance difference between <code>UNION</code> and <code>UNION ALL</code>?" → <code>UNION ALL</code> เร็วกว่าเพราะ <strong>ไม่ตัดแถวซ้ำ (No deduplication/sorting)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "<code>LENGTH()</code> vs <code>CHAR_LENGTH()</code>":</strong> <code>LENGTH('สวัสดี')</code> คืนจำนวน <em>bytes</em> (18 bytes ใน UTF-8) ไม่ใช่จำนวนตัวอักษร — ถ้านับตัวอักษรต้องใช้ <code>CHAR_LENGTH()</code> (= 6)</li>
+      <li><strong>กับดัก "ลืม Alias หลัง Derived Table":</strong> <code>SELECT * FROM (SELECT Name FROM world.city);</code> จะ Error 1248 (Every derived table must have its own alias) ต้องใส่ <code>AS t</code> ต่อท้าย</li>
+      <li><strong>กับดัก "<code>GROUP_CONCAT</code> ตัดข้อความยาวเกิน 1024 bytes":</strong> ค่าเริ่มต้นของ <code>group_concat_max_len</code> คือ <strong>1024 bytes</strong> ถ้าข้อมูลยาวมากอาจถูกตัดท้าย</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Complex SQL Scenarios (ตัวอย่างคำสั่งบน world และ sakila)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: ใช้ GROUP_CONCAT, Joins และ CTE วิเคราะห์ข้อมูล sakila</span>
+<pre><code>-- 1. แสดงหมวดหมู่หนังที่มีจำนวนเรื่องมากกว่า 60 เรื่อง พร้อมรายชื่อตัวอย่างหนัง
+SELECT c.name AS category_name,
+       COUNT(fc.film_id) AS film_count,
+       GROUP_CONCAT(f.title ORDER BY f.title SEPARATOR ', ') AS sample_titles
+FROM sakila.category c
+INNER JOIN sakila.film_category fc ON c.category_id = fc.category_id
+INNER JOIN sakila.film f ON fc.film_id = f.film_id
+GROUP BY c.category_id, c.name
+HAVING COUNT(fc.film_id) &gt; 60
+ORDER BY film_count DESC;
+
+-- 2. ใช้ CTE (WITH) คำนวณยอดชำระเงินรวมต่อลูกค้า แล้วจัดระดับ Tier ด้วย CASE
+WITH customer_spend AS (
+  SELECT customer_id, SUM(amount) AS total_paid
+  FROM sakila.payment
+  GROUP BY customer_id
+)
+SELECT c.first_name, c.last_name,
+       IFNULL(cs.total_paid, 0) AS total_paid,
+       CASE
+         WHEN cs.total_paid &gt;= 150 THEN 'VIP'
+         WHEN cs.total_paid &gt;= 100 THEN 'Gold'
+         ELSE 'Standard'
+       END AS member_tier
+FROM sakila.customer c
+LEFT JOIN customer_spend cs ON c.customer_id = cs.customer_id
+ORDER BY total_paid DESC
+LIMIT 10;</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. <code>CONCAT('Hello', NULL, 'MySQL')</code> กับ <code>CONCAT_WS(' ', 'Hello', NULL, 'MySQL')</code> คืนผลลัพธ์ต่างกันอย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><code>CONCAT</code> คืนค่า <strong><code>NULL</code></strong> เพราะมี <code>NULL</code> อยู่ในอาร์กิวเมนต์ ส่วน <code>CONCAT_WS</code> ข้ามค่า <code>NULL</code> แล้วคืน <strong><code>'Hello MySQL'</code></strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. หากต้องการรวมผลลัพธ์จาก 2 ตารางที่มีโครงสร้างคอลัมน์เหมือนกันโดยไม่สนใจว่าจะซ้ำกันหรือไม่ ควรใช้ <code>UNION</code> หรือ <code>UNION ALL</code>?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ควรใช้ <strong><code>UNION ALL</code></strong> เพราะไม่ต้องเสียเวลาจัดเรียงและตัดแถวซ้ำ ทำให้ประสิทธิภาพสูงกว่า</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. เพราะเหตุใด <code>SELECT country.Name, city.Name FROM world.country JOIN world.city ON ... GROUP BY country.Continent</code> จึงเกิด Error ใน MySQL 8.x?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะเปิด SQL Mode <strong><code>ONLY_FULL_GROUP_BY</code></strong> อยู่ ทำให้คอลัมน์ใน <code>SELECT</code> ที่ไม่ได้อยู่ใน Aggregate Function ต้องระบุใน <code>GROUP BY</code> ด้วย</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. Subquery ที่อยู่ใน <code>FROM (...)</code> (Derived Table) ของ MySQL มีข้อบังคับพิเศษอะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ต้องกำหนด <strong>Table Alias</strong> ให้ Derived Table เสมอ เช่น <code>FROM (SELECT ...) AS sub</code> มิฉะนั้นเกิด Error 1248</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/functions.html" target="_blank" rel="noopener">MySQL Reference Manual — Built-In Functions and Operators</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener">MySQL Reference Manual — JOIN Clause &amp; UNION</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html" target="_blank" rel="noopener">MySQL Reference Manual — MySQL Handling of GROUP BY (ONLY_FULL_GROUP_BY)</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/with.html" target="_blank" rel="noopener">MySQL Reference Manual — WITH (Common Table Expressions)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d3-mysql-basic-queries.html"><small>ก่อนหน้า</small>← D3 · Basic Queries in MySQL</a>
+    <a href="d5-mysql-troubleshooting-path.html" style="text-align:right"><small>ถัดไป</small>D5 · Troubleshooting &amp; Path →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

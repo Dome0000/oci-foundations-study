@@ -355,7 +355,7 @@
       if (!href || href.charAt(0) === '#') return;
       var key = null;
       if (href === '../index.html') key = 'hub';
-      else if (href.indexOf('../oci-') === 0) key = 'switchCourse';
+      else if (href.indexOf('../oci-') === 0 || href.indexOf('../oracle-') === 0 || href.indexOf('../mysql-') === 0) key = 'switchCourse';
       else if (href === 'index.html') key = 'overview';
       else if (href.indexOf('quiz.html') >= 0) key = 'quiz';
       else if (href.indexOf('exam.html') >= 0) key = 'exam';

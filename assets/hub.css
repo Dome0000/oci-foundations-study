@@ -49,6 +49,14 @@
   --btn-sql-hover: #025582;
   --btn-db-bg: #35599C;
   --btn-db-hover: #28457D;
+  --btn-mysql-bg: #00618A;
+  --btn-mysql-hover: #00758F;
+  --btn-hw-bg: #B45309;
+  --btn-hw-hover: #D97706;
+  --mysql: #00618A;
+  --mysql-soft: #E0F2FE;
+  --hw: #B45309;
+  --hw-soft: #FEF3C7;
 
   --radius: 14px;
   --radius-m: 10px;
@@ -103,6 +111,18 @@ html[data-theme="dark"] {
   --btn-mc-hover: #7D57B8;
   --btn-arch-bg: #C74634;
   --btn-arch-hover: #D65340;
+  --btn-sql-bg: #0369A1;
+  --btn-sql-hover: #0284C7;
+  --btn-db-bg: #35599C;
+  --btn-db-hover: #476EB5;
+  --btn-mysql-bg: #00618A;
+  --btn-mysql-hover: #00758F;
+  --btn-hw-bg: #B45309;
+  --btn-hw-hover: #D97706;
+  --mysql: #38BDF8;
+  --mysql-soft: rgba(56, 189, 248, 0.14);
+  --hw: #FBBF24;
+  --hw-soft: rgba(251, 191, 36, 0.14);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
@@ -142,6 +162,14 @@ html[data-theme="dark"] {
     --btn-sql-hover: #0284C7;
     --btn-db-bg: #35599C;
     --btn-db-hover: #476EB5;
+    --btn-mysql-bg: #00618A;
+    --btn-mysql-hover: #00758F;
+    --btn-hw-bg: #B45309;
+    --btn-hw-hover: #D97706;
+    --mysql: #38BDF8;
+    --mysql-soft: rgba(56, 189, 248, 0.14);
+    --hw: #FBBF24;
+    --hw-soft: rgba(251, 191, 36, 0.14);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45), 0 20px 44px -16px rgba(0, 0, 0, 0.65);
@@ -478,6 +506,26 @@ html[data-theme="dark"] .hub-hero {
   border-color: var(--btn-db-hover);
   color: #FFFFFF;
 }
+.btn-mysql {
+  background: var(--btn-mysql-bg);
+  border-color: var(--btn-mysql-bg);
+  color: #FFFFFF;
+}
+.btn-mysql:hover {
+  background: var(--btn-mysql-hover);
+  border-color: var(--btn-mysql-hover);
+  color: #FFFFFF;
+}
+.btn-hw {
+  background: var(--btn-hw-bg);
+  border-color: var(--btn-hw-bg);
+  color: #FFFFFF;
+}
+.btn-hw:hover {
+  background: var(--btn-hw-hover);
+  border-color: var(--btn-hw-hover);
+  color: #FFFFFF;
+}
 .btn-sm { font-size: .82rem; padding: .4rem .85rem; }
 
 .badge {
@@ -495,6 +543,8 @@ html[data-theme="dark"] .hub-hero {
 .badge-d4 { background: var(--d4-soft); color: var(--d4); }
 .badge-d5 { background: var(--d5-soft); color: var(--d5); }
 .badge-d6 { background: var(--d6-soft); color: var(--d6); }
+.badge-mysql { background: var(--mysql-soft); color: var(--mysql); }
+.badge-hw { background: var(--hw-soft); color: var(--hw); }
 
 /* ---------- section headers ---------- */
 .section-head {
@@ -609,6 +659,8 @@ html[data-theme="dark"] .hub-hero {
 .course-card[data-course="architect"]::before { background: var(--accent); }
 .course-card[data-course="sql"]::before { background: var(--d6); }
 .course-card[data-course="db"]::before { background: var(--d3); }
+.course-card[data-course="mysql"]::before { background: var(--mysql); }
+.course-card[data-course="hw"]::before { background: var(--hw); }
 
 .course-top {
   display: flex;
@@ -649,6 +701,16 @@ html[data-theme="dark"] .hub-hero {
   background: var(--d3-soft);
   color: var(--d3);
   border: 1px solid color-mix(in srgb, var(--d3) 24%, transparent);
+}
+.emblem-mysql {
+  background: var(--mysql-soft);
+  color: var(--mysql);
+  border: 1px solid color-mix(in srgb, var(--mysql) 24%, transparent);
+}
+.emblem-hw {
+  background: var(--hw-soft);
+  color: var(--hw);
+  border: 1px solid color-mix(in srgb, var(--hw) 24%, transparent);
 }
 .course-meta {
   display: flex;
@@ -718,6 +780,8 @@ html[data-theme="dark"] .hub-hero {
 .ring-arch { stroke: var(--accent); }
 .ring-sql { stroke: var(--d6); }
 .ring-db { stroke: var(--d3); }
+.ring-mysql { stroke: var(--mysql); }
+.ring-hw { stroke: var(--hw); }
 
 .ring-pct {
   position: absolute;
@@ -985,6 +1049,8 @@ html[data-theme="dark"] .hub-hero {
 .step-3 .step-num { background: var(--accent-soft); color: var(--accent-strong); }
 .step-4 .step-num { background: var(--d6-soft); color: var(--d6); }
 .step-5 .step-num { background: var(--d3-soft); color: var(--d3); }
+.step-6 .step-num { background: var(--mysql-soft); color: var(--mysql); }
+.step-7 .step-num { background: var(--hw-soft); color: var(--hw); }
 .path-explorer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1033,8 +1099,9 @@ html[data-theme="dark"] .hub-hero {
 }
 table {
   width: 100%;
+  min-width: 980px;
   border-collapse: collapse;
-  font-size: .88rem;
+  font-size: .86rem;
 }
 th, td {
   text-align: left;

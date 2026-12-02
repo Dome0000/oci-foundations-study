@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด (Quiz) | MySQL Explorer</title>
+<meta name="description" content="ฝึกทำโจทย์ MySQL Explorer (MYSQL-EXPLORER) 120 ข้อ ตามโดเมน/objective/ความยาก — เฉลยละเอียดไทย สลับตัวเลือก คีย์ลัด และทบทวนข้อที่ตอบผิด">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MYSQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Overview &amp; Architecture</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · CLI &amp; Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Complex Queries</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html" aria-current="page">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › แบบฝึกหัด (Quiz)</nav>
+<div class="quiz-shell">
+
+  <h1>แบบฝึกหัด <span class="badge" style="background:var(--accent-soft);color:var(--accent-strong)"><span id="quiz-bank-count">0</span> ข้อในคลัง</span></h1>
+
+  <section id="quiz-setup" aria-label="ตั้งค่าชุดฝึก">
+    <div class="table-wrap"><table>
+      <thead><tr><th>มิติ</th><th>เลือก</th></tr></thead>
+      <tbody>
+        <tr><td>โดเมน</td><td><div id="filter-domain" role="group" aria-label="เลือกโดเมน"></div></td></tr>
+        <tr><td>Objective</td><td><div id="filter-objective" role="group" aria-label="เลือก objective"></div></td></tr>
+        <tr><td>ความยาก</td><td><div id="filter-difficulty" role="group" aria-label="เลือกความยาก"></div></td></tr>
+        <tr><td>ชนิดคำตอบ</td><td><div id="filter-type" role="group" aria-label="เลือกชนิดคำตอบ"></div></td></tr>
+        <tr><td>จำนวนข้อ</td><td><div id="filter-count" role="group" aria-label="เลือกจำนวนข้อ"></div></td></tr>
+        <tr><td>ตัวเลือก</td><td>
+          <label style="display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;cursor:pointer">
+            <input type="checkbox" id="shuffle-options" checked style="accent-color:var(--accent);width:1rem;height:1rem">
+            สลับลำดับตัวเลือก (Shuffle Options)
+          </label>
+        </td></tr>
+      </tbody>
+    </table></div>
+    <p id="pool-size" style="color:var(--muted);font-size:.9rem"></p>
+    <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.25rem">
+      <button class="btn btn-primary" id="start-quiz" type="button">เริ่มทำข้อสอบ</button>
+      <button class="btn" id="start-wrong-only" type="button" title="ทำเฉพาะข้อที่เคยตอบผิดในเครื่องนี้">
+        ทบทวนเฉพาะข้อที่ตอบผิด <span class="badge badge-d2" id="wrong-count-badge">0</span>
+      </button>
+      <button class="btn" id="start-bookmarked" type="button" title="ทำเฉพาะข้อที่ bookmark ไว้">
+        ทบทวนข้อที่ bookmark ไว้ <span class="badge badge-d3" id="bookmark-count-badge">0</span>
+      </button>
+    </div>
+    <div id="overall-mastery" style="margin-top:1.25rem"></div>
+  </section>
+
+  <section id="quiz-session" class="quiz-stage" hidden aria-label="ทำข้อสอบ">
+    <div class="quiz-stage-top">
+      <span id="session-progress" style="font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600"></span>
+      <span class="badge" id="session-domain"></span>
+      <button class="btn btn-sm bookmark-btn" id="toggle-bookmark" type="button" aria-pressed="false" aria-label="bookmark ข้อนี้">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span id="bookmark-label">bookmark</span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="session-bar"></span></div>
+
+    <h2 id="question-text" style="border:none;padding-top:.75rem;margin:.35rem 0 .25rem;font-size:1.15rem;line-height:1.5;white-space:pre-line"></h2>
+    <p id="question-hint" style="color:var(--muted);font-size:.85rem;margin:0 0 .75rem"></p>
+    <div id="options-box" role="group" aria-label="ตัวเลือก"></div>
+
+    <div id="explain-box" class="quiz-explain" hidden></div>
+    <div id="wrongwhy-box" class="callout callout-trap" hidden style="margin-top:.65rem"><span class="callout-title">ทำไมข้ออื่นผิด</span><br><span id="wrongwhy-text"></span></div>
+    <p id="ref-box" hidden style="font-size:.85rem;margin-top:.5rem">แหล่งอ้างอิง: <a id="ref-link" href="#" target="_blank" rel="noopener">dev.mysql.com</a></p>
+
+    <div class="quiz-stage-actions">
+      <button class="btn btn-primary" id="check-answer" type="button">ตรวจคำตอบ</button>
+      <button class="btn btn-primary" id="next-question" type="button" hidden>ข้อถัดไป →</button>
+      <button class="btn btn-ghost" id="quit-session" type="button">ออก</button>
+      <span class="quiz-shortcut-hint">คีย์ลัด: <kbd class="kbd">1–6</kbd> เลือก · <kbd class="kbd">Enter</kbd> ตรวจ/ถัดไป · <kbd class="kbd">B</kbd> bookmark</span>
+    </div>
+  </section>
+
+  <section id="quiz-summary" class="quiz-stage" hidden aria-label="สรุปผล">
+    <h2 style="border:none;margin-top:0;padding-top:0">สรุปผลรอบนี้</h2>
+    <div class="stat-row">
+      <div class="stat"><b id="sum-score">0/0</b><span>ตอบถูก</span></div>
+      <div class="stat"><b id="sum-pct">0%</b><span>ความแม่นยำ</span></div>
+      <div class="stat"><b id="sum-bookmarked">0</b><span>bookmark ไว้</span></div>
+    </div>
+    <div id="sum-domains"></div>
+    <div class="callout callout-tip" id="sum-advice"></div>
+    <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem">
+      <button class="btn btn-primary" id="retry-wrong" type="button">ทบทวนเฉพาะข้อที่ผิดรอบนี้</button>
+      <button class="btn" id="retry-all" type="button">กลับหน้าตั้งค่า</button>
+      <a class="btn" href="exam.html">ไปจำลองสอบ →</a>
+    </div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ข้อสอบเขียนขึ้นเอง ไม่ใช่ข้อสอบจริงของ Oracle · เฉลยอ้างอิงจากเอกสารทางการ (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+<script src="assets/js/quiz-data.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = window.QUIZ_DATA || [];
+  var WRONG_KEY = (window.OCI_COURSE_CONFIG && window.OCI_COURSE_CONFIG.wrongIdsKey) || 'oci-mysql-wrong-ids';
+  var OBJ_PAGE = {
+    '1.1': 'd1-mysql-overview-architecture.html#obj-1-1',
+    '1.2': 'd1-mysql-overview-architecture.html#obj-1-2',
+    '2.1': 'd2-mysql-cli-workbench.html#obj-2-1',
+    '2.2': 'd2-mysql-cli-workbench.html#obj-2-2',
+    '2.3': 'd2-mysql-cli-workbench.html#obj-2-3',
+    '3.1': 'd3-mysql-basic-queries.html#obj-3-1',
+    '3.2': 'd3-mysql-basic-queries.html#obj-3-2',
+    '3.3': 'd3-mysql-basic-queries.html#obj-3-3',
+    '4.1': 'd4-mysql-complex-queries.html#obj-4-1',
+    '4.2': 'd4-mysql-complex-queries.html#obj-4-2',
+    '4.3': 'd4-mysql-complex-queries.html#obj-4-3',
+    '5.1': 'd5-mysql-troubleshooting-path.html#obj-5-1',
+    '5.2': 'd5-mysql-troubleshooting-path.html#obj-5-2'
+  };
+  var DOMAIN_NAME = {
+    '1': 'D1 · Overview & Architecture',
+    '2': 'D2 · MySQL CLI & Workbench',
+    '3': 'D3 · Basic Queries in MySQL',
+    '4': 'D4 · Complex Queries in MySQL',
+    '5': 'D5 · Troubleshooting & Path'
+  };
+  var DIFF_TH = { recall: 'จำคำสั่ง', understand: 'เข้าใจกลไก', scenario: 'วิเคราะห์ปัญหา' };
+
+  var state = { pool: [], index: 0, selected: [], answered: false, results: [], wrongIds: [], optionOrder: [], shuffleOptions: true };
+
+  function $(id) { return document.getElementById(id); }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function getStoredWrongIds() {
+    if (window.OCIStudy && window.OCIStudy.getWrongIds) return window.OCIStudy.getWrongIds();
+    try { return JSON.parse(window.localStorage.getItem(WRONG_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function setStoredWrongIds(ids) {
+    if (window.OCIStudy && window.OCIStudy.setWrongIds) { window.OCIStudy.setWrongIds(ids); return; }
+    try { window.localStorage.setItem(WRONG_KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  function refreshSetupBadges() {
+    $('wrong-count-badge').textContent = getStoredWrongIds().length;
+    $('bookmark-count-badge').textContent = window.OCIStudy ? window.OCIStudy.getBookmarks().length : 0;
+    renderOverallMastery();
+  }
+
+  function renderOverallMastery() {
+    var host = $('overall-mastery');
+    if (!host || !window.OCIStudy || !window.OCIStudy.getQuizStats) return;
+    var stats = window.OCIStudy.getQuizStats() || {};
+    var keys = Object.keys(DOMAIN_NAME).filter(function (d) { return stats[d] && stats[d].total > 0; });
+    if (!keys.length) { host.innerHTML = ''; return; }
+    var html = '<h2 style="font-size:1rem;margin-top:0">สถิติความแม่นยำสะสมรายโดเมน</h2>';
+    keys.forEach(function (d) {
+      var st = stats[d];
+      var pct = Math.round((100 * st.correct) / st.total);
+      html += '<div style="margin:.35rem 0"><div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.15rem"><span>' + DOMAIN_NAME[d] + '</span><span>' + st.correct + '/' + st.total + ' · ' + pct + '%</span></div><div class="progress"><span style="width:' + pct + '%;background:var(--d' + d + ')"></span></div></div>';
+    });
+    host.innerHTML = html;
+  }
+
+  var filters = { domain: 'all', objective: 'all', difficulty: 'all', type: 'all', count: 10 };
+
+  function buildChips(containerId, items, current, onPick) {
+    var box = $(containerId);
+    box.innerHTML = '';
+    items.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm' + (item.value === current ? ' btn-primary' : '');
+      btn.textContent = item.label;
+      btn.setAttribute('aria-pressed', item.value === current ? 'true' : 'false');
+      btn.addEventListener('click', function () { onPick(item.value); });
+      box.appendChild(btn);
+    });
+  }
+
+  function objectivesForDomain(domain) {
+    var seen = {};
+    DATA.forEach(function (q) {
+      if (domain === 'all' || q.domain === domain) seen[q.objective] = true;
+    });
+    return Object.keys(seen).sort();
+  }
+
+  function refreshFilters() {
+    buildChips('filter-domain', [
+      { value: 'all', label: 'ทั้งหมด' },
+      { value: '1', label: 'D1 · Architecture' },
+      { value: '2', label: 'D2 · CLI & Workbench' },
+      { value: '3', label: 'D3 · Basic Queries' },
+      { value: '4', label: 'D4 · Complex Queries' },
+      { value: '5', label: 'D5 · Troubleshooting' }
+    ], filters.domain, function (v) { filters.domain = v; filters.objective = 'all'; refreshFilters(); updatePoolSize(); });
+
+    var objs = objectivesForDomain(filters.domain);
+    buildChips('filter-objective', [{ value: 'all', label: 'ทั้งหมด' }].concat(objs.map(function (o) { return { value: o, label: o }; })),
+      filters.objective, function (v) { filters.objective = v; refreshFilters(); updatePoolSize(); });
+
+    buildChips('filter-difficulty', [
+      { value: 'all', label: 'ทั้งหมด' },
+      { value: 'recall', label: DIFF_TH.recall },
+      { value: 'understand', label: DIFF_TH.understand },
+      { value: 'scenario', label: DIFF_TH.scenario }
+    ], filters.difficulty, function (v) { filters.difficulty = v; refreshFilters(); updatePoolSize(); });
+
+    buildChips('filter-type', [
+      { value: 'all', label: 'ทั้งหมด' },
+      { value: 'single', label: 'เลือกข้อเดียว' },
+      { value: 'multiple', label: 'เลือกหลายข้อ' }
+    ], filters.type, function (v) { filters.type = v; refreshFilters(); updatePoolSize(); });
+
+    buildChips('filter-count', [
+      { value: 10, label: '10 ข้อ' }, { value: 20, label: '20 ข้อ' }, { value: 40, label: '40 ข้อ' }, { value: 'all', label: 'ทั้งหมด' }
+    ], filters.count, function (v) { filters.count = v; refreshFilters(); updatePoolSize(); });
+  }
+
+  function filteredPool() {
+    return DATA.filter(function (q) {
+      if (filters.domain !== 'all' && q.domain !== filters.domain) return false;
+      if (filters.objective !== 'all' && q.objective !== filters.objective) return false;
+      if (filters.difficulty !== 'all' && q.difficulty !== filters.difficulty) return false;
+      if (filters.type !== 'all' && q.type !== filters.type) return false;
+      return true;
+    });
+  }
+  function updatePoolSize() {
+    var n = filteredPool().length;
+    $('pool-size').textContent = 'คลังที่ตรงเงื่อนไข: ' + n + ' ข้อ' + (filters.count !== 'all' ? ' (รอบนี้จะสุ่ม ' + Math.min(filters.count, n) + ' ข้อ)' : '');
+  }
+
+  function startSession(qs) {
+    state.pool = shuffle(qs);
+    state.index = 0;
+    state.selected = [];
+    state.answered = false;
+    state.results = [];
+    state.wrongIds = [];
+    state.shuffleOptions = $('shuffle-options') ? $('shuffle-options').checked : false;
+    $('quiz-setup').hidden = true;
+    $('quiz-summary').hidden = true;
+    $('quiz-session').hidden = false;
+    renderQuestion();
+  }
+
+  function isMulti(q) {
+    return q.type === 'multiple' || q.type === 'multi';
+  }
+
+  function renderQuestion() {
+    var q = state.pool[state.index];
+    $('session-progress').textContent = 'ข้อ ' + (state.index + 1) + ' / ' + state.pool.length;
+    $('session-bar').style.width = Math.round((state.index / state.pool.length) * 100) + '%';
+    var badge = $('session-domain');
+    badge.textContent = DOMAIN_NAME[q.domain] + ' · ' + q.objective + ' · ' + (DIFF_TH[q.difficulty] || q.difficulty) + (isMulti(q) ? ' · เลือกหลายข้อ' : '');
+    badge.className = 'badge badge-d' + q.domain;
+    $('question-text').textContent = q.question;
+    $('question-hint').textContent = isMulti(q) ? 'เลือกคำตอบที่ถูกต้องทุกข้อ (' + q.answer.length + ' ข้อ)' : 'เลือกคำตอบหนึ่งข้อ';
+
+    var indices = q.options.map(function (_, idx) { return idx; });
+    state.optionOrder = state.shuffleOptions ? shuffle(indices) : indices;
+
+    var optionsBox = $('options-box');
+    optionsBox.innerHTML = '';
+    state.selected = [];
+    state.answered = false;
+    var keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+    state.optionOrder.forEach(function (origIdx, dispIdx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.innerHTML = '<span class="option-key"></span><span class="option-text"></span>';
+      btn.querySelector('.option-key').textContent = keys[dispIdx] || String(dispIdx + 1);
+      btn.querySelector('.option-text').textContent = q.options[origIdx];
+      btn.addEventListener('click', function () { onPickOption(dispIdx); });
+      optionsBox.appendChild(btn);
+    });
+    $('explain-box').hidden = true;
+    $('wrongwhy-box').hidden = true;
+    $('ref-box').hidden = true;
+    $('check-answer').hidden = false;
+    $('next-question').hidden = true;
+    updateBookmarkUI();
+  }
+
+  function onPickOption(dispIdx) {
+    if (state.answered) return;
+    var q = state.pool[state.index];
+    if (dispIdx < 0 || dispIdx >= state.optionOrder.length) return;
+    if (!isMulti(q)) state.selected = [dispIdx];
+    else {
+      var at = state.selected.indexOf(dispIdx);
+      if (at >= 0) state.selected.splice(at, 1); else state.selected.push(dispIdx);
+      state.selected.sort();
+    }
+    var buttons = $('options-box').querySelectorAll('.quiz-option');
+    buttons.forEach(function (b, idx) { b.classList.toggle('selected', state.selected.indexOf(idx) >= 0); });
+  }
+
+  function sameSet(a, b) {
+    if (a.length !== b.length) return false;
+    var sa = a.slice().sort(), sb = b.slice().sort();
+    return sa.every(function (v, i) { return v === sb[i]; });
+  }
+
+  function checkAnswer() {
+    var q = state.pool[state.index];
+    if (!state.selected.length) { window.ociToast('กรุณาเลือกคำตอบก่อน'); return; }
+    state.answered = true;
+
+    var chosenOrig = state.selected.map(function (dispIdx) { return state.optionOrder[dispIdx]; });
+    var ok = sameSet(chosenOrig, q.answer.slice());
+    state.results.push({ id: q.id, domain: q.domain, objective: q.objective, ok: ok });
+    if (!ok) state.wrongIds.push(q.id);
+    window.OCIStudy.recordQuizResult(q.domain, ok ? 1 : 0, 1);
+
+    var stored = getStoredWrongIds().slice();
+    if (!ok && stored.indexOf(q.id) < 0) stored.push(q.id);
+    if (ok) { var ix = stored.indexOf(q.id); if (ix >= 0) stored.splice(ix, 1); }
+    setStoredWrongIds(stored);
+
+    var buttons = $('options-box').querySelectorAll('.quiz-option');
+    buttons.forEach(function (b, dispIdx) {
+      b.disabled = true;
+      var origIdx = state.optionOrder[dispIdx];
+      if (q.answer.indexOf(origIdx) >= 0) b.classList.add('correct');
+      else if (state.selected.indexOf(dispIdx) >= 0) b.classList.add('wrong');
+    });
+
+    var explain = $('explain-box');
+    explain.hidden = false;
+    explain.classList.toggle('incorrect', !ok);
+    explain.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = ok ? 'ถูกต้อง! ' : 'ยังไม่ถูก — ';
+    explain.appendChild(strong);
+    explain.appendChild(document.createTextNode(q.explanation));
+
+    var ww = $('wrongwhy-box');
+    if (Array.isArray(q.wrongWhy)) {
+      var keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+      var items = state.optionOrder.map(function (origIdx, dispIdx) {
+        var w = q.wrongWhy[origIdx];
+        if (!w || q.answer.indexOf(origIdx) >= 0) return '';
+        return keys[dispIdx] + ': ' + w;
+      }).filter(Boolean);
+      if (items.length) {
+        ww.hidden = false;
+        $('wrongwhy-text').textContent = items.join(' · ');
+      }
+    } else if (q.wrongWhy) {
+      ww.hidden = false;
+      $('wrongwhy-text').textContent = q.wrongWhy;
+    }
+
+    var ref = $('ref-box');
+    if (q.refLink) {
+      ref.hidden = false;
+      $('ref-link').href = q.refLink;
+      $('ref-link').textContent = q.refLink.indexOf('dev.mysql.com') >= 0 ? 'dev.mysql.com' : 'docs.oracle.com';
+    }
+    $('check-answer').hidden = true;
+    $('next-question').hidden = false;
+    $('session-bar').style.width = Math.round(((state.index + 1) / state.pool.length) * 100) + '%';
+  }
+
+  function nextOrFinish() {
+    state.index++;
+    if (state.index < state.pool.length) renderQuestion();
+    else showSummary();
+  }
+
+  function updateBookmarkUI() {
+    var q = state.pool[state.index];
+    var bookmarked = window.OCIStudy.getBookmarks().indexOf(q.id) >= 0;
+    $('toggle-bookmark').setAttribute('aria-pressed', bookmarked ? 'true' : 'false');
+    $('bookmark-label').textContent = bookmarked ? 'bookmarked' : 'bookmark';
+    $('toggle-bookmark').classList.toggle('btn-primary', bookmarked);
+  }
+
+  function toggleBookmark() {
+    var q = state.pool[state.index];
+    window.OCIStudy.toggleBookmark(q.id);
+    updateBookmarkUI();
+  }
+
+  function showSummary() {
+    $('quiz-session').hidden = true;
+    $('quiz-summary').hidden = false;
+    var total = state.results.length;
+    var correct = state.results.filter(function (r) { return r.ok; }).length;
+    $('sum-score').textContent = correct + '/' + total;
+    $('sum-pct').textContent = total ? Math.round((100 * correct) / total) + '%' : '0%';
+    $('sum-bookmarked').textContent = window.OCIStudy.getBookmarks().length;
+
+    var byDomain = {};
+    state.results.forEach(function (r) {
+      if (!byDomain[r.domain]) byDomain[r.domain] = { ok: 0, total: 0, objectives: {} };
+      byDomain[r.domain].total++;
+      if (r.ok) byDomain[r.domain].ok++;
+      var o = byDomain[r.domain].objectives[r.objective] = byDomain[r.domain].objectives[r.objective] || { ok: 0, total: 0 };
+      o.total++; if (r.ok) o.ok++;
+    });
+    var box = $('sum-domains');
+    box.innerHTML = '';
+    var weakest = null, weakestPct = 101;
+    Object.keys(byDomain).sort().forEach(function (d) {
+      var s = byDomain[d];
+      var pct = Math.round((100 * s.ok) / s.total);
+      if (pct < 100 && pct < weakestPct) { weakestPct = pct; weakest = d; }
+      var div = document.createElement('div');
+      div.style.cssText = 'margin:.4rem 0';
+      div.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:.15rem"><span>' + DOMAIN_NAME[d] + '</span><span>' + s.ok + '/' + s.total + ' · ' + pct + '%</span></div><div class="progress"><span style="width:' + pct + '%;background:var(--d' + d + ')"></span></div>';
+      var linkRow = document.createElement('div');
+      linkRow.style.cssText = 'font-size:.8rem;margin-top:.15rem';
+      Object.keys(s.objectives).sort().forEach(function (obj) {
+        var o = s.objectives[obj];
+        if (o.ok < o.total && OBJ_PAGE[obj]) {
+          var a = document.createElement('a');
+          a.href = OBJ_PAGE[obj];
+          a.textContent = '→ ทบทวน objective ' + obj + ' (' + o.ok + '/' + o.total + ')';
+          a.style.marginRight = '.75rem';
+          linkRow.appendChild(a);
+        }
+      });
+      div.appendChild(linkRow);
+      box.appendChild(div);
+    });
+    $('sum-advice').innerHTML = weakest === null
+      ? '<strong>เยี่ยมมาก!</strong> รอบนี้ถูก 100% — ลองเพิ่มความยากเป็น "วิเคราะห์ปัญหา" หรือไปทดสอบในหน้าจำลองสอบ (เกณฑ์ผ่าน 80%)'
+      : '<strong>จุดที่ควรเก็บเพิ่ม:</strong> ' + DOMAIN_NAME[weakest] + ' (' + weakestPct + '%) — กดลิงก์ objective ด้านบนเพื่อกลับไปอ่านเนื้อหาเพิ่มเติม';
+    $('retry-wrong').disabled = state.wrongIds.length === 0;
+    $('retry-wrong').textContent = state.wrongIds.length ? 'ทบทวนข้อที่ผิดรอบนี้ (' + state.wrongIds.length + ' ข้อ)' : 'รอบนี้ไม่มีข้อผิด';
+  }
+
+  $('quiz-bank-count').textContent = DATA.length;
+  $('start-quiz').addEventListener('click', function () {
+    var pool = filteredPool();
+    if (!pool.length) { window.ociToast('ไม่มีข้อที่ตรงเงื่อนไข'); return; }
+    startSession(filters.count === 'all' ? pool : shuffle(pool).slice(0, filters.count));
+  });
+  $('start-wrong-only').addEventListener('click', function () {
+    var stored = getStoredWrongIds();
+    var pool = DATA.filter(function (q) { return stored.indexOf(q.id) >= 0; });
+    if (!pool.length) { window.ociToast('ยังไม่มีข้อผิดที่บันทึกไว้ — ลองทำแบบฝึกหัดก่อน'); return; }
+    startSession(pool);
+  });
+  $('start-bookmarked').addEventListener('click', function () {
+    var bm = window.OCIStudy.getBookmarks();
+    var pool = DATA.filter(function (q) { return bm.indexOf(q.id) >= 0; });
+    if (!pool.length) { window.ociToast('ยังไม่มีข้อที่ bookmark ไว้'); return; }
+    startSession(pool);
+  });
+  $('check-answer').addEventListener('click', checkAnswer);
+  $('next-question').addEventListener('click', nextOrFinish);
+  $('toggle-bookmark').addEventListener('click', toggleBookmark);
+  $('quit-session').addEventListener('click', function () {
+    $('quiz-session').hidden = true;
+    $('quiz-setup').hidden = false;
+    refreshFilters(); updatePoolSize(); refreshSetupBadges();
+  });
+  $('retry-all').addEventListener('click', function () {
+    $('quiz-summary').hidden = true;
+    $('quiz-setup').hidden = false;
+    refreshFilters(); updatePoolSize(); refreshSetupBadges();
+  });
+  $('retry-wrong').addEventListener('click', function () {
+    var pool = DATA.filter(function (q) { return state.wrongIds.indexOf(q.id) >= 0; });
+    if (pool.length) startSession(pool);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ($('quiz-session').hidden) return;
+    var overlay = document.getElementById('search-overlay');
+    var modal = document.getElementById('shortcut-modal');
+    if ((overlay && overlay.classList.contains('open')) || (modal && modal.classList.contains('open'))) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (e.key >= '1' && e.key <= '6') {
+      e.preventDefault();
+      onPickOption(parseInt(e.key, 10) - 1);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!state.answered) checkAnswer();
+      else nextOrFinish();
+    } else if (e.key === 'b' || e.key === 'B') {
+      e.preventDefault();
+      toggleBookmark();
+    }
+  });
+
+  refreshFilters();
+  updatePoolSize();
+  refreshSetupBadges();
+})();
+</script>
+</body>
+</html>

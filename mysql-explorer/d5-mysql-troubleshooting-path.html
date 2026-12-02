@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 5 · Troubleshooting &amp; DBA/Dev Path | MySQL Explorer</title>
+<meta name="description" content="MySQL Explorer Domain 5: การวิเคราะห์ปัญหาด้วย Error Log, Slow Query Log, General Log, SHOW WARNINGS/ERRORS, SHOW PROCESSLIST, EXPLAIN, รหัส Error สำคัญ (1045, 2002/2003, 1064, 1062, Deadlock), Logical Backups (mysqldump, util.dumpInstance) และเส้นทางสู่ MySQL DBA / Developer">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MySQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Overview &amp; Client/Server</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · CLI &amp; MySQL Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries &amp; DML</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Complex Queries &amp; Joins</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1" aria-current="page"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-5-1">5.1 Diagnostics &amp; Common Errors</a></li>
+      <li><a href="#diagram-troubleshooting">แผนภาพ: Troubleshooting Workflow</a></li>
+      <li><a href="#obj-5-2">5.2 Backups &amp; DBA/Dev Path</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">Diagnostic &amp; Backup Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d5">Domain 5</span> Troubleshooting &amp; DBA/Dev Path</nav>
+<article class="article">
+
+  <h1>Domain 5: Troubleshooting &amp; DBA / Developer Path <span class="badge badge-d5">D5 · 15%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 25–35 นาที · Objectives 5.1 – 5.2 · การวินิจฉัยปัญหาด้วย MySQL Logs (Error, Slow Query, General), คำสั่งตรวจสอบสถานะ (<code>SHOW WARNINGS</code>, <code>SHOW PROCESSLIST</code>, <code>EXPLAIN</code>), รหัส Error ยอดฮิต (<code>1045</code>, <code>2002</code>/<code>2003</code>, <code>1064</code>, <code>1062</code>, Deadlock), การสำรองข้อมูลเชิงตรรกะ (<code>mysqldump</code>, <code>util.dumpInstance()</code>) และเส้นทางสายอาชีพ MySQL DBA &amp; Developer</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน MySQL)</h2>
+  <p>เมื่อระบบจริงเกิดปัญหา — ไม่ว่าจะเป็นแอปเชื่อมต่อฐานข้อมูลไม่ได้ Query ช้าผิดปกติ หรือเกิด Deadlock — การรู้ว่าต้องเปิดดู <strong>Log ชนิดใด</strong> หรือรันคำสั่งวินิจฉัยตัวไหน (<code>SHOW PROCESSLIST</code>, <code>EXPLAIN</code>, <code>SHOW ENGINE INNODB STATUS</code>) จะช่วยลดเวลาแก้ไขปัญหาจากชั่วโมงเหลือเพียงไม่กี่นาที นอกจากนี้ การสำรองข้อมูลแบบ Logical Backup ที่ถูกต้องและการต่อยอดสู่สายอาชีพ MySQL DBA / Developer / Cloud HeatWave คือเป้าหมายปลายทางของหลักสูตร MySQL Explorer</p>
+
+  <h2 id="obj-5-1" data-objective="5.1">5.1 Diagnostics, Logs, <code>EXPLAIN</code> &amp; Common Error Codes</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.1"> ทำเครื่องหมายว่าอ่าน objective 5.1 (Diagnostics, Error/Slow/General Logs, SHOW PROCESSLIST, EXPLAIN &amp; Common Errors) จบแล้ว
+  </label>
+
+  <h3>ประเภทของ MySQL Server Logs และคำสั่งตรวจสอบ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เครื่องมือ / Log</th><th>เปิดใช้งาน Default?</th><th>ใช้แก้ปัญหาอะไร?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Error Log</strong> (<code>log_error</code>)</td><td>เปิดเป็นค่าเริ่มต้น</td><td>บันทึกเหตุการณ์ตอน Start/Stop <code>mysqld</code>, Critical Errors, Crash Recovery, และการปฏิเสธการเชื่อมต่อ/ปัญหา InnoDB</td></tr>
+      <tr><td><strong>Slow Query Log</strong> (<code>slow_query_log</code>)</td><td>ปิด (OFF)</td><td>บันทึก Query ที่ใช้เวลารันนานเกิน <code>long_query_time</code> (ค่าเริ่มต้น 10 วินาที) หรือไม่ใช้ Index (<code>log_queries_not_using_indexes</code>)</td></tr>
+      <tr><td><strong>General Query Log</strong> (<code>general_log</code>)</td><td>ปิด (OFF)</td><td>บันทึกทุก Connection และทุกคำสั่ง SQL ที่ส่งเข้า Server (ใช้ Debug ชั่วคราวเท่านั้น เพราะไฟล์โตเร็วมากและกิน I/O)</td></tr>
+      <tr><td><strong><code>SHOW WARNINGS;</code> / <code>SHOW ERRORS;</code></strong></td><td>ใช้ได้ทันทีใน Session</td><td>ดูรายละเอียดคำเตือนหรือข้อผิดพลาดล่าสุดที่เกิดขึ้นใน Session ปัจจุบัน (เช่น Data truncated หรือ Non-transactional warning)</td></tr>
+      <tr><td><strong><code>SHOW [FULL] PROCESSLIST;</code></strong></td><td>ใช้ได้ทันที (หรือดูใน <code>performance_schema.processlist</code>)</td><td>แสดง Thread/Connection ที่กำลังทำงานอยู่, สถานะ (เช่น <code>Waiting for table metadata lock</code>, <code>Sleep</code>), และคำสั่งที่ค้างอยู่ — ใช้ร่วมกับ <code>KILL &lt;id&gt;;</code></td></tr>
+      <tr><td><strong><code>EXPLAIN &lt;query&gt;;</code></strong></td><td>ใช้ได้ทันที</td><td>แสดง Query Execution Plan ของ Optimizer: ดูคอลัมน์ <code>type</code> (ควรเป็น <code>const</code>/<code>ref</code>/<code>range</code> แทน <code>ALL</code> = Full Table Scan), <code>possible_keys</code>, <code>key</code> (Index ที่เลือกใช้), <code>rows</code> และ <code>Extra</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>รหัส Error ที่พบบ่อยใน MySQL (Common Error Codes)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Error Code</th><th>ข้อความสำคัญ</th><th>สาเหตุและแนวทางแก้ไข</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>1045</code> (HY000)</strong></td><td><code>Access denied for user 'u'@'h' (using password: YES)</code></td><td>ชื่อผู้ใช้ รหัสผ่าน หรือส่วน <code>@'host'</code> ไม่ตรงกับบัญชีใน <code>mysql.user</code> (เช่น มีแค่ <code>'app'@'localhost'</code> แต่เชื่อมต่อจาก IP อื่น)</td></tr>
+      <tr><td><strong><code>2002</code> / <code>2003</code> (HY000)</strong></td><td><code>Can't connect to local/remote MySQL server</code></td><td><strong>2002</strong> มักเกิดจาก Unix Socket หายหรือไม่พบ <code>mysqld</code> รันอยู่บนเครื่อง; <strong>2003</strong> เกิดจากเชื่อมต่อ TCP/IP ไม่ได้ (เซิร์ฟเวอร์ดับ, Firewall บล็อกพอร์ต 3306, หรือ <code>bind-address</code> ปิดรับ Remote)</td></tr>
+      <tr><td><strong><code>1064</code> (42000)</strong></td><td><code>You have an error in your SQL syntax</code></td><td>พิมพ์คำสั่ง SQL ผิดไวยากรณ์, ลืมเครื่องหมายคำพูด/วงเล็บ, หรือใช้ Reserved Word เป็นชื่อคอลัมน์โดยไม่ใส่ Backticks <code>`...`</code></td></tr>
+      <tr><td><strong><code>1062</code> (23000)</strong></td><td><code>Duplicate entry '...' for key '...'</code></td><td>พยายาม <code>INSERT</code> หรือ <code>UPDATE</code> ค่าซ้ำลงในคอลัมน์ที่เป็น <code>PRIMARY KEY</code> หรือ <code>UNIQUE</code> Index</td></tr>
+      <tr><td><strong><code>1213</code> (40001)</strong></td><td><code>Deadlock found when trying to get lock</code></td><td>2 Transactions ล็อกแถวรอซึ่งกันและกันเป็นวงกลม — InnoDB ตรวจพบอัตโนมัติและ Rollback Transaction ที่มีขนาดเล็กกว่า (แอปควรทำ Retry Transaction)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="diagram-troubleshooting">แผนภาพ: MySQL Troubleshooting &amp; Diagnostics Workflow</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพขั้นตอนการวินิจฉัยปัญหา MySQL แยกตามอาการ: ปัญหาการเชื่อมต่อและสิทธิ์ (2002/2003/1045), ปัญหาไวยากรณ์และล็อก (1064/1062/1213), และปัญหา Query ช้า (Slow Query Log และ EXPLAIN)">
+    <svg viewBox="0 0 740 315" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <defs>
+        <marker id="arrow-ts" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+        </marker>
+      </defs>
+
+      <!-- Root Symptom Node -->
+      <rect x="235" y="14" width="270" height="44" rx="8" fill="var(--d5)" fill-opacity="0.16" stroke="var(--d5)" stroke-width="1.8"/>
+      <text x="370" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MySQL Issue / Symptom</text>
+      <text x="370" y="49" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.82">จำแนกอาการเพื่อเลือก Log &amp; เครื่องมือที่ถูกต้อง</text>
+
+      <!-- Branch Lines -->
+      <path d="M 300 58 L 300 76 L 125 76 L 125 94" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+      <line x1="370" y1="58" x2="370" y2="94" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+      <path d="M 440 58 L 440 76 L 615 76 L 615 94" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+
+      <!-- Column 1: Connection / Auth -->
+      <rect x="20" y="96" width="210" height="62" rx="7" fill="var(--d1)" fill-opacity="0.14" stroke="var(--d1)" stroke-width="1.5"/>
+      <text x="125" y="116" text-anchor="middle" font-size="10.2" font-weight="bold" fill="currentColor">1. Connect / Auth Failed</text>
+      <text x="125" y="133" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Error 2002 / 2003 (Socket / TCP)</text>
+      <text x="125" y="148" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Error 1045 (Access Denied)</text>
+
+      <line x1="125" y1="158" x2="125" y2="180" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+
+      <rect x="20" y="182" width="210" height="114" rx="7" fill="var(--surface)" stroke="var(--d1)" stroke-width="1.3"/>
+      <text x="32" y="201" font-size="9.5" font-weight="bold" fill="var(--d1)">แนวทางตรวจสอบ (Tools):</text>
+      <text x="32" y="219" font-size="8.8" fill="currentColor">• เช็ก mysqld service &amp; Error Log</text>
+      <text x="32" y="236" font-size="8.8" fill="currentColor">• เช็ก Firewall / Port 3306 / Socket</text>
+      <text x="32" y="253" font-size="8.8" fill="currentColor">• ตรวจ 'user'@'host' &amp; SHOW GRANTS</text>
+      <text x="32" y="270" font-size="8.8" fill="currentColor">• เช็ก caching_sha2_password</text>
+      <text x="32" y="287" font-size="8.5" fill="currentColor" opacity="0.75">→ แก้สิทธิ์หรือ Network Binding</text>
+
+      <!-- Column 2: SQL Error / Hang / Deadlock -->
+      <rect x="265" y="96" width="210" height="62" rx="7" fill="var(--d2)" fill-opacity="0.14" stroke="var(--d2)" stroke-width="1.5"/>
+      <text x="370" y="116" text-anchor="middle" font-size="10.2" font-weight="bold" fill="currentColor">2. SQL Error / Hang / Lock</text>
+      <text x="370" y="133" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Error 1064 (Syntax) · 1062 (Dup)</text>
+      <text x="370" y="148" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Error 1213 (Deadlock) · Query ค้าง</text>
+
+      <line x1="370" y1="158" x2="370" y2="180" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+
+      <rect x="265" y="182" width="210" height="114" rx="7" fill="var(--surface)" stroke="var(--d2)" stroke-width="1.3"/>
+      <text x="277" y="201" font-size="9.5" font-weight="bold" fill="var(--d2)">แนวทางตรวจสอบ (Tools):</text>
+      <text x="277" y="219" font-size="8.8" fill="currentColor">• SHOW WARNINGS / SHOW ERRORS</text>
+      <text x="277" y="236" font-size="8.8" fill="currentColor">• SHOW FULL PROCESSLIST</text>
+      <text x="277" y="253" font-size="8.8" fill="currentColor">• SHOW ENGINE INNODB STATUS\G</text>
+      <text x="277" y="270" font-size="8.8" fill="currentColor">• General Log (Debug ชั่วคราว)</text>
+      <text x="277" y="287" font-size="8.5" fill="currentColor" opacity="0.75">→ แก้ SQL / KILL &lt;id&gt; / Retry Tx</text>
+
+      <!-- Column 3: Slow Query / Performance -->
+      <rect x="510" y="96" width="210" height="62" rx="7" fill="var(--d4)" fill-opacity="0.14" stroke="var(--d4)" stroke-width="1.5"/>
+      <text x="615" y="116" text-anchor="middle" font-size="10.2" font-weight="bold" fill="currentColor">3. Slow Query / High CPU</text>
+      <text x="615" y="133" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Query ใช้เวลานานผิดปกติ</text>
+      <text x="615" y="148" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.88">Full Table Scan (type = ALL)</text>
+
+      <line x1="615" y1="158" x2="615" y2="180" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" marker-end="url(#arrow-ts)"/>
+
+      <rect x="510" y="182" width="210" height="114" rx="7" fill="var(--surface)" stroke="var(--d4)" stroke-width="1.3"/>
+      <text x="522" y="201" font-size="9.5" font-weight="bold" fill="var(--d4)">แนวทางตรวจสอบ (Tools):</text>
+      <text x="522" y="219" font-size="8.8" fill="currentColor">• เปิด Slow Query Log (long_query_time)</text>
+      <text x="522" y="236" font-size="8.8" fill="currentColor">• รัน EXPLAIN / EXPLAIN ANALYZE</text>
+      <text x="522" y="253" font-size="8.8" fill="currentColor">• ดู Workbench Visual Explain</text>
+      <text x="522" y="270" font-size="8.8" fill="currentColor">• ตรวจ key, rows, Using filesort</text>
+      <text x="522" y="287" font-size="8.5" fill="currentColor" opacity="0.75">→ สร้าง Index หรือ Rewrite Query</text>
+    </svg>
+    <figcaption>แผนภาพ MySQL Troubleshooting Workflow: แยกปัญหาเป็น 3 กลุ่มหลักเพื่อเลือกดู Log และคำสั่งวินิจฉัยที่ตรงจุด</figcaption>
+  </figure>
+
+  <h2 id="obj-5-2" data-objective="5.2">5.2 Logical Backups &amp; Becoming a MySQL DBA / Developer Path</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="5.2"> ทำเครื่องหมายว่าอ่าน objective 5.2 (Logical Backups: mysqldump, util.dumpInstance() &amp; MySQL DBA/Developer Path) จบแล้ว
+  </label>
+
+  <h3>Logical Backups: <code>mysqldump</code> vs MySQL Shell <code>util.dumpInstance()</code></h3>
+  <ul>
+    <li><strong><code>mysqldump</code> (Classic Logical Backup):</strong> สร้างไฟล์สคริปต์ SQL (<code>CREATE TABLE</code> + <code>INSERT</code>) ข้อดีคืออ่านและแก้ไขได้ ย้ายข้าม OS/Version ได้ง่าย · สำหรับตาราง <code>InnoDB</code> ควรใส่ Flag <strong><code>--single-transaction</code></strong> เพื่อให้ได้ Snapshot ที่สอดคล้องกันโดยไม่ต้องล็อกตารางทั้งระบบ (<code>mysqldump -u root -p --single-transaction --routines --triggers world &gt; world_backup.sql</code>) และกู้คืนด้วย <code>mysql -u root -p world &lt; world_backup.sql</code></li>
+    <li><strong>MySQL Shell Dump &amp; Load (<code>util.dumpInstance()</code> / <code>util.dumpSchemas()</code> / <code>util.loadDump()</code>):</strong> เครื่องมือยุคใหม่ใน <code>mysqlsh</code> ที่ทำงานแบบ <strong>Multi-threaded Parallel Dump/Load</strong> (เร็วกว่า <code>mysqldump</code> หลายเท่าบนฐานข้อมูลขนาดใหญ่) บีบอัดข้อมูลเป็นไฟล์ TSV/Zstd อัตโนมัติ พร้อมตรวจสอบความเข้ากันได้สำหรับอัปเกรดหรือนำเข้าสู่ <strong>MySQL HeatWave</strong> บน OCI</li>
+    <li><strong>Logical vs Physical Backup:</strong> Logical Backup (<code>mysqldump</code> / <code>mysqlsh</code>) ส่งออกเป็น SQL/Text (ยืดหยุ่น ข้ามเวอร์ชันได้) ส่วน Physical Backup (เช่น MySQL Enterprise Backup หรือ File Snapshot) คัดลอกไฟล์ข้อมูลไบนารีของ InnoDB โดยตรง (เร็วมากตอน Restore ฐานข้อมูลขนาด TB)</li>
+  </ul>
+
+  <h3>เส้นทางสายอาชีพและการรับรอง (MySQL DBA &amp; Developer Path)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>สายอาชีพ / ระดับ</th><th>ทักษะและใบรับรองเป้าหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Foundation (จุดเริ่มต้น)</strong></td><td><strong>MySQL Explorer</strong> — เข้าใจ Architecture, <code>mysql</code> CLI / Workbench, Queries, Joins, Diagnostics และ Backup พื้นฐาน</td></tr>
+      <tr><td><strong>2. MySQL Developer Path</strong></td><td>ต่อยอดสู่ <strong>MySQL 8.0 / 8.4 Database Developer</strong> — เชี่ยวชาญ Stored Programs (Procedures, Functions, Triggers), JSON Document Store, CTE/Window Functions และ Query Optimization</td></tr>
+      <tr><td><strong>3. MySQL DBA Path</strong></td><td>ต่อยอดสู่ <strong>MySQL 8.0 / 8.4 Database Administrator</strong> — เชี่ยวชาญ Server Configuration, InnoDB Tuning, Replication, InnoDB Cluster (HA), Security Hardening และ Backup/Recovery</td></tr>
+      <tr><td><strong>4. Cloud &amp; AI Path</strong></td><td>ต่อยอดสู่ <strong>MySQL HeatWave Implementation Associate (1Z0-915-1)</strong> — จัดการ MySQL HeatWave บน OCI, In-Memory Analytics, Autopilot, Lakehouse, AutoML และ GenAI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 5 (MySQL Explorer)</span>
+    <ul>
+      <li>"Which log is enabled by default and records server startup, shutdown, and critical errors?" → <strong>Error Log</strong></li>
+      <li>"Which log captures queries taking longer than <code>long_query_time</code>?" → <strong>Slow Query Log</strong></li>
+      <li>"Which command shows whether a query performs a Full Table Scan (<code>type = ALL</code>) or uses an index?" → <strong><code>EXPLAIN</code></strong></li>
+      <li>"What do error codes <code>1045</code>, <code>1062</code>, <code>1064</code>, and <code>2002/2003</code> mean?" → <code>1045</code> = Access Denied, <code>1062</code> = Duplicate Key, <code>1064</code> = SQL Syntax Error, <code>2002/2003</code> = Connection Error</li>
+      <li>"Which <code>mysqldump</code> option ensures a consistent point-in-time snapshot on InnoDB tables without locking writes?" → <strong><code>--single-transaction</code></strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "เปิด General Query Log ทิ้งไว้ใน Production":</strong> General Log บันทึก <em>ทุกคำสั่งที่เข้ามา</em> (รวมถึง <code>SELECT</code> ทุกครั้ง) ทำให้ดิสก์เต็มเร็วและลด Throughput — ใช้เฉพาะตอน Debug ชั่วคราวเท่านั้น</li>
+      <li><strong>กับดัก "<code>mysqldump</code> โดยไม่ใส่ <code>--single-transaction</code>":</strong> ค่าเริ่มต้นอาจใช้ <code>--lock-tables</code> ซึ่งล็อกการเขียนข้อมูลระหว่าง Backup (และถ้าเป็นตาราง InnoDB ต้องใช้ <code>--single-transaction</code> เพื่อให้ได้ Consistent Snapshot)</li>
+      <li><strong>กับดัก "<code>EXPLAIN</code> รัน Query จริงหรือไม่?":</strong> <code>EXPLAIN SELECT ...</code> แค่แสดงแผนของ Optimizer <em>โดยไม่ได้รัน Query จริง</em> (ยกเว้น <code>EXPLAIN ANALYZE</code> ใน MySQL 8.0.18+ ที่รัน Query จริงเพื่อวัดเวลาจริงในแต่ละขั้นตอน)</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">Diagnostic &amp; Backup Scenarios (ตัวอย่างคำสั่งใช้งานจริง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: วิเคราะห์ Query ช้าและทำ Logical Backup</span>
+<pre><code>-- 1. ตรวจสอบ Execution Plan ของ Query บนฐานข้อมูล world
+EXPLAIN SELECT c.Name, co.Name
+FROM world.city c
+JOIN world.country co ON c.CountryCode = co.Code
+WHERE c.Population &gt; 5000000;
+
+-- 2. ดู Process ที่กำลังรันค้างอยู่ในเซิร์ฟเวอร์ และดู Warnings ล่าสุด
+SHOW FULL PROCESSLIST;
+SHOW WARNINGS;
+
+# 3. สำรองข้อมูลฐานข้อมูล world และ sakila ด้วย mysqldump (InnoDB consistent snapshot)
+mysqldump -u root -p --single-transaction --databases world sakila &gt; backup_world_sakila.sql
+
+# 4. สำรองข้อมูลทั้ง Instance แบบ Parallel ด้วย MySQL Shell
+mysqlsh --uri root@localhost:3306 -- util dumpInstance /tmp/mysql_dump</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. หากต้องการค้นหาเฉพาะ Query ที่ทำงานช้าเกิน 2 วินาที เพื่อนำมาปรับจูน Index ควรเปิดใช้ Log ใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เปิด <strong>Slow Query Log</strong> (<code>slow_query_log = ON</code>) และตั้งค่า <code>long_query_time = 2</code></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. เมื่อผู้ใช้แจ้ง Error <code>1045 Access denied for user 'app'@'10.0.1.5'</code> ควรตรวจสอบสิ่งใดบ้าง?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ตรวจสอบว่ามีบัญชี <code>'app'@'10.0.1.5'</code> หรือ Wildcard Host ที่ตรงกัน (เช่น <code>'app'@'10.0.1.%'</code>) ในระบบหรือไม่ ตรวจสอบรหัสผ่าน และตรวจสอบ Authentication Plugin (<code>caching_sha2_password</code>)</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. ในผลลัพธ์ของ <code>EXPLAIN</code> ค่า <code>type = ALL</code> บ่งบอกถึงอะไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">บ่งบอกว่า MySQL ทำ <strong>Full Table Scan</strong> (อ่านทุกแถวในตารางโดยไม่ได้ใช้ Index) ซึ่งมักเป็นสาเหตุของ Query ช้าเมื่อตารางมีขนาดใหญ่</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เหตุใด MySQL Shell <code>util.dumpInstance()</code> จึงเร็วกว่า <code>mysqldump</code> สำหรับฐานข้อมูลขนาดใหญ่?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เพราะ <code>util.dumpInstance()</code> ทำงานแบบ <strong>Multi-threaded Parallel Dump</strong> แบ่งชิ้นส่วนตารางส่งออกพร้อมกันหลาย Thread และบีบอัดข้อมูลในตัว ต่างจาก <code>mysqldump</code> ที่ทำงานแบบ Single-threaded</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/server-logs.html" target="_blank" rel="noopener">MySQL Reference Manual — Server Logs (Error, Slow Query, General)</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/using-explain.html" target="_blank" rel="noopener">MySQL Reference Manual — Optimizing Queries with EXPLAIN</a></li>
+    <li><a href="https://dev.mysql.com/doc/mysql-errors/8.4/en/" target="_blank" rel="noopener">MySQL Reference Manual — Error Message Reference</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html" target="_blank" rel="noopener">MySQL Reference Manual — mysqldump Database Backup Program</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d4-mysql-complex-queries.html"><small>ก่อนหน้า</small>← D4 · Complex Queries in MySQL</a>
+    <a href="quiz.html" style="text-align:right"><small>ถัดไป</small>ฝึกทำแบบฝึกหัด (Quiz 120 ข้อ) →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

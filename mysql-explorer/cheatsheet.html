@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet — อ่านคืนก่อนสอบ MYSQL-EXPLORER | MySQL Explorer</title>
+<meta name="description" content="สรุป 2 คอลัมน์พิมพ์ A4 ก่อนสอบ MySQL Explorer (MYSQL-EXPLORER): Architecture &amp; Storage Engines, mysql CLI &amp; Workbench, User &amp; Grants, Data Types &amp; &lt;=&gt;, Built-in Functions, Joins &amp; ONLY_FULL_GROUP_BY, Error Codes &amp; Backups">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cheat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 1.1rem; }
+  @media (max-width: 768px) { .cheat-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cheat-block { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-s); padding: .5rem .65rem; background: var(--surface); break-inside: avoid; font-size: .85rem; }
+  .cheat-block h3 { margin: .1rem 0 .35rem; font-size: .9rem; border-bottom: 2px solid var(--border-strong); padding-bottom: .15rem; }
+  .cheat-block ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+  .cheat-block li { margin: .16rem 0; }
+  .cheat-block pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: auto; }
+  .cheat-block table { font-size: .77rem; width: 100%; }
+  .cheat-block th, .cheat-block td { overflow-wrap: anywhere; word-break: break-word; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    .cheat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+    .cheat-block { min-width: 0; overflow: visible; font-size: 8pt; padding: .28rem .4rem; border-color: #999; }
+    .cheat-block h3 { font-size: 8.8pt; }
+    .cheat-block table { font-size: 7.4pt; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress no-print" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar no-print">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MySQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar no-print" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · Overview &amp; Client/Server</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · CLI &amp; MySQL Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries &amp; DML</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Complex Queries &amp; Joins</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html" aria-current="page">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb no-print" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › Cheatsheet</nav>
+<article class="article" style="max-width:none">
+
+  <h1>MySQL Explorer Cheatsheet — สรุปก่อนสอบ <span class="badge badge-d5">พิมพ์ A4 ได้</span></h1>
+  <div class="no-print" style="margin-bottom:.75rem"><button class="btn btn-primary" onclick="window.print()" type="button">พิมพ์หน้านี้ (Print A4)</button> <span style="font-size:.85rem;color:var(--muted)">กด Ctrl+P แล้วเลือกกระดาษ A4 · Portrait · เปิด "Background graphics" เพื่อให้แถบสีติดมาด้วย</span></div>
+
+  <div class="cheat-grid">
+
+    <section class="cheat-block">
+      <h3>1. Assessment, Editions &amp; Architecture (D1)</h3>
+      <ul>
+        <li><strong>Assessment</strong>: <strong>~20 ข้อ</strong> · <strong>30 นาที</strong> · เกณฑ์ซ้อมผ่าน <strong>80%</strong> · D1 20% / D2 20% / D3 20% / D4 25% / D5 15%</li>
+        <li><strong>Editions &amp; License</strong>: Dual Licensing (<strong>GPLv2</strong> Open-Source vs <strong>Commercial</strong>) · Community / Enterprise (MEB, TDE, Firewall, Audit) / <strong>MySQL HeatWave</strong> (Managed Cloud OLTP+OLAP+ML+GenAI)</li>
+        <li><strong>Server &amp; Ports</strong>: <strong><code>mysqld</code></strong> · Port <strong><code>3306</code></strong> (Classic) / <strong><code>33060</code></strong> (X Protocol) · Connection Layer → SQL Layer (Parser/Optimizer) → Pluggable Storage Engine Layer (Query Cache ถอดออกใน 8.0)</li>
+      </ul>
+      <table>
+        <thead><tr><th>Engine</th><th>ACID / FK</th><th>Locking</th><th>จุดจำ</th></tr></thead>
+        <tbody>
+          <tr><td><b>InnoDB</b> (Default)</td><td>รองรับ</td><td>Row-level + MVCC</td><td>เหมาะกับ OLTP · Crash recovery</td></tr>
+          <tr><td><b>MyISAM</b></td><td>ไม่รองรับ</td><td>Table-level</td><td>Legacy · เพิกเฉย FK</td></tr>
+          <tr><td><b>MEMORY</b></td><td>ไม่รองรับ</td><td>Table-level</td><td>เก็บใน RAM · หายเมื่อ Restart</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cheat-block">
+      <h3>2. mysql CLI, mysqlsh, Workbench &amp; Users (D2)</h3>
+      <ul>
+        <li><strong>Flags</strong>: <code>-h</code> host · <code>-P</code> Port (ตัวใหญ่!) · <code>-u</code> user · <code>-p</code> Password (ตัวเล็ก!) · <code>-D</code> database · <code>-e</code> execute</li>
+        <li><strong>Client Shortcuts</strong>: <strong><code>\G</code></strong> (Vertical output) · <strong><code>\c</code></strong> (Clear buffer) · <strong><code>\s</code></strong> (Server status) · <strong><code>source file.sql</code></strong> · <code>SHOW DATABASES/TABLES/COLUMNS</code> · <code>DESCRIBE tbl</code></li>
+        <li><strong><code>mysqlsh</code></strong>: รองรับ <code>\sql</code>, <code>\js</code>, <code>\py</code> · Classic 3306 &amp; X Protocol 33060</li>
+        <li><strong>Workbench</strong>: Connection Manager (SSH), SQL Editor, EER (Forward/Reverse Eng.), <strong>Visual Explain</strong>, Server Status/Logs</li>
+        <li><strong>Security</strong>: บัญชีระบุเป็น <strong><code>'user'@'host'</code></strong> · Default plugin: <strong><code>caching_sha2_password</code></strong> · ต้อง <code>CREATE USER</code> ก่อน <code>GRANT</code> · ตรวจด้วย <code>SHOW GRANTS</code> / ถอนด้วย <code>REVOKE</code></li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>3. Data Types, WHERE, LIMIT &amp; Transactions (D3)</h3>
+      <ul>
+        <li><strong>Types</strong>: <code>INT</code>/<code>BIGINT</code> · <strong><code>DECIMAL(M,D)</code></strong> (Exact เงิน) vs <code>FLOAT</code> (Approx) · <code>VARCHAR</code>/<code>TEXT</code> · <code>DATE</code> (ไม่มีเวลา) vs <code>DATETIME</code> (ไม่แปลง TZ) vs <strong><code>TIMESTAMP</code></strong> (แปลง UTC↔Session TZ) · <code>JSON</code> · <code>ENUM</code></li>
+        <li><strong><code>NULL</code> &amp; String</strong>: <code>'' != NULL</code> · <strong><code>&lt;=&gt;</code></strong> (NULL-safe equal: <code>NULL &lt;=&gt; NULL</code> = <code>1</code>) · <code>||</code> Default = OR (ต้องใช้ <code>CONCAT()</code>) · Backticks <code>`col`</code> ครอบชื่อคอลัมน์</li>
+        <li><strong><code>WHERE</code></strong>: <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code> (<code>%</code>, <code>_</code>), <code>REGEXP</code>, <code>IS NULL</code> · Precedence: <code>( )</code> → <code>NOT</code> → <code>AND</code> → <code>OR</code></li>
+        <li><strong><code>ORDER BY</code> &amp; <code>LIMIT</code></strong>: <code>NULL</code> น้อยสุด (<code>ASC</code> อยู่บน) · <code>LIMIT offset, count</code> = <code>LIMIT count OFFSET offset</code></li>
+        <li><strong>DML/Tx</strong>: <code>autocommit=1</code> (Default) → ใช้ <strong><code>START TRANSACTION</code></strong>, <code>COMMIT</code>, <code>ROLLBACK</code> (เฉพาะ <code>InnoDB</code>)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>4. Built-in Functions, Joins, GROUP BY &amp; CTE (D4)</h3>
+      <ul>
+        <li><strong>String/Num/Date</strong>: <code>CONCAT('A',NULL)</code>=<code>NULL</code> vs <strong><code>CONCAT_WS</code></strong> (ข้าม NULL) · <code>CHAR_LENGTH</code> (ตัวอักษร) vs <code>LENGTH</code> (bytes) · <code>SUBSTRING</code>/<code>TRIM</code>/<code>REPLACE</code> · <code>ROUND</code>/<code>CEIL</code>/<code>FLOOR</code>/<code>MOD</code> · <code>NOW()</code>/<code>CURDATE()</code>/<code>DATE_FORMAT()</code>/<code>DATEDIFF()</code>/<code>DATE_ADD()</code></li>
+        <li><strong>Control Flow</strong>: <code>IF(c,t,f)</code> · <code>IFNULL(a,b)</code> · <code>COALESCE(a,b,c)</code> · <code>CASE ... END</code></li>
+        <li><strong>Joins &amp; Set</strong>: <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>SELF</code>, <code>CROSS</code> (MySQL <strong>ไม่มี <code>FULL OUTER JOIN</code></strong> → ใช้ <code>LEFT JOIN UNION RIGHT JOIN</code>) · <code>UNION</code> (ตัดซ้ำ) vs <code>UNION ALL</code> (เร็วกว่า ไม่ตัดซ้ำ)</li>
+        <li><strong>Grouping &amp; CTE</strong>: <code>GROUP_CONCAT()</code> · <code>WHERE</code> (แถว) vs <code>HAVING</code> (กลุ่ม) · <strong><code>ONLY_FULL_GROUP_BY</code></strong> (Default) · Derived table ต้องมี Alias · <code>WITH cte AS (...)</code> (MySQL 8.0+)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>5. Logs, EXPLAIN, Error Codes &amp; Backups (D5)</h3>
+      <table>
+        <thead><tr><th>Log / คำสั่ง / Error</th><th>ความหมายสำคัญ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Error Log</b></td><td>เปิด Default · Startup/Shutdown/Crash/Critical errors</td></tr>
+          <tr><td><b>Slow / General Log</b></td><td>ปิด Default · Slow (&gt; <code>long_query_time</code>) / General (ทุก Query)</td></tr>
+          <tr><td><b>EXPLAIN / PROCESSLIST</b></td><td><code>EXPLAIN</code> ดู Plan (<code>type=ALL</code> = Full Scan) · <code>SHOW PROCESSLIST</code> ดู Thread ค้าง</td></tr>
+          <tr><td><b>1045 / 2002 / 2003</b></td><td><code>1045</code> Access denied · <code>2002</code> Socket/Local · <code>2003</code> TCP/Port 3306</td></tr>
+          <tr><td><b>1064 / 1062 / 1213</b></td><td><code>1064</code> Syntax error · <code>1062</code> Duplicate PK/Unique · <code>1213</code> Deadlock</td></tr>
+        </tbody>
+      </table>
+      <ul style="margin-top:.3rem">
+        <li><strong>Backups</strong>: <code>mysqldump --single-transaction</code> (InnoDB consistent) vs <code>mysqlsh util.dumpInstance()</code> (Parallel เร็วกว่ามาก)</li>
+      </ul>
+    </section>
+
+    <section class="cheat-block">
+      <h3>6. Execution Order &amp; Exam Signal Words</h3>
+      <pre class="no-copy" style="margin:.15rem 0 .35rem;font-size:.73rem">FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT/DISTINCT → ORDER BY → LIMIT/OFFSET</pre>
+      <p style="margin:.2rem 0 0"><strong>Signal Words ด่วน:</strong> "Default ACID + Row lock + FK" → <b>InnoDB</b> · "RAM only หายเมื่อ Restart" → <b>MEMORY</b> · "Port Classic vs X Protocol" → <b>3306 vs 33060</b> · "Vertical output CLI" → <b>\G</b> · "Default Auth 8.x" → <b>caching_sha2_password</b> · "Exact เงิน" → <b>DECIMAL</b> · "NULL-safe equal" → <b>&lt;=&gt;</b> · "ข้าม NULL ตอนต่อสตริง" → <b>CONCAT_WS</b> · "Error 1055 SELECT นอก GROUP BY" → <b>ONLY_FULL_GROUP_BY</b> · "Consistent InnoDB dump" → <b>--single-transaction</b></p>
+    </section>
+
+  </div>
+</article>
+</main>
+</div>
+
+<footer class="footer no-print">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบรายละเอียดล่าสุดกับ dev.mysql.com (<a href="SOURCES.md">SOURCES.md</a>)</p>
+</footer>
+
+<div class="search-overlay no-print" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

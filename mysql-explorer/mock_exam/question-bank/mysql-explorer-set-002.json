@@ -1,0 +1,1837 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "code": "MYSQL-EXPLORER",
+    "title": "MySQL Explorer",
+    "syllabus_version": "MYSQL-EXPLORER",
+    "question_language": "th"
+  },
+  "set": {
+    "id": "mysql-explorer-set-002",
+    "title": "MySQL Explorer Mock Exam - Set 002 (40 ข้อ)",
+    "created_at": "2026-12-02T00:00:00Z",
+    "question_count": 40,
+    "time_limit_minutes": 60,
+    "passing_score_percent": 80,
+    "blueprint": [
+      {
+        "domain": "D1: MySQL Overview & Client/Server Model",
+        "question_count": 8
+      },
+      {
+        "domain": "D2: MySQL Command-Line Tool & Workbench",
+        "question_count": 8
+      },
+      {
+        "domain": "D3: Basic Queries in MySQL",
+        "question_count": 8
+      },
+      {
+        "domain": "D4: Complex Queries in MySQL",
+        "question_count": 10
+      },
+      {
+        "domain": "D5: Troubleshooting & DBA/Developer Path",
+        "question_count": 6
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "MYSQL-S2-001",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "RDBMS",
+        "Keys"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ในตาราง city ของฐานข้อมูล sample ชื่อ world คอลัมน์ CountryCode ทำหน้าที่เชื่อมโยงไปยังคอลัมน์ Code ของตาราง country คอลัมน์ CountryCode จัดเป็นคีย์ประเภทใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Primary Key"
+        },
+        {
+          "id": "B",
+          "text": "Foreign Key"
+        },
+        {
+          "id": "C",
+          "text": "Candidate Key"
+        },
+        {
+          "id": "D",
+          "text": "Surrogate Key"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Foreign Key คือคอลัมน์หรือกลุ่มคอลัมน์ในตารางลูก (city) ที่อ้างอิงไปยัง Primary Key หรือ Unique Key ของตารางแม่ (country) เพื่อรักษาความถูกต้องเชิงอ้างอิง (Referential Integrity)\n- A (Primary Key) ของตาราง city คือคอลัมน์ ID\n- C และ D ไม่ใช่บทบาทของการอ้างอิงข้ามตาราง",
+      "tags": [
+        "foreign-key",
+        "world-db",
+        "rdbms"
+      ],
+      "references": [
+        {
+          "title": "FOREIGN KEY Constraints",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-002",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Sample Databases",
+        "sakila",
+        "world"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ฐานข้อมูลตัวอย่างอย่างเป็นทางการของ MySQL ที่จำลองระบบร้านเช่าภาพยนตร์ (มีตาราง actor, film, rental, payment) คือฐานข้อมูลใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "employees"
+        },
+        {
+          "id": "B",
+          "text": "sakila"
+        },
+        {
+          "id": "C",
+          "text": "world"
+        },
+        {
+          "id": "D",
+          "text": "menagerie"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "sakila เป็นฐานข้อมูลตัวอย่างมาตรฐานสำหรับทดสอบฟีเจอร์ MySQL ที่จำลองธุรกิจร้านเช่า DVD/ภาพยนตร์ ครบทั้ง View, Stored Procedure และ Foreign Key\n- A (employees) ใช้ข้อมูลจำลองพนักงาน\n- C (world) เก็บข้อมูลประเทศ เมือง และภาษา\n- D (menagerie) เป็นฐานข้อมูลขนาดเล็กสำหรับสัตว์เลี้ยง",
+      "tags": [
+        "sakila",
+        "sample-database"
+      ],
+      "references": [
+        {
+          "title": "Sakila Sample Database",
+          "url": "https://dev.mysql.com/doc/sakila/en/"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-003",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Ports",
+        "X Protocol"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "พอร์ต TCP มาตรฐานที่ MySQL Shell (mysqlsh) และ X DevAPI ใช้สำหรับเชื่อมต่อผ่าน X Protocol คือพอร์ตหมายเลขใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3306"
+        },
+        {
+          "id": "B",
+          "text": "33060"
+        },
+        {
+          "id": "C",
+          "text": "8080"
+        },
+        {
+          "id": "D",
+          "text": "33062"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL X Protocol ทำงานบนพอร์ต 33060 โดยค่าเริ่มต้น เพื่อรองรับทั้ง SQL และ NoSQL Document Store (JSON) ผ่าน X DevAPI\n- A (3306) เป็นพอร์ตของ MySQL Classic Protocol\n- C (8080) เป็นพอร์ต HTTP ทั่วไป\n- D (33062) ใช้สำหรับ Administrative Interface เมื่อเปิดใช้งาน",
+      "tags": [
+        "x-protocol",
+        "port-33060",
+        "mysqlsh"
+      ],
+      "references": [
+        {
+          "title": "MySQL Port Reference",
+          "url": "https://dev.mysql.com/doc/mysql-port-reference/en/"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-004",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Storage Engines",
+        "MEMORY",
+        "MyISAM"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ระบบวิเคราะห์ชั่วคราวต้องการสร้างตารางสำหรับเก็บข้อมูล Lookup Table ขนาดเล็กที่อ่านเร็วมากใน RAM และไม่เป็นไรหากข้อมูลหายเมื่อรีสตาร์ตเซิร์ฟเวอร์ แต่ไม่อยากใช้ InnoDB ควรเลือก Storage Engine ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ARCHIVE"
+        },
+        {
+          "id": "B",
+          "text": "MEMORY"
+        },
+        {
+          "id": "C",
+          "text": "CSV"
+        },
+        {
+          "id": "D",
+          "text": "BLACKHOLE"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MEMORY Storage Engine เก็บข้อมูลไว้ใน RAM ทั้งหมด (ใช้ Hash Index เป็นค่าเริ่มต้น) จึงเข้าถึงข้อมูลได้เร็วมาก แต่ข้อมูลจะหายเมื่อ mysqld หยุดทำงาน\n- A (ARCHIVE) เหมาะกับข้อมูลประวัติที่บีบอัดและไม่แก้ไข\n- C (CSV) เก็บข้อมูลเป็นไฟล์ข้อความคั่นด้วยจุลภาค\n- D (BLACKHOLE) รับข้อมูลเข้าแต่ไม่บันทึกจริง",
+      "tags": [
+        "storage-engine",
+        "memory-engine"
+      ],
+      "references": [
+        {
+          "title": "The MEMORY Storage Engine",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/memory-storage-engine.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-005",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Connection Layer",
+        "Thread Handling"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในสถาปัตยกรรม MySQL Client/Server หน้าที่หลักของ Connection Layer คือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "การแยกวิเคราะห์ไวยากรณ์ SQL และสร้าง Parse Tree"
+        },
+        {
+          "id": "B",
+          "text": "การจัดการการเชื่อมต่อเครือข่าย (TCP/Socket) การสร้าง/จัดสรร Thread และการตรวจสอบสิทธิ์เบื้องต้น (Authentication)"
+        },
+        {
+          "id": "C",
+          "text": "การจัดการ Undo Log และ Redo Log ของ InnoDB"
+        },
+        {
+          "id": "D",
+          "text": "การเลือก Index ที่เหมาะสมในการ Join ตาราง"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Connection Layer อยู่ชั้นบนสุดของเซิร์ฟเวอร์ ทำหน้าที่รับ Connection จาก Client, ตรวจสอบ Username/Password/Host (Authentication), เข้ารหัส TLS และจัดสรร Thread ให้เซสชันนั้น\n- A และ D เป็นหน้าที่ของ SQL Layer\n- C เป็นหน้าที่ของ InnoDB Storage Engine",
+      "tags": [
+        "connection-layer",
+        "architecture"
+      ],
+      "references": [
+        {
+          "title": "Connection Management",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/connection-threads.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-006",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "MySQL Editions",
+        "Enterprise"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "องค์กรต้องการฟีเจอร์ด้านความปลอดภัยและการสำรองข้อมูลแบบ Online Hot Backup โดยไม่ต้องหยุดระบบ (Non-blocking Physical Backup) รวมถึงระบบ Audit Log และการบล็อก SQL Injection ที่ระดับเซิร์ฟเวอร์ ฟีเจอร์เหล่านี้มีอยู่ใน MySQL Edition ใดและมีชื่อว่าอะไรบ้าง? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL Enterprise Edition มี MySQL Enterprise Backup สำหรับ Online Physical Backup"
+        },
+        {
+          "id": "B",
+          "text": "MySQL Community Edition มี MySQL Enterprise Firewall ติดตั้งมาเป็นค่าเริ่มต้น"
+        },
+        {
+          "id": "C",
+          "text": "MySQL Enterprise Edition มี MySQL Enterprise Audit และ MySQL Enterprise Firewall"
+        },
+        {
+          "id": "D",
+          "text": "MySQL Community Edition รองรับการสนับสนุนทางเทคนิค 24x7x365 จาก Oracle โดยไม่มีค่าใช้จ่าย"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "MySQL Enterprise Edition รวมเครื่องมือระดับองค์กร เช่น MySQL Enterprise Backup, Enterprise Audit, Enterprise Firewall, Data Masking และ Oracle Premier Support 24x7\n- B และ D ผิด เพราะ Community Edition ไม่มีปลั๊กอิน Enterprise และไม่มีการสนับสนุน 24x7 เชิงพาณิชย์",
+      "tags": [
+        "enterprise-edition",
+        "security",
+        "backup"
+      ],
+      "references": [
+        {
+          "title": "MySQL Enterprise Edition",
+          "url": "https://www.mysql.com/products/enterprise/"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-007",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Storage Engines",
+        "Per-Table Engine"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่ง SQL ใดที่ใช้ตรวจสอบว่าตาราง city ในฐานข้อมูลปัจจุบันใช้ Storage Engine ชื่ออะไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHOW TABLE STATUS LIKE 'city';"
+        },
+        {
+          "id": "B",
+          "text": "SHOW PROCESSLIST;"
+        },
+        {
+          "id": "C",
+          "text": "SELECT ENGINE FROM city;"
+        },
+        {
+          "id": "D",
+          "text": "DESCRIBE ENGINE city;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "SHOW TABLE STATUS LIKE 'city'; (หรือ SHOW CREATE TABLE city; หรือคิวรี INFORMATION_SCHEMA.TABLES) จะแสดงคอลัมน์ Engine ของตารางนั้นอย่างชัดเจน\n- B ใช้ดูเธรดที่กำลังทำงาน\n- C และ D ไม่ใช่ไวยากรณ์ที่ถูกต้อง",
+      "tags": [
+        "show-table-status",
+        "storage-engine"
+      ],
+      "references": [
+        {
+          "title": "SHOW TABLE STATUS Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/show-table-status.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-008",
+      "domain": "D1: MySQL Overview & Client/Server Model",
+      "subtopics": [
+        "Dual Licensing",
+        "Commercial vs GPL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "บริษัทซอฟต์แวร์พัฒนาผลิตภัณฑ์เชิงพาณิชย์แบบปิดซอร์ส (Proprietary Software) และต้องการฝัง MySQL Server เข้าไปในแพ็กเกจผลิตภัณฑ์เพื่อจำหน่ายให้ลูกค้าโดยไม่เปิดเผยซอร์สโค้ดภายใต้ GPL ควรดำเนินการอย่างไรตามโมเดล Dual Licensing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "นำไปใช้งานได้ทันทีโดยไม่มีเงื่อนไขใดๆ ภายใต้ GPLv2"
+        },
+        {
+          "id": "B",
+          "text": "จัดซื้อ MySQL Commercial License จาก Oracle ตามเงื่อนไข Dual Licensing"
+        },
+        {
+          "id": "C",
+          "text": "เปลี่ยน Storage Engine จาก InnoDB เป็น MEMORY เพื่อยกเว้นลิขสิทธิ์"
+        },
+        {
+          "id": "D",
+          "text": "เปลี่ยนพอร์ตจาก 3306 เป็น 33060 เพื่อหลีกเลี่ยงเงื่อนไข GPL"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ภายใต้โมเดล Dual Licensing ของ MySQL หากองค์กรต้องการนำ MySQL ไปฝังหรือแจกจ่ายร่วมกับซอฟต์แวร์เชิงพาณิชย์แบบปิดซอร์สโดยไม่ปฏิบัติตามข้อกำหนดเปิดเผยโค้ดของ GPLv2 สามารถเลือกซื้อ MySQL Commercial License จาก Oracle ได้",
+      "tags": [
+        "dual-licensing",
+        "commercial-license",
+        "gpl"
+      ],
+      "references": [
+        {
+          "title": "MySQL Licensing Information",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/preface.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-009",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysql CLI",
+        "Flags"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "ผู้ดูแลระบบต้องการเชื่อมต่อด้วย mysql CLI ไปยังเซิร์ฟเวอร์ IP 192.168.10.50 ที่พอร์ต 3307 ด้วยผู้ใช้ชื่อ admin และเลือกฐานข้อมูล sakila ทันที พร้อมให้โปรแกรมถามรหัสผ่านอย่างปลอดภัย ควรใช้คำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "mysql -h 192.168.10.50 -P 3307 -u admin -p sakila"
+        },
+        {
+          "id": "B",
+          "text": "mysql -h 192.168.10.50 -p 3307 -u admin -P sakila"
+        },
+        {
+          "id": "C",
+          "text": "mysql --server=192.168.10.50:3307 --login=admin --db=sakila"
+        },
+        {
+          "id": "D",
+          "text": "mysqld -h 192.168.10.50 -P 3307 -u admin -p sakila"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ใน mysql CLI: -h คือ Host, -P (P ใหญ่) คือ Port, -u คือ User, -p (p เล็ก ไม่ระบุรหัสผ่านต่อท้าย) เพื่อถาม Password แบบ Interactive และระบุชื่อฐานข้อมูลต่อท้าย (หรือ -D sakila)\n- B สลับ -p กับ -P\n- C ใช้ชื่อ Flag ไม่ถูกต้อง\n- D เรียก mysqld ซึ่งเป็นตัว Server Daemon",
+      "tags": [
+        "mysql-cli",
+        "flags"
+      ],
+      "references": [
+        {
+          "title": "mysql — The MySQL Command-Line Client",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-command-options.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-010",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysql CLI",
+        "Metadata Commands"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดต่อไปนี้ใช้ดูโครงสร้างคอลัมน์ ชนิดข้อมูล Nullability และ Key ของตาราง country ในฐานข้อมูล world ได้อย่างสั้นและรวดเร็วที่สุด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DESCRIBE country;"
+        },
+        {
+          "id": "B",
+          "text": "SHOW DATABASES LIKE 'country';"
+        },
+        {
+          "id": "C",
+          "text": "USE country;"
+        },
+        {
+          "id": "D",
+          "text": "STATUS country;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "DESCRIBE country; (ย่อเป็น DESC country; หรือ SHOW COLUMNS FROM country;) ใช้แสดงโครงสร้างคอลัมน์ของตาราง\n- B ใช้ดูรายชื่อฐานข้อมูล\n- C ใช้เลือกฐานข้อมูล ไม่ใช่ตาราง\n- D ไม่ใช่คำสั่งสำหรับดูโครงสร้างตาราง",
+      "tags": [
+        "describe",
+        "metadata"
+      ],
+      "references": [
+        {
+          "title": "DESCRIBE Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/describe.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-011",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysqlsh",
+        "Languages"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "MySQL Shell (mysqlsh) แตกต่างจาก mysql CLI แบบดั้งเดิมอย่างไรในด้านโหมดการโต้ตอบ (Interactive Modes)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "mysqlsh รองรับเฉพาะภาษา SQL เท่านั้น ไม่สามารถรันสคริปต์ได้"
+        },
+        {
+          "id": "B",
+          "text": "mysqlsh รองรับโหมด SQL, JavaScript (\\js) และ Python (\\py) พร้อม X DevAPI และ AdminAPI"
+        },
+        {
+          "id": "C",
+          "text": "mysqlsh ใช้เชื่อมต่อได้เฉพาะบนระบบปฏิบัติการ macOS"
+        },
+        {
+          "id": "D",
+          "text": "mysqlsh ไม่สามารถเชื่อมต่อพอร์ต 3306 ได้"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL Shell (mysqlsh) เป็น Advanced Client และ Code Editor ที่สลับภาษาได้ทั้ง \\sql, \\js และ \\py รวมถึงมีโมดูล util, dba (AdminAPI) และ X DevAPI\n- A, C และ D ไม่ถูกต้อง (mysqlsh เชื่อมต่อได้ทั้งพอร์ต 3306 Classic และ 33060 X Protocol บน Linux/Windows/macOS)",
+      "tags": [
+        "mysqlsh",
+        "adminapi"
+      ],
+      "references": [
+        {
+          "title": "MySQL Shell User Guide",
+          "url": "https://dev.mysql.com/doc/mysql-shell/8.4/en/"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-012",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "MySQL Workbench",
+        "Visual Explain"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "นักพัฒนาเปิด MySQL Workbench และต้องการเห็นแผนภาพกราฟิกแสดงต้นทุนการทำงาน (Cost), การใช้ Index และการสแกนตาราง (เช่น กล่องสีแดง Full Table Scan) ของคำสั่ง SELECT โดยไม่ต้องอ่านตารางตัวอักษรล้วน ควรใช้เครื่องมือใดใน SQL Editor?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Schema Inspector"
+        },
+        {
+          "id": "B",
+          "text": "Visual Explain"
+        },
+        {
+          "id": "C",
+          "text": "Table Data Export Wizard"
+        },
+        {
+          "id": "D",
+          "text": "Forward Engineer"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "Visual Explain ใน MySQL Workbench แปลงผลลัพธ์ EXPLAIN JSON เป็นแผนภาพลำดับขั้นตอนที่มีรหัสสีตามความหนักของ Cost ช่วยวิเคราะห์ปัญหาคิวรีช้าได้ง่าย\n- A ใช้ดูรายละเอียดตาราง/คอลัมน์/Index\n- C ใช้ส่งออกข้อมูล\n- D ใช้สร้างสคีมาจาก EER Model",
+      "tags": [
+        "workbench",
+        "visual-explain"
+      ],
+      "references": [
+        {
+          "title": "Visual Explain Plan in MySQL Workbench",
+          "url": "https://dev.mysql.com/doc/workbench/en/wb-performance-explain.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-013",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "mysql CLI",
+        "Clear & Status"
+      ],
+      "difficulty": "easy",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ระหว่างใช้งาน mysql CLI แบบโต้ตอบ หากต้องการ (1) ยกเลิกคำสั่งหลายบรรทัดที่พิมพ์ผิดค้างอยู่ก่อนส่งไปรัน และ (2) ตรวจสอบเวอร์ชันเซิร์ฟเวอร์และ Character Set ของการเชื่อมต่อปัจจุบัน ควรใช้คำสั่งย่อใดตามลำดับ? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "\\c เพื่อยกเลิกคำสั่งที่พิมพ์ค้างอยู่ (Clear)"
+        },
+        {
+          "id": "B",
+          "text": "\\s เพื่อดูสถานะของเซิร์ฟเวอร์และการเชื่อมต่อ (Status)"
+        },
+        {
+          "id": "C",
+          "text": "\\T เพื่อปิดการเชื่อมต่อทันที"
+        },
+        {
+          "id": "D",
+          "text": "\\R เพื่อรีสตาร์ต mysqld Daemon"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "\\c (clear) ใช้ล้างบัฟเฟอร์คำสั่งที่พิมพ์ค้างอยู่โดยไม่รัน ส่วน \\s (status) แสดงข้อมูล Server version, Connection id, Current database, Character set และ Uptime\n- C (\\T) ใช้บันทึกผลลัพธ์ลงไฟล์ (tee)\n- D (\\R) ใช้เปลี่ยนข้อความ prompt",
+      "tags": [
+        "mysql-cli",
+        "commands"
+      ],
+      "references": [
+        {
+          "title": "mysql Client Commands",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-commands.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-014",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "Privileges",
+        "GRANT",
+        "REVOKE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "DBA ต้องการมอบสิทธิ์ให้ผู้ใช้ 'analyst'@'10.0.%' สามารถอ่านข้อมูล (SELECT) ได้เฉพาะทุกตารางในฐานข้อมูล sakila เท่านั้น ไม่ให้แก้ไขข้อมูล ควรใช้คำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "GRANT SELECT ON sakila.* TO 'analyst'@'10.0.%';"
+        },
+        {
+          "id": "B",
+          "text": "GRANT ALL PRIVILEGES ON *.* TO 'analyst'@'10.0.%';"
+        },
+        {
+          "id": "C",
+          "text": "GRANT READ ON sakila TO 'analyst'@'10.0.%';"
+        },
+        {
+          "id": "D",
+          "text": "REVOKE INSERT, UPDATE, DELETE ON sakila.* FROM 'analyst'@'10.0.%';"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "คำสั่ง GRANT SELECT ON sakila.* TO 'analyst'@'10.0.%'; มอบสิทธิ์เฉพาะ SELECT บนทุกตารางของสคีมา sakila ตามหลัก Least Privilege\n- B ให้สิทธิ์ทั้งหมดทุกฐานข้อมูล\n- C ไม่มีชื่อสิทธิ์ READ ในรูปแบบคำสั่งนี้และขาด .*\n- D เป็นการเพิกถอนสิทธิ์ ไม่ใช่การมอบสิทธิ์อ่านให้บัญชีใหม่",
+      "tags": [
+        "grant",
+        "privileges",
+        "least-privilege"
+      ],
+      "references": [
+        {
+          "title": "GRANT Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/grant.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-015",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "SHOW GRANTS",
+        "REVOKE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "หลังจากตรวจสอบสิทธิ์ของบัญชี 'intern'@'localhost' ด้วยคำสั่ง SHOW GRANTS FOR 'intern'@'localhost'; พบว่ามีสิทธิ์ DELETE บนตาราง sakila.payment เกินความจำเป็น ควรใช้คำสั่งใดเพื่อถอดถอนเฉพาะสิทธิ์ DELETE นั้น?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DROP USER 'intern'@'localhost';"
+        },
+        {
+          "id": "B",
+          "text": "REVOKE DELETE ON sakila.payment FROM 'intern'@'localhost';"
+        },
+        {
+          "id": "C",
+          "text": "REMOVE DELETE ON sakila.payment FOR 'intern'@'localhost';"
+        },
+        {
+          "id": "D",
+          "text": "DENY DELETE ON sakila.payment TO 'intern'@'localhost';"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "MySQL ใช้คำสั่ง REVOKE <privilege> ON <object> FROM <user>; เพื่อถอดถอนสิทธิ์เฉพาะรายการโดยไม่ลบบัญชี\n- A ลบทั้งบัญชีผู้ใช้\n- C และ D (REMOVE / DENY) ไม่ใช่คำสั่งสิทธิ์ของ MySQL",
+      "tags": [
+        "revoke",
+        "show-grants"
+      ],
+      "references": [
+        {
+          "title": "REVOKE Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/revoke.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-016",
+      "domain": "D2: MySQL Command-Line Tool & Workbench",
+      "subtopics": [
+        "Authentication",
+        "caching_sha2_password"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "Authentication Plugin เริ่มต้น (Default) สำหรับบัญชีผู้ใช้ใหม่ใน MySQL 8.0 และ 8.4 เพื่อความปลอดภัยของรหัสผ่านที่สูงขึ้นคือข้อใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "mysql_old_password"
+        },
+        {
+          "id": "B",
+          "text": "caching_sha2_password"
+        },
+        {
+          "id": "C",
+          "text": "sha256_plaintext"
+        },
+        {
+          "id": "D",
+          "text": "mysql_clear_password"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "caching_sha2_password เป็น Default Authentication Plugin ใน MySQL 8.0+ ที่ใช้การแฮช SHA-256 พร้อม Cache เพื่อความเร็วและความปลอดภัยสูงกว่า mysql_native_password\n- A ถูกถอดออกแล้ว\n- C ไม่มีปลั๊กอินชื่อนี้\n- D ส่งรหัสผ่านแบบไม่แฮชสำหรับกลไกภายนอกเฉพาะทางเท่านั้น",
+      "tags": [
+        "authentication",
+        "caching_sha2_password"
+      ],
+      "references": [
+        {
+          "title": "Caching SHA-2 Pluggable Authentication",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/caching-sha2-pluggable-authentication.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-017",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "Data Types",
+        "DATETIME vs TIMESTAMP"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "แอปพลิเคชันระดับโลกที่มีผู้ใช้งานหลาย Time Zone ต้องการเก็บเวลาสร้างเรคคอร์ด (created_at) โดยให้ MySQL แปลงเป็น UTC ตอนบันทึก และแปลงกลับเป็น Time Zone ของเซสชันผู้เรียกดูอัตโนมัติ ควรใช้ชนิดข้อมูลใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DATE"
+        },
+        {
+          "id": "B",
+          "text": "DATETIME"
+        },
+        {
+          "id": "C",
+          "text": "TIMESTAMP"
+        },
+        {
+          "id": "D",
+          "text": "YEAR"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "TIMESTAMP จะแปลงค่าเวลาจาก Time Zone ของเซสชันปัจจุบันเป็น UTC ก่อนเก็บ และแปลงจาก UTC กลับเป็น Time Zone ของเซสชันเมื่อคิวรี\n- B (DATETIME) เก็บค่าวันเวลาตรงตามที่ใส่โดยไม่แปลง Time Zone\n- A (DATE) เก็บเฉพาะวันที่\n- D (YEAR) เก็บเฉพาะปี",
+      "tags": [
+        "timestamp",
+        "datetime",
+        "timezone"
+      ],
+      "references": [
+        {
+          "title": "The DATE, DATETIME, and TIMESTAMP Types",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-018",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "WHERE",
+        "LIKE",
+        "Wildcards"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการค้นหาชื่อเมืองในตาราง city ที่ขึ้นต้นด้วยตัวอักษร 'B' และมีความยาวทั้งหมด 4 ตัวอักษรพอดี (เช่น 'Baku') ควรเขียนเงื่อนไข WHERE อย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE Name LIKE 'B%'"
+        },
+        {
+          "id": "B",
+          "text": "WHERE Name LIKE 'B___'"
+        },
+        {
+          "id": "C",
+          "text": "WHERE Name = 'B***'"
+        },
+        {
+          "id": "D",
+          "text": "WHERE Name IN ('B___')"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ในตัวดำเนินการ LIKE เครื่องหมายขีดล่าง (_) แทนอักขระใดก็ได้ 1 ตัวอักษรพอดี ดังนั้น 'B___' (B ตามด้วยขีดล่าง 3 ตัว) จะจับคู่คำยาว 4 ตัวอักษรที่ขึ้นต้นด้วย B\n- A (%) จับคู่ความยาวกี่ตัวก็ได้\n- C และ D ไม่ใช้รูปแบบ Wildcard ของ LIKE",
+      "tags": [
+        "like",
+        "wildcards",
+        "where"
+      ],
+      "references": [
+        {
+          "title": "Pattern Matching with LIKE",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/pattern-matching.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-019",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "Operator Precedence",
+        "AND",
+        "OR"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "พิจารณาคำสั่ง: SELECT title, rating, rental_rate FROM film WHERE rating = 'PG' OR rating = 'G' AND rental_rate < 1.00; หากต้องการให้เงื่อนไขเป็น 'เป็นหนัง PG หรือ G และต้องมี rental_rate < 1.00' คำสั่งข้างต้นมีข้อผิดพลาดอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ไม่มีข้อผิดพลาด เพราะ OR มีลำดับความสำคัญสูงกว่า AND"
+        },
+        {
+          "id": "B",
+          "text": "AND มีลำดับความสำคัญสูงกว่า OR จึงต้องใส่วงเล็บ (rating = 'PG' OR rating = 'G') AND rental_rate < 1.00"
+        },
+        {
+          "id": "C",
+          "text": "ห้ามใช้ OR และ AND ในคำสั่ง WHERE เดียวกัน"
+        },
+        {
+          "id": "D",
+          "text": "ต้องใช้ HAVING แทน WHERE เมื่อมี OR"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ลำดับความสำคัญของตัวดำเนินการตรรกะใน SQL คือ NOT -> AND -> OR ดังนั้นถ้าไม่ใส่วงเล็บ ระบบจะประมวลผล rating = 'G' AND rental_rate < 1.00 ก่อน ทำให้ได้หนัง PG ที่มีราคา >= 1.00 ติดมาด้วย ควรใส่วงเล็บหรือใช้ rating IN ('PG', 'G') AND rental_rate < 1.00",
+      "tags": [
+        "precedence",
+        "where",
+        "boolean"
+      ],
+      "references": [
+        {
+          "title": "Operator Precedence",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/operator-precedence.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-020",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "REGEXP",
+        "Filtering"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "คำสั่งใดใน MySQL ที่ใช้กรองรายชื่อประเทศที่มีตัวอักษร 'x' หรือ 'z' อยู่ในชื่อโดยใช้ Regular Expression?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT Name FROM country WHERE Name REGEXP '[xz]';"
+        },
+        {
+          "id": "B",
+          "text": "SELECT Name FROM country WHERE Name LIKE '[xz]';"
+        },
+        {
+          "id": "C",
+          "text": "SELECT Name FROM country WHERE Name BETWEEN 'x' AND 'z';"
+        },
+        {
+          "id": "D",
+          "text": "SELECT Name FROM country WHERE Name MATCH '%[xz]%';"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL ใช้ตัวดำเนินการ REGEXP (หรือ RLIKE) หรือฟังก์ชัน REGEXP_LIKE() สำหรับการจับคู่แพตเทิร์น Regular Expression โดย '[xz]' หมายถึงมีตัวอักษร x หรือ z อย่างน้อย 1 ตัว\n- B (LIKE) ไม่รองรับชุดอักขระ [xz]\n- C (BETWEEN) เปรียบเทียบช่วงตัวอักษร\n- D ไม่ใช่ไวยากรณ์ที่ถูกต้อง",
+      "tags": [
+        "regexp",
+        "filtering"
+      ],
+      "references": [
+        {
+          "title": "Regular Expressions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/regexp.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-021",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "DISTINCT",
+        "Aliases"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "ต้องการแสดงรายชื่อทวีป (Continent) ทั้งหมดที่มีอยู่ในตาราง world.country โดยไม่ให้แสดงชื่อทวีปซ้ำกัน ควรเขียนคำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SELECT UNIQUE Continent FROM country;"
+        },
+        {
+          "id": "B",
+          "text": "SELECT DISTINCT Continent FROM country;"
+        },
+        {
+          "id": "C",
+          "text": "SELECT SINGLE Continent FROM country;"
+        },
+        {
+          "id": "D",
+          "text": "SELECT Continent FROM country LIMIT 1;"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "คีย์เวิร์ด DISTINCT ใน SELECT ใช้กำจัดค่าที่ซ้ำกันในผลลัพธ์ (ส่วน UNIQUE เป็นเพียง Synonym เฉพาะในบางฐานข้อมูล ไม่ใช่มาตรฐานหลักของ MySQL SELECT)\n- C ไม่ใช่คีย์เวิร์ด SQL\n- D แสดงเพียง 1 แถวแรกเท่านั้น",
+      "tags": [
+        "distinct",
+        "select"
+      ],
+      "references": [
+        {
+          "title": "SELECT Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-022",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "Data Types",
+        "JSON",
+        "ENUM"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับชนิดข้อมูล JSON และ ENUM ใน MySQL 8? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "คอลัมน์ชนิด JSON จะตรวจสอบความถูกต้องของไวยากรณ์ JSON อัตโนมัติเมื่อบันทึกข้อมูล"
+        },
+        {
+          "id": "B",
+          "text": "ENUM ใช้เก็บรายการค่าคงที่ที่กำหนดไว้ล่วงหน้า เช่น ('small', 'medium', 'large')"
+        },
+        {
+          "id": "C",
+          "text": "คอลัมน์ชนิด JSON สามารถเก็บได้เฉพาะตัวเลขเท่านั้น ไม่รองรับ Array หรือ Object"
+        },
+        {
+          "id": "D",
+          "text": "ENUM สามารถเก็บค่าได้ไม่จำกัดโดยไม่ต้องระบุรายการค่าตอนสร้างตาราง"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "MySQL JSON Type ทำการ Validate JSON syntax อัตโนมัติและจัดเก็บในรูปแบบ Binary ภายในเพื่อให้ค้นหาด้วยตัวดำเนินการ -> และ ->> ได้เร็ว; ส่วน ENUM เป็น String Object ที่เลือกค่าได้จากรายการที่กำหนดในนิยามคอลัมน์\n- C และ D ไม่ถูกต้อง",
+      "tags": [
+        "json",
+        "enum",
+        "data-types"
+      ],
+      "references": [
+        {
+          "title": "The JSON Data Type",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/json.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-023",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "DML",
+        "UPDATE",
+        "DELETE"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "หากผู้ใช้รันคำสั่ง DELETE FROM temp_orders; โดยลืมใส่เงื่อนไข WHERE (และไม่ได้เปิด Safe Updates Mode) จะเกิดอะไรขึ้นกับตาราง temp_orders?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MySQL ปฏิเสธการทำงานและแจ้ง Error 1064 เสมอ"
+        },
+        {
+          "id": "B",
+          "text": "ข้อมูลทุกแถวในตาราง temp_orders จะถูกลบออกทั้งหมด แต่โครงสร้างตารางยังคงอยู่"
+        },
+        {
+          "id": "C",
+          "text": "ทั้งโครงสร้างตารางและข้อมูลของ temp_orders จะถูกลบออกจากฐานข้อมูลเหมือน DROP TABLE"
+        },
+        {
+          "id": "D",
+          "text": "ลบเฉพาะแถวแรกสุดของตารางเพียง 1 แถว"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "คำสั่ง DELETE ที่ไม่มี WHERE จะลบทุกแถวในตารางแต่ยังคงโครงสร้างตาราง Index และสิทธิ์ไว้ (ต่างจาก DROP TABLE ที่ลบทั้งตาราง) ทั้งนี้ใน MySQL Workbench มักเปิด sql_safe_updates = 1 เพื่อป้องกันอุบัติเหตุลักษณะนี้",
+      "tags": [
+        "dml",
+        "delete",
+        "safe-updates"
+      ],
+      "references": [
+        {
+          "title": "DELETE Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/delete.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-024",
+      "domain": "D3: Basic Queries in MySQL",
+      "subtopics": [
+        "INSERT",
+        "AUTO_INCREMENT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ตาราง logs มีคอลัมน์ (id INT AUTO_INCREMENT PRIMARY KEY, msg VARCHAR(100)) หากต้องการแทรกข้อมูล 2 แถวในคำสั่ง INSERT เดียวให้ประหยัด Round-trip ควรเขียนคำสั่งอย่างไร?",
+      "options": [
+        {
+          "id": "A",
+          "text": "INSERT INTO logs (msg) VALUES ('start'), ('done');"
+        },
+        {
+          "id": "B",
+          "text": "INSERT INTO logs (msg) VALUES ('start'; 'done');"
+        },
+        {
+          "id": "C",
+          "text": "INSERT ALL INTO logs (msg) VALUES ('start') INTO logs (msg) VALUES ('done');"
+        },
+        {
+          "id": "D",
+          "text": "ADD ROWS TO logs ('start'), ('done');"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "MySQL รองรับ Multi-row INSERT โดยคั่นแต่ละชุดข้อมูลด้วยเครื่องหมายจุลภาค เช่น VALUES ('start'), ('done') และคอลัมน์ AUTO_INCREMENT จะสร้างเลขลำดับให้อัตโนมัติเมื่อละเว้นคอลัมน์ id\n- B ใช้ ; คั่นผิด\n- C เป็นไวยากรณ์ INSERT ALL ของ Oracle\n- D ไม่ใช่คำสั่ง SQL",
+      "tags": [
+        "insert",
+        "auto_increment"
+      ],
+      "references": [
+        {
+          "title": "INSERT Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/insert.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-025",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Control Flow",
+        "COALESCE",
+        "IFNULL"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": true,
+      "question": "ในตาราง world.country ประเทศบางแห่งมีค่า IndepYear เป็น NULL หากต้องการแสดง 'N/A' แทนเมื่อค่าเป็น NULL ในคอลัมน์ผลลัพธ์ ควรใช้ฟังก์ชันใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "IFNULL(IndepYear, 'N/A')"
+        },
+        {
+          "id": "B",
+          "text": "NVL2(IndepYear, 'N/A')"
+        },
+        {
+          "id": "C",
+          "text": "ISNULL(IndepYear, 'N/A')"
+        },
+        {
+          "id": "D",
+          "text": "NULLIF(IndepYear, 'N/A')"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "IFNULL(expr1, expr2) (หรือ COALESCE(expr1, expr2, ...)) จะคืนค่า expr2 เมื่อ expr1 เป็น NULL\n- B (NVL2) เป็นฟังก์ชันของ Oracle\n- C ใน MySQL ฟังก์ชัน ISNULL(x) รับ 1 อาร์กิวเมนต์และคืนค่า 1 หรือ 0\n- D (NULLIF(a, b)) คืนค่า NULL ถ้า a = b",
+      "tags": [
+        "ifnull",
+        "coalesce",
+        "control-flow"
+      ],
+      "references": [
+        {
+          "title": "Flow Control Functions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-026",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "String Functions",
+        "CHAR_LENGTH vs LENGTH"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "ข้อความภาษาไทย 'ไทย' ที่เข้ารหัสแบบ utf8mb4 มีจำนวนตัวอักษร 3 ตัว แต่ใช้พื้นที่ 9 ไบต์ คำสั่ง SELECT CHAR_LENGTH('ไทย'), LENGTH('ไทย'); ใน MySQL จะคืนค่าใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3, 3"
+        },
+        {
+          "id": "B",
+          "text": "9, 9"
+        },
+        {
+          "id": "C",
+          "text": "3, 9"
+        },
+        {
+          "id": "D",
+          "text": "9, 3"
+        }
+      ],
+      "correct_answer": [
+        "C"
+      ],
+      "explanation": "CHAR_LENGTH() นับจำนวนตัวอักษร (Characters) จึงได้ 3 ส่วน LENGTH() ใน MySQL นับจำนวนไบต์ (Bytes) สำหรับ Multi-byte UTF-8 จึงได้ 9\n- A, B และ D สลับความหมายระหว่างตัวอักษรกับไบต์",
+      "tags": [
+        "char_length",
+        "length",
+        "utf8mb4"
+      ],
+      "references": [
+        {
+          "title": "String Functions - CHAR_LENGTH vs LENGTH",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/string-functions.html#function_char-length"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-027",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Date Functions",
+        "DATE_ADD",
+        "DATEDIFF"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ในระบบเช่าหนัง sakila ต้องการคำนวณวันกำหนดคืน (Due Date) โดยบวกเพิ่ม 7 วันจากคอลัมน์ rental_date คำสั่งใดเขียนได้ถูกต้องใน MySQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DATE_ADD(rental_date, INTERVAL 7 DAY)"
+        },
+        {
+          "id": "B",
+          "text": "ADD_DAYS(rental_date, 7)"
+        },
+        {
+          "id": "C",
+          "text": "DATEDIFF(rental_date, 7)"
+        },
+        {
+          "id": "D",
+          "text": "rental_date + 7"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "DATE_ADD(date, INTERVAL expr unit) ใช้บวกช่วงเวลาให้ DATE หรือ DATETIME ได้อย่างแม่นยำ\n- B ไม่มีฟังก์ชัน ADD_DAYS ใน MySQL\n- C (DATEDIFF) ใช้หาผลต่างจำนวนวันระหว่าง 2 วันที่\n- D ใน MySQL การบวกตัวเลขตรงๆ กับ DATETIME จะกลายเป็นการบวกเชิงตัวเลข (เช่น 20261202 + 7) ไม่ใช่การบวกวันแบบปฏิทิน",
+      "tags": [
+        "date_add",
+        "interval",
+        "date-functions"
+      ],
+      "references": [
+        {
+          "title": "Date and Time Functions - DATE_ADD",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html#function_date-add"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-028",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Aggregation",
+        "GROUP_CONCAT"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการสรุปรายชื่อภาษาทั้งหมดในแต่ละประเทศจากตาราง world.countrylanguage ให้อยู่ในคอลัมน์เดียวคั่นด้วยเครื่องหมายจุลภาค (เช่น 'Thai, Chinese, English') ควรใช้ฟังก์ชัน Aggregate ใดใน MySQL?",
+      "options": [
+        {
+          "id": "A",
+          "text": "STRING_JOIN(Language, ', ')"
+        },
+        {
+          "id": "B",
+          "text": "GROUP_CONCAT(Language ORDER BY Percentage DESC SEPARATOR ', ')"
+        },
+        {
+          "id": "C",
+          "text": "CONCAT_WS(', ', Language)"
+        },
+        {
+          "id": "D",
+          "text": "LISTAGG(Language, ', ')"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "GROUP_CONCAT() เป็น Aggregate Function ของ MySQL ที่รวมข้อความจากหลายแถวในกลุ่มเดียวกันมาต่อกันเป็นสตริงเดียว พร้อมระบุ ORDER BY และ SEPARATOR ได้\n- A ไม่มีใน MySQL\n- C (CONCAT_WS) เชื่อมคอลัมน์ภายในแถวเดียว ไม่ใช่ข้ามแถว\n- D (LISTAGG) เป็นของ Oracle/PostgreSQL",
+      "tags": [
+        "group_concat",
+        "aggregation"
+      ],
+      "references": [
+        {
+          "title": "Aggregate Functions - GROUP_CONCAT",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_group-concat"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-029",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "WHERE vs HAVING"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ต้องการแสดงเฉพาะประเทศ (CountryCode) ที่มีจำนวนเมืองมากกว่า 100 เมือง จากตาราง city และนับเฉพาะเมืองที่มีประชากรมากกว่า 50,000 คน ควรวางเงื่อนไขทั้งสองไว้ที่ Clause ใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "WHERE Population > 50000 และ HAVING COUNT(*) > 100"
+        },
+        {
+          "id": "B",
+          "text": "HAVING Population > 50000 และ WHERE COUNT(*) > 100"
+        },
+        {
+          "id": "C",
+          "text": "ทั้งสองเงื่อนไขอยู่ใน WHERE"
+        },
+        {
+          "id": "D",
+          "text": "ทั้งสองเงื่อนไขอยู่ใน ORDER BY"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "WHERE กรองข้อมูลรายแถวก่อนการจัดกลุ่ม (Population > 50000) ส่วน HAVING กรองผลลัพธ์หลังการจัดกลุ่มด้วย GROUP BY (COUNT(*) > 100)\n- B และ C ใช้ Aggregate Function ใน WHERE ไม่ได้",
+      "tags": [
+        "where",
+        "having",
+        "group-by"
+      ],
+      "references": [
+        {
+          "title": "SELECT Statement - HAVING",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-030",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Joins",
+        "SELF JOIN"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ตาราง employees มีคอลัมน์ emp_id, emp_name และ manager_id (ซึ่งอ้างอิงกลับมาที่ emp_id ของพนักงานที่เป็นหัวหน้า) หากต้องการแสดงชื่อพนักงานคู่กับชื่อหัวหน้าของตนเอง ต้องใช้การ Join รูปแบบใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "CROSS JOIN"
+        },
+        {
+          "id": "B",
+          "text": "SELF JOIN (เช่น employees e LEFT JOIN employees m ON e.manager_id = m.emp_id)"
+        },
+        {
+          "id": "C",
+          "text": "NATURAL JOIN"
+        },
+        {
+          "id": "D",
+          "text": "UNION ALL"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "SELF JOIN คือการนำตารางเดียวกันมา Join กับตัวเองโดยตั้ง Table Alias แตกต่างกัน (เช่น e กับ m) เพื่อเชื่อมความสัมพันธ์เชิงลำดับชั้นภายในตารางเดียว\n- A สร้างผลคูณทุกคู่\n- C จะจับคู่คอลัมน์ชื่อเดียวกันซึ่งในกรณีนี้ชื่อคอลัมน์ไม่ตรงกัน (manager_id vs emp_id)\n- D เป็นการต่อแถวในแนวตั้ง",
+      "tags": [
+        "self-join",
+        "joins"
+      ],
+      "references": [
+        {
+          "title": "JOIN Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-031",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Subqueries",
+        "EXISTS vs IN"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "หาก Subquery มีโอกาสคืนค่า NULL กลับมาอยู่ในชุดผลลัพธ์ การใช้เงื่อนไข WHERE id NOT IN (SELECT mgr_id FROM dept) อาจไม่คืนแถวใดเลย ข้อใดเป็นทางเลือกที่ปลอดภัยกว่าเมื่อมี NULL ในคอลัมน์ย่อย?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ใช้ NOT EXISTS ร่วมกับ Correlated Subquery"
+        },
+        {
+          "id": "B",
+          "text": "เปลี่ยนเป็น != ALL (SELECT mgr_id FROM dept)"
+        },
+        {
+          "id": "C",
+          "text": "ใช้ = ANY (SELECT mgr_id FROM dept)"
+        },
+        {
+          "id": "D",
+          "text": "ใช้ CROSS JOIN"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ใน SQL นิพจน์ x NOT IN (1, 2, NULL) จะเทียบเท่ากับ x <> 1 AND x <> 2 AND x <> NULL ซึ่งประเมินผลเป็น UNKNOWN (ไม่จริง) เสมอ แต่ NOT EXISTS ตรวจสอบเพียงการมีอยู่ของแถวที่ตรงเงื่อนไข จึงไม่ติดกับดักค่า NULL\n- B (!= ALL) มีพฤติกรรมเดียวกับ NOT IN และติดปัญหา NULL เช่นเดียวกัน",
+      "tags": [
+        "subqueries",
+        "not-exists",
+        "null-trap"
+      ],
+      "references": [
+        {
+          "title": "Subqueries with EXISTS or NOT EXISTS",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/exists-and-not-exists-subqueries.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-032",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Numeric Functions",
+        "CASE"
+      ],
+      "difficulty": "easy",
+      "type": "multiple",
+      "scenario": false,
+      "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับฟังก์ชันตัวเลขและการควบคุมเงื่อนไขใน MySQL? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "CEIL(4.1) คืนค่า 5 ส่วน FLOOR(4.9) คืนค่า 4"
+        },
+        {
+          "id": "B",
+          "text": "ROUND(12.345, 2) คืนค่า 12.35"
+        },
+        {
+          "id": "C",
+          "text": "นิพจน์ CASE WHEN ... THEN ... END จำเป็นต้องมี ELSE เสมอ มิฉะนั้นจะเกิด Syntax Error"
+        },
+        {
+          "id": "D",
+          "text": "MOD(10, 3) คืนค่าผลหารจำนวนเต็มเท่ากับ 3"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "CEIL() ปัดขึ้นเป็นจำนวนเต็มใกล้สุด, FLOOR() ปัดลงเป็นจำนวนเต็มใกล้สุด, และ ROUND(12.345, 2) ปัดทศนิยม 2 ตำแหน่งได้ 12.35\n- C ผิด เพราะ ELSE เป็นทางเลือก หากไม่ระบุและไม่ตรงเงื่อนไขใดเลยจะคืนค่า NULL\n- D ผิด เพราะ MOD(10, 3) คืนเศษเหลือเท่ากับ 1",
+      "tags": [
+        "numeric-functions",
+        "case"
+      ],
+      "references": [
+        {
+          "title": "Mathematical Functions",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mathematical-functions.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-033",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Joins",
+        "ON vs USING"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": false,
+      "question": "ในคำสั่ง SELECT * FROM city JOIN country USING (CountryCode); ข้อใดเป็นเงื่อนไขสำคัญของคีย์เวิร์ด USING?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ทั้งสองตารางต้องมีคอลัมน์ชื่อเดียวกัน (CountryCode) จึงจะใช้ USING ได้"
+        },
+        {
+          "id": "B",
+          "text": "USING ใช้ได้เฉพาะกับ CROSS JOIN เท่านั้น"
+        },
+        {
+          "id": "C",
+          "text": "USING สามารถเขียนเงื่อนไข > หรือ < ได้เหมือน ON"
+        },
+        {
+          "id": "D",
+          "text": "USING ใช้ได้เฉพาะเมื่อไม่มี Primary Key"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "USING (col_name) เป็นรูปแบบย่อของ Equi-join เมื่อทั้งสองตารางมีชื่อคอลัมน์ที่เชื่อมกันเหมือนกันทุกประการ และจะรวมคอลัมน์นั้นในผลลัพธ์ SELECT * เหลือเพียงคอลัมน์เดียว\n- B, C และ D ไม่ถูกต้อง (หากชื่อคอลัมน์ต่างกันหรือใช้เงื่อนไขไม่เท่ากับ ต้องใช้ ON)",
+      "tags": [
+        "joins",
+        "using",
+        "on"
+      ],
+      "references": [
+        {
+          "title": "JOIN Clause",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-034",
+      "domain": "D4: Complex Queries in MySQL",
+      "subtopics": [
+        "Derived Tables",
+        "CTE"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อเขียน Derived Table ในส่วน FROM ของ MySQL เช่น SELECT t.c FROM (SELECT COUNT(*) AS c FROM city) AS t; เหตุใดจึงต้องระบุชื่อ Alias (AS t) ให้กับ Subquery เสมอ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "เพื่อบังคับให้ MySQL สร้าง Temporary Table บนดิสก์"
+        },
+        {
+          "id": "B",
+          "text": "เพราะมาตรฐาน SQL และ MySQL กำหนดว่า Derived Table ทุกตัวใน FROM Clause ต้องมีชื่อ Alias มิฉะนั้นจะเกิด Error 1248"
+        },
+        {
+          "id": "C",
+          "text": "เพื่อให้ใช้งานร่วมกับ DISTINCT ได้"
+        },
+        {
+          "id": "D",
+          "text": "เพื่อข้ามสิทธิ์การตรวจสอบจาก GRANT"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ใน MySQL ทุก Derived Table (Subquery ภายใน FROM Clause) จำเป็นต้องมีชื่อ Alias เสมอ มิฉะนั้นจะเกิดข้อผิดพลาด ERROR 1248 (42000): Every derived table must have its own alias",
+      "tags": [
+        "derived-table",
+        "subquery"
+      ],
+      "references": [
+        {
+          "title": "Derived Tables",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/derived-tables.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-035",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "Error Codes",
+        "Connectivity"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อพยายามรัน mysql -h 10.0.1.25 -u app -p แล้วได้รับข้อความ ERROR 2003 (HY000): Can't connect to MySQL server on '10.0.1.25:3306' ควรตรวจสอบสิ่งใดเป็นอันดับแรก?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ตรวจสอบว่า mysqld เปิดทำงานอยู่หรือไม่ Firewall/Security List เปิดพอร์ต 3306 หรือไม่ และ bind-address รับการเชื่อมต่อจากภายนอกหรือไม่"
+        },
+        {
+          "id": "B",
+          "text": "แก้ไขคำสั่ง SQL เพราะมีคำสะกดผิดใน SELECT"
+        },
+        {
+          "id": "C",
+          "text": "รันคำสั่ง SHOW WARNINGS เพื่อดูรหัสผ่านที่ถูกต้อง"
+        },
+        {
+          "id": "D",
+          "text": "เปลี่ยน Storage Engine จาก InnoDB เป็น MyISAM"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ERROR 2003 (หรือ 2002 สำหรับ Unix Socket) เกิดขึ้นก่อนขั้นตอน Authentication แปลว่า Client ไม่สามารถสร้างการเชื่อมต่อ TCP ไปยัง mysqld บนพอร์ต 3306 ได้ จึงต้องเช็กสถานะบริการ mysqld, เครือข่าย/Firewall และค่า bind-address\n- B (Syntax Error) คือ 1064\n- C และ D ไม่เกี่ยวข้องกับการเชื่อมต่อพอร์ต",
+      "tags": [
+        "error-2003",
+        "connectivity",
+        "troubleshooting"
+      ],
+      "references": [
+        {
+          "title": "Client Error Reference",
+          "url": "https://dev.mysql.com/doc/mysql-errors/8.4/en/client-error-reference.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-036",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "MySQL Logs",
+        "Slow Query Log"
+      ],
+      "difficulty": "medium",
+      "type": "multiple",
+      "scenario": true,
+      "question": "ทีม DBA ต้องการตามหาคิวรีที่ใช้เวลาประมวลผลนานเกิน 2 วินาทีในระบบ Production และบันทึกเหตุการณ์การเริ่ม/หยุดหรือข้อผิดพลาดร้ายแรงของ mysqld ควรเปิดใช้งาน Log ประเภทใดบ้าง? (เลือก 2 ข้อ)",
+      "options": [
+        {
+          "id": "A",
+          "text": "Slow Query Log (ตั้งค่า slow_query_log = ON และ long_query_time = 2)"
+        },
+        {
+          "id": "B",
+          "text": "Error Log (log_error) สำหรับเหตุการณ์ Startup/Shutdown และ Critical Errors"
+        },
+        {
+          "id": "C",
+          "text": "General Query Log เพื่อบันทึกทุกคิวรีตลอดเวลาใน Production เพราะไม่มีผลต่อ Overhead"
+        },
+        {
+          "id": "D",
+          "text": "Relay Log เพื่อใช้เก็บเฉพาะคิวรี SELECT ที่ช้า"
+        }
+      ],
+      "correct_answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "Slow Query Log ใช้จับคิวรีที่ใช้เวลาเกิน long_query_time (เช่น 2 วินาที) ส่วน Error Log บันทึกปัญหาการเริ่มต้นระบบ ข้อผิดพลาดวิกฤต และคำเตือนสำคัญ\n- C ผิด เพราะ General Query Log บันทึกทุกคำสั่งที่เข้ามา ทำให้เกิด Disk I/O และ Overhead สูง จึงไม่ควรเปิดค้างไว้ใน Production\n- D (Relay Log) ใช้ในระบบ Replication สำหรับเก็บ Event จาก Source",
+      "tags": [
+        "slow-query-log",
+        "error-log",
+        "diagnostics"
+      ],
+      "references": [
+        {
+          "title": "MySQL Server Logs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/server-logs.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-037",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "Error Codes",
+        "1064",
+        "1062"
+      ],
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": false,
+      "question": "รหัสข้อผิดพลาด ERROR 1062 (23000): Duplicate entry '...' for key 'PRIMARY' เกิดขึ้นจากสาเหตุใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "พิมพ์คำสั่ง SQL ผิดไวยากรณ์"
+        },
+        {
+          "id": "B",
+          "text": "พยายาม INSERT หรือ UPDATE ค่าที่ซ้ำกับข้อมูลที่มีอยู่แล้วในคอลัมน์ Primary Key หรือ Unique Index"
+        },
+        {
+          "id": "C",
+          "text": "รหัสผ่านของบัญชี MySQL หมดอายุ"
+        },
+        {
+          "id": "D",
+          "text": "ดิสก์ของเซิร์ฟเวอร์เต็ม"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "ERROR 1062 เกิดจากการละเมิดข้อจำกัดความไม่ซ้ำ (Unique Constraint / Primary Key Violation)\n- A คือ ERROR 1064 (Syntax Error)\n- C คือ ERROR 1820\n- D จะแจ้งปัญหา Storage/Disk Full ที่ต่างออกไป",
+      "tags": [
+        "error-1062",
+        "duplicate-entry"
+      ],
+      "references": [
+        {
+          "title": "Server Error Reference",
+          "url": "https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-038",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "SHOW PROCESSLIST",
+        "KILL"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "ระบบฐานข้อมูลตอบสนองช้าผิดปกติ DBA ต้องการดูว่าขณะนี้มี Connection ใดกำลังรันคิวรีค้างอยู่ หรืออยู่ในสถานะ Waiting for table metadata lock ควรใช้คำสั่งใด?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SHOW PROCESSLIST;"
+        },
+        {
+          "id": "B",
+          "text": "SHOW DATABASES;"
+        },
+        {
+          "id": "C",
+          "text": "DESCRIBE THREADS;"
+        },
+        {
+          "id": "D",
+          "text": "ANALYZE TABLE;"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "SHOW PROCESSLIST (หรือ SHOW FULL PROCESSLIST / คิวรี performance_schema.processlist) แสดง Thread ID, User, Host, Time, State และข้อความคิวรีที่กำลังรันอยู่ หากพบคิวรีค้างนานสามารถใช้ KILL <id> เพื่อยุติได้\n- B, C และ D ไม่ได้แสดงรายการเธรดที่กำลังทำงาน",
+      "tags": [
+        "processlist",
+        "locks",
+        "troubleshooting"
+      ],
+      "references": [
+        {
+          "title": "SHOW PROCESSLIST Statement",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/show-processlist.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-039",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "Deadlock",
+        "InnoDB"
+      ],
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อเกิด Deadlock (ERROR 1213) ระหว่างสอง Transaction ใน InnoDB ที่ต่างฝ่ายต่างถือ Lock และรอ Lock ของอีกฝ่าย MySQL จัดการสถานการณ์นี้อย่างไรโดยอัตโนมัติ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ปิดการทำงานของเซิร์ฟเวอร์ mysqld ทันทีเพื่อป้องกันข้อมูลเสียหาย"
+        },
+        {
+          "id": "B",
+          "text": "ตรวจจับ Deadlock อัตโนมัติและเลือก Rollback หนึ่ง Transaction (ที่มีขนาดเล็กกว่า) เพื่อให้อีก Transaction ทำงานต่อได้"
+        },
+        {
+          "id": "C",
+          "text": "ปล่อยให้ทั้งสอง Transaction รอกันตลอดไปโดยไม่มี Timeout"
+        },
+        {
+          "id": "D",
+          "text": "แปลงตารางเป็น MyISAM ชั่วคราว"
+        }
+      ],
+      "correct_answer": [
+        "B"
+      ],
+      "explanation": "InnoDB มีกลไก Deadlock Detection ที่ตรวจจับวงจรการรอ Lock ได้ทันที จากนั้นจะเลือก Rollback Transaction ที่แก้ไขข้อมูลน้อยกว่าและคืน Error 1213 ให้แอปพลิเคชันนำไป Retry ใหม่อย่างปลอดภัย",
+      "tags": [
+        "deadlock",
+        "innodb",
+        "locking"
+      ],
+      "references": [
+        {
+          "title": "Deadlocks in InnoDB",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+        }
+      ]
+    },
+    {
+      "id": "MYSQL-S2-040",
+      "domain": "D5: Troubleshooting & DBA/Developer Path",
+      "subtopics": [
+        "mysqldump",
+        "Backup",
+        "Career Path"
+      ],
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": true,
+      "question": "เมื่อใช้คำสั่ง mysqldump สำรองข้อมูลตาราง InnoDB บนระบบที่ยังมีการใช้งานอยู่ ควรเพิ่มตัวเลือกใดเพื่อให้ได้ Snapshot ที่สอดคล้องกันทั้งก้อน (Consistent Snapshot) โดยไม่ต้องล็อกตารางทั้งฐานข้อมูล?",
+      "options": [
+        {
+          "id": "A",
+          "text": "--single-transaction"
+        },
+        {
+          "id": "B",
+          "text": "--lock-all-tables"
+        },
+        {
+          "id": "C",
+          "text": "--no-data"
+        },
+        {
+          "id": "D",
+          "text": "--force"
+        }
+      ],
+      "correct_answer": [
+        "A"
+      ],
+      "explanation": "ตัวเลือก --single-transaction ของ mysqldump จะเปิด Transaction ด้วยระดับ REPEATABLE READ ก่อนเริ่ม Dump ทำให้ได้ Consistent Snapshot สำหรับตาราง InnoDB โดยไม่บล็อกงานเขียนปกติ\n- B ล็อกทุกตาราง\n- C ส่งออกเฉพาะโครงสร้างไม่มีข้อมูล\n- D สั่งให้ข้าม Error ระหว่าง Dump",
+      "tags": [
+        "mysqldump",
+        "single-transaction",
+        "backup"
+      ],
+      "references": [
+        {
+          "title": "mysqldump Options",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html#option_mysqldump_single-transaction"
+        }
+      ]
+    }
+  ]
+}

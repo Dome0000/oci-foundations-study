@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 2 · MySQL DB System Features, HA &amp; Security | MySQL HeatWave Explorer</title>
+<meta name="description" content="MySQL HeatWave Explorer Domain 2: DB System Deployment Types (Standalone, 3-Node High Availability Group Replication, Read Replicas &amp; Load Balancer), Lifecycle &amp; Storage (Shapes, Auto-Expansion, Backups, PITR, Inbound Replication) และ Security-First Design">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">HW</span><span class="brand-name">HeatWave Explorer<small>HEATWAVE-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">HeatWave Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item" role="menuitem" href="../mysql-explorer/index.html"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมหลักสูตร</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-heatwave-overview.html" data-objective-link="1.1"><span class="obj-dot"></span>D1 · HeatWave Overview</a></li>
+      <li><a href="d2-db-system-features.html" data-objective-link="2.1" aria-current="page"><span class="obj-dot"></span>D2 · DB System, HA &amp; Security</a></li>
+      <li><a href="d3-connecting-heatwave.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Connecting to HeatWave</a></li>
+      <li><a href="d4-heatwave-cluster-autopilot.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Cluster, Autopilot &amp; Lakehouse</a></li>
+      <li><a href="d5-automl-genai-career.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · AutoML, GenAI &amp; Career</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-explorer/index.html">MySQL Explorer (MYSQL-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-2-1">2.1 Deployments, HA &amp; Replicas</a></li>
+      <li><a href="#obj-2-2">2.2 Lifecycle, Storage &amp; PITR</a></li>
+      <li><a href="#obj-2-3">2.3 Security-First Design</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">DBA Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d2">Domain 2</span> DB System Features, HA &amp; Security</nav>
+<article class="article">
+
+  <h1>Domain 2: MySQL DB System Features, HA &amp; Security <span class="badge badge-d2">D2 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 45–55 นาที · Objectives 2.1 – 2.3 (น้ำหนัก 20% ของข้อสอบ) · เรียนรู้รูปแบบการติดตั้ง DB System (Standalone, 3-Node HA, Read Replicas), การจัดการ Lifecycle/Storage/Backup/PITR และโมเดลความปลอดภัยแบบ Security-First ของ OCI MySQL HeatWave</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญสำหรับ Cloud DBA)</h2>
+  <p>ก่อนที่จะต่อ <strong>HeatWave Cluster</strong> เข้ามาเร่งความเร็ว Analytics ทุกอย่างเริ่มต้นจากการสร้าง <strong>MySQL DB System</strong> บนคลาวด์ การเลือก Topology ผิด (เช่น ใช้ Standalone กับ Production ที่ห้ามข้อมูลหาย หรือเข้าใจผิดว่า Read Replica ใช้ทำ High Availability/Failover อัตโนมัติได้) รวมถึงการออกแบบ Storage Auto-Expansion, Backup/PITR และ Security Controls ล้วนเป็นหัวใจของข้อสอบทั้งระดับ Explorer และ Implementation Associate</p>
+
+  <h2 id="obj-2-1" data-objective="2.1">2.1 DB System Deployment Types: Standalone, High Availability &amp; Read Replicas</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.1"> ทำเครื่องหมายว่าอ่าน objective 2.1 (Standalone, 3-Node HA Group Replication &lt;60s, Read Replicas &amp; Load Balancer) จบแล้ว
+  </label>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>รูปแบบการ Deploy</th><th>สถาปัตยกรรมเบื้องหลัง</th><th>RPO / RTO และการใช้งานที่เหมาะสม</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Standalone</strong></td><td>MySQL DB Instance <strong>1 Node</strong> ใน 1 Availability Domain (AD) / Fault Domain (FD)</td><td>เหมาะสำหรับ Dev/Test, Staging หรือ Prototype (ถ้า Node มีปัญหาต้องรอ OCI Recreate Instance จาก Volume/Backup)</td></tr>
+      <tr><td><strong>High Availability (HA)</strong></td><td><strong>3-Node MySQL Group Replication</strong> (1 Primary Read/Write + 2 Secondary Hot Standbys) กระจายข้าม <strong>3 ADs</strong> (Multi-AD Region) หรือ <strong>3 FDs</strong> (Single-AD Region)</td><td><strong>Zero Data Loss (RPO = 0)</strong> ผ่าน Consensus Replication · <strong>Automatic Failover &lt; 60 วินาที</strong> · Client ใช้ Endpoint IP เดิม ไม่ต้องแก้ Connection String (และรองรับ HeatWave Cluster Attach บน HA DB System ได้)</td></tr>
+      <tr><td><strong>Read Replicas + Load Balancer</strong></td><td>Asynchronous Read-Only Instances เพิ่มได้สูงสุด <strong>18 Replicas</strong> ต่อ 1 DB System พร้อม <strong>Read Replica Load Balancer</strong> ในตัว</td><td>ช่วย <strong>Scale Out งานอ่าน (Read-Heavy <code>SELECT</code>)</strong> โดยกระจายโหลดอัตโนมัติผ่าน Read-Only Endpoint เดียว · <em>ข้อควรจำ: Read Replica ใช้ขยายกำลังการอ่าน ไม่ใช่กลไก Automatic HA Failover ของ Write Primary</em></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout callout-tip"><span class="callout-title">จำให้แม่น: HA vs Read Replicas</span><br>
+  • ต้องการ <strong>High Availability + Automatic Failover (&lt;60s) + Zero Data Loss</strong> → เปิด <strong>High Availability (3-Node Group Replication)</strong><br>
+  • ต้องการ <strong>กระจายโหลด SELECT จำนวนมากออกจาก Primary</strong> → เพิ่ม <strong>Read Replicas (สูงสุด 18 ตัว)</strong> และเชื่อมต่อผ่าน Read Replica Load Balancer Endpoint</div>
+
+  <h2 id="obj-2-2" data-objective="2.2">2.2 Lifecycle &amp; Storage: Shapes, Auto-Expansion, Backups, PITR &amp; Replication</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.2"> ทำเครื่องหมายว่าอ่าน objective 2.2 (Compute Shapes, Storage Auto-Expansion, Backups, PITR, Inbound Replication, Automated Upgrades) จบแล้ว
+  </label>
+
+  <ul>
+    <li><strong>Compute Shapes:</strong> เลือกขนาด ECPU/OCPU และ RAM ให้เหมาะกับ OLTP Workload (มีตั้งแต่ Always Free / Lightweight Shapes สำหรับทดสอบ, AMD E4/E5 Standard Shapes จนถึง <strong>HeatWave-Enabled Shapes</strong> เช่น <code>MySQL.HeatWave.VM.Standard</code> สำหรับต่อ Cluster)</li>
+    <li><strong>Storage Auto-Expansion:</strong> กำหนดขนาดเริ่มต้นของ OCI Block Volume และเปิด <strong>Storage Auto-Expansion</strong> พร้อมขีดจำกัดสูงสุด (Max Storage Size) — เมื่อพื้นที่ใกล้เต็ม ระบบจะขยายขนาด Volume ให้อัตโนมัติโดยไม่มี Downtime <em>(หมายเหตุ: Block Storage ขยายขึ้นได้ แต่หดขนาดลงไม่ได้)</em></li>
+    <li><strong>Automated &amp; Manual Backups:</strong>
+      <ul>
+        <li><strong>Automated Backups:</strong> ทำสำรองข้อมูลอัตโนมัติตาม Backup Window และ Retention Period (1–35 วัน) เพื่อกู้เป็น DB System ใหม่</li>
+        <li><strong>Manual Backups:</strong> สั่งทำสำรองได้ทุกเมื่อ (เช่น ก่อน Major Release/Migration) เก็บ Retention ได้ยาวนานกว่า (สูงสุด 365 วัน)</li>
+      </ul>
+    </li>
+    <li><strong>Point-in-Time Recovery (PITR):</strong> เมื่อเปิด PITR ระบบจะเก็บทั้ง Backup และ <strong>Binary Logs (Binlogs)</strong> ต่อเนื่อง ทำให้สามารถกู้คืน DB System กลับไปยัง<strong>วินาทีใดก็ได้</strong> (Exact Timestamp) ภายในช่วง Retention เพื่อกู้คืนจาก Human Error เช่น เผลอรัน <code>DROP TABLE</code> หรือ <code>DELETE</code> ผิดพลาด</li>
+    <li><strong>Inbound Replication Channels:</strong> สร้าง Channel เพื่อรับข้อมูลแบบ Asynchronous Replication เข้ามายัง MySQL HeatWave จากแหล่งภายนอก เช่น On-Premises MySQL, VM บนคลาวด์ หรือ Amazon RDS (นิยมใช้ทำ Zero/Near-Zero Downtime Migration และการซิงค์แบบ Hybrid)</li>
+    <li><strong>Automated Upgrades &amp; Patching:</strong> ระบบจัดตาราง Maintenance Window เพื่ออัปเดต Patch ความปลอดภัยและเวอร์ชัน MySQL อัตโนมัติ — หากเป็น <strong>3-Node HA</strong> จะใช้วิธี <strong>Rolling Upgrade</strong> ทีละ Node ทำให้แทบไม่มีผลกระทบต่อ Availability</li>
+  </ul>
+
+  <h2 id="obj-2-3" data-objective="2.3">2.3 Security-First Design: Private Subnet, Encryption, IAM, Vault CMK &amp; Audit</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="2.3"> ทำเครื่องหมายว่าอ่าน objective 2.3 (Private Subnet Default, Encryption/TLS, OCI IAM, Vault CMK, Masking/Firewall/Audit) จบแล้ว
+  </label>
+
+  <p>MySQL HeatWave ยึดหลัก <strong>Security by Default (Security-First)</strong> ตั้งแต่ระดับเครือข่ายจนถึงระดับข้อมูล:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ชั้นความปลอดภัย</th><th>กลไกใน MySQL HeatWave</th><th>รายละเอียดสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Network Isolation</strong></td><td><strong>Private Subnet Default</strong></td><td>DB System ถูกสร้างใน <strong>Private Subnet</strong> เท่านั้นและ <strong>ไม่มี Public IP</strong> เพื่อป้องกันการเข้าถึงตรงจากอินเทอร์เน็ต ควบคุม Traffic ด้วย Security Lists / Network Security Groups (NSGs)</td></tr>
+      <tr><td><strong>Encryption at Rest</strong></td><td><strong>AES-256 + OCI Vault CMK</strong></td><td>เข้ารหัสข้อมูล Storage และ Backups อัตโนมัติ (Default Oracle-Managed Key หรือเลือกใช้ <strong>Customer-Managed Key (CMK)</strong> ใน <strong>OCI Vault</strong> เพื่อควบคุม Key Lifecycle/Rotation เอง)</td></tr>
+      <tr><td><strong>Encryption in Transit</strong></td><td><strong>TLS 1.2 / 1.3 บังคับใช้</strong></td><td>เข้ารหัสการเชื่อมต่อระหว่าง Client กับ DB System และระหว่าง Replication Nodes</td></tr>
+      <tr><td><strong>Access Governance</strong></td><td><strong>OCI IAM Policies + DB Users</strong></td><td>แยกสิทธิ์ Control Plane (ใครสร้าง/ลบ/Backup DB System ผ่าน OCI IAM) ออกจาก Data Plane (<code>CREATE USER</code>, <code>GRANT</code> ภายใน MySQL) พร้อม Database Deletion Protection</td></tr>
+      <tr><td><strong>Enterprise Data Controls</strong></td><td><strong>Masking, Firewall, Audit</strong></td><td>รวม <strong>Data Masking</strong> (ซ่อน PII), <strong>Enterprise Firewall</strong> (กัน SQL Injection), <strong>Enterprise Audit</strong> (บันทึกประวัติการเข้าถึง) และรองรับ <strong>Security Zones / Cloud Guard</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">ตารางจับคู่ Signal Words ในข้อสอบ Domain 2</span>
+    <ul>
+      <li>"Three-node MySQL Group Replication with zero data loss and automatic failover under 60 seconds" → <strong>High Availability (HA) DB System</strong></li>
+      <li>"Offload heavy SELECT read traffic across up to 18 instances via a single read-only endpoint" → <strong>Read Replicas + Built-in Read Replica Load Balancer</strong></li>
+      <li>"Restore database to the exact second before an accidental DELETE/DROP" → <strong>Point-in-Time Recovery (PITR)</strong> (อาศัย Backups + Binary Logs)</li>
+      <li>"Continuously replicate transactions from an on-premises MySQL server into HeatWave" → <strong>Inbound Replication Channel</strong></li>
+      <li>"Customer wants full control over encryption key rotation for DB System storage" → <strong>OCI Vault (Customer-Managed Keys / CMK)</strong></li>
+      <li>"Can a MySQL HeatWave DB System be assigned a public IP directly?" → <strong>ไม่ได้ (Private Subnet Only — Security-First Design)</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "Read Replicas ทำ Automatic Failover แทน HA ได้":</strong> ผิด! Read Replicas เป็น Asynchronous Read-Only และไม่ Promote ตัวเองเป็น Write Primary อัตโนมัติเมื่อ Primary ล่ม — ต้องใช้ <strong>HA (3-Node Group Replication)</strong></li>
+      <li><strong>กับดัก "Storage Auto-Expansion สามารถลดขนาด Volume ลงได้เมื่อลบข้อมูล":</strong> ผิด! Auto-Expansion <strong>ขยายได้อย่างเดียว (Grow-only)</strong> ไม่สามารถ Shrink Block Storage ลงได้</li>
+      <li><strong>กับดัก "เปิด Public IP ให้ DB System เพื่อต่อจากโน้ตบุ๊กตรงๆ":</strong> ผิด! DB System อยู่บน <strong>Private Subnet เท่านั้น</strong> ต้องเชื่อมต่อผ่าน Bastion, Jump Host, VPN หรือ FastConnect</li>
+      <li><strong>กับดัก "PITR กู้คืนได้แม้ไม่ได้เปิดใช้งานไว้ล่วงหน้า":</strong> ผิด! ต้องเปิด Enable <strong>PITR</strong> (และ Automated Backups) ไว้ก่อนเกิดเหตุระบบจึงจะเก็บรักษา Binlogs ต่อเนื่อง</li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">DBA Scenarios (สถานการณ์จำลอง)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: ออกแบบ Production DB System สำหรับแอปพลิเคชันการเงิน</span><br>
+  ระบบกระเป๋าเงินดิจิทัลต้องการ: (1) ห้ามข้อมูลธุรกรรมสูญหายและ Failover อัตโนมัติภายใน 1 นาที (2) มี Dashboard ดึงรายงาน Read-Only จำนวนมาก (3) เผลอลบข้อมูลผิดต้องย้อนเวลาได้ระดับวินาที (4) ต้องถือ Encryption Key เองตามกฎ Compliance — ควรเลือกตั้งค่าอย่างไร?<br>
+  <strong>วิธีวิเคราะห์:</strong><br>
+  1) เปิด <strong>High Availability (3-Node Group Replication)</strong> เพื่อให้ได้ RPO=0 และ Automatic Failover &lt; 60s<br>
+  2) เพิ่ม <strong>Read Replicas</strong> พร้อม <strong>Read Replica Load Balancer</strong> แยก Traffic งานอ่าน<br>
+  3) เปิด <strong>Automated Backups + PITR</strong> เพื่อกู้คืนย้อนหลังถึงวินาทีที่ต้องการ<br>
+  4) ตั้ง Encryption ด้วย <strong>Customer-Managed Key (CMK)</strong> ใน <strong>OCI Vault</strong> วางใน Private Subnet และเปิด Enterprise Audit Log</div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. High Availability ของ MySQL HeatWave ใช้เทคโนโลยีใด และใช้เวลานานเท่าใดในการ Failover?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้ <strong>3-Node MySQL Group Replication</strong> กระจายข้าม Availability Domains หรือ Fault Domains ให้ <strong>Zero Data Loss (RPO = 0)</strong> และ Automatic Failover ใน <strong>&lt; 60 วินาที</strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. Point-in-Time Recovery (PITR) อาศัยไฟล์อะไรในการกู้คืนฐานข้อมูลกลับไปยังวินาทีที่ต้องการ?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">อาศัย <strong>Automated Backups</strong> ร่วมกับ <strong>Binary Logs (Binlogs)</strong> ที่บันทึกต่อเนื่อง</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. Inbound Replication Channels ใช้เพื่อวัตถุประสงค์ใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">ใช้รับข้อมูลแบบ Asynchronous Replication จาก MySQL ภายนอก (เช่น On-Premises หรือ Cloud อื่น) เข้ามายัง MySQL HeatWave DB System เพื่อ Migration แบบ Downtime ต่ำหรือ Hybrid Sync</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. เหตุใด MySQL HeatWave DB System จึงไม่มี Public IP?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">เป็นไปตามหลัก <strong>Security-First Design</strong> ที่บังคับวาง DB System ใน <strong>Private Subnet</strong> เท่านั้น เพื่อลด Attack Surface และป้องกันการเข้าถึงตรงจากอินเทอร์เน็ตสาธารณะ</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/high-availability.html" target="_blank" rel="noopener">OCI MySQL HeatWave — High Availability Overview</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/read-replicas.html" target="_blank" rel="noopener">OCI MySQL HeatWave — Read Replicas &amp; Load Balancer</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/backups-and-restores.html" target="_blank" rel="noopener">OCI MySQL HeatWave — Backups, PITR &amp; Storage Auto-Expansion</a></li>
+    <li><a href="https://docs.oracle.com/en-us/iaas/mysql-database/doc/security.html" target="_blank" rel="noopener">OCI MySQL HeatWave — Security, Encryption, Vault CMK &amp; Enterprise Controls</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="d1-heatwave-overview.html"><small>ก่อนหน้า</small>← D1 · HeatWave Overview</a>
+    <a href="d3-connecting-heatwave.html" style="text-align:right"><small>ถัดไป</small>D3 · Connecting to HeatWave →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle · ตรวจสอบเอกสารทางการบน docs.oracle.com และ dev.mysql.com (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ บริการ หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

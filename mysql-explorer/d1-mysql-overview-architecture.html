@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 · Overview &amp; Client/Server Model | MySQL Explorer</title>
+<meta name="description" content="MySQL Explorer Domain 1: ภาพรวม MySQL Open-Source RDBMS, Editions (Community, Enterprise, MySQL HeatWave), Dual Licensing, ฐานข้อมูลตัวอย่าง world/sakila และสถาปัตยกรรม Client/Server + Pluggable Storage Engines (InnoDB, MyISAM, MEMORY)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-drawer-toggle aria-label="เปิด/ปิดสารบัญ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">MySQL</span><span class="brand-name">MySQL Explorer<small>MYSQL-EXPLORER · เตรียมสอบภาษาไทย</small></span></a>
+  <nav class="course-switcher" aria-label="สลับหลักสูตร">
+    <a class="cs-link" href="../index.html">Hub</a>
+    <div class="cs-dropdown" data-course-dropdown>
+      <button class="cs-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="cs-trigger-label">MySQL Explorer</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="cs-menu" role="menu" hidden>
+        <div class="cs-group-label">OCI Cloud Certifications</div>
+        <a class="cs-item" role="menuitem" href="../oci-foundations-study/index.html"><span>OCI Foundations</span><small>1Z0-1085-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-multicloud-foundations/index.html"><span>Multicloud Foundations</span><small>1Z0-1144-26</small></a>
+        <a class="cs-item" role="menuitem" href="../oci-architect-associate/index.html"><span>OCI Architect Associate</span><small>1Z0-1072-26</small></a>
+        <div class="cs-group-label">Oracle DB &amp; SQL Explorer</div>
+        <a class="cs-item" role="menuitem" href="../oracle-sql-explorer/index.html"><span>Oracle SQL Explorer</span><small>SQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../oracle-database-explorer/index.html"><span>Oracle Database Explorer</span><small>DB-EXPLORER</small></a>
+        <div class="cs-group-label">MySQL &amp; HeatWave Explorer</div>
+        <a class="cs-item active" role="menuitem" href="index.html" aria-current="true"><span>MySQL Explorer</span><small>MYSQL-EXPLORER</small></a>
+        <a class="cs-item" role="menuitem" href="../mysql-heatwave-explorer/index.html"><span>MySQL HeatWave Explorer</span><small>HEATWAVE-EXPLORER</small></a>
+      </div>
+    </div>
+  </nav>
+  <button class="search-btn" data-search-open aria-label="เปิดค้นหา">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <span class="search-label">ค้นหาทั้งเว็บ…</span><kbd>/</kbd>
+  </button>
+  <div class="font-controls" role="group" aria-label="ขนาดตัวอักษร"><button class="icon-btn" type="button" data-font-scale="sm" aria-label="ตัวอักษรเล็ก">A-</button><button class="icon-btn" type="button" data-font-scale="md" aria-label="ตัวอักษรปกติ">A</button><button class="icon-btn" type="button" data-font-scale="lg" aria-label="ตัวอักษรใหญ่">A+</button></div>
+  <button class="icon-btn" type="button" data-shortcuts-open aria-label="คีย์ลัด">?</button>
+  <button class="icon-btn" data-theme-toggle aria-label="สลับโหมดสว่าง/มืด/ตามระบบ">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+  </button>
+</header>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="สารบัญเว็บไซต์">
+  <nav>
+    <div class="toc-title">เริ่มต้น</div>
+    <ol><li><a href="index.html">ภาพรวมข้อสอบ</a></li></ol>
+    <div class="toc-title">เนื้อหาตามโดเมน</div>
+    <ol>
+      <li><a href="d1-mysql-overview-architecture.html" data-objective-link="1.1" aria-current="page"><span class="obj-dot"></span>D1 · Overview &amp; Client/Server</a></li>
+      <li><a href="d2-mysql-cli-workbench.html" data-objective-link="2.1"><span class="obj-dot"></span>D2 · CLI &amp; MySQL Workbench</a></li>
+      <li><a href="d3-mysql-basic-queries.html" data-objective-link="3.1"><span class="obj-dot"></span>D3 · Basic Queries &amp; DML</a></li>
+      <li><a href="d4-mysql-complex-queries.html" data-objective-link="4.1"><span class="obj-dot"></span>D4 · Complex Queries &amp; Joins</a></li>
+      <li><a href="d5-mysql-troubleshooting-path.html" data-objective-link="5.1"><span class="obj-dot"></span>D5 · Troubleshooting &amp; Path</a></li>
+    </ol>
+    <div class="toc-title">ฝึกและทบทวน</div>
+    <ol>
+      <li><a href="quiz.html">แบบฝึกหัด (Quiz)</a></li>
+      <li><a href="exam.html">จำลองสอบ</a></li>
+      <li><a href="mock_exam/index.html">Mock Exam JSON</a></li>
+      <li><a href="flashcards.html">Flashcards</a></li>
+      <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+    </ol>
+    <div class="toc-title">หลักสูตรอื่น</div>
+    <ol>
+      <li><a href="../index.html">Hub รวมหลักสูตร</a></li>
+      <li><a href="../oci-foundations-study/index.html">OCI Foundations (1Z0-1085-26)</a></li>
+      <li><a href="../oci-multicloud-foundations/index.html">Multicloud (1Z0-1144-26)</a></li>
+      <li><a href="../oci-architect-associate/index.html">Architect (1Z0-1072-26)</a></li>
+      <li><a href="../oracle-sql-explorer/index.html">SQL Explorer (SQL-EXPLORER)</a></li>
+      <li><a href="../oracle-database-explorer/index.html">DB Explorer (DB-EXPLORER)</a></li>
+      <li><a href="../mysql-heatwave-explorer/index.html">HeatWave Explorer (HEATWAVE-EXPLORER)</a></li>
+    </ol>
+    <div class="toc-title">ในหน้านี้</div>
+    <ol>
+      <li><a href="#why">ทำไมเรื่องนี้สำคัญ</a></li>
+      <li><a href="#obj-1-1">1.1 MySQL Editions &amp; Sample DBs</a></li>
+      <li><a href="#obj-1-2">1.2 Client/Server &amp; Storage Engines</a></li>
+      <li><a href="#diagram-architecture">แผนภาพ: Client/Server Architecture</a></li>
+      <li><a href="#exam-focus">Exam Focus &amp; Signal Words</a></li>
+      <li><a href="#traps">Common Traps</a></li>
+      <li><a href="#scenario">MySQL Scenarios</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main class="content">
+<nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">หน้าแรก</a> › <span class="badge badge-d1">Domain 1</span> Overview &amp; Client/Server Model</nav>
+<article class="article">
+
+  <h1>Domain 1: MySQL Overview &amp; Client/Server Model <span class="badge badge-d1">D1 · 20%</span></h1>
+  <p style="color:var(--muted)">อ่านประมาณ 25–35 นาที · Objectives 1.1 – 1.2 · ทำความรู้จัก MySQL Open-Source RDBMS, รุ่นการใช้งาน (Editions), นโยบาย Dual Licensing, ฐานข้อมูลตัวอย่าง <code>world</code> และ <code>sakila</code> รวมถึงสถาปัตยกรรม Client/Server (<code>mysqld</code>, Connection/SQL Layers) และระบบ Pluggable Storage Engines (<code>InnoDB</code> vs <code>MyISAM</code> vs <code>MEMORY</code>)</p>
+
+  <h2 id="why">Why it matters (ทำไมเรื่องนี้สำคัญในงาน MySQL)</h2>
+  <p><strong>MySQL</strong> เป็นระบบจัดการฐานข้อมูลเชิงสัมพันธ์แบบโอเพนซอร์ส (Open-Source RDBMS) ที่ได้รับความนิยมสูงสุดในโลกทั้งสำหรับเว็บแอปพลิเคชัน, ระบบ E-Commerce และบริการคลาวด์ ความโดดเด่นเฉพาะตัวของ MySQL ที่ไม่เหมือน RDBMS อื่นคือ <strong>สถาปัตยกรรม Pluggable Storage Engine</strong> ซึ่งแยกชั้นประมวลผล SQL ออกจากชั้นจัดเก็บข้อมูลจริง ทำให้แต่ละตารางสามารถเลือก Engine ที่เหมาะสมกับงานได้ (โดยมี <code>InnoDB</code> เป็นค่าเริ่มต้น) การเข้าใจโครงสร้างนี้ตั้งแต่ต้นจะช่วยให้คุณเลือก Edition, ออกแบบตารางที่รองรับ Transaction/Foreign Key และเชื่อมต่อผ่านพอร์ตมาตรฐานได้อย่างถูกต้อง</p>
+  <div class="callout callout-tip"><span class="callout-title">อุปมาแบบเข้าใจง่าย (ร้านอาหารแบบแบ่งครัว)</span><br>
+  ลองจินตนาการว่า <strong><code>mysqld</code> Server</strong> คือร้านอาหาร: <strong>Connection Layer</strong> คือพนักงานต้อนรับหน้าร้านที่ตรวจบัตร (Authentication) และจัดโต๊ะ (Thread Pool), <strong>SQL Layer</strong> คือหัวหน้าเชฟที่อ่านออเดอร์ (Parser) และวางแผนทำอาหารให้เร็วที่สุด (Optimizer) ส่วน <strong>Pluggable Storage Engine Layer</strong> คือห้องเก็บวัตถุดิบหลายประเภท เช่น ห้องนิรภัยควบคุมอุณหภูมิที่จดบันทึกทุกขั้นตอนอย่างปลอดภัย (<code>InnoDB</code>) หรือชั้นวางของแบบหยิบไวแต่ไม่มีระบบล็อกทีละชิ้น (<code>MyISAM</code>) หรือโต๊ะเตรียมของใน RAM ที่ล้างทิ้งเมื่อปิดร้าน (<code>MEMORY</code>)</div>
+
+  <h2 id="obj-1-1" data-objective="1.1">1.1 Overview of MySQL Open-Source RDBMS, Editions, Dual Licensing &amp; Sample Databases</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.1"> ทำเครื่องหมายว่าอ่าน objective 1.1 (MySQL RDBMS, Editions, Dual Licensing &amp; Sample Databases world/sakila) จบแล้ว
+  </label>
+
+  <h3>MySQL คืออะไร และแนวคิด Dual Licensing</h3>
+  <ul>
+    <li><strong>Relational Database Management System (RDBMS):</strong> MySQL จัดเก็บข้อมูลในรูปแบบตาราง (Tables) ที่มีแถว (Rows) และคอลัมน์ (Columns) เชื่อมโยงความสัมพันธ์ด้วย Primary Key (PK) และ Foreign Key (FK) และสื่อสารด้วยภาษา <strong>SQL</strong></li>
+    <li><strong>Dual Licensing (ลิขสิทธิ์คู่):</strong> MySQL พัฒนาและดูแลโดย Oracle Corporation ภายใต้ 2 รูปแบบลิขสิทธิ์:
+      <ul>
+        <li><strong>GNU GPLv2 (Open-Source License):</strong> ใช้งานได้ฟรีสำหรับ Community และโปรเจกต์โอเพนซอร์สที่เปิดซอร์สโค้ดตามเงื่อนไข GPL</li>
+        <li><strong>Commercial License:</strong> สำหรับองค์กรหรือผู้พัฒนาซอฟต์แวร์เชิงพาณิชย์ (ISV/OEM) ที่ไม่ต้องการเปิดซอร์สโค้ดภายใต้ GPL และต้องการ Enterprise features + 24/7 Support จาก Oracle</li>
+      </ul>
+    </li>
+    <li><strong>Database vs Schema ใน MySQL:</strong> ใน MySQL คำว่า <code>DATABASE</code> และ <code>SCHEMA</code> มีความหมายเหมือนกันทุกประการ (Synonym) เช่น <code>CREATE DATABASE world;</code> เหมือนกับ <code>CREATE SCHEMA world;</code></li>
+  </ul>
+
+  <h3>การเปรียบเทียบ MySQL Editions (Community, Enterprise และ MySQL HeatWave)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Edition</th><th>รูปแบบบริการ / ลิขสิทธิ์</th><th>ความสามารถเด่น</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MySQL Community Edition</strong></td><td>ฟรี · Open-Source (GPLv2) · Self-managed</td><td>มี Core Engine ครบถ้วน (<code>InnoDB</code>, Replication, Partitioning, JSON, CTE, Window Functions, MySQL Shell, MySQL Workbench) เหมาะสำหรับเรียนรู้ พัฒนา และระบบ Production ที่ดูแลเอง</td></tr>
+      <tr><td><strong>MySQL Enterprise Edition</strong></td><td>Commercial Subscription · Self-managed</td><td>ต่อยอดจาก Community ด้วยฟีเจอร์ความปลอดภัยและบริหารจัดการระดับองค์กร: <strong>Enterprise Backup (MEB)</strong>, <strong>Enterprise Transparent Data Encryption (TDE)</strong>, <strong>Enterprise Firewall</strong>, <strong>Enterprise Audit</strong>, <strong>Enterprise Masking</strong>, <strong>Thread Pool</strong> และ Oracle Premier Support</td></tr>
+      <tr><td><strong>MySQL HeatWave</strong></td><td>Fully Managed Cloud Service (OCI, AWS, Azure)</td><td>บริการคลาวด์แบบครบวงจรที่รวม <strong>OLTP + Real-time Analytics (In-Memory HeatWave Cluster) + Lakehouse + AutoML + GenAI</strong> ไว้ในบริการเดียวโดยไม่ต้องทำ ETL ย้ายข้อมูล</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>ฐานข้อมูลตัวอย่างมาตรฐาน (<code>world</code> และ <code>sakila</code>)</h3>
+  <p>ในเอกสารทางการและหลักสูตร MySQL Explorer นิยมใช้ 2 ฐานข้อมูลตัวอย่างหลักในการฝึกเขียน SQL:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Sample Database</th><th>ตารางหลัก (Core Tables)</th><th>ลักษณะการใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>world</code></strong></td><td><code>country</code> (PK: <code>Code</code>), <code>city</code> (PK: <code>ID</code>, FK: <code>CountryCode</code>), <code>countrylanguage</code> (Composite PK: <code>CountryCode, Language</code>)</td><td>โครงสร้างกะทัดรัด 3 ตาราง เหมาะกับฝึกพื้นฐาน <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>GROUP BY</code> และ Join เบื้องต้น</td></tr>
+      <tr><td><strong><code>sakila</code></strong></td><td><code>film</code>, <code>actor</code>, <code>film_actor</code>, <code>category</code>, <code>customer</code>, <code>rental</code>, <code>payment</code>, <code>inventory</code>, <code>store</code>, <code>staff</code></td><td>จำลองร้านเช่าภาพยนตร์แบบเต็มรูปแบบ มีทั้ง Many-to-Many (<code>film_actor</code>), Views, Stored Procedures, Triggers และข้อมูลเวลา/การชำระเงิน เหมาะกับฝึก Complex Joins, Date Functions และ Aggregation</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="obj-1-2" data-objective="1.2">1.2 MySQL Client/Server Model &amp; Pluggable Storage Engine Architecture</h2>
+  <label class="objective-check" style="border:1px dashed var(--border-strong);border-radius:var(--radius-s);margin:.5rem 0 1rem">
+    <input type="checkbox" data-objective-id="1.2"> ทำเครื่องหมายว่าอ่าน objective 1.2 (MySQL Client/Server Model, mysqld, SQL Layer, Port 3306/33060 &amp; Pluggable Storage Engines) จบแล้ว
+  </label>
+
+  <h3>โมเดล Client/Server และพอร์ตเชื่อมต่อ</h3>
+  <p>MySQL ทำงานแบบ <strong>Client/Server Architecture</strong> โดยฝั่งเซิร์ฟเวอร์มีโปรแกรมหลักชื่อ <strong><code>mysqld</code></strong> (MySQL Server Daemon) รันอยู่เบื้องหลังเพื่อคอยรับคำขอจากโปรแกรมไคลเอนต์ (เช่น <code>mysql</code> CLI, <code>mysqlsh</code>, MySQL Workbench, แอปพลิเคชันผ่าน JDBC/ODBC/Python Connector):</p>
+  <ul>
+    <li><strong>Classic MySQL Protocol — Port <code>3306</code>:</strong> พอร์ต TCP มาตรฐานสำหรับรับส่งคำสั่ง SQL แบบดั้งเดิม (ใช้โดย <code>mysql</code> CLI, MySQL Workbench และ Connectors ส่วนใหญ่)</li>
+    <li><strong>X Protocol — Port <code>33060</code>:</strong> พอร์ตสำหรับ X Plugin ที่รองรับทั้ง SQL และ Document Store (NoSQL JSON Collections) รวมถึงการทำงานแบบ Asynchronous ของ MySQL Shell (<code>mysqlsh</code>)</li>
+    <li><strong>Local Connection (Unix Socket / Named Pipe):</strong> เมื่อเชื่อมต่อไปยัง <code>localhost</code> บน Linux/macOS ไคลเอนต์มักใช้ Unix Socket File (เช่น <code>/tmp/mysql.sock</code> หรือ <code>/var/lib/mysql/mysql.sock</code>) แทน TCP/IP (แต่ถ้าระบุ <code>-h 127.0.0.1</code> จะบังคับใช้ TCP/IP พอร์ต <code>3306</code>)</li>
+  </ul>
+
+  <h3>โครงสร้าง 3 ชั้นของ MySQL Server (<code>mysqld</code>)</h3>
+  <ol>
+    <li><strong>Connection Layer (ชั้นเชื่อมต่อและจัดการ Thread):</strong> รับการเชื่อมต่อจาก Client, ตรวจสอบตัวตน (Authentication), บังคับใช้ SSL/TLS และจัดสรร Thread จาก Thread Cache หรือ Thread Pool เพื่อประมวลผลแต่ละ Session</li>
+    <li><strong>SQL Layer (ชั้นประมวลผล SQL กลาง):</strong> ไม่ขึ้นกับ Storage Engine ใด ๆ ประกอบด้วย:
+      <ul>
+        <li><strong>Parser &amp; Preprocessor:</strong> แยกวิเคราะห์ไวยากรณ์ SQL (Syntax Check) สร้าง Parse Tree และตรวจสอบว่าตาราง/คอลัมน์มีอยู่จริงและผู้ใช้มีสิทธิ์หรือไม่ (Permission Check)</li>
+        <li><strong>Query Optimizer:</strong> ประเมิน Execution Plan ที่มีต้นทุนต่ำที่สุด (เช่น เลือก Index ใด, ลำดับการ Join ตารางไหนก่อน)</li>
+        <li><strong>Execution Engine &amp; Caches/Buffers:</strong> สั่งเรียก API ของ Storage Engine เพื่ออ่าน/เขียนข้อมูล (หมายเหตุ: <em>Query Cache</em> ถูกถอดออกถาวรตั้งแต่ MySQL 8.0)</li>
+      </ul>
+    </li>
+    <li><strong>Pluggable Storage Engine Layer (ชั้นจัดเก็บข้อมูลแบบถอดเปลี่ยนได้):</strong> รับผิดชอบการอ่าน/เขียนข้อมูลลงดิสก์หรือหน่วยความจำ การทำ Locking และ Transaction โดยกำหนดได้ <strong>ระดับตาราง (Per-Table Basis)</strong> ด้วยคำสั่ง <code>ENGINE=...</code></li>
+  </ol>
+
+  <h2 id="diagram-architecture">แผนภาพ: MySQL Client/Server &amp; Pluggable Storage Engine Architecture</h2>
+  <figure class="diagram" role="img" aria-label="แผนภาพสถาปัตยกรรม MySQL Client/Server แสดงการเชื่อมต่อผ่านพอร์ต 3306 และ 33060 เข้าสู่ Connection Layer, SQL Layer และ Pluggable Storage Engine Layer ได้แก่ InnoDB, MyISAM และ MEMORY">
+    <svg viewBox="0 0 740 425" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <defs>
+        <marker id="arrow-mysql" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.7"/>
+        </marker>
+      </defs>
+
+      <!-- Clients Row -->
+      <rect x="25" y="16" width="195" height="58" rx="8" fill="var(--d2)" fill-opacity="0.12" stroke="var(--d2)" stroke-width="1.6"/>
+      <text x="122" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">mysql CLI / Workbench</text>
+      <text x="122" y="56" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.82">Classic SQL Protocol (TCP 3306)</text>
+
+      <rect x="272" y="16" width="196" height="58" rx="8" fill="var(--d2)" fill-opacity="0.12" stroke="var(--d2)" stroke-width="1.6"/>
+      <text x="370" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">MySQL Shell (mysqlsh)</text>
+      <text x="370" y="56" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.82">Classic 3306 &amp; X Protocol 33060</text>
+
+      <rect x="520" y="16" width="195" height="58" rx="8" fill="var(--d2)" fill-opacity="0.12" stroke="var(--d2)" stroke-width="1.6"/>
+      <text x="617" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">App / Connectors</text>
+      <text x="617" y="56" text-anchor="middle" font-size="9.2" fill="currentColor" opacity="0.82">JDBC, ODBC, Python, Node.js</text>
+
+      <!-- Arrows to Server -->
+      <line x1="122" y1="74" x2="122" y2="108" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrow-mysql)"/>
+      <line x1="370" y1="74" x2="370" y2="108" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrow-mysql)"/>
+      <line x1="617" y1="74" x2="617" y2="108" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrow-mysql)"/>
+      <text x="235" y="96" font-size="8.8" font-weight="bold" fill="var(--d1)">Port 3306 / Unix Socket</text>
+      <text x="452" y="96" font-size="8.8" font-weight="bold" fill="var(--d4)">Port 33060 (X Protocol)</text>
+
+      <!-- mysqld Outer Box -->
+      <rect x="20" y="110" width="700" height="300" rx="10" fill="var(--surface-2)" fill-opacity="0.35" stroke="var(--border-strong)" stroke-width="1.8"/>
+      <text x="36" y="131" font-size="11.5" font-weight="bold" fill="currentColor">MySQL Server Daemon (mysqld)</text>
+
+      <!-- Layer 1: Connection Layer -->
+      <rect x="38" y="142" width="664" height="54" rx="7" fill="var(--d1)" fill-opacity="0.14" stroke="var(--d1)" stroke-width="1.5"/>
+      <text x="54" y="164" font-size="10.8" font-weight="bold" fill="currentColor">1. Connection Layer</text>
+      <text x="54" y="182" font-size="9.3" fill="currentColor" opacity="0.85">Connection Handling · Authentication (caching_sha2_password) · TLS/SSL · Thread Cache / Pool</text>
+
+      <line x1="370" y1="196" x2="370" y2="214" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrow-mysql)"/>
+
+      <!-- Layer 2: SQL Layer -->
+      <rect x="38" y="216" width="664" height="72" rx="7" fill="var(--d3)" fill-opacity="0.14" stroke="var(--d3)" stroke-width="1.5"/>
+      <text x="54" y="237" font-size="10.8" font-weight="bold" fill="currentColor">2. SQL Layer (Engine-Independent)</text>
+      <rect x="54" y="246" width="148" height="32" rx="5" fill="var(--surface)" stroke="var(--d3)" stroke-width="1"/>
+      <text x="128" y="266" text-anchor="middle" font-size="9.2" font-weight="bold" fill="currentColor">SQL Parser &amp; Preproc</text>
+      <rect x="216" y="246" width="152" height="32" rx="5" fill="var(--surface)" stroke="var(--d3)" stroke-width="1"/>
+      <text x="292" y="266" text-anchor="middle" font-size="9.2" font-weight="bold" fill="currentColor">Query Optimizer</text>
+      <rect x="382" y="246" width="152" height="32" rx="5" fill="var(--surface)" stroke="var(--d3)" stroke-width="1"/>
+      <text x="458" y="266" text-anchor="middle" font-size="9.2" font-weight="bold" fill="currentColor">Execution Engine</text>
+      <rect x="548" y="246" width="138" height="32" rx="5" fill="var(--surface)" stroke="var(--d3)" stroke-width="1"/>
+      <text x="617" y="266" text-anchor="middle" font-size="9.2" font-weight="bold" fill="currentColor">Access &amp; Privileges</text>
+
+      <line x1="370" y1="288" x2="370" y2="306" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#arrow-mysql)"/>
+
+      <!-- Layer 3: Pluggable Storage Engine Layer -->
+      <text x="42" y="317" font-size="10" font-weight="bold" fill="currentColor">3. Pluggable Storage Engine Layer (Handler API — เลือกได้รายตาราง)</text>
+
+      <rect x="38" y="325" width="248" height="72" rx="7" fill="var(--d4)" fill-opacity="0.16" stroke="var(--d4)" stroke-width="1.8"/>
+      <text x="162" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">InnoDB (Default Engine)</text>
+      <text x="162" y="362" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">ACID Transactions · Row-Level Locking</text>
+      <text x="162" y="377" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">Foreign Keys · MVCC · Crash Recovery</text>
+
+      <rect x="302" y="325" width="192" height="72" rx="7" fill="var(--d5)" fill-opacity="0.13" stroke="var(--d5)" stroke-width="1.5"/>
+      <text x="398" y="345" text-anchor="middle" font-size="10.8" font-weight="bold" fill="currentColor">MyISAM (Legacy)</text>
+      <text x="398" y="362" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">Table-Level Locking</text>
+      <text x="398" y="377" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">ไม่รองรับ ACID / Foreign Keys</text>
+
+      <rect x="510" y="325" width="192" height="72" rx="7" fill="var(--d1)" fill-opacity="0.13" stroke="var(--d1)" stroke-width="1.5"/>
+      <text x="606" y="345" text-anchor="middle" font-size="10.8" font-weight="bold" fill="currentColor">MEMORY (HEAP)</text>
+      <text x="606" y="362" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">เก็บข้อมูลใน RAM (Hash Index)</text>
+      <text x="606" y="377" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.88">เร็วมาก แต่ข้อมูลหายเมื่อ Restart</text>
+    </svg>
+    <figcaption>แผนภาพสถาปัตยกรรม MySQL: ไคลเอนต์เชื่อมต่อผ่านพอร์ต 3306 (Classic) หรือ 33060 (X Protocol) เข้าสู่ mysqld Server ซึ่งแบ่งเป็น Connection Layer, SQL Layer และ Pluggable Storage Engine Layer</figcaption>
+  </figure>
+
+  <h3>เปรียบเทียบ Storage Engines หลักใน MySQL 8.x</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Storage Engine</th><th>Transactions (ACID)</th><th>Locking Granularity</th><th>Foreign Keys</th><th>การจัดเก็บและจุดใช้งาน</th></tr></thead>
+    <tbody>
+      <tr><td><strong><code>InnoDB</code> (Default)</strong></td><td>รองรับ (<code>COMMIT</code>/<code>ROLLBACK</code>, Redo/Undo Log, Crash Recovery)</td><td><strong>Row-level Locking</strong> + MVCC</td><td>รองรับเต็มรูปแบบ</td><td>เก็บใน Disk + Buffer Pool ใน RAM · เหมาะกับงาน OLTP และตารางทั่วไปเกือบทั้งหมด</td></tr>
+      <tr><td><strong><code>MyISAM</code></strong></td><td>ไม่รองรับ (Non-transactional)</td><td><strong>Table-level Locking</strong></td><td>ไม่รองรับ</td><td>Storage Engine ดั้งเดิม ปัจจุบันไม่แนะนำสำหรับตารางผู้ใช้ (MySQL 8.0 ย้าย System Tables จาก MyISAM ไปเป็น InnoDB แล้ว)</td></tr>
+      <tr><td><strong><code>MEMORY</code></strong></td><td>ไม่รองรับ</td><td>Table-level Locking</td><td>ไม่รองรับ</td><td>เก็บข้อมูลทั้งหมดใน RAM (โครงสร้างตารางอยู่บน Disk แต่แถวข้อมูลหายทันทีเมื่อ <code>mysqld</code> รีสตาร์ท) เหมาะกับ Cache/Lookup ชั่วคราว</td></tr>
+      <tr><td><strong><code>CSV</code> / <code>ARCHIVE</code></strong></td><td>ไม่รองรับ</td><td>Table-level / Row-level (Insert-only)</td><td>ไม่รองรับ</td><td><code>CSV</code> เก็บเป็นไฟล์ comma-separated อ่านด้วยสเปรดชีตได้ · <code>ARCHIVE</code> บีบอัดข้อมูล Log ที่เพิ่มอย่างเดียว (<code>INSERT</code>/<code>SELECT</code>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="exam-focus">Exam Focus &amp; Signal Words (จุดเน้นและคำใบ้ในข้อสอบ)</h2>
+  <div class="callout callout-exam"><span class="callout-title">จุดเน้น Domain 1 (MySQL Explorer)</span>
+    <ul>
+      <li>"Which is the <strong>default</strong>, ACID-compliant storage engine with <strong>row-level locking</strong> and <strong>foreign keys</strong>?" → <strong><code>InnoDB</code></strong></li>
+      <li>"Which MySQL server daemon handles client connections, query optimization, and storage engine calls?" → <strong><code>mysqld</code></strong></li>
+      <li>"Which TCP ports are used by Classic MySQL Protocol and X Protocol respectively?" → <strong><code>3306</code></strong> (Classic) และ <strong><code>33060</code></strong> (X Protocol)</li>
+      <li>"Which licensing model offers MySQL under both open-source GPLv2 and commercial subscriptions?" → <strong>Dual Licensing</strong></li>
+      <li>"Which storage engine stores table rows strictly in RAM so data is lost on server restart?" → <strong><code>MEMORY</code></strong></li>
+    </ul>
+  </div>
+
+  <h2 id="traps">Common Traps (กับดักที่พบบ่อย)</h2>
+  <div class="callout callout-trap"><span class="callout-title">ระวังโดนหลอกในห้องสอบ</span>
+    <ul>
+      <li><strong>กับดัก "Query Cache ใน MySQL 8.0+":</strong> ตำราเก่ามักพูดถึง Query Cache ใน SQL Layer แต่ใน <strong>MySQL 8.0+ Query Cache ถูกถอดออกถาวรแล้ว</strong> เพราะเป็นคอขวดในระบบ Multi-core</li>
+      <li><strong>กับดัก "MyISAM รองรับ Foreign Key":</strong> แม้คำสั่ง <code>CREATE TABLE ... FOREIGN KEY ... ENGINE=MyISAM</code> จะไม่ error แต่ MyISAM จะ <em>เพิกเฉย</em> ไม่บังคับใช้ FK จริง — ต้องใช้ <strong><code>InnoDB</code></strong> เท่านั้น</li>
+      <li><strong>กับดัก "<code>localhost</code> vs <code>127.0.0.1</code>":</strong> บน Linux ถ้าเชื่อมด้วย <code>-h localhost</code> MySQL client จะใช้ <strong>Unix Socket</strong> แต่ถ้าใช้ <code>-h 127.0.0.1</code> จะเชื่อมต่อผ่าน <strong>TCP/IP Port 3306</strong></li>
+    </ul>
+  </div>
+
+  <h2 id="scenario">MySQL Scenarios (ตัวอย่างคำสั่งตรวจสอบ Engine และ Sample DBs)</h2>
+  <div class="callout callout-scenario"><span class="callout-title">Scenario: ตรวจสอบ Storage Engines และโครงสร้างตาราง world</span>
+<pre><code>-- ดู Storage Engines ที่เปิดใช้งานอยู่และ Engine ค่าเริ่มต้น
+SHOW ENGINES;
+
+-- ตรวจสอบว่าตารางในฐานข้อมูล world ใช้ Engine ใด
+SHOW TABLE STATUS FROM world;
+
+-- สร้างตารางโดยระบุ Storage Engine แบบกำหนดเอง (เช่น MEMORY สำหรับ Cache ชั่วคราว)
+CREATE TABLE temp_city_cache (
+  city_id INT PRIMARY KEY,
+  city_name VARCHAR(60)
+) ENGINE = MEMORY;
+
+-- ดูพอร์ตที่ mysqld เปิดรับการเชื่อมต่ออยู่
+SHOW VARIABLES LIKE 'port';
+SHOW VARIABLES LIKE 'mysqlx_port';</code></pre>
+  </div>
+
+  <h2 id="check">Check yourself (ทดสอบความเข้าใจ)</h2>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>1. MySQL 8.x ใช้ Storage Engine ใดเป็นค่าเริ่มต้น และมีจุดเด่นต่างจาก MyISAM อย่างไร?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a"><strong><code>InnoDB</code></strong> เป็นค่าเริ่มต้น จุดเด่นคือรองรับ ACID Transactions (<code>COMMIT</code>/<code>ROLLBACK</code>), <strong>Row-level Locking</strong>, <strong>Foreign Keys</strong> และ Crash Recovery ส่วน <code>MyISAM</code> ใช้ Table-level Locking และไม่รองรับ Transaction หรือ Foreign Key</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>2. พอร์ต TCP มาตรฐานของ Classic MySQL Protocol และ X Protocol คือหมายเลขใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">Classic MySQL Protocol ใช้พอร์ต <strong><code>3306</code></strong> และ X Protocol (สำหรับ X Plugin / Document Store / <code>mysqlsh</code>) ใช้พอร์ต <strong><code>33060</code></strong></div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>3. MySQL Community Edition กับ MySQL Enterprise Edition ต่างกันในประเด็นใด?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">Community Edition ใช้ฟรีภายใต้ลิขสิทธิ์ GPLv2 มี Core RDBMS ครบถ้วน ส่วน Enterprise Edition เป็น Commercial Subscription ที่มีเครื่องมือองค์กรเพิ่ม เช่น Enterprise Backup, TDE, Enterprise Firewall, Audit, Data Masking, Thread Pool และ Oracle Support</div></div>
+  <div class="check-item"><button class="check-q" aria-expanded="false"><span>4. หากสร้างตารางด้วย <code>ENGINE = MEMORY</code> แล้วสั่ง Restart <code>mysqld</code> จะเกิดอะไรขึ้นกับข้อมูล?</span><span class="check-toggle-hint">ดูเฉลย</span></button>
+    <div class="check-a">โครงสร้างตาราง (Table definition) ยังอยู่ แต่ <strong>แถวข้อมูลทั้งหมดในตารางจะหายไป</strong> เพราะ <code>MEMORY</code> เก็บข้อมูลใน RAM เท่านั้น</div></div>
+
+  <h2 id="sources">Sources (เอกสารอ้างอิงทางการ)</h2>
+  <ul>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html" target="_blank" rel="noopener">MySQL Reference Manual — What is MySQL &amp; Overview</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/storage-engines.html" target="_blank" rel="noopener">MySQL Reference Manual — Alternative Storage Engines</a></li>
+    <li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html" target="_blank" rel="noopener">MySQL Reference Manual — The InnoDB Storage Engine</a></li>
+    <li><a href="https://dev.mysql.com/doc/index-other.html" target="_blank" rel="noopener">MySQL Documentation — Sample Databases (world, sakila)</a></li>
+  </ul>
+
+  <nav class="prevnext" aria-label="ไปยังหน้าก่อนหน้า/ถัดไป">
+    <a href="index.html"><small>ก่อนหน้า</small>← ภาพรวมหลักสูตร MySQL Explorer</a>
+    <a href="d2-mysql-cli-workbench.html" style="text-align:right"><small>ถัดไป</small>D2 · MySQL CLI &amp; Workbench →</a>
+  </nav>
+</article>
+</main>
+</div>
+
+<footer class="footer">
+  <p><strong>สื่อการเรียนที่ไม่เป็นทางการ</strong> — ไม่เกี่ยวข้องหรือได้รับการรับรองจาก Oracle Corporation · ตรวจสอบรายละเอียดการสอบล่าสุดกับเอกสารทางการ (<a href="#sources">Sources</a>)</p>
+</footer>
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั้งเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="ค้นหาหัวข้อ คำสั่ง MySQL หรือศัพท์… (กด Esc เพื่อปิด)" aria-label="คำค้นหา" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<script src="assets/js/course-config.js"></script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
